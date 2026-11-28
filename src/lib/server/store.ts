@@ -1,0 +1,65 @@
+import fs from "node:fs";
+import path from "node:path";
+import type { StoreData } from "@/lib/types";
+import { buildSeedData } from "./seed";
+
+const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
+const DATA_FILE = path.join(DATA_DIR, "sahara.json");
+
+const globalStore = globalThis as unknown as { __saharaStore?: StoreData; __saharaWritable?: boolean };
+
+function isValid(data: unknown): data is StoreData {
+  const d = data as StoreData;
+  return !!d && d.version === 1 && !!d.elder && Array.isArray(d.sessions) && Array.isArray(d.messages) && Array.isArray(d.alerts);
+}
+
+function persist(data: StoreData) {
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const tmp = `${DATA_FILE}.${process.pid}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
+    fs.renameSync(tmp, DATA_FILE);
+    globalStore.__saharaWritable = true;
+  } catch (err) {
+    // Keep serving from memory if the volume is read-only; the demo must not crash.
+    globalStore.__saharaWritable = false;
+    console.warn(`[sahara] could not write ${DATA_FILE}:`, (err as Error).message);
+  }
+}
+
+export function readStore(): StoreData {
+  if (globalStore.__saharaStore) return globalStore.__saharaStore;
+  let data: StoreData | null = null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+    if (isValid(parsed)) data = parsed;
+    else console.warn("[sahara] data file has an unexpected shape, reseeding demo data");
+  } catch {
+    // First start: no file yet.
+  }
+  if (!data) {
+    data = buildSeedData();
+    persist(data);
+  }
+  globalStore.__saharaStore = data;
+  return data;
+}
+
+export function updateStore<T>(fn: (data: StoreData) => T): T {
+  const data = readStore();
+  const result = fn(data);
+  persist(data);
+  return result;
+}
+
+export function resetStore(): StoreData {
+  const data = buildSeedData();
+  globalStore.__saharaStore = data;
+  persist(data);
+  return data;
+}
+
+export function storageInfo() {
+  readStore();
+  return { file: DATA_FILE, writable: globalStore.__saharaWritable !== false };
+}
