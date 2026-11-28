@@ -257,7 +257,7 @@ export function CallScreen() {
 
   function handleInput(evt: EngineEvent, display: { text: string; via: InputVia; confidence?: number }) {
     const st = engineRef.current;
-    if (phaseRef.current !== "active" || !st || !st.awaiting || st.ended) return;
+    if (phaseRef.current !== "active" || !listeningRef.current || !st || !st.awaiting || st.ended) return;
     stopListening();
     runIdRef.current++;
     voiceRef.current?.cancel();
@@ -397,11 +397,12 @@ export function CallScreen() {
   const hangUp = () => {
     const st = engineRef.current;
     if (!st || phaseRef.current !== "active") return;
+    const midExercise = !listeningRef.current;
     runIdRef.current++;
     voiceRef.current?.cancel();
     stopListening();
     appendLine({ speaker: "system", text: "Call ended early · कॉल बीच में काटी", at: elapsed() });
-    commit(step(st, { type: "hangup" }).state);
+    commit(step(st, { type: "hangup", midExercise }).state);
     void finish();
   };
 
@@ -585,7 +586,7 @@ export function CallScreen() {
                   </div>
                 )}
                 {interim && <p className="text-center text-white/80 italic">&ldquo;{interim}&rdquo;</p>}
-                {kind && !showKeypad && (
+                {kind && listening && !showKeypad && (
                   <div className="grid grid-cols-2 gap-2">
                     {QUICK_REPLIES[kind].map((q) => (
                       <button
@@ -603,7 +604,10 @@ export function CallScreen() {
                     ))}
                   </div>
                 )}
-                {showKeypad && <Keypad expect={engine?.awaiting ?? null} onKey={pressKey} />}
+                {showKeypad && <Keypad expect={listening ? (engine?.awaiting ?? null) : null} onKey={pressKey} />}
+                {!listening && speaking && !exercise && (
+                  <p className="text-center text-sm text-white/50">Sahara is speaking… · सहारा बोल रही है</p>
+                )}
                 <div className="mt-auto flex items-center justify-around pt-2">
                   <button type="button" onClick={toggleMute} className="flex flex-col items-center gap-1 text-xs" aria-pressed={muted}>
                     <span className="grid size-14 place-items-center rounded-full bg-white/15 hover:bg-white/25">
@@ -749,10 +753,10 @@ export function CallScreen() {
                       if (listeningRef.current) armSilenceTimer();
                     }}
                     placeholder="Type a reply, e.g. haan ji / thoda / theek hai"
-                    className="h-12 text-base"
+                    className="h-12 text-base md:text-base"
                     aria-label="Type the elder's reply"
                   />
-                  <Button type="submit" className="h-12 px-4" aria-label="Send reply">
+                  <Button type="submit" className="h-12 px-4" aria-label="Send reply" disabled={!listening}>
                     <Send aria-hidden />
                   </Button>
                 </form>
@@ -768,13 +772,13 @@ export function CallScreen() {
               <CardDescription>Trigger edge cases without waiting.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
-              <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => onSilence()} disabled={!engine?.awaiting}>
+              <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => onSilence()} disabled={!listening}>
                 Simulate 8s silence
               </Button>
-              <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => sendText("hmm kya bola", "typed")} disabled={!engine?.awaiting}>
+              <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => sendText("hmm kya bola", "typed")} disabled={!listening}>
                 Send unclear reply
               </Button>
-              <Button variant="destructive" className="h-10 px-3 text-sm" onClick={() => sendText("seene mein dard ho raha hai", "typed")} disabled={!engine?.awaiting}>
+              <Button variant="destructive" className="h-10 px-3 text-sm" onClick={() => sendText("seene mein dard ho raha hai", "typed")} disabled={!listening}>
                 Say &ldquo;seene mein dard&rdquo;
               </Button>
             </CardContent>

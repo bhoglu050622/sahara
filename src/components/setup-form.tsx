@@ -211,7 +211,7 @@ export function SetupForm() {
     );
   }
 
-  const inputClass = "h-12 text-lg";
+  const inputClass = "h-12 text-lg md:text-lg";
 
   return (
     <form onSubmit={submit} noValidate className="grid gap-6 lg:grid-cols-[1fr_340px]">

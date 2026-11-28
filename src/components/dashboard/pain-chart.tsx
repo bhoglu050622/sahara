@@ -3,7 +3,7 @@ import type { PainLevel, SessionRecord } from "@/lib/types";
 
 const W = 640;
 const H = 240;
-const PAD = { top: 16, right: 16, bottom: 36, left: 70 };
+const PAD = { top: 16, right: 20, bottom: 36, left: 118 };
 
 const score = (p: PainLevel | null) => (p ? PAIN_LABEL[p].score : null);
 

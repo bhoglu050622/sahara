@@ -132,6 +132,16 @@ describe("conversation engine", () => {
     expect(res.state.status).toBe("stopped");
   });
 
+  it("does not count an exercise that was cut off mid-count", () => {
+    const r = runScript(knee, ["haan", "kam"]);
+    expect(r.state.exercisesDone).toBe(1);
+    const cut = step(r.state, { type: "hangup", midExercise: true });
+    expect(cut.state.exercisesDone).toBe(0);
+    expect(cut.state.status).toBe("skipped");
+    const after = step(r.state, { type: "hangup" });
+    expect(after.state.status).toBe("stopped");
+  });
+
   it("speaks Roman text for Hinglish and greets regionally", () => {
     const h = step(createEngine({ ...knee, language: "hinglish" }), { type: "start" });
     expect(h.lines[0].speak).toBe("Namaste Taya ji, main Sahara bol rahi hoon.");

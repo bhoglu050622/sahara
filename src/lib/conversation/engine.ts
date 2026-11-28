@@ -69,7 +69,8 @@ export type EngineEvent =
   | { type: "utterance"; text: string; alternatives?: string[]; confidence?: number }
   | { type: "keypad"; key: string }
   | { type: "silence" }
-  | { type: "hangup" };
+  /** `midExercise`: the line was cut while Sahara was still counting, so that exercise is not done. */
+  | { type: "hangup"; midExercise?: boolean };
 
 export interface StepResult {
   state: EngineState;
@@ -559,6 +560,10 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
     }
 
     case "hangup": {
+      if (event.midExercise && s.awaiting === "feedback" && s.exercisesDone > 0) {
+        s.exercisesDone -= 1;
+        s.completedIds.pop();
+      }
       const allDone = s.exercisesDone >= s.exercises.length && s.exercisesDone > 0;
       if (allDone) end(s, "completed");
       else if (s.exercisesDone > 0) {

@@ -1,5 +1,6 @@
 import type { Elder, PainLevel, RedFlag, RedFlagCategory, SessionRecord } from "@/lib/types";
 import { formatClock } from "@/lib/conversation/language";
+import { formatPhone } from "@/lib/validation";
 
 export const PAIN_LABEL: Record<PainLevel, { roman: string; hi: string; en: string; score: number }> = {
   low: { roman: "kam", hi: "कम", en: "Low", score: 1 },
@@ -59,8 +60,9 @@ export function buildSummaryMessage(elder: Elder, s: SessionRecord): string {
       lines.push(`${who} ne kaha 'baad mein'. Sahara aadhe ghante baad phir call karegi.`);
       break;
     case "no_response":
-      lines.push(`${who} ne aaj call par jawab nahi diya. Ek baar unka haal-chaal le lijiye.`);
-      if (s.exercisesDone > 0) lines.push(`${count} ke baad baat ruk gayi.`);
+      if (s.exercisesDone > 0) lines.push(`${who} ne ${count} ki, phir call par jawab aana band ho gaya.`);
+      else lines.push(`${who} ne aaj call par jawab nahi diya.`);
+      lines.push("Ek baar unka haal-chaal le lijiye.");
       break;
   }
 
@@ -77,6 +79,6 @@ export function buildUrgentAlertMessage(elder: Elder, s: SessionRecord): string 
     `URGENT – Sahara alert for ${elder.name} (${elder.salutation})`,
     `Exercise ke dauraan ${redFlagReason(s.redFlag)} bataya: "${s.redFlag.quote}".`,
     "Session turant roka gaya aur unhe baithne ko kaha gaya.",
-    `Kripya abhi unhe call karein: ${elder.phone}. Zaroorat ho to 108 (ambulance).`,
+    `Kripya abhi unhe call karein: ${formatPhone(elder.phone)}. Zaroorat ho to 108 (ambulance).`,
   ].join("\n");
 }
