@@ -36,7 +36,7 @@ function DemoBadge() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "rounded-full px-3 py-1 text-xs font-semibold ring-1 transition-colors",
+          "rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap ring-1 transition-colors",
           allLive ? "bg-emerald-100 text-emerald-900 ring-emerald-300" : "bg-amber-100 text-amber-950 ring-amber-300 hover:bg-amber-200",
         )}
         aria-expanded={open}
@@ -78,7 +78,7 @@ export function SiteHeader() {
             <span className="grid size-10 place-items-center rounded-2xl bg-primary text-xl font-bold text-primary-foreground">स</span>
             <span className="leading-tight">
               <span className="block text-xl font-bold tracking-tight">Sahara</span>
-              <span className="block text-xs text-muted-foreground">सहारा · voice exercise companion</span>
+              <span className="hidden text-xs text-muted-foreground sm:block">सहारा · voice exercise companion</span>
             </span>
           </Link>
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
