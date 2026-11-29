@@ -248,6 +248,17 @@ export function CallScreen() {
     demoTimerRef.current = null;
   };
 
+  const syncSpeakerToVoice = (speakerMuted: boolean, { cancelAudio = false } = {}) => {
+    if (!voiceRef.current) return;
+    voiceRef.current.muted = speakerMuted;
+    if (cancelAudio && speakerMuted) voiceRef.current.cancel();
+  };
+
+  const setSpeakerMuted = (next: boolean) => {
+    setMuted(next);
+    syncSpeakerToVoice(next, { cancelAudio: next });
+  };
+
   const cancelJudgeDemo = () => {
     clearDemoTimer();
     demoAutoRef.current = false;
@@ -256,7 +267,10 @@ export function CallScreen() {
     setDemoId(null);
     setDemoPaused(false);
     demoPausedRef.current = false;
-    if (voiceRef.current) voiceRef.current.simulatedPace = 1;
+    if (voiceRef.current) {
+      voiceRef.current.simulatedPace = 1;
+      voiceRef.current.muted = muted;
+    }
   };
 
   const intentBadge = (meta: ReturnType<typeof inferStepMeta>) => {
@@ -483,7 +497,7 @@ export function CallScreen() {
     ringStopRef.current = null;
     const voice = voiceRef.current!;
     voice.unlock();
-    voice.muted = demoAutoRef.current || muted;
+    voice.muted = muted;
     voice.simulatedPace = demoAutoRef.current ? 0.35 : 1;
     quickRef.current = quick;
     const st = createEngine({
@@ -538,12 +552,7 @@ export function CallScreen() {
 
   const pressKey = (key: string) => handleInput({ type: "keypad", key }, { text: `Keypad ${key}`, via: "keypad" });
 
-  const toggleMute = () => {
-    const next = !muted;
-    setMuted(next);
-    if (voiceRef.current) voiceRef.current.muted = next;
-    if (next) voiceRef.current?.cancel();
-  };
+  const toggleMute = () => setSpeakerMuted(!muted);
 
   const toggleMic = () => {
     const next = !voiceInput;
@@ -657,7 +666,7 @@ export function CallScreen() {
                     <span>
                       Speak aloud <span className="text-sm text-white/60">· आवाज़ में बोले</span>
                     </span>
-                    <Switch checked={!muted} onCheckedChange={(v) => setMuted(!v)} aria-label="Speak aloud" />
+                    <Switch checked={!muted} onCheckedChange={(v) => setSpeakerMuted(!v)} aria-label="Speak aloud" />
                   </label>
                   <label className="flex items-center justify-between gap-3">
                     <span>

@@ -80,9 +80,9 @@ export class SaharaVoice {
     window.speechSynthesis.addEventListener?.("voiceschanged", () => this.pickVoices());
   }
 
-  private pickVoices() {
+  private pickVoices(): boolean {
     const voices = window.speechSynthesis.getVoices();
-    if (!voices.length) return;
+    if (!voices.length) return false;
     this.voicesLoaded = true;
     const byLang = (prefix: string) => voices.filter((v) => v.lang.replace("_", "-").toLowerCase().startsWith(prefix));
     const hindi = byLang("hi");
@@ -90,6 +90,19 @@ export class SaharaVoice {
       hindi.find((v) => /google/i.test(v.name)) ?? hindi.find((v) => /swara|kalpana|female/i.test(v.name)) ?? hindi[0] ?? null;
     const enIn = byLang("en-in");
     this.indianEnglishVoice = enIn.find((v) => /female|google/i.test(v.name)) ?? enIn[0] ?? null;
+    return true;
+  }
+
+  /** Browsers often return no voices until after unlock / voiceschanged; wait briefly before giving up. */
+  private async ensureVoicesReady(timeoutMs = 3000): Promise<void> {
+    if (this.voicesLoaded) return;
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      if (this.pickVoices()) return;
+      await sleep(40);
+    }
+    // Still try synthesis with lang hint — some engines populate voices lazily on first speak.
+    this.pickVoices();
   }
 
   /** Name of the voice Sahara will use, for showing in the UI. */
@@ -105,11 +118,13 @@ export class SaharaVoice {
   unlock() {
     if (!speechSynthesisSupported()) return;
     try {
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.resume();
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      synth.resume();
+      this.pickVoices();
       const u = new SpeechSynthesisUtterance(" ");
       u.volume = 0;
-      window.speechSynthesis.speak(u);
+      synth.speak(u);
     } catch {
       /* ignore */
     }
@@ -126,20 +141,25 @@ export class SaharaVoice {
 
   async speak(line: Speakable): Promise<void> {
     const token = ++this.speakToken;
-    const playable = speechSynthesisSupported() && !this.muted && this.voicesLoaded;
-    if (!playable) {
-      await sleep(this.estimateMs(line.text) * this.simulatedPace);
+    const spoken = (line.speak?.trim() || line.text).trim();
+    if (!speechSynthesisSupported() || this.muted) {
+      await sleep(this.estimateMs(spoken || line.text) * this.simulatedPace);
       return;
     }
+    await this.ensureVoicesReady();
+    if (token !== this.speakToken) return;
+
     const synth = window.speechSynthesis;
+    synth.resume();
+
     const utter = new SpeechSynthesisUtterance();
     if (this.hindiVoice) {
       utter.voice = this.hindiVoice;
       utter.lang = this.hindiVoice.lang;
-      utter.text = line.speak;
+      utter.text = spoken;
     } else {
       if (this.indianEnglishVoice) utter.voice = this.indianEnglishVoice;
-      utter.lang = this.indianEnglishVoice?.lang ?? "en-IN";
+      utter.lang = this.indianEnglishVoice?.lang ?? "hi-IN";
       utter.text = line.text;
     }
     utter.rate = this.rate;
@@ -151,8 +171,17 @@ export class SaharaVoice {
         if (done) return;
         done = true;
         clearTimeout(timer);
+        clearInterval(resumeTick);
         resolve();
       };
+      // Chrome often pauses the queue mid-call; nudge resume while this line plays.
+      const resumeTick = setInterval(() => {
+        try {
+          synth.resume();
+        } catch {
+          /* ignore */
+        }
+      }, 400);
       // Some browsers never fire onend; never let the call hang on it.
       const timer = setTimeout(finish, budget);
       utter.onend = finish;
