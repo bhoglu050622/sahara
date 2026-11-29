@@ -672,18 +672,18 @@ export function CallScreen() {
                     </span>
                     <Switch checked={quick} onCheckedChange={setQuick} aria-label="Short demo" />
                   </label>
-                  <p className="text-xs text-white/50">Voice: {voiceName}</p>
+                  <p className="text-sm text-white/60">Voice: {voiceName}</p>
                 </div>
-                <div className="rounded-2xl bg-amber-400/20 p-3 ring-1 ring-amber-300/40">
+                <div className="order-first rounded-2xl bg-amber-400/20 p-3 ring-1 ring-amber-300/40 lg:order-none">
                   <p className="text-sm font-bold text-amber-100">Judge Demo · जज डेमो</p>
-                  <p className="mt-1 text-xs text-white/70">One-click autoplay — no keys, no mic. Speaker mutes for speed; tap any reply anytime to take over.</p>
+                  <p className="mt-1 text-sm text-white/75">One-click autoplay, no keys, no mic. Speaker mutes for speed; tap any reply to take over.</p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     {DEMO_SCENARIOS.map((s) => (
                       <button
                         key={s.id}
                         type="button"
                         onClick={() => startJudgeDemo(s.id)}
-                        className="rounded-xl bg-white/15 px-2 py-2 text-left text-xs font-semibold hover:bg-white/25"
+                        className="rounded-xl bg-white/15 px-2.5 py-2 text-left text-sm leading-tight font-semibold transition-colors hover:bg-white/25"
                       >
                         {s.title}
                         <span className="block font-normal text-white/60">{s.titleHi}</span>
@@ -863,7 +863,7 @@ export function CallScreen() {
         </div>
       </section>
 
-      <section className="space-y-4" aria-label="Call details">
+      <section className="min-w-0 space-y-4" aria-label="Call details">
         {(phase === "active" || phase === "saving" || phase === "ended") && (
           <TelecomStatusBar stage={ivrStage} dispatching={waDispatch} halted={Boolean(engine?.redFlag)} />
         )}

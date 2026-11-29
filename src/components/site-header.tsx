@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CalendarHeart, House, MessageCircle, PhoneCall, UserRoundCog } from "lucide-react";
+import { CalendarHeart, CirclePlay, House, MessageCircle, PhoneCall, UserRoundCog } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ProviderStatus } from "@/lib/types";
 import { ProviderEventLogDrawer } from "@/components/provider-event-log";
 
 const NAV = [
   { href: "/", hi: "घर", en: "Home", icon: House },
+  { href: "/tour", hi: "टूर", en: "Tour", icon: CirclePlay },
   { href: "/setup", hi: "सेटअप", en: "Setup", icon: UserRoundCog },
   { href: "/call", hi: "कॉल", en: "Call", icon: PhoneCall },
   { href: "/whatsapp", hi: "व्हाट्सऐप", en: "WhatsApp", icon: MessageCircle },
@@ -106,7 +107,7 @@ export function SiteHeader() {
                   isActive(n.href) ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
-                {n.en} <span className="text-xs opacity-80">· {n.hi}</span>
+                {n.en} <span className="hidden text-xs opacity-80 lg:inline">· {n.hi}</span>
               </Link>
             ))}
           </nav>
@@ -114,7 +115,7 @@ export function SiteHeader() {
         </div>
       </header>
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
         aria-label="Main mobile"
       >
         {NAV.map((n) => {
@@ -130,7 +131,7 @@ export function SiteHeader() {
             >
               <Icon className="size-6" aria-hidden />
               <span>{n.en}</span>
-              <span className="text-[0.65rem] opacity-80">{n.hi}</span>
+              <span className="text-[0.7rem] opacity-80">{n.hi}</span>
             </Link>
           );
         })}

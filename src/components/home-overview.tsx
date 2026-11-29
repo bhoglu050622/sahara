@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BellRing, Loader2, MessageCircle, Phone } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { DEMO_SCENARIOS } from "@/lib/conversation/demo-scenarios";
 import { CONDITION_LABELS } from "@/lib/conversation/exercises";
 import { formatClock, LANGUAGE_LABELS } from "@/lib/conversation/language";
 import { formatDayLabel, formatTimeIST } from "@/lib/dates";
@@ -53,19 +54,28 @@ export function HomeOverview() {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
-        <Link
-          href="/call?demo=red-flag"
-          className="block rounded-2xl bg-gradient-to-r from-amber-100 to-orange-100 p-4 ring-2 ring-amber-300 transition hover:from-amber-200 hover:to-orange-200"
-        >
+        <div className="rounded-2xl bg-gradient-to-r from-amber-100 to-orange-100 p-4 ring-1 ring-amber-300">
           <p className="text-sm font-semibold text-amber-950">Try the judge demo, no keys needed · जज डेमो</p>
-          <p className="mt-1 text-sm text-amber-900/80">Autoplay Happy Path, Red-Flag, High-Pain, or Keypad — pause or take over anytime.</p>
-        </Link>
-        <div className="flex items-center justify-between rounded-2xl bg-secondary p-4 text-secondary-foreground">
+          <p className="mt-0.5 text-sm text-amber-900/80">One-click autoplay calls. Pause or take over anytime.</p>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            {DEMO_SCENARIOS.map((s) => (
+              <Link
+                key={s.id}
+                href={`/call?demo=${s.id}`}
+                className="rounded-xl bg-white/80 px-3 py-2 text-sm leading-tight font-semibold text-amber-950 ring-1 ring-amber-200 transition hover:bg-white"
+              >
+                {s.title}
+                <span className="block text-xs font-normal text-amber-900/80">{s.titleHi}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-secondary p-4 text-secondary-foreground">
           <div>
             <p className="text-sm">Daily call · रोज़ की कॉल</p>
             <p className="text-3xl font-bold">{formatClock(elder.callTime)}</p>
           </div>
-          <Link href="/call?start=1" className={cn(buttonVariants(), "h-14 rounded-full px-5 text-lg")}>
+          <Link href="/call?start=1" className={cn(buttonVariants({ variant: "outline" }), "h-12 rounded-full bg-card px-5 text-base")}>
             <Phone aria-hidden /> Start call now
           </Link>
         </div>

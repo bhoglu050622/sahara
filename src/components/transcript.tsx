@@ -49,7 +49,7 @@ export function Transcript({
         const isSahara = line.speaker === "sahara";
         const Icon = line.via ? VIA_ICON[line.via] : null;
         return (
-          <li key={i} className={cn("flex", isSahara ? "justify-start" : "justify-end")}>
+          <li key={i} className={cn("flex animate-in fade-in slide-in-from-bottom-1 duration-300", isSahara ? "justify-start" : "justify-end")}>
             <div
               className={cn(
                 "max-w-[85%] rounded-2xl px-4 py-2.5 shadow-sm",

@@ -153,17 +153,24 @@ export function whatsappWireVariants(to: string, body: string): WireVariant[] {
   ];
 }
 
-export function mockSyntheticResponse(provider: string): { status: number; body: Record<string, unknown> } {
+export function mockSyntheticResponse(
+  provider: string,
+  opts: { to?: string; from?: string } = {},
+): { status: number; body: Record<string, unknown> } {
   const sid = provider === "twilio" ? "CA" : provider === "exotel" ? "exotel-call-" : "wamid.";
   const id = `${sid}${Math.random().toString(36).slice(2, 12)}`;
   if (provider === "openai") {
     return { status: 200, body: { id: "chatcmpl-mock", object: "chat.completion", choices: [{ message: { role: "assistant", content: "(template used — LLM skipped in demo)" } }] } };
   }
   if (provider === "meta") {
-    return { status: 200, body: { messaging_product: "whatsapp", contacts: [{ input: "9198", wa_id: "9198" }], messages: [{ id }] } };
+    const waId = (opts.to ?? "").replace(/\D/g, "");
+    return { status: 200, body: { messaging_product: "whatsapp", contacts: [{ input: waId, wa_id: waId }], messages: [{ id }] } };
   }
   if (provider === "exotel") {
     return { status: 200, body: { Call: { Sid: id, Status: "in-progress", Direction: "outbound-api" } } };
   }
-  return { status: 201, body: { sid: id, status: provider === "twilio" ? "queued" : "sent", to: "+91", from: "+91", date_created: new Date().toISOString() } };
+  return {
+    status: 201,
+    body: { sid: id, status: provider === "twilio" ? "queued" : "sent", to: opts.to ?? null, from: opts.from ?? null, date_created: new Date().toISOString() },
+  };
 }

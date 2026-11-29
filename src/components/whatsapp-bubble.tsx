@@ -34,7 +34,7 @@ export function WhatsAppBubble({
   }, [message.id, inbound, message.status]);
 
   return (
-    <div className={cn("flex", inbound ? "justify-start" : "justify-end")}>
+    <div className={cn("flex animate-in fade-in duration-300", inbound ? "justify-start" : "justify-end")}>
       <div
         className={cn(
           "relative max-w-[92%] rounded-xl px-3 py-2 text-[0.95rem] leading-relaxed text-stone-900 shadow-sm",
@@ -67,7 +67,7 @@ export function WhatsAppBubble({
           <button
             type="button"
             onClick={onQuickReply}
-            className="mt-2 w-full rounded-lg bg-white/80 px-2 py-1.5 text-left text-xs font-semibold text-emerald-800 ring-1 ring-emerald-300 hover:bg-white"
+            className="mt-2 w-full rounded-lg bg-white/80 px-3 py-2 text-left text-sm font-semibold text-emerald-800 ring-1 ring-emerald-300 hover:bg-white"
           >
             Reply: Main abhi call kar raha hoon · जवाब दें
           </button>

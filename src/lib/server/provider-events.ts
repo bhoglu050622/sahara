@@ -51,6 +51,7 @@ export function logProviderEvent(input: {
 export function logMockTelephonyCall(elder: Elder, sessionId?: string | null) {
   const variants = telephonyWireVariants(elder);
   const primary = variants[0]!;
+  const form = (typeof primary.request.body === "object" ? primary.request.body : {}) as Record<string, unknown>;
   return logProviderEvent({
     kind: "telephony",
     label: `Outbound morning call to ${elder.salutation}`,
@@ -60,7 +61,7 @@ export function logMockTelephonyCall(elder: Elder, sessionId?: string | null) {
     request: primary.request,
     variants,
     referenceXml: exotelExomlReference(elder),
-    response: mockSyntheticResponse("twilio"),
+    response: mockSyntheticResponse("twilio", { to: form.To as string | undefined, from: form.From as string | undefined }),
     durationMs: 42,
   });
 }
@@ -76,7 +77,7 @@ export function logMockWhatsApp(to: string, body: string, kind: "summary" | "ale
     sessionId,
     request: meta.request,
     variants,
-    response: mockSyntheticResponse("meta"),
+    response: mockSyntheticResponse("meta", { to }),
     durationMs: 38,
   });
 }

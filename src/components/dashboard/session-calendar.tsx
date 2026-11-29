@@ -103,7 +103,7 @@ export function SessionCalendar({
             >
               {Number(date.slice(8))}
               {meta && <span className={cn("mt-1 size-2 rounded-full", meta.dot)} aria-hidden />}
-              {list.length > 1 && <span className="absolute top-0.5 right-1 text-[0.6rem] font-bold">×{list.length}</span>}
+              {list.length > 1 && <span className="absolute top-0.5 right-1 text-xs font-bold">×{list.length}</span>}
             </button>
           );
         })}

@@ -80,7 +80,7 @@ export function ProviderEventLogPanel({
   };
 
   return (
-    <div className={cn("rounded-2xl border border-border bg-card shadow-sm", className)}>
+    <div className={cn("min-w-0 rounded-2xl border border-border bg-card shadow-sm", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div>
           <p className="text-sm font-semibold">Provider Event Log · एपीआई लॉग</p>
@@ -181,14 +181,14 @@ export function ProviderEventLogPanel({
                     {event.referenceXml && current.provider === "exotel" && (
                       <div className="rounded-xl border border-dashed border-border p-3">
                         <p className="mb-2 text-xs font-semibold">Reference ExoML (Exotel applet)</p>
-                        <pre className="max-h-48 overflow-auto whitespace-pre text-xs">{prettyXml(event.referenceXml)}</pre>
+                        <pre className="max-h-48 overflow-auto break-all whitespace-pre-wrap text-xs">{prettyXml(event.referenceXml)}</pre>
                       </div>
                     )}
 
                     {twiml && (
                       <div className="rounded-xl border border-border p-3">
                         <p className="mb-2 text-xs font-semibold">TwiML (what the elder hears)</p>
-                        <pre className="max-h-56 overflow-auto whitespace-pre text-xs">{prettyXml(twiml)}</pre>
+                        <pre className="max-h-56 overflow-auto break-all whitespace-pre-wrap text-xs">{prettyXml(twiml)}</pre>
                       </div>
                     )}
 
@@ -203,7 +203,7 @@ export function ProviderEventLogPanel({
                         {copied === copyId ? <Check className="size-3" /> : <Copy className="size-3" />}
                         Copy payload
                       </Button>
-                      <pre className="max-h-64 overflow-auto rounded-xl bg-slate-950 p-3 pt-10 text-xs leading-relaxed text-slate-100">
+                      <pre className="max-h-64 overflow-auto rounded-xl bg-slate-950 p-3 pt-10 text-xs leading-relaxed break-all whitespace-pre-wrap text-slate-100">
                         {bodyText}
                       </pre>
                     </div>

@@ -54,5 +54,7 @@ describe("provider payload builders", () => {
   it("returns synthetic provider SIDs", () => {
     expect(mockSyntheticResponse("twilio").status).toBe(201);
     expect(mockSyntheticResponse("meta").body).toHaveProperty("messages");
+    expect(mockSyntheticResponse("twilio", { to: "+919835041267", from: "+15550001111" }).body).toMatchObject({ to: "+919835041267", from: "+15550001111" });
+    expect(mockSyntheticResponse("meta", { to: "+91 94191 22834" }).body.contacts).toEqual([{ input: "919419122834", wa_id: "919419122834" }]);
   });
 });
