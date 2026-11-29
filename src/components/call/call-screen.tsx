@@ -444,6 +444,9 @@ export function CallScreen() {
     setDemoId(id);
     setDemoPaused(false);
     demoPausedRef.current = false;
+    setMuted(true);
+    voiceRef.current?.unlock();
+    if (voiceRef.current) voiceRef.current.muted = true;
     ring();
     setTimeout(() => accept(), 900);
   };
@@ -660,7 +663,7 @@ export function CallScreen() {
                 </div>
                 <div className="rounded-2xl bg-amber-400/20 p-3 ring-1 ring-amber-300/40">
                   <p className="text-sm font-bold text-amber-100">Judge Demo · जज डेमो</p>
-                  <p className="mt-1 text-xs text-white/70">One-click autoplay — no keys, no mic. Tap any reply anytime to take over.</p>
+                  <p className="mt-1 text-xs text-white/70">One-click autoplay — no keys, no mic. Speaker mutes for speed; tap any reply anytime to take over.</p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     {DEMO_SCENARIOS.map((s) => (
                       <button
