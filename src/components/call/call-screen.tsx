@@ -27,6 +27,8 @@ import {
   type EngineState,
   type SpokenLine,
 } from "@/lib/conversation/engine";
+import { DEMO_SCENARIOS, scenarioById, type DemoScenarioId } from "@/lib/conversation/demo-scenarios";
+import { inferStepMeta, type IvrStage } from "@/lib/conversation/engine-meta";
 import { CONDITION_LABELS } from "@/lib/conversation/exercises";
 import { formatClock, LANGUAGE_LABELS } from "@/lib/conversation/language";
 import { useAppState } from "@/lib/client/use-app-state";
@@ -36,6 +38,7 @@ import { formatPhone } from "@/lib/validation";
 import type { Alert, InputVia, SessionRecord, TranscriptLine, WhatsAppMessage } from "@/lib/types";
 import { CallResult, ExerciseCard, Keypad, ListeningBars, QUICK_REPLIES, SilenceCountdown } from "./call-parts";
 import { ProviderEventLogPanel } from "@/components/provider-event-log";
+import { TelecomStatusBar } from "./telecom-status-bar";
 
 type Phase = "idle" | "ringing" | "active" | "saving" | "ended";
 
@@ -83,6 +86,11 @@ export function CallScreen() {
   const [result, setResult] = useState<SaveResult | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [ivrStage, setIvrStage] = useState<IvrStage>("ringing");
+  const [waDispatch, setWaDispatch] = useState(false);
+  const [demoId, setDemoId] = useState<DemoScenarioId | null>(null);
+  const [demoPaused, setDemoPaused] = useState(false);
+  const [demoSpeed, setDemoSpeed] = useState(1);
 
   const [sttSupported, setSttSupported] = useState(false);
   const [voiceInput, setVoiceInput] = useState(false);
@@ -107,6 +115,11 @@ export function CallScreen() {
   const payloadRef = useRef<Record<string, unknown> | null>(null);
   const keyHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
   const autostartRef = useRef(false);
+  const demoIndexRef = useRef(0);
+  const demoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const demoAutoRef = useRef(false);
+  const demoPausedRef = useRef(false);
+  const demoSpeedRef = useRef(1);
 
   useEffect(() => {
     const voice = new SaharaVoice();
@@ -228,6 +241,59 @@ export function CallScreen() {
     if (voiceInputRef.current) startRecognition();
   };
 
+  const clearDemoTimer = () => {
+    if (demoTimerRef.current) clearTimeout(demoTimerRef.current);
+    demoTimerRef.current = null;
+  };
+
+  const cancelJudgeDemo = () => {
+    clearDemoTimer();
+    demoAutoRef.current = false;
+    demoIndexRef.current = 0;
+    setDemoId(null);
+    setDemoPaused(false);
+    demoPausedRef.current = false;
+  };
+
+  const intentBadge = (meta: ReturnType<typeof inferStepMeta>) => {
+    if (meta.redFlag) return `RED FLAG: ${meta.redFlag}`;
+    if (meta.keypadFallback) return "keypad fallback";
+    if (meta.misheardStrike) return `misheard #${meta.misheardStrike}`;
+    if (meta.matchedIntent) return `intent: ${meta.matchedIntent}`;
+    return undefined;
+  };
+
+  const scheduleDemoTurn = () => {
+    clearDemoTimer();
+    if (!demoAutoRef.current || demoPausedRef.current || phaseRef.current !== "active") return;
+    const scenario = demoId ? scenarioById(demoId) : null;
+    if (!scenario) return;
+    const turn = scenario.turns[demoIndexRef.current];
+    if (!turn) return;
+    const base = 1200 / demoSpeedRef.current;
+    const delay = (turn.pauseAfterSaharaMs ?? base) / demoSpeedRef.current;
+    demoTimerRef.current = setTimeout(() => {
+      if (!demoAutoRef.current || demoPausedRef.current) return;
+      if (turn.event.type === "silence") onSilenceDemo();
+      else handleInput(turn.event, { text: turn.displayText, via: turn.via, confidence: turn.confidence }, true);
+      demoIndexRef.current += 1;
+      if (demoIndexRef.current >= scenario.turns.length) demoAutoRef.current = false;
+    }, delay);
+  };
+
+  function onSilenceDemo() {
+    const st = engineRef.current;
+    if (phaseRef.current !== "active" || !st || !st.awaiting) return;
+    stopListening();
+    appendLine({ speaker: "system", text: "8 second tak koi jawab nahi · No response for 8 seconds", at: elapsed() });
+    const before = st;
+    const res = step(st, { type: "silence" });
+    const meta = inferStepMeta(before, res.state, { type: "silence" });
+    setIvrStage(meta.ivrStage);
+    commit(res.state);
+    void process(res.lines, res.state);
+  }
+
   const process = async (lines: SpokenLine[], state: EngineState) => {
     const voice = voiceRef.current!;
     const run = ++runIdRef.current;
@@ -253,17 +319,37 @@ export function CallScreen() {
     setSpeaking(false);
     const st = engineRef.current!;
     if (st.ended) void finish();
-    else if (st.awaiting) startListening();
+    else if (st.awaiting) {
+      startListening();
+      if (demoAutoRef.current && !demoPausedRef.current) scheduleDemoTurn();
+    }
   };
 
-  function handleInput(evt: EngineEvent, display: { text: string; via: InputVia; confidence?: number }) {
+  function handleInput(
+    evt: EngineEvent,
+    display: { text: string; via: InputVia; confidence?: number },
+    fromDemo = false,
+  ) {
     const st = engineRef.current;
-    if (phaseRef.current !== "active" || !listeningRef.current || !st || !st.awaiting || st.ended) return;
+    if (phaseRef.current !== "active" || !st || !st.awaiting || st.ended) return;
+    if (!fromDemo && !listeningRef.current) return;
+    if (!fromDemo) cancelJudgeDemo();
     stopListening();
     runIdRef.current++;
     voiceRef.current?.cancel();
-    appendLine({ speaker: "elder", text: display.text, at: elapsed(), via: display.via, confidence: display.confidence });
+    const before = st;
     const res = step(st, evt);
+    const meta = inferStepMeta(before, res.state, evt, display.confidence);
+    setIvrStage(meta.ivrStage);
+    appendLine({
+      speaker: "elder",
+      text: display.text,
+      at: elapsed(),
+      via: display.via,
+      confidence: display.confidence,
+      intentBadge: intentBadge(meta),
+      ivrBadge: meta.ivrStage,
+    });
     commit(res.state);
     void process(res.lines, res.state);
   }
@@ -288,9 +374,12 @@ export function CallScreen() {
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? `Server responded ${res.status}`);
       setResult(await res.json());
+      setWaDispatch(true);
+      setIvrStage("wa_dispatch");
     } catch (err) {
       setSaveError((err as Error).message || "Could not save the session");
     }
+    cancelJudgeDemo();
     setPhaseBoth("ended");
   };
 
@@ -321,6 +410,7 @@ export function CallScreen() {
   }
 
   const resetCall = () => {
+    cancelJudgeDemo();
     runIdRef.current++;
     voiceRef.current?.cancel();
     stopListening();
@@ -340,7 +430,22 @@ export function CallScreen() {
     setCallInfo(null);
     setShowKeypad(false);
     setStartedAt(null);
+    setIvrStage("ringing");
+    setWaDispatch(false);
     setPhaseBoth("idle");
+  };
+
+  const startJudgeDemo = (id: DemoScenarioId) => {
+    cancelJudgeDemo();
+    setQuick(true);
+    quickRef.current = true;
+    demoIndexRef.current = 0;
+    demoAutoRef.current = true;
+    setDemoId(id);
+    setDemoPaused(false);
+    demoPausedRef.current = false;
+    ring();
+    setTimeout(() => accept(), 900);
   };
 
   const ring = () => {
@@ -348,6 +453,7 @@ export function CallScreen() {
     voiceRef.current?.unlock();
     setNotice(null);
     setPhaseBoth("ringing");
+    setIvrStage("ringing");
     ringStopRef.current?.();
     ringStopRef.current = muted ? null : playRingtone();
     fetch("/api/calls", { method: "POST" })
@@ -376,6 +482,7 @@ export function CallScreen() {
     setStartedAt(startRef.current);
     savingRef.current = false;
     setPhaseBoth("active");
+    setIvrStage("answered");
     const res = step(st, { type: "start" });
     commit(res.state);
     void process(res.lines, res.state);
@@ -452,9 +559,23 @@ export function CallScreen() {
   }, []);
 
   useEffect(() => {
+    demoPausedRef.current = demoPaused;
+  }, [demoPaused]);
+
+  useEffect(() => {
+    demoSpeedRef.current = demoSpeed;
+  }, [demoSpeed]);
+
+  useEffect(() => {
     if (!elder || autostartRef.current) return;
     autostartRef.current = true;
-    if (new URLSearchParams(window.location.search).get("start") === "1") {
+    const params = new URLSearchParams(window.location.search);
+    const demo = params.get("demo") as DemoScenarioId | null;
+    if (demo && scenarioById(demo)) {
+      const t = setTimeout(() => startJudgeDemo(demo), 0);
+      return () => clearTimeout(t);
+    }
+    if (params.get("start") === "1") {
       const t = setTimeout(() => ring(), 0);
       return () => clearTimeout(t);
     }
@@ -537,6 +658,23 @@ export function CallScreen() {
                   </label>
                   <p className="text-xs text-white/50">Voice: {voiceName}</p>
                 </div>
+                <div className="rounded-2xl bg-amber-400/20 p-3 ring-1 ring-amber-300/40">
+                  <p className="text-sm font-bold text-amber-100">Judge Demo · जज डेमो</p>
+                  <p className="mt-1 text-xs text-white/70">One-click autoplay — no keys, no mic. Tap any reply anytime to take over.</p>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    {DEMO_SCENARIOS.map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => startJudgeDemo(s.id)}
+                        className="rounded-xl bg-white/15 px-2 py-2 text-left text-xs font-semibold hover:bg-white/25"
+                      >
+                        {s.title}
+                        <span className="block font-normal text-white/60">{s.titleHi}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <button
                   type="button"
                   onClick={ring}
@@ -565,6 +703,38 @@ export function CallScreen() {
                     <span className="text-sm">Accept · उठाएँ</span>
                   </button>
                 </div>
+              </div>
+            )}
+
+            {phase === "active" && demoId && (
+              <div className="mt-3 flex flex-wrap items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-xs">
+                <span className="font-semibold text-amber-200">Autoplay: {scenarioById(demoId)?.title}</span>
+                <button
+                  type="button"
+                  className="rounded-full bg-white/20 px-2 py-1 font-semibold"
+                  onClick={() => {
+                    const next = !demoPaused;
+                    setDemoPaused(next);
+                    demoPausedRef.current = next;
+                    if (!next) scheduleDemoTurn();
+                    else clearDemoTimer();
+                  }}
+                >
+                  {demoPaused ? "Resume" : "Pause"}
+                </button>
+                {[1, 1.5, 2].map((sp) => (
+                  <button
+                    key={sp}
+                    type="button"
+                    className={cn("rounded-full px-2 py-1", demoSpeed === sp ? "bg-orange-500 font-bold" : "bg-white/15")}
+                    onClick={() => setDemoSpeed(sp)}
+                  >
+                    {sp}×
+                  </button>
+                ))}
+                <button type="button" className="rounded-full bg-white/15 px-2 py-1" onClick={cancelJudgeDemo}>
+                  Manual
+                </button>
               </div>
             )}
 
@@ -678,6 +848,9 @@ export function CallScreen() {
       </section>
 
       <section className="space-y-4" aria-label="Call details">
+        {(phase === "active" || phase === "saving" || phase === "ended") && (
+          <TelecomStatusBar stage={ivrStage} dispatching={waDispatch} />
+        )}
         {notice && (
           <div className="rounded-2xl bg-amber-100 p-4 text-amber-950 ring-1 ring-amber-300" role="status">
             {notice}

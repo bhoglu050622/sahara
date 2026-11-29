@@ -43,8 +43,11 @@ export default function Home() {
             far away. Sahara is a patient voice coach. It is not a doctor and never gives medical advice.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/call?start=1" className={cn(buttonVariants(), "h-14 rounded-full px-6 text-lg")}>
-              <PhoneIncoming aria-hidden /> Try a call · कॉल आज़माएँ
+            <Link href="/call?demo=happy-path" className={cn(buttonVariants(), "h-14 rounded-full px-6 text-lg")}>
+              <PhoneIncoming aria-hidden /> Try the judge demo, no keys needed
+            </Link>
+            <Link href="/call?start=1" className={cn(buttonVariants({ variant: "secondary" }), "h-14 rounded-full px-6 text-lg")}>
+              Start call · कॉल आज़माएँ
             </Link>
             <Link href="/setup" className={cn(buttonVariants({ variant: "outline" }), "h-14 rounded-full px-6 text-lg")}>
               Family setup · सेटअप

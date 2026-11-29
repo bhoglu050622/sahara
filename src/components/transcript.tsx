@@ -64,7 +64,15 @@ export function Transcript({
                     <Icon className="size-3.5" aria-hidden /> {VIA_LABEL[line.via!]}
                   </span>
                 )}
+                {typeof line.confidence === "number" && (
+                  <span className="font-normal tabular-nums">{Math.round(line.confidence * 100)}%</span>
+                )}
               </div>
+              {!isSahara && line.intentBadge && (
+                <p className={cn("mb-1 text-xs font-semibold", line.intentBadge.includes("red") ? "text-red-200" : "opacity-90")}>
+                  {line.intentBadge}
+                </p>
+              )}
               <p className="text-base leading-relaxed">{line.text}</p>
               {line.alt && line.alt !== line.text && <p className="mt-0.5 text-sm leading-relaxed opacity-75">{line.alt}</p>}
             </div>

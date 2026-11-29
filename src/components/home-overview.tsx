@@ -53,6 +53,13 @@ export function HomeOverview() {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        <Link
+          href="/call?demo=red-flag"
+          className="block rounded-2xl bg-gradient-to-r from-amber-100 to-orange-100 p-4 ring-2 ring-amber-300 transition hover:from-amber-200 hover:to-orange-200"
+        >
+          <p className="text-sm font-semibold text-amber-950">Try the judge demo, no keys needed · जज डेमो</p>
+          <p className="mt-1 text-sm text-amber-900/80">Autoplay Happy Path, Red-Flag, High-Pain, or Keypad — pause or take over anytime.</p>
+        </Link>
         <div className="flex items-center justify-between rounded-2xl bg-secondary p-4 text-secondary-foreground">
           <div>
             <p className="text-sm">Daily call · रोज़ की कॉल</p>
