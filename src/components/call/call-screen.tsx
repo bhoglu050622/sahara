@@ -120,6 +120,7 @@ export function CallScreen() {
   const demoAutoRef = useRef(false);
   const demoPausedRef = useRef(false);
   const demoSpeedRef = useRef(1);
+  const demoIdRef = useRef<DemoScenarioId | null>(null);
 
   useEffect(() => {
     const voice = new SaharaVoice();
@@ -177,6 +178,7 @@ export function CallScreen() {
   };
 
   const armSilenceTimer = () => {
+    if (demoAutoRef.current && !demoPausedRef.current) return;
     clearSilenceTimer();
     setSilenceDeadline(nowMs() + SILENCE_TIMEOUT_MS);
     silenceTimerRef.current = setTimeout(() => onSilence(), SILENCE_TIMEOUT_MS);
@@ -237,7 +239,7 @@ export function CallScreen() {
     listeningRef.current = true;
     setListening(true);
     setInterim("");
-    armSilenceTimer();
+    if (!(demoAutoRef.current && !demoPausedRef.current)) armSilenceTimer();
     if (voiceInputRef.current) startRecognition();
   };
 
@@ -250,9 +252,11 @@ export function CallScreen() {
     clearDemoTimer();
     demoAutoRef.current = false;
     demoIndexRef.current = 0;
+    demoIdRef.current = null;
     setDemoId(null);
     setDemoPaused(false);
     demoPausedRef.current = false;
+    if (voiceRef.current) voiceRef.current.simulatedPace = 1;
   };
 
   const intentBadge = (meta: ReturnType<typeof inferStepMeta>) => {
@@ -266,7 +270,7 @@ export function CallScreen() {
   const scheduleDemoTurn = () => {
     clearDemoTimer();
     if (!demoAutoRef.current || demoPausedRef.current || phaseRef.current !== "active") return;
-    const scenario = demoId ? scenarioById(demoId) : null;
+    const scenario = demoIdRef.current ? scenarioById(demoIdRef.current) : null;
     if (!scenario) return;
     const turn = scenario.turns[demoIndexRef.current];
     if (!turn) return;
@@ -441,14 +445,23 @@ export function CallScreen() {
     quickRef.current = true;
     demoIndexRef.current = 0;
     demoAutoRef.current = true;
+    demoIdRef.current = id;
     setDemoId(id);
     setDemoPaused(false);
     demoPausedRef.current = false;
     setMuted(true);
+    setVoiceInput(false);
+    voiceInputRef.current = false;
     voiceRef.current?.unlock();
     if (voiceRef.current) voiceRef.current.muted = true;
     ring();
-    setTimeout(() => accept(), 900);
+    window.setTimeout(() => {
+      if (voiceRef.current) {
+        voiceRef.current.muted = true;
+        voiceRef.current.simulatedPace = 0.35;
+      }
+      accept();
+    }, 900);
   };
 
   const ring = () => {
@@ -471,7 +484,8 @@ export function CallScreen() {
     ringStopRef.current = null;
     const voice = voiceRef.current!;
     voice.unlock();
-    voice.muted = muted;
+    voice.muted = demoAutoRef.current || muted;
+    voice.simulatedPace = demoAutoRef.current ? 0.35 : 1;
     quickRef.current = quick;
     const st = createEngine({
       salutation: elder.salutation,

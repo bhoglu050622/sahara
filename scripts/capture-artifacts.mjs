@@ -37,11 +37,12 @@ const hasIntent = await page.getByText(/intent:/i).first().isVisible().catch(() 
 if (!hasIntent) await page.waitForTimeout(4000);
 await page.screenshot({ path: `${out}/03-happy-path-ivr-badges.png`, fullPage: true });
 
-// 4) Red-flag stop
+// 4) Red-flag stop (wait for safety copy, not the static IVR label)
 await page.goto(`${base}/call?demo=red-flag`, { waitUntil: "networkidle" });
-await page.getByText("SAFETY HALT", { exact: false }).first().waitFor({ timeout: 35000 });
-await page.getByText(/Ruk jaiye|ruk jaiye/i).first().waitFor({ timeout: 10000 }).catch(() => {});
-await page.waitForTimeout(1500);
+await page.getByText(/chakkar aa raha hai/i).first().waitFor({ timeout: 120000 });
+await page.getByText(/Ruk jaiye/i).first().waitFor({ timeout: 30000 });
+await page.getByText(/RED FLAG/i).first().waitFor({ timeout: 10000 }).catch(() => {});
+await page.waitForTimeout(800);
 await page.screenshot({ path: `${out}/04-red-flag-stop.png`, fullPage: true });
 
 // 5) Event log with payload (after happy path completes fresh)
