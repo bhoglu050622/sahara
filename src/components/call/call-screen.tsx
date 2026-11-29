@@ -274,8 +274,7 @@ export function CallScreen() {
     if (!scenario) return;
     const turn = scenario.turns[demoIndexRef.current];
     if (!turn) return;
-    const base = 1200 / demoSpeedRef.current;
-    const delay = (turn.pauseAfterSaharaMs ?? base) / demoSpeedRef.current;
+    const delay = (turn.pauseAfterSaharaMs ?? 1200) / demoSpeedRef.current;
     demoTimerRef.current = setTimeout(() => {
       if (!demoAutoRef.current || demoPausedRef.current) return;
       if (turn.event.type === "silence") onSilenceDemo();
@@ -866,7 +865,7 @@ export function CallScreen() {
 
       <section className="space-y-4" aria-label="Call details">
         {(phase === "active" || phase === "saving" || phase === "ended") && (
-          <TelecomStatusBar stage={ivrStage} dispatching={waDispatch} />
+          <TelecomStatusBar stage={ivrStage} dispatching={waDispatch} halted={Boolean(engine?.redFlag)} />
         )}
         {notice && (
           <div className="rounded-2xl bg-amber-100 p-4 text-amber-950 ring-1 ring-amber-300" role="status">
@@ -890,7 +889,7 @@ export function CallScreen() {
                 />
               </CardContent>
             </Card>
-            <ProviderEventLogPanel sessionId={result.session.id} />
+            <ProviderEventLogPanel limit={6} />
           </>
         )}
 

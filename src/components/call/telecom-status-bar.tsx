@@ -1,42 +1,32 @@
 import { cn } from "@/lib/utils";
 import type { IvrStage } from "@/lib/conversation/engine-meta";
+import { telecomSteps } from "@/lib/conversation/telecom-steps";
 
-const STEPS: { id: IvrStage; label: string }[] = [
-  { id: "ringing", label: "RINGING" },
-  { id: "answered", label: "ANSWERED" },
-  { id: "gather", label: "GATHER (hi-IN)" },
-  { id: "safety_halt", label: "SAFETY HALT" },
-  { id: "hangup", label: "HANGUP" },
-  { id: "wa_dispatch", label: "WA DISPATCH" },
-];
-
-export function TelecomStatusBar({ stage, dispatching }: { stage: IvrStage; dispatching?: boolean }) {
-  const active = dispatching ? "wa_dispatch" : stage;
-  const order = ["ringing", "answered", "gather", "safety_halt", "hangup", "wa_dispatch"];
-  const idx = order.indexOf(active);
-
+export function TelecomStatusBar({ stage, dispatching, halted }: { stage: IvrStage; dispatching?: boolean; halted?: boolean }) {
+  const steps = telecomSteps(stage, { dispatching, halted });
   return (
-    <div className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-900/90 p-2 text-[0.65rem] font-semibold tracking-wide text-white">
-      {STEPS.filter((s) => s.id !== "wa_dispatch" || dispatching).map((s, i) => {
-        const si = order.indexOf(s.id);
-        const on = si <= idx;
-        const isHalt = s.id === "safety_halt" && active === "safety_halt";
-        return (
-          <span key={s.id} className="flex items-center gap-1">
-            {i > 0 && <span className="text-white/40">→</span>}
-            <span
-              className={cn(
-                "rounded-md px-2 py-1",
-                on && !isHalt && "bg-emerald-500 text-white",
-                isHalt && "bg-red-500 text-white animate-pulse",
-                !on && "bg-white/10 text-white/60",
-              )}
-            >
-              {s.label}
-            </span>
+    <div
+      className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-900/90 p-2 text-xs font-semibold tracking-wide text-white"
+      aria-label="Call status"
+    >
+      {steps.map((s, i) => (
+        <span key={s.id} className="flex items-center gap-1">
+          {i > 0 && <span className="text-white/40" aria-hidden>→</span>}
+          <span
+            data-state={s.state}
+            className={cn(
+              "rounded-md px-2 py-1 transition-colors duration-300",
+              s.state === "done" && "bg-emerald-600 text-white",
+              s.state === "active" && "bg-emerald-400 text-slate-950 ring-2 ring-emerald-200",
+              s.state === "halt" && "animate-pulse bg-red-500 text-white",
+              s.state === "pending" && "bg-white/10 text-white/70",
+              s.state === "skipped" && "bg-white/5 text-white/45 line-through decoration-white/40",
+            )}
+          >
+            {s.label}
           </span>
-        );
-      })}
+        </span>
+      ))}
     </div>
   );
 }

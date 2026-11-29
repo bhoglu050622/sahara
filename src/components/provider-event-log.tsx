@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Check, ChevronDown, ChevronUp, Copy, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { formatTimeIST } from "@/lib/dates";
+import { eventTabs, prettyXml } from "@/lib/event-tabs";
 import type { ProviderEvent, ProviderEventKind } from "@/lib/types";
 
 const KINDS: { id: ProviderEventKind | "all"; label: string }[] = [
@@ -28,18 +30,16 @@ function formatPayload(body: ProviderEvent["request"]["body"], format: ProviderE
   return asJson;
 }
 
-function variantTabId(event: ProviderEvent, idx: number) {
-  return `${event.id}-${idx}`;
-}
-
 export function ProviderEventLogPanel({
   sessionId,
   compact,
   className,
+  limit = 40,
 }: {
   sessionId?: string | null;
   compact?: boolean;
   className?: string;
+  limit?: number;
 }) {
   const [events, setEvents] = useState<ProviderEvent[]>([]);
   const [filter, setFilter] = useState<ProviderEventKind | "all">("all");
@@ -49,7 +49,7 @@ export function ProviderEventLogPanel({
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(() => {
-    const params = new URLSearchParams({ limit: "40" });
+    const params = new URLSearchParams({ limit: String(limit) });
     if (filter !== "all") params.set("kind", filter);
     if (sessionId) params.set("sessionId", sessionId);
     setLoading(true);
@@ -58,7 +58,7 @@ export function ProviderEventLogPanel({
       .then((d) => setEvents(d.events ?? []))
       .catch(() => setEvents([]))
       .finally(() => setLoading(false));
-  }, [filter, sessionId]);
+  }, [filter, sessionId, limit]);
 
   useEffect(() => {
     const kick = window.setTimeout(() => void load(), 0);
@@ -114,9 +114,12 @@ export function ProviderEventLogPanel({
         <ul className={cn("divide-y divide-border", compact ? "max-h-64 overflow-y-auto" : "max-h-[480px] overflow-y-auto")}>
           {events.map((event) => {
             const open = expanded === event.id;
-            const tab = variantTab[event.id] ?? 0;
-            const req = tab === 0 ? event.request : event.variants?.[tab - 1]?.request ?? event.request;
+            const tabs = eventTabs(event);
+            const tab = Math.min(variantTab[event.id] ?? 0, tabs.length - 1);
+            const current = tabs[tab]!;
+            const req = current.request;
             const bodyText = formatPayload(req.body, req.format);
+            const twiml = typeof req.body === "object" && "Twiml" in req.body ? String((req.body as Record<string, unknown>).Twiml) : null;
             const copyId = `body-${event.id}-${tab}`;
             return (
               <li key={event.id} className="px-4 py-3">
@@ -129,7 +132,7 @@ export function ProviderEventLogPanel({
                     <span className="block text-sm font-medium">{event.label}</span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                       <span className="rounded bg-muted px-1.5 py-0.5 font-mono uppercase">{event.kind}</span>
-                      <span>{new Date(event.createdAt).toLocaleTimeString()}</span>
+                      <span>{formatTimeIST(event.createdAt)} IST</span>
                       {event.durationMs != null && <span>{event.durationMs} ms</span>}
                       <span className={event.mode === "mock" ? "text-amber-700" : "text-emerald-700"}>{event.mode}</span>
                     </span>
@@ -141,30 +144,23 @@ export function ProviderEventLogPanel({
                 </button>
 
                 {open && (
-                  <div className="mt-3 space-y-3">
-                    {(event.variants?.length ?? 0) > 0 && (
-                      <div className="flex flex-wrap gap-1">
-                        <button
-                          type="button"
-                          onClick={() => setVariantTab((s) => ({ ...s, [event.id]: 0 }))}
-                          className={cn(
-                            "rounded-lg px-2 py-1 text-xs font-medium",
-                            tab === 0 ? "bg-sky-100 text-sky-900" : "bg-muted",
-                          )}
-                        >
-                          Twilio
-                        </button>
-                        {event.variants!.map((v, i) => (
+                  <div className="mt-3 space-y-3 animate-in fade-in slide-in-from-top-1 duration-200">
+                    {tabs.length > 1 && (
+                      <div className="flex flex-wrap gap-1" role="tablist" aria-label="Provider">
+                        {tabs.map((t, i) => (
                           <button
-                            key={variantTabId(event, i)}
+                            key={t.key}
                             type="button"
-                            onClick={() => setVariantTab((s) => ({ ...s, [event.id]: i + 1 }))}
+                            role="tab"
+                            aria-selected={tab === i}
+                            onClick={() => setVariantTab((s) => ({ ...s, [event.id]: i }))}
                             className={cn(
-                              "rounded-lg px-2 py-1 text-xs font-medium",
-                              tab === i + 1 ? "bg-sky-100 text-sky-900" : "bg-muted",
+                              "rounded-lg px-2.5 py-1 text-xs font-medium",
+                              tab === i ? "bg-sky-100 text-sky-900 ring-1 ring-sky-300" : "bg-muted hover:bg-muted/70",
                             )}
                           >
-                            {v.provider === "meta" ? "Meta Cloud API" : v.provider === "exotel" ? "Exotel" : v.provider}
+                            {t.label}
+                            {t.primary && <span className="ml-1 text-sky-700">· default</span>}
                           </button>
                         ))}
                       </div>
@@ -176,23 +172,23 @@ export function ProviderEventLogPanel({
                       </p>
                       <p className="mt-1 text-muted-foreground">Content-Type: {req.contentType}</p>
                       {Object.keys(req.headers).length > 0 && (
-                        <pre className="mt-2 whitespace-pre-wrap break-all text-[0.65rem] text-muted-foreground">
+                        <pre className="mt-2 whitespace-pre-wrap break-all text-xs text-muted-foreground">
                           {JSON.stringify(req.headers, null, 2)}
                         </pre>
                       )}
                     </div>
 
-                    {event.referenceXml && tab !== 0 && (
+                    {event.referenceXml && current.provider === "exotel" && (
                       <div className="rounded-xl border border-dashed border-border p-3">
                         <p className="mb-2 text-xs font-semibold">Reference ExoML (Exotel applet)</p>
-                        <pre className="max-h-40 overflow-auto whitespace-pre-wrap text-[0.65rem]">{event.referenceXml}</pre>
+                        <pre className="max-h-48 overflow-auto whitespace-pre text-xs">{prettyXml(event.referenceXml)}</pre>
                       </div>
                     )}
 
-                    {typeof req.body === "object" && "Twiml" in (req.body as object) && (
+                    {twiml && (
                       <div className="rounded-xl border border-border p-3">
-                        <p className="mb-2 text-xs font-semibold">TwiML body</p>
-                        <pre className="max-h-48 overflow-auto whitespace-pre-wrap text-[0.65rem]">{String((req.body as Record<string, string>).Twiml)}</pre>
+                        <p className="mb-2 text-xs font-semibold">TwiML (what the elder hears)</p>
+                        <pre className="max-h-56 overflow-auto whitespace-pre text-xs">{prettyXml(twiml)}</pre>
                       </div>
                     )}
 
@@ -207,7 +203,7 @@ export function ProviderEventLogPanel({
                         {copied === copyId ? <Check className="size-3" /> : <Copy className="size-3" />}
                         Copy payload
                       </Button>
-                      <pre className="max-h-56 overflow-auto rounded-xl bg-slate-950 p-3 pt-10 text-[0.65rem] leading-relaxed text-slate-100">
+                      <pre className="max-h-64 overflow-auto rounded-xl bg-slate-950 p-3 pt-10 text-xs leading-relaxed text-slate-100">
                         {bodyText}
                       </pre>
                     </div>
@@ -215,7 +211,7 @@ export function ProviderEventLogPanel({
                     {event.response && (
                       <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 dark:border-emerald-900 dark:bg-emerald-950/30">
                         <p className="mb-1 text-xs font-semibold">Synthetic / provider response · {event.response.status}</p>
-                        <pre className="max-h-32 overflow-auto text-[0.65rem]">{JSON.stringify(event.response.body, null, 2)}</pre>
+                        <pre className="max-h-32 overflow-auto text-xs">{JSON.stringify(event.response.body, null, 2)}</pre>
                       </div>
                     )}
                   </div>

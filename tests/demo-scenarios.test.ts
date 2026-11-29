@@ -38,15 +38,28 @@ describe("judge demo scenarios", () => {
     expect(r.state.status).toBe("completed");
   });
 
-  it("keypad scenario enables keypad after mishears", () => {
+  it("keypad scenario uses keypad, hits one silence prompt, and still completes", () => {
     let res = step(createEngine(knee), { type: "start" });
+    let silencePrompted = false;
     for (const turn of DEMO_SCENARIOS.find((x) => x.id === "keypad-silence")!.turns) {
-      if (turn.event.type === "silence") {
-        res = step(res.state, { type: "silence" });
-        break;
-      }
       res = step(res.state, turn.event as Parameters<typeof step>[1]);
+      if (turn.event.type === "silence") silencePrompted = res.lines.some((l) => /wahan hain/i.test(l.text));
     }
-    expect(res.state.keypadUsed || res.state.keypadMode).toBeTruthy();
+    expect(res.state.keypadUsed).toBe(true);
+    expect(silencePrompted).toBe(true);
+    expect(res.state.status).toBe("completed");
+    expect(res.state.exercisesDone).toBe(4);
+    expect(res.state.painAfter).toBe("low");
+  });
+
+  it("every persona runs to an ended call with no leftover turns", () => {
+    for (const scenario of DEMO_SCENARIOS) {
+      let res = step(createEngine(knee), { type: "start" });
+      scenario.turns.forEach((turn, i) => {
+        expect(res.state.ended, `${scenario.id} ended before turn ${i}`).toBe(false);
+        res = step(res.state, turn.event as Parameters<typeof step>[1]);
+      });
+      expect(res.state.ended, `${scenario.id} did not end`).toBe(true);
+    }
   });
 });

@@ -10,6 +10,7 @@ import { useAppState } from "@/lib/client/use-app-state";
 import { cn } from "@/lib/utils";
 import { formatPhone } from "@/lib/validation";
 import { ProviderEventLogPanel } from "@/components/provider-event-log";
+import { latestAlertMessage } from "@/lib/messages";
 
 type Filter = "all" | "alert";
 
@@ -62,7 +63,7 @@ export function WhatsAppInbox() {
   const wa = data.providers.find((p) => p.kind === "whatsapp");
   const today = dateKey();
   const alertCount = data.messages.filter((m) => m.kind === "alert").length;
-  const latestUrgent = [...data.messages].reverse().find((m) => m.kind === "alert");
+  const latestUrgent = latestAlertMessage(data.messages);
   const openAlert = data.alerts.find((a) => !a.acknowledged && a.severity === "urgent");
 
   const familyQuickReply = async (alertId?: string, sessionId?: string | null) => {

@@ -87,7 +87,7 @@ export function HomeOverview() {
         )}
         {openAlerts.length > 0 && (
           <Link href="/dashboard" className="flex items-center gap-2 rounded-2xl bg-red-50 p-4 font-semibold text-red-800 ring-1 ring-red-200 hover:bg-red-100">
-            <BellRing className="size-5" aria-hidden /> {openAlerts.length} alert{openAlerts.length > 1 ? "s" : ""} need your attention
+            <BellRing className="size-5" aria-hidden /> {openAlerts.length} {openAlerts.length > 1 ? "alerts need" : "alert needs"} your attention
           </Link>
         )}
         {lastMessage && (
