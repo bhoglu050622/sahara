@@ -1,14 +1,17 @@
 /**
  * Judge-perspective walkthrough: screenshots every route on desktop and mobile,
  * and records console errors / layout problems.
- * Usage: PREFIX=before BASE_URL=http://127.0.0.1:43123 node scripts/judge-audit.mjs
+ * Usage: PREFIX=after BASE_URL=http://127.0.0.1:43123 OUT_DIR=audit-screenshots node scripts/judge-audit.mjs
+ * Needs Playwright: npm i --no-save playwright && npx playwright install chromium
  */
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:43123";
-const prefix = process.env.PREFIX || "before";
-const out = "/opt/cursor/artifacts";
+const prefix = process.env.PREFIX || "audit";
+const out = process.env.OUT_DIR || "audit-screenshots";
 mkdirSync(out, { recursive: true });
 
 const findings = [];
@@ -133,5 +136,5 @@ await audit({ width: 1280, height: 860 }, "desktop");
 await audit({ width: 390, height: 844 }, "mobile");
 await browser.close();
 
-writeFileSync(`/tmp/judge-audit-${prefix}.json`, JSON.stringify(findings, null, 2));
+writeFileSync(path.join(tmpdir(), `judge-audit-${prefix}.json`), JSON.stringify(findings, null, 2));
 console.log(findings.length ? findings.join("\n") : "no automated findings");

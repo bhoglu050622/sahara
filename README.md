@@ -51,15 +51,19 @@ npm start          # http://localhost:3000
 - Development: `npm run dev -- -p 3000`, `npm test` (conversation-logic tests), `npm run lint`.
 - macOS: if the call screen can't hear you, allow the microphone for the site in Chrome or Edge (lock icon → Site settings).
 
-## Judge Demo quickstart (no keys, no mic)
+## Judge tour (90 seconds, start here)
 
-1. Open **http://localhost:3000** and click **Try the judge demo, no keys needed** (or go to `/call?demo=happy-path`).
+Open **http://localhost:3000** and click **Start the 90-second judge tour** (or go straight to `/tour`). One screen shows the elder's phone, the family's WhatsApp and the dashboard side by side, while six short chapters play: the problem, Sahara's call, a safety stop on "chakkar aa raha hai", the urgent WhatsApp and Rohit's one-tap reply, the dashboard marking the alert handled, and the exact Meta WhatsApp JSON and Twilio TwiML that were "sent". It runs the real conversation engine and real API routes (it saves a real session), so nothing is pre-recorded. Pause and Restart are top right.
+
+## Judge Demo personas (no keys, no mic)
+
+1. From the home page's **Try the judge demo** card, or `/call?demo=happy-path`.
 2. On `/call`, pick a persona under **Judge Demo · जज डेमो**: Happy Path, Red-Flag Stop, High-Pain Gentle Routine, or Keypad Fallback + Silence.
 3. Sahara rings, auto-accepts, and plays the elder's replies. Use **Pause**, **1× / 1.5× / 2×**, or tap any reply to take over.
 4. When the call ends, scroll to **Provider Event Log** — Twilio TwiML, Exotel ExoML reference, Meta WhatsApp JSON, and OpenAI payloads with **Demo mode: this is exactly what would be sent** and **Copy payload**.
 5. Check `/whatsapp` (animated delivery ticks; **Reply: Main abhi call kar raha hoon** on urgent alerts) and `/dashboard` (alert acknowledged).
 
-Full hand-test steps: [TESTING.md](./TESTING.md). Video shot list: [docs/demo-script.md](./docs/demo-script.md). Pitch deck: [docs/pitch-deck.md](./docs/pitch-deck.md) / [docs/pitch-deck.pdf](./docs/pitch-deck.pdf).
+Full hand-test steps: [TESTING.md](./TESTING.md). Video shot list: [docs/demo-script.md](./docs/demo-script.md). Pitch deck: [docs/pitch-deck.md](./docs/pitch-deck.md) / [docs/pitch-deck.pdf](./docs/pitch-deck.pdf). Judge-perspective audit and UI plan: [docs/JUDGE-REVIEW.md](./docs/JUDGE-REVIEW.md).
 
 ## Try the demo (about 3 minutes)
 
@@ -159,14 +163,16 @@ Notes on the real integrations in this prototype:
 ## Project layout
 
 ```
-src/app/                 pages (/, /setup, /call, /whatsapp, /dashboard) and api/* route handlers
-src/components/          call screen, setup form, WhatsApp inbox, dashboard, transcript (ui/ = shadcn)
-src/lib/conversation/    intents, engine, exercises, language helpers
-src/lib/server/          store, seed, providers, artifacts
+src/app/                 pages (/, /tour, /setup, /call, /whatsapp, /dashboard) and api/* route handlers
+src/components/          judge tour, call screen, setup form, WhatsApp inbox, dashboard, event log (ui/ = shadcn)
+src/lib/conversation/    intents, engine, exercises, judge personas, telecom status steps
+src/lib/server/          store, seed, providers, provider payloads and event log, artifacts
 src/lib/client/          Web Speech wrapper, data hook
-tests/                   Vitest: intents, engine, providers, API store/events, judge scenarios
-docs/                  demo-script.md, pitch-deck.md, pitch-deck.pdf
-TESTING.md             hand-test checklist
+src/lib/tour.ts          judge tour chapters and timed call plan (pure)
+tests/                   Vitest: intents, engine, providers, API store/events, personas, tour, event tabs
+scripts/judge-audit.mjs  Playwright walk of every route at 1280px and 390px (screenshots + checks)
+docs/                    demo-script.md, pitch-deck.md/.pdf, JUDGE-REVIEW.md
+TESTING.md               hand-test checklist
 Dockerfile, docker-compose.yml, .env.example
 ```
 

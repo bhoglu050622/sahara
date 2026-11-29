@@ -38,6 +38,8 @@ Scores are out of 5, as a judge who has a few minutes per entry would give them.
 4. The demo's `pauseAfterSaharaMs` was divided by the speed factor twice, so the silence turn ran too fast at 1.5× and 2×.
 5. Mobile home overflowed sideways by 53px. The long CTA button had `shrink-0` and no wrapping.
 6. "1 alert need your attention" should be "needs".
+7. Found while building: expanding the Twilio tab of a call event pushed the call page's right column several thousand pixels wide, because the one-line TwiML in the payload block didn't wrap.
+8. Found while building: the synthetic Twilio response said `"to": "+91", "from": "+91"`, and the Meta one used a fake `wa_id`. A judge reading the "exact" payload would notice.
 
 ### Visual polish and accessibility
 - The telecom status bar and the code/JSON blocks used 0.65rem (about 10px). They're hard to read on a projector and below the 12px floor.
@@ -59,7 +61,7 @@ Ranked by judge impact for the minutes they have.
 
 | # | Change | Why it matters to a judge | Status |
 | --- | --- | --- | --- |
-| P0 | Fix bugs 1–6 above, plus the event-log tabs, call-page log scope and IST times | "Clearly works end to end" is a judging criterion, and every bug is visible in the first two minutes | Done |
+| P0 | Fix bugs 1–8 above, plus the event-log tabs, call-page log scope and IST times | "Clearly works end to end" is a judging criterion, and every bug is visible in the first two minutes | Done |
 | P0 | **Guided 90-second judge tour** (`/tour`): one screen, three panes (elder's phone, family's WhatsApp, dashboard) driven by a chaptered script: problem → the call → safety stop → urgent WhatsApp → family replies → dashboard acknowledges → exact payload | Tells the whole story with cause and effect side by side, without the judge clicking around. It uses the real engine and APIs, so it's proof, not a video. | Done |
 | P1 | **Hero rewrite**: one primary CTA ("Start the 90-second judge tour"), one sourced stat (~149M Indians 60+, UNFPA India Ageing Report 2023), secondary links demoted | Clear hierarchy and a reason to care in 10 seconds | Done |
 | P1 | **"How it works without keys" explainer** on home: browser plays the phone → mock providers record the exact Twilio/Exotel/Meta/OpenAI payloads → add keys and the same code goes live | Makes the originality edge visible instead of hidden in a popover | Done |
@@ -70,6 +72,8 @@ Ranked by judge impact for the minutes they have.
 
 ## Scores (after)
 
+Re-scored from the same walk on the final build (`after-*.png`). The automated checks now report no horizontal overflow and no text under 12px on any route at either width. The only console errors left are the two 500s the audit forces on purpose. All four personas complete in the browser: Happy Path, High-Pain and Keypad + Silence finish 4/4, and Red-Flag stops on "chakkar".
+
 | Area | Before | After | What changed |
 | --- | --- | --- | --- |
 | First impression | 3 | 4.5 | One primary CTA, sourced stat, keys-free explainer above the fold on desktop |
@@ -78,4 +82,10 @@ Ranked by judge impact for the minutes they have.
 | Polish | 3 | 4 | Fixed misleading states, consistent sizing, transitions |
 | Accessibility | 3.5 | 4 | No technical text under 12px. Tour captions are large and bilingual. |
 | Mobile | 2.5 | 4 | No overflow. The tour stacks panes with the active pane first. Personas sit higher on `/call`. |
-| Bugs | 2.5 | 4.5 | All six fixed, with regression tests where the logic is pure |
+| Bugs | 2.5 | 4.5 | All eight fixed, with regression tests where the logic is pure (personas, telecom steps, event tabs, latest alert, synthetic responses) |
+
+## Still open
+
+- Real microphone and Hindi speech recognition can't be exercised headless. The tour and personas use taps and keypad presses, so judges without a mic see everything.
+- The tour writes a real "stopped" session and alert each time it plays, so the dashboard's week view gains a red day. Dashboard → **Reset demo** restores the seed.
+- On a 1280×800 screen, the bottom of the phone pane's transcript sits just below the fold during chapters 2–3. The caption and the red stop line stay visible.

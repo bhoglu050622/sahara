@@ -43,3 +43,6 @@ next-env.d.ts
 # sahara runtime data
 /data
 !.env.example
+
+# judge audit output
+/audit-screenshots/
