@@ -35,6 +35,7 @@ import { cn } from "@/lib/utils";
 import { formatPhone } from "@/lib/validation";
 import type { Alert, InputVia, SessionRecord, TranscriptLine, WhatsAppMessage } from "@/lib/types";
 import { CallResult, ExerciseCard, Keypad, ListeningBars, QUICK_REPLIES, SilenceCountdown } from "./call-parts";
+import { ProviderEventLogPanel } from "@/components/provider-event-log";
 
 type Phase = "idle" | "ringing" | "active" | "saving" | "ended";
 
@@ -684,20 +685,23 @@ export function CallScreen() {
         )}
 
         {phase === "ended" && result && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xl">Today&apos;s result · आज का नतीजा</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CallResult
-                session={result.session}
-                messages={result.messages}
-                alerts={result.alerts}
-                familyName={elder.familyName}
-                onCallAgain={resetCall}
-              />
-            </CardContent>
-          </Card>
+          <>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-xl">Today&apos;s result · आज का नतीजा</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CallResult
+                  session={result.session}
+                  messages={result.messages}
+                  alerts={result.alerts}
+                  familyName={elder.familyName}
+                  onCallAgain={resetCall}
+                />
+              </CardContent>
+            </Card>
+            <ProviderEventLogPanel sessionId={result.session.id} />
+          </>
         )}
 
         {phase === "idle" && (

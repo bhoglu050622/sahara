@@ -1,5 +1,13 @@
 import type { Elder, ProviderStatus } from "@/lib/types";
-import { salutationDeva } from "@/lib/conversation/language";
+import {
+  buildExotelCallPayload,
+  buildMetaWhatsAppPayload,
+  buildOpenAIPolishPayload,
+  buildTwilioCallPayload,
+  buildTwilioWhatsAppPayload,
+  twilioGreetingTwiml,
+} from "./provider-payloads";
+import { logMockLlmPolish, logMockTelephonyCall, logMockWhatsApp, logProviderEvent } from "./provider-events";
 
 /**
  * Every external service is optional. A real provider is used only when all of its
@@ -84,32 +92,62 @@ export interface SendResult {
   error?: string;
 }
 
-export async function sendWhatsApp(to: string, body: string): Promise<SendResult> {
+export interface SendMeta {
+  sessionId?: string;
+  kind?: "summary" | "alert";
+}
+
+export async function sendWhatsApp(to: string, body: string, meta?: SendMeta): Promise<SendResult> {
   const provider = whatsappProvider();
   const recipient = toE164(to);
+  const t0 = Date.now();
   try {
     if (provider === "twilio") {
       const sid = env("TWILIO_ACCOUNT_SID");
+      const wire = buildTwilioWhatsAppPayload(to, body, sid);
       const from = env("TWILIO_WHATSAPP_FROM");
-      await postForm(
-        `https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`,
+      const json = await postForm(
+        wire.url,
         basicAuth(sid, env("TWILIO_AUTH_TOKEN")),
-        { From: from.startsWith("whatsapp:") ? from : `whatsapp:${from}`, To: `whatsapp:${recipient}`, Body: body },
+        wire.body as Record<string, string>,
       );
+      logProviderEvent({
+        kind: "whatsapp",
+        label: meta?.kind === "alert" ? "WhatsApp alert to family" : "WhatsApp summary to family",
+        provider,
+        mode: "live",
+        sessionId: meta?.sessionId,
+        request: wire,
+        response: { status: 201, body: json },
+        durationMs: Date.now() - t0,
+      });
       return { provider, status: "sent" };
     }
     if (provider === "meta") {
-      const version = env("META_GRAPH_VERSION") || "v21.0";
-      const res = await fetch(`https://graph.facebook.com/${version}/${env("META_WHATSAPP_PHONE_NUMBER_ID")}/messages`, {
+      const wire = buildMetaWhatsAppPayload(to, body, env("META_WHATSAPP_PHONE_NUMBER_ID"), env("META_GRAPH_VERSION") || "v21.0");
+      const res = await fetch(wire.url, {
         method: "POST",
-        headers: { Authorization: `Bearer ${env("META_WHATSAPP_TOKEN")}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ messaging_product: "whatsapp", to: recipient.replace("+", ""), type: "text", text: { body } }),
+        headers: wire.headers,
+        body: JSON.stringify(wire.body),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
-      if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
+      const text = await res.text();
+      if (!res.ok) throw new Error(`${res.status} ${text.slice(0, 200)}`);
+      const json = JSON.parse(text || "{}");
+      logProviderEvent({
+        kind: "whatsapp",
+        label: meta?.kind === "alert" ? "WhatsApp alert to family" : "WhatsApp summary to family",
+        provider,
+        mode: "live",
+        sessionId: meta?.sessionId,
+        request: wire,
+        response: { status: res.status, body: json },
+        durationMs: Date.now() - t0,
+      });
       return { provider, status: "sent" };
     }
     console.info(`[sahara] (mock WhatsApp) to ${recipient}:\n${body}`);
+    logMockWhatsApp(to, body, meta?.kind ?? "summary", meta?.sessionId);
     return { provider: "mock", status: "simulated" };
   } catch (err) {
     console.error(`[sahara] WhatsApp via ${provider} failed:`, (err as Error).message);
@@ -123,30 +161,51 @@ export interface CallResult {
   detail: string;
 }
 
-export async function placeCall(elder: Elder): Promise<CallResult> {
+export async function placeCall(elder: Elder, sessionId?: string | null): Promise<CallResult> {
   const provider = telephonyProvider();
   const to = toE164(elder.phone);
+  const t0 = Date.now();
   try {
     if (provider === "twilio") {
       const sid = env("TWILIO_ACCOUNT_SID");
-      const greeting = `नमस्ते ${salutationDeva(elder.salutation)}, मैं सहारा बोल रही हूँ। आज के दस मिनट की कसरत करें?`;
-      await postForm(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Calls.json`, basicAuth(sid, env("TWILIO_AUTH_TOKEN")), {
+      const wire = buildTwilioCallPayload(elder, sid);
+      const twiml = twilioGreetingTwiml(elder, true);
+      const json = await postForm(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Calls.json`, basicAuth(sid, env("TWILIO_AUTH_TOKEN")), {
         To: to,
         From: env("TWILIO_CALL_FROM"),
-        Twiml: `<Response><Say language="hi-IN">${greeting}</Say></Response>`,
+        Twiml: twiml,
+      });
+      logProviderEvent({
+        kind: "telephony",
+        label: `Outbound call to ${elder.salutation}`,
+        provider,
+        mode: "live",
+        sessionId,
+        request: { ...wire, body: { ...(wire.body as Record<string, string>), Twiml: twiml } },
+        response: { status: 201, body: json },
+        durationMs: Date.now() - t0,
       });
       return { provider, placed: true, detail: `Twilio is calling ${to}.` };
     }
     if (provider === "exotel") {
       const sid = env("EXOTEL_SID");
       const host = env("EXOTEL_SUBDOMAIN") || "api.exotel.com";
-      await postForm(`https://${host}/v1/Accounts/${sid}/Calls/connect.json`, basicAuth(env("EXOTEL_API_KEY"), env("EXOTEL_API_TOKEN")), {
-        From: to,
-        CallerId: env("EXOTEL_CALLER_ID"),
-        Url: `http://my.exotel.com/${sid}/exoml/start_voice/${env("EXOTEL_APP_ID")}`,
+      const wire = buildExotelCallPayload(elder, sid);
+      wire.url = `https://${host}/v1/Accounts/${sid}/Calls/connect.json`;
+      const json = await postForm(wire.url, basicAuth(env("EXOTEL_API_KEY"), env("EXOTEL_API_TOKEN")), wire.body as Record<string, string>);
+      logProviderEvent({
+        kind: "telephony",
+        label: `Outbound call to ${elder.salutation}`,
+        provider,
+        mode: "live",
+        sessionId,
+        request: wire,
+        response: { status: 200, body: json },
+        durationMs: Date.now() - t0,
       });
       return { provider, placed: true, detail: `Exotel is calling ${to}.` };
     }
+    logMockTelephonyCall(elder, sessionId);
     return { provider: "mock", placed: false, detail: "Demo mode: the call runs in this browser." };
   } catch (err) {
     console.error(`[sahara] call via ${provider} failed:`, (err as Error).message);
@@ -155,30 +214,33 @@ export async function placeCall(elder: Elder): Promise<CallResult> {
 }
 
 /** Optionally rewords the template summary; always falls back to the template. */
-export async function polishSummary(template: string): Promise<string> {
-  if (llmProvider() !== "openai") return template;
+export async function polishSummary(template: string, sessionId?: string): Promise<string> {
+  if (llmProvider() !== "openai") {
+    logMockLlmPolish(template, sessionId);
+    return template;
+  }
+  const wire = buildOpenAIPolishPayload(template, env("OPENAI_MODEL") || "gpt-4o-mini", env("OPENAI_BASE_URL") || "https://api.openai.com/v1");
+  const t0 = Date.now();
   try {
-    const base = env("OPENAI_BASE_URL") || "https://api.openai.com/v1";
-    const res = await fetch(`${base}/chat/completions`, {
+    const res = await fetch(wire.url, {
       method: "POST",
-      headers: { Authorization: `Bearer ${env("OPENAI_API_KEY")}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: env("OPENAI_MODEL") || "gpt-4o-mini",
-        temperature: 0.3,
-        messages: [
-          {
-            role: "system",
-            content:
-              "You rewrite a daily WhatsApp update for an Indian family about their elder's home exercise session. Write warm, short Hinglish (Roman script), max 4 lines. Keep every fact, number and pain word exactly. Never add medical advice. Keep the last signature line unchanged.",
-          },
-          { role: "user", content: template },
-        ],
-      }),
+      headers: wire.headers,
+      body: JSON.stringify(wire.body),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok) throw new Error(String(res.status));
     const json = (await res.json()) as { choices?: { message?: { content?: string } }[] };
     const text = json.choices?.[0]?.message?.content?.trim();
+    logProviderEvent({
+      kind: "llm",
+      label: "Summary wording polish",
+      provider: "openai",
+      mode: "live",
+      sessionId,
+      request: wire,
+      response: { status: res.status, body: json },
+      durationMs: Date.now() - t0,
+    });
     return text || template;
   } catch (err) {
     console.warn("[sahara] LLM polish failed, using template:", (err as Error).message);

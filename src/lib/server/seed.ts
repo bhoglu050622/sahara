@@ -116,6 +116,7 @@ export function buildSeedData(now: Date = new Date()): StoreData {
     sessions: [],
     messages: [],
     alerts: [],
+    events: [],
   };
   for (const plan of PLANS) {
     const session = seedSession(elder, shiftDateKey(today, plan.offset), plan);

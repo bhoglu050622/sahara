@@ -9,6 +9,7 @@ import { dateKey, formatDayLabel } from "@/lib/dates";
 import { useAppState } from "@/lib/client/use-app-state";
 import { cn } from "@/lib/utils";
 import { formatPhone } from "@/lib/validation";
+import { ProviderEventLogPanel } from "@/components/provider-event-log";
 
 type Filter = "all" | "alert";
 
@@ -148,6 +149,7 @@ export function WhatsAppInbox() {
             )}
           </CardContent>
         </Card>
+        <ProviderEventLogPanel compact />
       </section>
     </div>
   );

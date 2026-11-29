@@ -79,8 +79,8 @@ export async function POST(request: Request) {
 
   const { alerts, messages } = buildArtifacts(elder, session);
   for (const m of messages) {
-    if (m.kind === "summary") m.body = await polishSummary(m.body);
-    const result = await sendWhatsApp(m.to, m.body);
+    if (m.kind === "summary") m.body = await polishSummary(m.body, session.id);
+    const result = await sendWhatsApp(m.to, m.body, { sessionId: session.id, kind: m.kind });
     m.provider = result.provider;
     m.status = result.status;
     if (result.error) m.error = result.error;

@@ -99,6 +99,43 @@ export interface ProviderStatus {
   envVars: string[];
 }
 
+export type ProviderEventKind = "telephony" | "whatsapp" | "llm";
+
+export type WirePayloadFormat = "json" | "form" | "xml";
+
+export interface WireRequest {
+  method: string;
+  url: string;
+  headers: Record<string, string>;
+  contentType: string;
+  body: string | Record<string, unknown>;
+  format: WirePayloadFormat;
+}
+
+export interface WireVariant {
+  provider: string;
+  label: string;
+  request: WireRequest;
+}
+
+export interface ProviderEvent {
+  id: string;
+  kind: ProviderEventKind;
+  label: string;
+  provider: string;
+  mode: "mock" | "live";
+  sessionId: string | null;
+  createdAt: string;
+  durationMs?: number;
+  demoNotice?: string;
+  request: WireRequest;
+  variants?: WireVariant[];
+  /** Exotel applet ExoML reference shown alongside Exotel connect payload. */
+  referenceXml?: string;
+  response?: { status: number; body: unknown };
+  error?: string;
+}
+
 export interface StoreData {
   version: 1;
   seededAt: string;
@@ -106,4 +143,5 @@ export interface StoreData {
   sessions: SessionRecord[];
   messages: WhatsAppMessage[];
   alerts: Alert[];
+  events?: ProviderEvent[];
 }

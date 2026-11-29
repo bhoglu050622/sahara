@@ -14,6 +14,7 @@ export async function GET() {
     sessions: [...data.sessions].sort(byNewest),
     messages: [...data.messages].sort(byNewest),
     alerts: [...data.alerts].sort(byNewest),
+    events: [...(data.events ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 50),
     providers: providerStatuses(),
   });
 }

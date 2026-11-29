@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { CalendarHeart, House, MessageCircle, PhoneCall, UserRoundCog } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ProviderStatus } from "@/lib/types";
+import { ProviderEventLogDrawer } from "@/components/provider-event-log";
 
 const NAV = [
   { href: "/", hi: "घर", en: "Home", icon: House },
@@ -18,6 +19,7 @@ const NAV = [
 function DemoBadge() {
   const [providers, setProviders] = useState<ProviderStatus[] | null>(null);
   const [open, setOpen] = useState(false);
+  const [wireOpen, setWireOpen] = useState(false);
 
   useEffect(() => {
     fetch("/api/providers")
@@ -31,6 +33,8 @@ function DemoBadge() {
   const allLive = demo.length === 0;
 
   return (
+  <>
+    <ProviderEventLogDrawer open={wireOpen} onClose={() => setWireOpen(false)} />
     <div className="relative">
       <button
         type="button"
@@ -60,9 +64,20 @@ function DemoBadge() {
             ))}
           </ul>
           <p className="mt-3 text-xs text-muted-foreground">Copy .env.example to .env and restart to use real services.</p>
+          <button
+            type="button"
+            className="mt-3 w-full rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+            onClick={() => {
+              setOpen(false);
+              setWireOpen(true);
+            }}
+          >
+            Open Provider Event Log · वायर लॉग
+          </button>
         </div>
       )}
     </div>
+  </>
   );
 }
 

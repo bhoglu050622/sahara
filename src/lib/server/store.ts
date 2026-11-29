@@ -41,6 +41,7 @@ export function readStore(): StoreData {
     data = buildSeedData();
     persist(data);
   }
+  if (!data.events) data.events = [];
   globalStore.__saharaStore = data;
   return data;
 }
