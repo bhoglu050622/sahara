@@ -61,9 +61,12 @@ export function ProviderEventLogPanel({
   }, [filter, sessionId]);
 
   useEffect(() => {
-    load();
-    const t = setInterval(load, 4000);
-    return () => clearInterval(t);
+    const kick = window.setTimeout(() => void load(), 0);
+    const t = window.setInterval(() => void load(), 4000);
+    return () => {
+      clearTimeout(kick);
+      clearInterval(t);
+    };
   }, [load]);
 
   const copyText = async (id: string, text: string) => {

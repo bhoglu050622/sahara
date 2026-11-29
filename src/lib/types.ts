@@ -31,6 +31,8 @@ export interface TranscriptLine {
   at: number;
   via?: InputVia;
   confidence?: number;
+  intentBadge?: string;
+  ivrBadge?: string;
 }
 
 export type RedFlagCategory = "chest" | "breath" | "dizzy" | "fall" | "sharp_pain" | "bleeding" | "keypad_pain";
@@ -66,6 +68,8 @@ export type SessionInput = Omit<SessionRecord, "id" | "elderId" | "source"> & {
   source?: SessionRecord["source"];
 };
 
+export type WhatsAppDeliveryStage = "sending" | "sent" | "delivered" | "read";
+
 export interface WhatsAppMessage {
   id: string;
   elderId: string;
@@ -78,6 +82,8 @@ export interface WhatsAppMessage {
   status: "simulated" | "sent" | "failed";
   error?: string;
   createdAt: string;
+  direction?: "outbound" | "inbound";
+  deliveryStage?: WhatsAppDeliveryStage;
 }
 
 export interface Alert {

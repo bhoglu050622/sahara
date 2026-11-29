@@ -105,7 +105,6 @@ export async function sendWhatsApp(to: string, body: string, meta?: SendMeta): P
     if (provider === "twilio") {
       const sid = env("TWILIO_ACCOUNT_SID");
       const wire = buildTwilioWhatsAppPayload(to, body, sid);
-      const from = env("TWILIO_WHATSAPP_FROM");
       const json = await postForm(
         wire.url,
         basicAuth(sid, env("TWILIO_AUTH_TOKEN")),

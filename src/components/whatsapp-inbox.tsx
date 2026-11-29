@@ -62,6 +62,17 @@ export function WhatsAppInbox() {
   const wa = data.providers.find((p) => p.kind === "whatsapp");
   const today = dateKey();
   const alertCount = data.messages.filter((m) => m.kind === "alert").length;
+  const latestUrgent = [...data.messages].reverse().find((m) => m.kind === "alert");
+  const openAlert = data.alerts.find((a) => !a.acknowledged && a.severity === "urgent");
+
+  const familyQuickReply = async (alertId?: string, sessionId?: string | null) => {
+    await fetch("/api/messages/reply", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ alertId, sessionId, body: "Main abhi call kar raha hoon" }),
+    });
+    refresh();
+  };
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,440px)_1fr]">
@@ -89,7 +100,16 @@ export function WhatsAppInbox() {
                 {g.day === today ? "Today · आज" : formatDayLabel(g.day)}
               </p>
               {g.items.map((m) => (
-                <WhatsAppBubble key={m.id} message={m} compact />
+                <WhatsAppBubble
+                  key={m.id}
+                  message={m}
+                  compact
+                  onQuickReply={
+                    m.kind === "alert" && m.id === latestUrgent?.id && openAlert
+                      ? () => void familyQuickReply(openAlert.id, m.sessionId)
+                      : undefined
+                  }
+                />
               ))}
             </div>
           ))}
