@@ -51,6 +51,16 @@ npm start          # http://localhost:3000
 - Development: `npm run dev -- -p 3000`, `npm test` (conversation-logic tests), `npm run lint`.
 - macOS: if the call screen can't hear you, allow the microphone for the site in Chrome or Edge (lock icon → Site settings).
 
+## Judge Demo quickstart (no keys, no mic)
+
+1. Open **http://localhost:3000** and click **Try the judge demo, no keys needed** (or go to `/call?demo=happy-path`).
+2. On `/call`, pick a persona under **Judge Demo · जज डेमो**: Happy Path, Red-Flag Stop, High-Pain Gentle Routine, or Keypad Fallback + Silence.
+3. Sahara rings, auto-accepts, and plays the elder's replies. Use **Pause**, **1× / 1.5× / 2×**, or tap any reply to take over.
+4. When the call ends, scroll to **Provider Event Log** — Twilio TwiML, Exotel ExoML reference, Meta WhatsApp JSON, and OpenAI payloads with **Demo mode: this is exactly what would be sent** and **Copy payload**.
+5. Check `/whatsapp` (animated delivery ticks; **Reply: Main abhi call kar raha hoon** on urgent alerts) and `/dashboard` (alert acknowledged).
+
+Full hand-test steps: [TESTING.md](./TESTING.md). Video shot list: [docs/demo-script.md](./docs/demo-script.md). Pitch deck: [docs/pitch-deck.md](./docs/pitch-deck.md) / [docs/pitch-deck.pdf](./docs/pitch-deck.pdf).
+
 ## Try the demo (about 3 minutes)
 
 1. **Family setup** (`/setup`): see Taya ji's profile. Change how Sahara addresses him (Taya ji / Mama ji / Papa …), the language (Hindi, Hinglish, Bengali-Hindi, Punjabi-Hindi), the call time, the condition (knee pain, back pain, hand fracture, general strength) and the family WhatsApp number. Press **Hear it** to listen to the opening line, then **Save**. Invalid phone numbers are caught with bilingual messages.
@@ -115,13 +125,13 @@ Browser (Next.js React UI)                         Server (Next.js route handler
   - `exercises.ts`, `language.ts`: routines, counting words, salutations and spoken times ("saade saat baje").
 - **`src/lib/client/voice.ts`**: Web Speech API wrapper. It picks a Hindi voice (falling back to en-IN and Roman text), never hangs if `onend` doesn't fire, simulates speaking time when muted or voiceless, and handles recognition restarts and errors. The ringtone is generated with Web Audio.
 - **`src/lib/server/`**: `store.ts` (JSON file, atomic rename, in-memory fallback if the volume is read-only), `seed.ts` (two weeks of varied sessions), `artifacts.ts` (alerts and messages per session), `providers.ts` (provider layer).
-- **API**: `GET /api/health`, `GET /api/state`, `GET|PUT /api/elder`, `GET|POST /api/sessions`, `GET /api/messages`, `GET /api/alerts`, `PATCH /api/alerts/:id`, `POST /api/calls`, `POST /api/reset`, `GET /api/providers`.
+- **API**: `GET /api/health`, `GET /api/state`, `GET|PUT /api/elder`, `GET|POST /api/sessions`, `GET /api/messages`, `POST /api/messages/reply`, `GET /api/alerts`, `PATCH /api/alerts/:id`, `POST /api/calls`, `GET /api/events`, `POST /api/reset`, `GET /api/providers`.
 - **UI**: Next.js 16 App Router, TypeScript, Tailwind CSS v4, shadcn/ui (Base UI) primitives, lucide icons. Large text (18 px base), high contrast, bilingual labels, and a bottom tab bar on mobile.
 - **Docker**: a multi-stage build. Tests and the build run in a Debian stage, and the runtime is `node:22-alpine` with Next's standalone output only (about 24 MB of app on top of Node), running as a non-root user with a healthcheck on `/api/health`.
 
-## Mocked by default, and how to enable real services
+## What's mocked and how
 
-Everything external is optional. A real provider is used **only when all of its variables are set**. Otherwise the mock is used, and the header shows **"Demo mode: key not set"** (click it to see which variables each service needs). Missing or failing keys never crash the app: failures are logged, the message is marked *failed*, and the demo continues.
+Everything external is optional. A real provider is used **only when all of its variables are set**. Otherwise the mock is used, and the header shows **"Demo mode: key not set"** (click it to open the **Provider Event Log**). Mock mode still records the exact HTTP payloads that would fire in production (TwiML, Meta JSON, OpenAI chat body) in `/data/sahara.json` → `events[]`. Live mode uses the same builders — no drift. Missing or failing keys never crash the app.
 
 | Service | Default (no keys) | Real provider | Variables |
 | --- | --- | --- | --- |
@@ -154,7 +164,9 @@ src/components/          call screen, setup form, WhatsApp inbox, dashboard, tra
 src/lib/conversation/    intents, engine, exercises, language helpers
 src/lib/server/          store, seed, providers, artifacts
 src/lib/client/          Web Speech wrapper, data hook
-tests/                   Vitest tests for intents, engine, summary and seed
+tests/                   Vitest: intents, engine, providers, API store/events, judge scenarios
+docs/                  demo-script.md, pitch-deck.md, pitch-deck.pdf
+TESTING.md             hand-test checklist
 Dockerfile, docker-compose.yml, .env.example
 ```
 
