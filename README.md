@@ -35,14 +35,21 @@ Open **http://localhost:3000**. Two weeks of demo data for "Taya ji" are seeded 
 
 Data is stored as a JSON file in the `sahara-data` Docker volume (`/data/sahara.json`). Use **Dashboard → Reset demo** to restore the demo data, or `docker compose down -v` to wipe the volume.
 
-### Run without Docker (development)
+### Run without Docker
+
+Requirements: **Node.js 20.19 or newer** (Node 22 LTS recommended; the Docker image uses 22) and npm 10+. No API keys and no `.env` file needed.
 
 ```bash
-npm install
-npm run dev -- -p 3000     # http://localhost:3000, data in ./data/sahara.json
-npm test                   # conversation-logic tests (Vitest)
-npm run lint
+npm ci
+npm run build
+npm start          # http://localhost:3000
 ```
+
+- Data is stored in `./data/sahara.json`, created automatically on first start (and gitignored). Delete that folder, or use **Dashboard → Reset demo**, to restore the seeded demo data.
+- To use another folder or port: `DATA_DIR=/some/path PORT=4000 npm start`.
+- Optional real services: `cp .env.example .env`, fill in one service's variables, then rebuild/restart. Next.js reads `.env` automatically.
+- Development: `npm run dev -- -p 3000`, `npm test` (conversation-logic tests), `npm run lint`.
+- macOS: if the call screen can't hear you, allow the microphone for the site in Chrome or Edge (lock icon → Site settings).
 
 ## Try the demo (about 3 minutes)
 
