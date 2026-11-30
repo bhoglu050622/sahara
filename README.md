@@ -10,6 +10,7 @@ Voice-first daily exercise calls for elders at home, with WhatsApp updates for f
 - Best in desktop Chrome: allow the microphone when you answer the call. The call screen shows "Mic is on. Speak now." or a card that explains how to fix the mic; the tap buttons and keypad always work.
 - Sahara speaks in the most natural female Hindi / Indian-English voice your browser offers.
 - New sign-ups on the live site are demo data and may be reset; the two demo accounts are always there.
+- The live site keeps shared state (accounts, family codes, sessions, alerts) in a free Upstash Redis store attached on Vercel, so every serverless instance sees the same data. `docker compose up` needs no keys and uses the local file store.
 
 ## Quickstart (one command)
 
