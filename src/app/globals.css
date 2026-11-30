@@ -47,7 +47,8 @@
 }
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", Mangal, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mukta: var(--font-mukta), "Noto Sans Devanagari", Mangal, sans-serif;
   --color-saffron-50: #fff7ed;
   --color-whatsapp: #128c7e;
   --color-whatsapp-dark: #075e54;
@@ -74,7 +75,7 @@
   --card-foreground: oklch(0.22 0.02 45);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.22 0.02 45);
-  --primary: oklch(0.53 0.16 38);
+  --primary: oklch(0.48 0.11 168);
   --primary-foreground: oklch(0.99 0.005 80);
   --secondary: oklch(0.94 0.045 78);
   --secondary-foreground: oklch(0.3 0.06 45);

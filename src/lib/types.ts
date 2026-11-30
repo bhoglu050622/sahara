@@ -1,5 +1,12 @@
-export type Language = "hindi" | "hinglish" | "bengali_hindi" | "punjabi_hindi";
-export type Condition = "knee_pain" | "back_pain" | "hand_fracture" | "general_strength";
+export type Language = "hindi" | "hinglish" | "english" | "bengali_hindi" | "punjabi_hindi";
+export type Condition =
+  | "knee_pain"
+  | "hip_fracture"
+  | "back_pain"
+  | "hand_fracture"
+  | "general_strength"
+  | "general_mobility";
+export type UserRole = "elder" | "family";
 export type PainLevel = "low" | "medium" | "high";
 export type SessionStatus = "completed" | "skipped" | "rescheduled" | "stopped" | "no_response";
 export type Routine = "standard" | "gentle";
@@ -10,14 +17,43 @@ export interface Elder {
   name: string;
   salutation: string;
   phone: string;
+  age?: number;
   language: Language;
   callTime: string;
   condition: Condition;
+  doctorLimits?: string;
+  whatsappOptIn?: boolean;
   city: string;
   familyName: string;
   familyRelation: string;
   familyWhatsapp: string;
   updatedAt: string;
+}
+
+export interface User {
+  id: string;
+  name: string;
+  phone: string;
+  role: UserRole;
+  /** Elder profile when role is elder. */
+  elderId?: string;
+  onboardingComplete: boolean;
+  englishUi?: boolean;
+  createdAt: string;
+}
+
+export interface FamilyLink {
+  id: string;
+  familyUserId: string;
+  elderId: string;
+  createdAt: string;
+}
+
+export interface ElderInvite {
+  code: string;
+  elderId: string;
+  elderUserId: string;
+  createdAt: string;
 }
 
 export type ElderInput = Omit<Elder, "id" | "updatedAt">;
@@ -143,9 +179,14 @@ export interface ProviderEvent {
 }
 
 export interface StoreData {
-  version: 1;
+  version: 2;
   seededAt: string;
-  elder: Elder;
+  /** @deprecated v1 field — migrated to elders[] */
+  elder?: Elder;
+  elders: Elder[];
+  users: User[];
+  familyLinks: FamilyLink[];
+  invites: ElderInvite[];
   sessions: SessionRecord[];
   messages: WhatsAppMessage[];
   alerts: Alert[];

@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { dateKey } from "@/lib/dates";
 import { buildArtifacts } from "@/lib/server/artifacts";
 import { polishSummary, sendWhatsApp } from "@/lib/server/providers";
+import { currentUser } from "@/lib/auth/server-user";
+import { elderForUser } from "@/lib/server/elders";
 import { readStore, updateStore } from "@/lib/server/store";
 import type { PainLevel, RedFlag, RedFlagCategory, Routine, SessionRecord, SessionStatus, TranscriptLine } from "@/lib/types";
 
@@ -73,7 +75,10 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ error: "Invalid JSON body" }, { status: 400 });
   }
-  const elder = readStore().elder;
+  const user = await currentUser();
+  if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  const elder = elderForUser(readStore(), user);
+  if (!elder) return Response.json({ error: "No elder profile" }, { status: 404 });
   const session = sanitize(body ?? {}, elder.id);
   if (!session) return Response.json({ error: "Unknown session status" }, { status: 422 });
 

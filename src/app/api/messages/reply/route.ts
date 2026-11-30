@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { currentUser } from "@/lib/auth/server-user";
+import { elderForUser } from "@/lib/server/elders";
 import { readStore, updateStore } from "@/lib/server/store";
 import type { WhatsAppMessage } from "@/lib/types";
 
@@ -15,7 +17,10 @@ export async function POST(request: Request) {
   const text = (body.body ?? "Main abhi call kar raha hoon").trim().slice(0, 500);
   if (!text) return Response.json({ error: "Empty message" }, { status: 422 });
 
-  const elder = readStore().elder;
+  const user = await currentUser();
+  if (!user || user.role !== "family") return Response.json({ error: "Forbidden" }, { status: 403 });
+  const elder = elderForUser(readStore(), user);
+  if (!elder) return Response.json({ error: "No linked elder" }, { status: 404 });
   const message: WhatsAppMessage = {
     id: randomUUID(),
     elderId: elder.id,

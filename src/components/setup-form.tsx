@@ -18,9 +18,11 @@ import type { Condition, ElderInput, Language } from "@/lib/types";
 
 const CONDITION_ICONS: Record<Condition, typeof Bone> = {
   knee_pain: Bone,
+  hip_fracture: Bone,
   back_pain: PersonStanding,
   hand_fracture: Hand,
   general_strength: Activity,
+  general_mobility: Activity,
 };
 
 const EMPTY: ElderInput = {

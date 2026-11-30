@@ -10,7 +10,7 @@ import {
 import { buildSeedData } from "@/lib/server/seed";
 
 describe("provider payload builders", () => {
-  const elder = buildSeedData().elder;
+  const elder = buildSeedData().elders[0];
 
   it("embeds Hindi Say and Gather in Twilio TwiML", () => {
     const twiml = twilioGreetingTwiml(elder, true);

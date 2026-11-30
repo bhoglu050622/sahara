@@ -1,0 +1,20 @@
+export const SESSION_COOKIE = "sahara_session";
+export const DEMO_OTP = "123456";
+
+/** One-tap demo logins (mock OTP always accepts any 6 digits). */
+export const DEMO_ELDER_PHONE = "+919800011001";
+export const DEMO_FAMILY_PHONE = "+919800011002";
+
+export const DEMO_ELDER = {
+  phone: DEMO_ELDER_PHONE,
+  name: "Shyam Sundar Prasad",
+  label: "Elder · Taya ji",
+  labelHi: "बुज़ुर्ग · ताए जी",
+} as const;
+
+export const DEMO_FAMILY = {
+  phone: DEMO_FAMILY_PHONE,
+  name: "Rohit Prasad",
+  label: "Family · Rohit",
+  labelHi: "परिवार · रोहित",
+} as const;

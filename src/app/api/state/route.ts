@@ -1,19 +1,39 @@
+import { currentUser } from "@/lib/auth/server-user";
+import { elderForUser, linkedEldersForFamily } from "@/lib/server/elders";
 import { providerStatuses } from "@/lib/server/providers";
 import { readStore } from "@/lib/server/store";
 
 export const dynamic = "force-dynamic";
 
-/** Everything the dashboard, inbox and home screen need, in one round trip. */
+/** Scoped state for elder or family dashboards and call UI. */
 export async function GET() {
+  const user = await currentUser();
+  if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
+
   const data = readStore();
+  const elderIds =
+    user.role === "family"
+      ? linkedEldersForFamily(data, user.id).map((e) => e.id)
+      : elderForUser(data, user)
+        ? [elderForUser(data, user)!.id]
+        : [];
+
+  const elder = elderForUser(data, user);
   const byNewest = <T extends { createdAt?: string; startedAt?: string }>(a: T, b: T) =>
     (b.startedAt ?? b.createdAt ?? "").localeCompare(a.startedAt ?? a.createdAt ?? "");
+
+  const sessions = data.sessions.filter((s) => elderIds.includes(s.elderId)).sort(byNewest);
+  const messages = data.messages.filter((m) => elderIds.includes(m.elderId)).sort(byNewest);
+  const alerts = data.alerts.filter((a) => elderIds.includes(a.elderId)).sort(byNewest);
+
   return Response.json({
-    elder: data.elder,
+    user,
+    elder,
+    linkedElders: user.role === "family" ? linkedEldersForFamily(data, user.id) : elder ? [elder] : [],
     seededAt: data.seededAt,
-    sessions: [...data.sessions].sort(byNewest),
-    messages: [...data.messages].sort(byNewest),
-    alerts: [...data.alerts].sort(byNewest),
+    sessions,
+    messages,
+    alerts,
     events: [...(data.events ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 50),
     providers: providerStatuses(),
   });

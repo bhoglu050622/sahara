@@ -1,7 +1,14 @@
 import type { Condition, ElderInput, Language } from "@/lib/types";
 
-export const LANGUAGES: Language[] = ["hindi", "hinglish", "bengali_hindi", "punjabi_hindi"];
-export const CONDITIONS: Condition[] = ["knee_pain", "back_pain", "hand_fracture", "general_strength"];
+export const LANGUAGES: Language[] = ["hindi", "hinglish", "english", "bengali_hindi", "punjabi_hindi"];
+export const CONDITIONS: Condition[] = [
+  "knee_pain",
+  "hip_fracture",
+  "back_pain",
+  "hand_fracture",
+  "general_strength",
+  "general_mobility",
+];
 
 export type FieldErrors = Partial<Record<keyof ElderInput, string>>;
 

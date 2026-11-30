@@ -26,7 +26,7 @@ describe("store and provider events API data", () => {
   });
 
   it("persists provider events on mock telephony", () => {
-    const elder = readStore().elder;
+    const elder = readStore().elders[0];
     const ev = logMockTelephonyCall(elder, "session-1");
     expect(ev.demoNotice).toContain("Demo mode");
     expect(ev.variants?.length).toBeGreaterThan(1);
@@ -34,14 +34,14 @@ describe("store and provider events API data", () => {
   });
 
   it("logs whatsapp and llm mock payloads", () => {
-    logMockWhatsApp(readStore().elder.familyWhatsapp, "Summary", "summary", "s2");
+    logMockWhatsApp(readStore().elders[0].familyWhatsapp, "Summary", "summary", "s2");
     const events = readStore().events ?? [];
     expect(events.some((e) => e.kind === "whatsapp")).toBe(true);
     expect(events[0]?.request.format === "json" || events[0]?.variants?.some((v) => v.provider === "meta")).toBeTruthy();
   });
 
   it("reset clears events with fresh seed", () => {
-    logMockTelephonyCall(readStore().elder);
+    logMockTelephonyCall(readStore().elders[0]);
     resetStore();
     expect(readStore().events).toEqual([]);
   });
@@ -50,7 +50,7 @@ describe("store and provider events API data", () => {
     updateStore((data) => {
       data.alerts.push({
         id: "a1",
-        elderId: data.elder.id,
+        elderId: data.elders[0].id,
         sessionId: null,
         severity: "urgent",
         reason: "dizzy",

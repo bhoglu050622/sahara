@@ -1,29 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { SiteHeader } from "@/components/site-header";
+import { Inter, Mukta } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const mukta = Mukta({
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mukta",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Sahara · सहारा — voice exercise companion for elders",
+  title: "Sahara · सहारा — daily exercise calls for parents",
   description:
-    "Sahara calls elders every morning, guides a 10-minute home exercise session in Hindi, and sends a WhatsApp update to family.",
+    "Sahara phones your parent every morning, guides safe home exercises in Hindi, and sends you a WhatsApp update from Indore to anywhere in India.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#b9471b",
+  themeColor: "#0D7C66",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="hi-IN" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">
-        <SiteHeader />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-28 md:pb-12">{children}</main>
-        <footer className="hidden border-t border-border py-6 text-center text-sm text-muted-foreground md:block">
-          Sahara is an exercise coach, not a doctor. It never gives medical advice. · सहारा डॉक्टर नहीं, कसरत की साथी है।
-        </footer>
-      </body>
+    <html lang="hi-IN" className={`${inter.variable} ${mukta.variable} h-full antialiased`}>
+      <body className="min-h-full bg-[#FAF6F1] font-sans text-[#2A2118]">{children}</body>
     </html>
   );
 }

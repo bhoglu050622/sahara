@@ -275,16 +275,20 @@ const EXERCISES: Record<string, Exercise> = {
 
 const STANDARD: Record<Condition, string[]> = {
   knee_pain: ["sit_to_stand", "leg_raise", "ankle_circles", "chair_balance"],
+  hip_fracture: ["sit_to_stand", "leg_raise", "ankle_circles", "chair_balance"],
   hand_fracture: ["finger_bends", "fist_open_close", "wrist_rotation", "ball_squeeze"],
   back_pain: ["pelvic_tilt", "seated_cat_camel", "side_bend", "wall_stand"],
   general_strength: ["march_in_place", "wall_pushup", "heel_raise", "arm_raise"],
+  general_mobility: ["march_in_place", "wall_pushup", "heel_raise", "arm_raise"],
 };
 
 const GENTLE_LAST: Record<Condition, string> = {
   knee_pain: "ankle_pumps",
+  hip_fracture: "ankle_pumps",
   hand_fracture: "finger_spread",
   back_pain: "pelvic_tilt",
   general_strength: "arm_raise",
+  general_mobility: "arm_raise",
 };
 
 export function routineFor(condition: Condition, routine: Routine): Exercise[] {
@@ -297,9 +301,11 @@ export function routineFor(condition: Condition, routine: Routine): Exercise[] {
 
 export const CONDITION_LABELS: Record<Condition, { hi: string; en: string; bodyPart: Bilingual }> = {
   knee_pain: { hi: "घुटने का दर्द", en: "Knee pain", bodyPart: b("ghutne mein", "घुटने में") },
+  hip_fracture: { hi: "कूल्हे की चोट", en: "Hip recovery", bodyPart: b("koolhe mein", "कूल्हे में") },
   back_pain: { hi: "कमर का दर्द", en: "Back pain", bodyPart: b("kamar mein", "कमर में") },
   hand_fracture: { hi: "हाथ का फ्रैक्चर", en: "Hand fracture", bodyPart: b("haath mein", "हाथ में") },
   general_strength: { hi: "सामान्य ताक़त", en: "General strength", bodyPart: b("sharir mein", "शरीर में") },
+  general_mobility: { hi: "चाल-चलन", en: "Mobility", bodyPart: b("sharir mein", "शरीर में") },
 };
 
 export const COUNT_WORDS: Bilingual[] = [

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { StoreData } from "@/lib/types";
 import { buildSeedData } from "./seed";
+import { migrateStore } from "./migrate";
 
 const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "sahara.json");
@@ -10,7 +11,7 @@ const globalStore = globalThis as unknown as { __saharaStore?: StoreData; __saha
 
 function isValid(data: unknown): data is StoreData {
   const d = data as StoreData;
-  return !!d && d.version === 1 && !!d.elder && Array.isArray(d.sessions) && Array.isArray(d.messages) && Array.isArray(d.alerts);
+  return !!d && d.version === 2 && Array.isArray(d.elders) && d.elders.length > 0 && Array.isArray(d.users) && Array.isArray(d.sessions);
 }
 
 function persist(data: StoreData) {
@@ -33,7 +34,13 @@ export function readStore(): StoreData {
   try {
     const parsed = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
     if (isValid(parsed)) data = parsed;
-    else console.warn("[sahara] data file has an unexpected shape, reseeding demo data");
+    else {
+      const migrated = migrateStore(parsed);
+      if (migrated && isValid(migrated)) {
+        data = migrated;
+        persist(migrated);
+      } else console.warn("[sahara] data file has an unexpected shape, reseeding demo data");
+    }
   } catch {
     // First start: no file yet.
   }

@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { runScript, type EngineConfig } from "@/lib/conversation/engine";
 import { dateKey, istInstant, shiftDateKey } from "@/lib/dates";
-import type { Elder, SessionRecord, StoreData, TranscriptLine } from "@/lib/types";
+import type { Elder, SessionRecord, StoreData, TranscriptLine, User } from "@/lib/types";
+import { DEMO_ELDER_PHONE, DEMO_FAMILY_PHONE } from "@/lib/auth/constants";
 import { buildArtifacts } from "./artifacts";
 
 export const DEFAULT_ELDER: Omit<Elder, "id" | "updatedAt"> = {
@@ -11,7 +12,7 @@ export const DEFAULT_ELDER: Omit<Elder, "id" | "updatedAt"> = {
   language: "hindi",
   callTime: "07:30",
   condition: "knee_pain",
-  city: "Jamshedpur (Kadma)",
+  city: "Indore (Vijay Nagar)",
   familyName: "Rohit Prasad",
   familyRelation: "Bhatija · Indian Army, Udhampur",
   familyWhatsapp: "+919419122834",
@@ -107,12 +108,43 @@ export function seedSession(elder: Elder, date: string, plan: DayPlan): SessionR
 }
 
 export function buildSeedData(now: Date = new Date()): StoreData {
-  const elder: Elder = { ...DEFAULT_ELDER, id: randomUUID(), updatedAt: now.toISOString() };
+  const elder: Elder = {
+    ...DEFAULT_ELDER,
+    id: randomUUID(),
+    updatedAt: now.toISOString(),
+    age: 72,
+    doctorLimits: "No high-impact jumps; stop if sharp knee pain.",
+    whatsappOptIn: true,
+  };
+  const elderUserId = randomUUID();
+  const familyUserId = randomUUID();
+  const users: User[] = [
+    {
+      id: elderUserId,
+      name: elder.name,
+      phone: DEMO_ELDER_PHONE,
+      role: "elder",
+      elderId: elder.id,
+      onboardingComplete: true,
+      createdAt: now.toISOString(),
+    },
+    {
+      id: familyUserId,
+      name: elder.familyName,
+      phone: DEMO_FAMILY_PHONE,
+      role: "family",
+      onboardingComplete: true,
+      createdAt: now.toISOString(),
+    },
+  ];
   const today = dateKey(now);
   const data: StoreData = {
-    version: 1,
+    version: 2,
     seededAt: now.toISOString(),
-    elder,
+    elders: [elder],
+    users,
+    familyLinks: [{ id: randomUUID(), familyUserId, elderId: elder.id, createdAt: now.toISOString() }],
+    invites: [{ code: "482916", elderId: elder.id, elderUserId, createdAt: now.toISOString() }],
     sessions: [],
     messages: [],
     alerts: [],

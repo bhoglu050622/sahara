@@ -4,6 +4,7 @@ import { COUNT_WORDS, type Bilingual } from "./exercises";
 export const LANGUAGE_LABELS: Record<Language, { hi: string; en: string }> = {
   hindi: { hi: "हिंदी", en: "Hindi" },
   hinglish: { hi: "हिंग्लिश", en: "Hinglish" },
+  english: { hi: "अंग्रेज़ी", en: "English" },
   bengali_hindi: { hi: "बांग्ला-हिंदी", en: "Bengali-Hindi" },
   punjabi_hindi: { hi: "पंजाबी-हिंदी", en: "Punjabi-Hindi" },
 };

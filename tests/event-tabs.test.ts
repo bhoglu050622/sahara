@@ -9,7 +9,7 @@ function event(kind: ProviderEventKind, provider: string, request: WireRequest, 
 }
 
 describe("event log tabs", () => {
-  const elder = buildSeedData().elder;
+  const elder = buildSeedData().elders[0];
 
   it("telephony: one Twilio tab (primary, first) and one Exotel tab", () => {
     const variants = telephonyWireVariants(elder);

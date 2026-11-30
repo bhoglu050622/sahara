@@ -14,7 +14,7 @@ Hook: *"Namaste Taya ji, main Sahara bol rahi hoon. Aaj ke 10 minute ki kasrat k
 
 # Slide 2 — Problem
 
-- **Persona:** Shyam Sundar Prasad (68, Jamshedpur, knee OA) & Rohit (son posted away, Army).
+- **Persona:** Shyam Sundar Prasad (72, Indore Vijay Nagar, knee OA) & Rohit (bhatija, Army, Udhampur).
 - Clinic physio is costly and hard to reach; home exercise sheets abandoned in 1–2 weeks.
 - Apps need smartphones, English, and remembering to open them.
 - Distant children lack daily visibility without nagging calls.
@@ -34,9 +34,9 @@ Hook: *"Namaste Taya ji, main Sahara bol rahi hoon. Aaj ke 10 minute ki kasrat k
 
 Phone / browser Web Speech → TypeScript engine (`intents.ts` + `engine.ts`) → Provider layer (Twilio/Exotel, Meta/Twilio WhatsApp, OpenAI) → JSON store + dashboard.
 
-Built-in: Devanagari normalization, 2-strike DTMF fallback, 8s silence check-in, Provider Event Log for production payloads.
+Built-in: mock phone OTP sign-up, elder + family apps, Devanagari normalization, voice-first Web Speech (`hi-IN`) with keypad fallback, 8s silence check-in, family sandbox Integrations log for Twilio/Meta wire proofs.
 
-Demo: `docker compose up` with zero keys.
+Demo: `docker compose up` with zero keys; landing one-click elder voice session for evaluators.
 
 ---
 
