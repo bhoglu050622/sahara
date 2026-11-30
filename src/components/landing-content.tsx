@@ -55,7 +55,7 @@ function CallPreview() {
   return (
     <figure className="relative" aria-label={t("landing.previewTitle")}>
       <div className="rounded-2xl border border-[#2A2118]/8 bg-white p-6 shadow-[0_8px_24px_rgba(42,33,24,0.06)]">
-        <div className="flex items-center justify-between text-sm text-[#6B5C4E]">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-[#6B5C4E]">
           <span className="flex items-center gap-2">
             <Phone className="size-4" strokeWidth={1.75} aria-hidden />
             <span className={cn(hi && "font-[family-name:var(--font-mukta)]")}>{t("landing.previewTitle")}</span>
