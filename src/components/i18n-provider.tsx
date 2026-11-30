@@ -22,6 +22,8 @@ type I18nContextValue = {
   locale: UiLocale;
   setLocale: (next: UiLocale) => void;
   t: (key: MessageKey) => string;
+  /** Inline copy that only one screen uses: pick the English or Hindi string for the active locale. */
+  pick: (en: string, hi: string) => string;
 };
 
 const I18nContext = createContext<I18nContextValue | null>(null);
@@ -63,6 +65,7 @@ export function I18nProvider({
       locale,
       setLocale,
       t: (key: MessageKey) => translate(locale, key),
+      pick: (en: string, hi: string) => (locale === "en" ? en : hi),
     }),
     [locale, setLocale],
   );

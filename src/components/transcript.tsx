@@ -4,9 +4,15 @@ import { useEffect, useRef } from "react";
 import { Hash, Keyboard, Mic, MousePointerClick } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { InputVia, TranscriptLine } from "@/lib/types";
+import { useI18n } from "@/components/i18n-provider";
 
 const VIA_ICON: Record<InputVia, typeof Mic> = { voice: Mic, typed: Keyboard, tap: MousePointerClick, keypad: Hash };
-const VIA_LABEL: Record<InputVia, string> = { voice: "spoken", typed: "typed", tap: "tapped", keypad: "keypad" };
+const VIA_LABEL: Record<InputVia, { en: string; hi: string }> = {
+  voice: { en: "spoken", hi: "बोला" },
+  typed: { en: "typed", hi: "लिखा" },
+  tap: { en: "tapped", hi: "बटन" },
+  keypad: { en: "keypad", hi: "कीपैड" },
+};
 
 function clock(ms: number) {
   const s = Math.floor(ms / 1000);
@@ -15,10 +21,10 @@ function clock(ms: number) {
 
 export function Transcript({
   lines,
-  elderLabel = "Elder",
+  elderLabel,
   autoScroll = true,
   className,
-  emptyText = "The conversation will appear here. · बातचीत यहाँ दिखेगी।",
+  emptyText,
 }: {
   lines: TranscriptLine[];
   elderLabel?: string;
@@ -26,14 +32,24 @@ export function Transcript({
   className?: string;
   emptyText?: string;
 }) {
-  const endRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLLIElement>(null);
+  const { locale, pick } = useI18n();
 
   useEffect(() => {
-    if (autoScroll) endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (!autoScroll || !endRef.current) return;
+    // Scroll only the transcript's own scroll box. scrollIntoView would also scroll the page,
+    // which on phones drags the call screen (and its answer buttons) out of view on every line.
+    let box: HTMLElement | null = endRef.current.parentElement;
+    while (box && box !== document.body) {
+      const oy = getComputedStyle(box).overflowY;
+      if ((oy === "auto" || oy === "scroll") && box.scrollHeight > box.clientHeight) break;
+      box = box.parentElement;
+    }
+    if (box && box !== document.body) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
   }, [lines.length, autoScroll]);
 
   if (!lines.length) {
-    return <p className={cn("py-8 text-center text-muted-foreground", className)}>{emptyText}</p>;
+    return <p className={cn("py-8 text-center text-muted-foreground", className)}>{emptyText ?? pick("The conversation will appear here.", "बातचीत यहाँ दिखेगी।")}</p>;
   }
 
   return (
@@ -57,11 +73,11 @@ export function Transcript({
               )}
             >
               <div className="mb-0.5 flex items-center gap-2 text-xs font-semibold opacity-80">
-                <span>{isSahara ? "Sahara" : elderLabel}</span>
+                <span>{isSahara ? pick("Sahara", "सहारा") : (elderLabel ?? pick("Elder", "बुज़ुर्ग"))}</span>
                 <span className="font-normal tabular-nums">{clock(line.at)}</span>
                 {Icon && (
-                  <span className="inline-flex items-center gap-1 font-normal" title={VIA_LABEL[line.via!]}>
-                    <Icon className="size-3.5" aria-hidden /> {VIA_LABEL[line.via!]}
+                  <span className="inline-flex items-center gap-1 font-normal" title={VIA_LABEL[line.via!][locale]}>
+                    <Icon className="size-3.5" aria-hidden /> {VIA_LABEL[line.via!][locale]}
                   </span>
                 )}
                 {typeof line.confidence === "number" && (
@@ -79,7 +95,7 @@ export function Transcript({
           </li>
         );
       })}
-      <div ref={endRef} />
+      <li ref={endRef} aria-hidden className="h-0 list-none" />
     </ol>
   );
 }
