@@ -7,7 +7,11 @@ import { migrateStore } from "./migrate";
 // Resolved on every call, not at import time, so DATA_DIR set after the module loads
 // (tests, scripts) is respected instead of silently writing to ./data/sahara.json.
 function dataDir(): string {
-  return process.env.DATA_DIR || path.join(process.cwd(), "data");
+  if (process.env.DATA_DIR) return process.env.DATA_DIR;
+  // Vercel's filesystem is read-only apart from /tmp (and /tmp is per instance), so the
+  // demo store lives there and reseeds itself on every cold start.
+  if (process.env.VERCEL) return path.join("/tmp", "sahara");
+  return path.join(process.cwd(), "data");
 }
 
 function dataFile(): string {
