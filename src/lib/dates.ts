@@ -52,3 +52,14 @@ export function formatDateTimeIST(iso: string): string {
     timeZone: APP_TIMEZONE,
   });
 }
+
+/** "Monday, 30 November" / "सोमवार, 30 नवंबर" for a date key, used as a page title instead of a greeting. */
+export function formatLongDay(key: string, locale: "en" | "hi"): string {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+}

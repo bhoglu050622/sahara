@@ -62,7 +62,7 @@ export function ListeningBars({ active }: { active: boolean }) {
       {[0, 1, 2, 3].map((i) => (
         <span
           key={i}
-          className={cn("w-1 rounded-full bg-emerald-400", active ? "h-5 animate-listen" : "h-2 opacity-50")}
+          className={cn("w-1 rounded-full bg-[#5CC8AE]", active ? "h-5 animate-listen" : "h-2 opacity-50")}
           style={{ animationDelay: `${i * 0.15}s` }}
         />
       ))}
@@ -86,7 +86,7 @@ export function Keypad({ expect, onKey }: { expect: Expect | null; onKey: (key: 
             onClick={() => onKey(k)}
             className={cn(
               "flex h-14 flex-col items-center justify-center rounded-2xl text-2xl font-semibold transition-colors",
-              opt ? "bg-emerald-500 text-white ring-2 ring-emerald-200 hover:bg-emerald-400" : "bg-white/10 text-white hover:bg-white/20",
+              opt ? "bg-[#0D7C66] text-white ring-1 ring-[#5CC8AE]/50 hover:bg-[#0a6b58]" : "bg-white/10 text-white hover:bg-white/20",
             )}
           >
             {k}
@@ -112,19 +112,19 @@ export function ExerciseCard({
   const { pick } = useI18n();
   return (
     <div className="rounded-2xl bg-white/10 p-4 text-center">
-      <p className="text-sm text-orange-200">
+      <p className="text-sm text-white/60">
         {pick(`Exercise ${exercise.index + 1} of ${exercise.total}`, `कसरत ${exercise.index + 1}/${exercise.total}`)}
       </p>
       <p className="mt-1 text-lg font-semibold">{exercise.english}</p>
       <p className="text-sm text-white/70">{exercise.name}</p>
       {count && (
         <div className="mt-3" aria-live="assertive">
-          <p className="text-6xl font-bold tabular-nums">{count.value}</p>
+          <p className="text-6xl font-semibold tabular-nums">{count.value}</p>
           <p className="text-sm text-white/70">
             {pick(`of ${count.total} ${count.unit === "seconds" ? "seconds" : "times"}`, `${count.total} ${count.unit === "seconds" ? "सेकंड" : "बार"} में से`)}
           </p>
           <div className="mx-auto mt-2 h-2 max-w-48 overflow-hidden rounded-full bg-white/15">
-            <div className="h-full rounded-full bg-orange-400 transition-all" style={{ width: `${(count.value / count.total) * 100}%` }} />
+            <div className="h-full origin-left rounded-full bg-[#5CC8AE] transition-transform duration-300" style={{ transform: `scaleX(${count.value / count.total})` }} />
           </div>
         </div>
       )}
@@ -154,7 +154,7 @@ export function CallResult({
         <div className="flex gap-3 rounded-2xl bg-red-600 p-4 text-white" role="alert">
           <TriangleAlert className="size-7 shrink-0" aria-hidden />
           <div>
-            <p className="text-lg font-bold">{pick(`Urgent alert sent to ${familyName}`, `${familyName} को ज़रूरी अलर्ट भेजा गया`)}</p>
+            <p className="text-lg font-semibold">{pick(`Urgent alert sent to ${familyName}`, `${familyName} को ज़रूरी अलर्ट भेजा गया`)}</p>
             <p>
               {redFlagReason(session.redFlag)} — &ldquo;{session.redFlag.quote}&rdquo;
             </p>
@@ -164,17 +164,17 @@ export function CallResult({
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded-xl bg-muted p-3">
           <p className="text-xs text-muted-foreground">{pick("Status", "स्थिति")}</p>
-          <span className={cn("mt-1 inline-block rounded-full px-2 py-0.5 text-sm font-semibold ring-1", meta.chip)}>{locale === "en" ? meta.en : meta.hi}</span>
+          <span className={cn("mt-1 inline-block rounded-md px-2 py-0.5 text-sm font-medium ring-1", meta.chip)}>{locale === "en" ? meta.en : meta.hi}</span>
         </div>
         <div className="rounded-xl bg-muted p-3">
           <p className="text-xs text-muted-foreground">{pick("Exercises", "कसरत")}</p>
-          <p className="text-xl font-bold">
+          <p className="text-xl font-semibold">
             {session.exercisesDone}/{session.exercisesTotal}
           </p>
         </div>
         <div className="rounded-xl bg-muted p-3">
           <p className="text-xs text-muted-foreground">{pick("Pain before → after", "दर्द पहले → बाद")}</p>
-          <p className="text-base font-bold">
+          <p className="text-base font-semibold">
             {pain(session.painBefore)} → {pain(session.painAfter)}
           </p>
         </div>

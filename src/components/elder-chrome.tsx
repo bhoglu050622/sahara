@@ -20,9 +20,10 @@ export function ElderChrome({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen pb-24">
       <SandboxBanner />
-      <header className="border-b border-[#E8D8C4] bg-white px-4 py-3">
+      <header className="border-b border-[#2A2118]/8 bg-white px-4 py-3">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
-          <Link href="/elder" className="font-[family-name:var(--font-mukta)] text-xl font-bold text-[#0D7C66]">
+          <Link href="/elder" className="flex items-center gap-2 font-[family-name:var(--font-mukta)] text-xl font-semibold">
+            <span className="grid size-8 place-items-center rounded-lg bg-[#0D7C66] font-[family-name:var(--font-mukta)] text-base font-semibold text-white" aria-hidden>स</span>
             {locale === "en" ? t("common.brand") : t("common.brandHi")}
           </Link>
           <DesktopNav tabs={paths} rootHref="/elder" label="Elder navigation" />

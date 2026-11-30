@@ -55,8 +55,8 @@ function SafetyHaltBanner({
   showSos?: boolean;
 }) {
   return (
-    <div role="alert" data-testid="safety-halt" className="w-full rounded-2xl border-2 border-white/70 bg-[#B42318] p-4 text-left text-white shadow-lg">
-      <p className="flex items-center gap-2 text-lg font-bold tracking-wide">
+    <div role="alert" data-testid="safety-halt" className="w-full rounded-2xl border border-white/30 bg-[#B42318] p-4 text-left text-white">
+      <p className="flex items-center gap-2 text-lg font-semibold tracking-wide">
         <ShieldAlert className="size-6 shrink-0" aria-hidden />
         {pick("SAFETY HALT · session stopped", "सुरक्षा रोक · कसरत बंद")}
       </p>
@@ -65,7 +65,7 @@ function SafetyHaltBanner({
         {pick(`Urgent WhatsApp alert sent to ${familyName}. Sit down and rest.`, `${familyName} को ज़रूरी WhatsApp अलर्ट भेजा गया। बैठकर आराम कीजिए।`)}
       </p>
       {showSos && (
-        <Link href="/elder/sos" className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-white px-4 text-base font-bold text-[#B42318]">
+        <Link href="/elder/sos" className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-white px-4 text-base font-semibold text-[#B42318]">
           {pick("Feeling worse? Call 112", "तकलीफ़ बढ़े? 112 पर कॉल करें")}
         </Link>
       )}
@@ -591,7 +591,7 @@ export function CallScreen() {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,420px)_minmax(340px,1fr)] lg:items-start">
       <section aria-label="Phone call" className="mx-auto w-full max-w-[420px] justify-self-center xl:justify-self-start">
-        <div className="relative overflow-hidden rounded-[2.5rem] border-[10px] border-stone-900 bg-gradient-to-b from-stone-900 via-[#3b1d12] to-stone-950 text-white shadow-2xl">
+        <div className="relative overflow-hidden rounded-[2.5rem] border-[10px] border-stone-900 bg-gradient-to-b from-stone-900 to-stone-950 text-white shadow-[0_24px_48px_rgba(42,33,24,0.18)]">
           <div className="mx-auto mt-2 h-5 w-28 rounded-full bg-black/80" aria-hidden />
           <div className="flex min-h-[640px] flex-col px-5 pt-4 pb-6">
             <div className="text-center">
@@ -604,14 +604,14 @@ export function CallScreen() {
               </p>
               <div
                 className={cn(
-                  "mx-auto mt-4 grid size-24 place-items-center rounded-full bg-gradient-to-br from-orange-400 to-rose-600 text-4xl font-bold shadow-lg",
+                  "mx-auto mt-4 grid size-24 place-items-center rounded-full bg-[#0D7C66] font-[family-name:var(--font-mukta)] text-4xl font-semibold",
                   phase === "ringing" && "animate-ring-pulse",
-                  speaking && phase === "active" && "ring-8 ring-orange-400/30",
+                  speaking && phase === "active" && "ring-8 ring-[#5CC8AE]/25",
                 )}
               >
                 स
               </div>
-              <h2 className="mt-3 text-2xl font-bold">{pick("Sahara", "सहारा")}</h2>
+              <h2 className="mt-3 text-2xl font-semibold">{pick("Sahara", "सहारा")}</h2>
               <p className="text-white/70">
                 {phase === "idle"
                   ? pick(`Calls ${elder.salutation} at ${formatPhone(elder.phone)}`, `${elder.salutation} को ${formatPhone(elder.phone)} पर कॉल`)
@@ -630,7 +630,7 @@ export function CallScreen() {
                     <span>
                       {pick("Use microphone", "माइक चालू")}
                       {!sttSupported && (
-                        <span className="block text-xs text-amber-300">
+                        <span className="block text-xs text-white/60">
                           {pick("Not supported in this browser — use the buttons", "इस ब्राउज़र में नहीं चलता — बटन इस्तेमाल करें")}
                         </span>
                       )}
@@ -654,7 +654,7 @@ export function CallScreen() {
                 <button
                   type="button"
                   onClick={ring}
-                  className="mt-auto flex h-16 items-center justify-center gap-3 rounded-full bg-emerald-500 text-xl font-bold text-white shadow-lg transition hover:bg-emerald-400 focus-visible:ring-4 focus-visible:ring-emerald-200"
+                  className="mt-auto flex h-16 items-center justify-center gap-3 rounded-2xl bg-[#0D7C66] text-xl font-medium text-white transition-colors hover:bg-[#0a6b58] focus-visible:ring-4 focus-visible:ring-[#5CC8AE]/40"
                 >
                   <Phone className="size-6" aria-hidden /> {pick("Start call now", "अभी कॉल करें")}
                 </button>
@@ -678,7 +678,7 @@ export function CallScreen() {
                     <span className="text-sm">{t("call.decline")}</span>
                   </button>
                   <button type="button" onClick={accept} className="flex flex-col items-center gap-2" aria-label={pick("Accept call", "कॉल उठाएँ")}>
-                    <span className="grid size-18 animate-ring-pulse place-items-center rounded-full bg-emerald-500 hover:bg-emerald-400">
+                    <span className="grid size-18 animate-ring-pulse place-items-center rounded-full bg-[#0D7C66] transition-colors hover:bg-[#0a6b58]">
                       <Phone className="size-8" aria-hidden />
                     </span>
                     <span className="text-sm">{t("call.accept")}</span>
@@ -691,14 +691,14 @@ export function CallScreen() {
               <div className="mt-5 flex flex-1 flex-col gap-4">
                 {engine?.redFlag && <SafetyHaltBanner reason={redFlagReason(engine.redFlag)} familyName={elder.familyName} pick={pick} />}
                 {caption && (
-                  <div className={cn("rounded-2xl p-4", caption.kind === "alert" ? "bg-red-600" : "bg-white/10")} aria-live="polite">
-                    <p className="text-xl leading-snug font-semibold">{caption.text}</p>
+                  <div className={cn("rounded-2xl p-4", caption.kind === "alert" ? "bg-[#B42318]" : "bg-white/10")} aria-live="polite">
+                    <p className="text-xl leading-snug font-medium">{caption.text}</p>
                     <p className="mt-1 text-base text-white/70">{caption.alt}</p>
                   </div>
                 )}
                 {exercise && <ExerciseCard exercise={exercise} count={count} />}
                 {listening && (
-                  <div className="flex items-center justify-between rounded-2xl bg-emerald-950/60 px-4 py-2 text-sm ring-1 ring-emerald-500/40">
+                  <div className="flex items-center justify-between rounded-2xl bg-[#0D7C66]/25 px-4 py-2 text-sm ring-1 ring-[#5CC8AE]/40">
                     <span className="flex items-center gap-2">
                       <ListeningBars active={micActive} />
                       {micActive ? pick("Listening…", "सुन रही हूँ…") : pick("Waiting for your reply", "जवाब का इंतज़ार")}
@@ -706,7 +706,7 @@ export function CallScreen() {
                     {silenceDeadline && <SilenceCountdown deadline={silenceDeadline} />}
                   </div>
                 )}
-                {interim && <p className="text-center text-white/80 italic">&ldquo;{interim}&rdquo;</p>}
+                {interim && <p className="text-center text-white/80">&ldquo;{interim}&rdquo;</p>}
                 {kind && listening && !showKeypad && (
                   <div className="grid grid-cols-2 gap-2">
                     {QUICK_REPLIES[kind].map((q) => (
@@ -715,8 +715,8 @@ export function CallScreen() {
                         type="button"
                         onClick={() => sendText(q.text, "tap")}
                         className={cn(
-                          "min-h-14 rounded-2xl px-3 py-2 text-base leading-tight font-semibold transition-colors",
-                          q.tone === "danger" ? "bg-red-600 hover:bg-red-500" : q.tone === "muted" ? "bg-white/15 hover:bg-white/25" : "bg-orange-500 hover:bg-orange-400",
+                          "min-h-14 rounded-2xl px-3 py-2 text-base leading-tight font-medium transition-colors",
+                          q.tone === "danger" ? "bg-[#B42318] hover:bg-[#9b1e14]" : q.tone === "muted" ? "bg-white/15 hover:bg-white/25" : "bg-[#F5EFE6] text-[#2A2118] hover:bg-white",
                         )}
                       >
                         {q.label}
@@ -790,7 +790,7 @@ export function CallScreen() {
                 <button
                   type="button"
                   onClick={resetCall}
-                  className="mt-auto flex h-14 w-full items-center justify-center gap-2 rounded-full bg-emerald-500 text-lg font-bold hover:bg-emerald-400"
+                  className="mt-auto flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#0D7C66] text-lg font-medium transition-colors hover:bg-[#0a6b58]"
                 >
                   <Phone className="size-5" aria-hidden /> {pick("New call", "नई कॉल")}
                 </button>
@@ -805,7 +805,7 @@ export function CallScreen() {
           <TelecomStatusBar stage={ivrStage} dispatching={waDispatch} halted={Boolean(engine?.redFlag)} />
         )}
         {notice && (
-          <div className="rounded-2xl bg-amber-100 p-4 text-amber-950 ring-1 ring-amber-300" role="status">
+          <div className="rounded-2xl bg-[#F3EEE6] p-4 text-[#2A2118] ring-1 ring-[#2A2118]/10" role="status">
             {notice}
           </div>
         )}

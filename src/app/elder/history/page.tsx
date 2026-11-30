@@ -26,7 +26,7 @@ export default function ElderHistoryPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="font-[family-name:var(--font-mukta)] text-2xl font-bold">{pick("Past sessions", "पिछली कसरत")}</h1>
+      <h1 className="font-[family-name:var(--font-mukta)] text-2xl font-semibold">{pick("Past sessions", "पिछली कसरत")}</h1>
       {!sessions.length && <p className="text-[#6B5C4E]">{pick("No sessions yet. Your first call will show here.", "अभी कोई कसरत नहीं। पहली कॉल के बाद यहाँ दिखेगी।")}</p>}
       {sessions.map((s) => {
         const meta = STATUS_META[s.status];
@@ -34,7 +34,7 @@ export default function ElderHistoryPage() {
           <article key={s.id} className="rounded-2xl border border-[#E8D8C4] bg-white p-4">
             <p className="flex flex-wrap items-center gap-2 font-semibold">
               <span>{formatDay(s.date, locale)}</span>
-              <span className={cn("rounded-full px-2 py-0.5 text-xs ring-1", meta.chip)}>{locale === "en" ? meta.en : meta.hi}</span>
+              <span className={cn("rounded-md px-2 py-0.5 text-xs ring-1", meta.chip)}>{locale === "en" ? meta.en : meta.hi}</span>
               <span className="text-sm font-normal text-[#6B5C4E]">
                 {s.exercisesDone}/{s.exercisesTotal} {pick("exercises", "कसरत")}
               </span>
