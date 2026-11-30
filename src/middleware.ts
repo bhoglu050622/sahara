@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { parseSessionTokenEdge, SESSION_COOKIE } from "@/lib/auth/session-edge";
 
-const PUBLIC_PREFIXES = ["/login", "/signup", "/api/auth", "/api/health", "/api/tts", "/audio", "/_next", "/icon", "/favicon"];
+const PUBLIC_PREFIXES = ["/login", "/signup", "/mic-test", "/api/auth", "/api/health", "/api/tts", "/audio", "/_next", "/icon", "/favicon"];
 
 function isPublic(pathname: string) {
   if (pathname === "/") return true;

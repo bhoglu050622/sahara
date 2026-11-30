@@ -8,7 +8,8 @@ export type MicStatus =
   | { kind: "starting"; text?: string }
   | { kind: "listening"; text?: string }
   | { kind: "heard"; text: string }
-  | { kind: "error"; text: string };
+  | { kind: "hint"; text: string; code?: string }
+  | { kind: "error"; text: string; code?: string };
 
 type Pick = (en: string, hi: string) => string;
 
@@ -77,6 +78,14 @@ export function MicStatusPanel({
       <div className="rounded-2xl bg-white p-4 text-[#2A2118] ring-2 ring-[#B42318]/60" role="alert">
         <p className="text-sm font-semibold text-[#B42318]">{pick("Microphone not working", "माइक काम नहीं कर रहा")}</p>
         <p className="mt-1 text-sm leading-snug">{status.text}</p>
+        {status.code && (
+          <p className="mt-1 font-mono text-xs text-[#6B5E50]" data-testid="mic-error-code">
+            {pick("Error code", "एरर कोड")}: {status.code}
+          </p>
+        )}
+        <a href="/mic-test" target="_blank" rel="noreferrer" className="mt-2 block text-sm font-medium text-[#0D7C66] underline">
+          {pick("Open the mic test page", "माइक टेस्ट पेज खोलें")}
+        </a>
         <button
           type="button"
           onClick={onRetry}
@@ -88,6 +97,19 @@ export function MicStatusPanel({
     );
   }
   if (!voiceInput) return null;
+  if (status.kind === "hint") {
+    return (
+      <div className="rounded-2xl bg-[#FFF4D6] px-4 py-3 text-sm text-[#2A2118]" role="status" aria-live="polite">
+        <p className="leading-snug">{status.text}</p>
+        <p className="mt-1 flex flex-wrap items-center gap-x-3 text-xs">
+          {status.code && <span className="font-mono text-[#6B5E50]">{status.code}</span>}
+          <a href="/mic-test" target="_blank" rel="noreferrer" className="font-medium text-[#0D7C66] underline">
+            {pick("Mic test", "माइक टेस्ट")}
+          </a>
+        </p>
+      </div>
+    );
+  }
   if (status.kind === "heard") {
     return (
       <p className="text-center text-sm text-white/80" aria-live="polite">
