@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CalendarHeart, MessageCircle, PhoneCall, TriangleAlert } from "lucide-react";
+import { CalendarHeart, Home, MessageCircle, PhoneCall, TriangleAlert } from "lucide-react";
+import { useI18n } from "@/components/i18n-provider";
 import { buttonVariants } from "@/components/ui/button";
 import { WhatsAppBubble } from "@/components/whatsapp-bubble";
 import { keypadOptions, type Expect, type SpokenLine } from "@/lib/conversation/engine";
@@ -49,7 +50,7 @@ export function SilenceCountdown({ deadline }: { deadline: number }) {
   }, []);
   const left = Math.max(0, Math.ceil((deadline - now) / 1000));
   return (
-    <span className="tabular-nums" aria-label={`${left} seconds before Sahara checks in`}>
+    <span className="tabular-nums" aria-label={`${left}s`}>
       {left}s
     </span>
   );
@@ -73,8 +74,9 @@ const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"];
 
 export function Keypad({ expect, onKey }: { expect: Expect | null; onKey: (key: string) => void }) {
   const options = expect ? keypadOptions(expect) : [];
+  const { locale, pick } = useI18n();
   return (
-    <div className="grid grid-cols-3 gap-2" role="group" aria-label="Phone keypad">
+    <div className="grid grid-cols-3 gap-2" role="group" aria-label={pick("Phone keypad", "फ़ोन कीपैड")}>
       {KEYS.map((k) => {
         const opt = options.find((o) => o.key === k);
         return (
@@ -90,7 +92,7 @@ export function Keypad({ expect, onKey }: { expect: Expect | null; onKey: (key: 
             {k}
             {opt && (
               <span className="text-[0.7rem] leading-none font-medium">
-                {opt.label} · {opt.hi}
+                {locale === "en" ? opt.label : opt.hi}
               </span>
             )}
           </button>
@@ -107,10 +109,11 @@ export function ExerciseCard({
   exercise: NonNullable<SpokenLine["exercise"]>;
   count: SpokenLine["count"] | null;
 }) {
+  const { pick } = useI18n();
   return (
     <div className="rounded-2xl bg-white/10 p-4 text-center">
       <p className="text-sm text-orange-200">
-        Exercise {exercise.index + 1} of {exercise.total} · कसरत {exercise.index + 1}/{exercise.total}
+        {pick(`Exercise ${exercise.index + 1} of ${exercise.total}`, `कसरत ${exercise.index + 1}/${exercise.total}`)}
       </p>
       <p className="mt-1 text-lg font-semibold">{exercise.english}</p>
       <p className="text-sm text-white/70">{exercise.name}</p>
@@ -118,7 +121,7 @@ export function ExerciseCard({
         <div className="mt-3" aria-live="assertive">
           <p className="text-6xl font-bold tabular-nums">{count.value}</p>
           <p className="text-sm text-white/70">
-            of {count.total} {count.unit === "seconds" ? "seconds · सेकंड" : "times · बार"}
+            {pick(`of ${count.total} ${count.unit === "seconds" ? "seconds" : "times"}`, `${count.total} ${count.unit === "seconds" ? "सेकंड" : "बार"} में से`)}
           </p>
           <div className="mx-auto mt-2 h-2 max-w-48 overflow-hidden rounded-full bg-white/15">
             <div className="h-full rounded-full bg-orange-400 transition-all" style={{ width: `${(count.value / count.total) * 100}%` }} />
@@ -143,13 +146,15 @@ export function CallResult({
   onCallAgain: () => void;
 }) {
   const meta = STATUS_META[session.status];
+  const { locale, pick } = useI18n();
+  const pain = (p: SessionRecord["painBefore"]) => (p ? (locale === "en" ? PAIN_LABEL[p].en : PAIN_LABEL[p].hi) : "—");
   return (
     <div className="space-y-4">
       {session.redFlag && (
         <div className="flex gap-3 rounded-2xl bg-red-600 p-4 text-white" role="alert">
           <TriangleAlert className="size-7 shrink-0" aria-hidden />
           <div>
-            <p className="text-lg font-bold">Urgent alert sent to {familyName}</p>
+            <p className="text-lg font-bold">{pick(`Urgent alert sent to ${familyName}`, `${familyName} को ज़रूरी अलर्ट भेजा गया`)}</p>
             <p>
               {redFlagReason(session.redFlag)} — &ldquo;{session.redFlag.quote}&rdquo;
             </p>
@@ -158,26 +163,30 @@ export function CallResult({
       )}
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded-xl bg-muted p-3">
-          <p className="text-xs text-muted-foreground">Status · स्थिति</p>
-          <span className={cn("mt-1 inline-block rounded-full px-2 py-0.5 text-sm font-semibold ring-1", meta.chip)}>{meta.en}</span>
+          <p className="text-xs text-muted-foreground">{pick("Status", "स्थिति")}</p>
+          <span className={cn("mt-1 inline-block rounded-full px-2 py-0.5 text-sm font-semibold ring-1", meta.chip)}>{locale === "en" ? meta.en : meta.hi}</span>
         </div>
         <div className="rounded-xl bg-muted p-3">
-          <p className="text-xs text-muted-foreground">Exercises · कसरत</p>
+          <p className="text-xs text-muted-foreground">{pick("Exercises", "कसरत")}</p>
           <p className="text-xl font-bold">
             {session.exercisesDone}/{session.exercisesTotal}
           </p>
         </div>
         <div className="rounded-xl bg-muted p-3">
-          <p className="text-xs text-muted-foreground">Pain · दर्द</p>
+          <p className="text-xs text-muted-foreground">{pick("Pain before → after", "दर्द पहले → बाद")}</p>
           <p className="text-base font-bold">
-            {session.painBefore ? PAIN_LABEL[session.painBefore].en : "—"} → {session.painAfter ? PAIN_LABEL[session.painAfter].en : "—"}
+            {pain(session.painBefore)} → {pain(session.painAfter)}
           </p>
         </div>
       </div>
       <div className="rounded-2xl bg-whatsapp-bg p-3">
         <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-whatsapp-dark">
-          <MessageCircle className="size-4" aria-hidden /> WhatsApp to {familyName}
-          {alerts.length > 0 && <span className="text-red-700">· {alerts.length} alert</span>}
+          <MessageCircle className="size-4" aria-hidden /> {pick(`WhatsApp to ${familyName}`, `${familyName} को WhatsApp`)}
+          {alerts.length > 0 && (
+            <span className="text-red-700">
+              · {alerts.length} {pick(alerts.length === 1 ? "urgent alert" : "urgent alerts", "ज़रूरी अलर्ट")}
+            </span>
+          )}
         </p>
         <div className="space-y-2">
           {messages.map((m) => (
@@ -186,14 +195,15 @@ export function CallResult({
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Link href="/whatsapp" className={cn(buttonVariants({ variant: "default" }), "h-12 px-4 text-base")}>
-          <MessageCircle aria-hidden /> WhatsApp inbox
+        {/* This screen belongs to the elder: family pages are role-protected, so link to the elder's own pages. */}
+        <Link href="/elder/history" className={cn(buttonVariants({ variant: "default" }), "h-12 px-4 text-base")}>
+          <CalendarHeart aria-hidden /> {pick("Past sessions", "पिछली कसरत")}
         </Link>
-        <Link href="/dashboard" className={cn(buttonVariants({ variant: "outline" }), "h-12 px-4 text-base")}>
-          <CalendarHeart aria-hidden /> Dashboard
+        <Link href="/elder" className={cn(buttonVariants({ variant: "outline" }), "h-12 px-4 text-base")}>
+          <Home aria-hidden /> {pick("Home", "होम")}
         </Link>
         <button type="button" onClick={onCallAgain} className={cn(buttonVariants({ variant: "ghost" }), "h-12 px-4 text-base")}>
-          <PhoneCall aria-hidden /> Call again
+          <PhoneCall aria-hidden /> {pick("Call again", "फिर से कॉल")}
         </button>
       </div>
     </div>

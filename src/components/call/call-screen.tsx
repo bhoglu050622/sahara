@@ -10,6 +10,7 @@ import {
   Phone,
   PhoneOff,
   Send,
+  ShieldAlert,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -39,6 +40,38 @@ import { formatPhone } from "@/lib/validation";
 import type { Alert, InputVia, SessionRecord, TranscriptLine, WhatsAppMessage } from "@/lib/types";
 import { CallResult, ExerciseCard, Keypad, ListeningBars, QUICK_REPLIES, SilenceCountdown } from "./call-parts";
 import { TelecomStatusBar } from "./telecom-status-bar";
+import { redFlagReason } from "@/lib/summary";
+
+/** The red-flag stop, shown on the phone itself so nobody can miss that the session was halted. */
+function SafetyHaltBanner({
+  reason,
+  familyName,
+  pick,
+  showSos = false,
+}: {
+  reason: string;
+  familyName: string;
+  pick: (en: string, hi: string) => string;
+  showSos?: boolean;
+}) {
+  return (
+    <div role="alert" data-testid="safety-halt" className="w-full rounded-2xl border-2 border-white/70 bg-[#B42318] p-4 text-left text-white shadow-lg">
+      <p className="flex items-center gap-2 text-lg font-bold tracking-wide">
+        <ShieldAlert className="size-6 shrink-0" aria-hidden />
+        {pick("SAFETY HALT · session stopped", "सुरक्षा रोक · कसरत बंद")}
+      </p>
+      <p className="mt-1 text-base">{reason}</p>
+      <p className="mt-1 text-sm text-white/90">
+        {pick(`Urgent WhatsApp alert sent to ${familyName}. Sit down and rest.`, `${familyName} को ज़रूरी WhatsApp अलर्ट भेजा गया। बैठकर आराम कीजिए।`)}
+      </p>
+      {showSos && (
+        <Link href="/elder/sos" className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-white px-4 text-base font-bold text-[#B42318]">
+          {pick("Feeling worse? Call 112", "तकलीफ़ बढ़े? 112 पर कॉल करें")}
+        </Link>
+      )}
+    </div>
+  );
+}
 
 type Phase = "idle" | "ringing" | "active" | "saving" | "ended";
 
@@ -66,7 +99,7 @@ function useCallClock(startedAt: number | null) {
 
 export function CallScreen() {
   const { data, error, loading, refresh } = useAppState();
-  const { locale, t } = useI18n();
+  const { locale, t, pick } = useI18n();
   const sessionLanguage = uiLocaleToEngineLanguage(locale);
   const elder = data?.elder;
 
@@ -218,8 +251,14 @@ export function CallScreen() {
         setMicActive(false);
         setNotice(
           err === "not-allowed" || err === "service-not-allowed"
-            ? "Microphone permission was blocked. Use the buttons, typing or keypad below. · माइक की अनुमति नहीं मिली — नीचे बटन दबाइए।"
-            : `Speech recognition unavailable (${err}). Use the buttons, typing or keypad below. · नीचे बटन या कीपैड इस्तेमाल करें।`,
+            ? pick(
+                "Microphone permission was blocked. Answer with the big buttons, typing or the keypad below.",
+                "माइक की अनुमति नहीं मिली। नीचे बड़े बटन, टाइप या कीपैड से जवाब दीजिए।",
+              )
+            : pick(
+                `Speech recognition is unavailable (${err}). Answer with the big buttons, typing or the keypad below.`,
+                `आवाज़ पहचान अभी उपलब्ध नहीं (${err})। नीचे बटन, टाइप या कीपैड से जवाब दीजिए।`,
+              ),
         );
       },
       onEnd: () => {
@@ -408,7 +447,7 @@ export function CallScreen() {
     fetch("/api/calls", { method: "POST" })
       .then((r) => r.json())
       .then((d: { detail?: string }) => setCallInfo(d.detail ?? null))
-      .catch(() => setCallInfo("Demo mode: the call runs in this browser."));
+      .catch(() => setCallInfo(pick("Demo mode: the call runs in this browser.", "डेमो मोड: कॉल इसी ब्राउज़र में चलती है।")));
   };
 
   const accept = () => {
@@ -507,9 +546,13 @@ export function CallScreen() {
     if (!elder || autostartRef.current) return;
     if (new URLSearchParams(window.location.search).get("start") !== "1") return;
     autostartRef.current = true;
+    // Browsers only allow speech after a tap on this page. Coming from the landing demo button
+    // we have one, so auto-answer; on a cold reload just ring and let the elder tap Accept.
+    const activation = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+    const canAutoAnswer = !activation || activation.hasBeenActive;
     const t1 = window.setTimeout(() => {
       ring();
-      window.setTimeout(() => accept(), 900);
+      if (canAutoAnswer) window.setTimeout(() => accept(), 900);
     }, 200);
     return () => clearTimeout(t1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -520,7 +563,7 @@ export function CallScreen() {
   if (loading) {
     return (
       <div className="grid min-h-[50vh] place-items-center text-muted-foreground">
-        <Loader2 className="size-8 animate-spin" aria-label="Loading" />
+        <Loader2 className="size-8 animate-spin" aria-label={pick("Loading", "लोड हो रहा है")} />
       </div>
     );
   }
@@ -528,12 +571,12 @@ export function CallScreen() {
     return (
       <Card className="mx-auto max-w-lg">
         <CardHeader>
-          <CardTitle className="text-xl">Could not load the elder&apos;s profile</CardTitle>
-          <CardDescription>{error ?? "No profile found."}</CardDescription>
+          <CardTitle className="text-xl">{pick("Could not load the profile", "प्रोफ़ाइल नहीं खुली")}</CardTitle>
+          <CardDescription>{error ?? pick("No profile found.", "कोई प्रोफ़ाइल नहीं मिली।")}</CardDescription>
         </CardHeader>
         <CardContent>
           <Button className="h-11 px-4 text-base" onClick={() => refresh()}>
-            Try again · फिर कोशिश करें
+            {pick("Try again", "फिर कोशिश करें")}
           </Button>
         </CardContent>
       </Card>
@@ -551,7 +594,11 @@ export function CallScreen() {
           <div className="flex min-h-[640px] flex-col px-5 pt-4 pb-6">
             <div className="text-center">
               <p className="text-sm text-white/60">
-                {phase === "ringing" ? "Incoming call · कॉल आ रही है" : phase === "active" ? `Connected · ${clock}` : "Sahara call simulator"}
+                {phase === "ringing"
+                  ? pick("Incoming call", "कॉल आ रही है")
+                  : phase === "active"
+                    ? `${pick("Connected", "कनेक्टेड")} · ${clock}`
+                    : pick("Sahara call simulator", "सहारा कॉल सिम्युलेटर")}
               </p>
               <div
                 className={cn(
@@ -562,9 +609,11 @@ export function CallScreen() {
               >
                 स
               </div>
-              <h2 className="mt-3 text-2xl font-bold">Sahara · सहारा</h2>
+              <h2 className="mt-3 text-2xl font-bold">{pick("Sahara", "सहारा")}</h2>
               <p className="text-white/70">
-                {phase === "idle" ? `Calling ${elder.salutation} at ${formatPhone(elder.phone)}` : `with ${elder.salutation} (${elder.name})`}
+                {phase === "idle"
+                  ? pick(`Calls ${elder.salutation} at ${formatPhone(elder.phone)}`, `${elder.salutation} को ${formatPhone(elder.phone)} पर कॉल`)
+                  : `${elder.salutation} (${elder.name})`}
               </p>
             </div>
 
@@ -572,35 +621,40 @@ export function CallScreen() {
               <div className="mt-6 flex flex-1 flex-col gap-4">
                 <div className="space-y-3 rounded-2xl bg-white/10 p-4 text-base">
                   <label className="flex items-center justify-between gap-3">
-                    <span>
-                      Speak aloud <span className="text-sm text-white/60">· आवाज़ में बोले</span>
-                    </span>
-                    <Switch checked={!muted} onCheckedChange={(v) => setSpeakerMuted(!v)} aria-label="Speak aloud" />
+                    <span>{pick("Speak aloud", "आवाज़ में बोलें")}</span>
+                    <Switch checked={!muted} onCheckedChange={(v) => setSpeakerMuted(!v)} aria-label={pick("Speak aloud", "आवाज़ में बोलें")} />
                   </label>
                   <label className="flex items-center justify-between gap-3">
                     <span>
-                      Use microphone <span className="text-sm text-white/60">· माइक</span>
-                      {!sttSupported && <span className="block text-xs text-amber-300">Not supported in this browser — use buttons</span>}
+                      {pick("Use microphone", "माइक चालू")}
+                      {!sttSupported && (
+                        <span className="block text-xs text-amber-300">
+                          {pick("Not supported in this browser — use the buttons", "इस ब्राउज़र में नहीं चलता — बटन इस्तेमाल करें")}
+                        </span>
+                      )}
                     </span>
-                    <Switch checked={voiceInput} disabled={!sttSupported} onCheckedChange={(v) => { setVoiceInput(v); voiceInputRef.current = v; }} aria-label="Use microphone" />
+                    <Switch checked={voiceInput} disabled={!sttSupported} onCheckedChange={(v) => { setVoiceInput(v); voiceInputRef.current = v; }} aria-label={pick("Use microphone", "माइक चालू")} />
                   </label>
                   <label className="flex items-center justify-between gap-3">
                     <span>
-                      Short demo <span className="text-sm text-white/60">· 3 reps each</span>
+                      {pick("Short demo", "छोटा डेमो")} <span className="text-sm text-white/60">· {pick("3 reps each", "हर कसरत 3 बार")}</span>
                     </span>
-                    <Switch checked={quick} onCheckedChange={setQuick} aria-label="Short demo" />
+                    <Switch checked={quick} onCheckedChange={setQuick} aria-label={pick("Short demo", "छोटा डेमो")} />
                   </label>
-                  <p className="text-sm text-white/60">Voice: {voiceName}</p>
+                  <p className="text-sm text-white/60">{pick("Voice", "आवाज़")}: {voiceName}</p>
                 </div>
                 <p className="rounded-2xl border border-[#0D7C66]/50 bg-[#0D7C66]/15 p-3 text-sm leading-relaxed text-white">
-                  <strong>Voice-first:</strong> turn on speaker and mic, accept the call, then answer in Hindi. Buttons below are backup only.
+                  {pick(
+                    "Turn on the speaker and mic, accept the call, then answer out loud. The buttons are only a backup.",
+                    "स्पीकर और माइक चालू रखें, कॉल उठाएँ, फिर बोलकर जवाब दें। बटन सिर्फ़ बैकअप हैं।",
+                  )}
                 </p>
                 <button
                   type="button"
                   onClick={ring}
                   className="mt-auto flex h-16 items-center justify-center gap-3 rounded-full bg-emerald-500 text-xl font-bold text-white shadow-lg transition hover:bg-emerald-400 focus-visible:ring-4 focus-visible:ring-emerald-200"
                 >
-                  <Phone className="size-6" aria-hidden /> Start call now · अभी कॉल करें
+                  <Phone className="size-6" aria-hidden /> {pick("Start call now", "अभी कॉल करें")}
                 </button>
               </div>
             )}
@@ -608,15 +662,20 @@ export function CallScreen() {
             {phase === "ringing" && (
               <div className="mt-auto space-y-6">
                 {callInfo && <p className="text-center text-sm text-white/60">{callInfo}</p>}
-                <p className="text-center text-white/80">On a real phone this rings even a keypad phone. Tap Accept to answer as {elder.salutation}.</p>
+                <p className="text-center text-white/80">
+                  {pick(
+                    `In production this rings ${elder.salutation}'s own phone, even a keypad phone. Tap Accept to answer.`,
+                    `असल में यह ${elder.salutation} के अपने फ़ोन पर बजेगी, कीपैड फ़ोन पर भी। जवाब देने के लिए उठाएँ दबाइए।`,
+                  )}
+                </p>
                 <div className="flex items-center justify-around">
-                  <button type="button" onClick={decline} className="flex flex-col items-center gap-2" aria-label="Decline call">
+                  <button type="button" onClick={decline} className="flex flex-col items-center gap-2" aria-label={pick("Decline call", "कॉल काटें")}>
                     <span className="grid size-18 place-items-center rounded-full bg-red-600 hover:bg-red-500">
                       <PhoneOff className="size-8" aria-hidden />
                     </span>
                     <span className="text-sm">{t("call.decline")}</span>
                   </button>
-                  <button type="button" onClick={accept} className="flex flex-col items-center gap-2" aria-label="Accept call">
+                  <button type="button" onClick={accept} className="flex flex-col items-center gap-2" aria-label={pick("Accept call", "कॉल उठाएँ")}>
                     <span className="grid size-18 animate-ring-pulse place-items-center rounded-full bg-emerald-500 hover:bg-emerald-400">
                       <Phone className="size-8" aria-hidden />
                     </span>
@@ -628,6 +687,7 @@ export function CallScreen() {
 
             {phase === "active" && (
               <div className="mt-5 flex flex-1 flex-col gap-4">
+                {engine?.redFlag && <SafetyHaltBanner reason={redFlagReason(engine.redFlag)} familyName={elder.familyName} pick={pick} />}
                 {caption && (
                   <div className={cn("rounded-2xl p-4", caption.kind === "alert" ? "bg-red-600" : "bg-white/10")} aria-live="polite">
                     <p className="text-xl leading-snug font-semibold">{caption.text}</p>
@@ -639,7 +699,7 @@ export function CallScreen() {
                   <div className="flex items-center justify-between rounded-2xl bg-emerald-950/60 px-4 py-2 text-sm ring-1 ring-emerald-500/40">
                     <span className="flex items-center gap-2">
                       <ListeningBars active={micActive} />
-                      {micActive ? "Listening… · सुन रही हूँ" : "Waiting for reply · जवाब का इंतज़ार"}
+                      {micActive ? pick("Listening…", "सुन रही हूँ…") : pick("Waiting for your reply", "जवाब का इंतज़ार")}
                     </span>
                     {silenceDeadline && <SilenceCountdown deadline={silenceDeadline} />}
                   </div>
@@ -665,14 +725,14 @@ export function CallScreen() {
                 )}
                 {showKeypad && <Keypad expect={listening ? (engine?.awaiting ?? null) : null} onKey={pressKey} />}
                 {!listening && speaking && !exercise && (
-                  <p className="text-center text-sm text-white/50">Sahara is speaking… · सहारा बोल रही है</p>
+                  <p className="text-center text-sm text-white/50">{pick("Sahara is speaking…", "सहारा बोल रही है…")}</p>
                 )}
                 <div className="mt-auto flex items-center justify-around pt-2">
                   <button type="button" onClick={toggleMute} className="flex flex-col items-center gap-1 text-xs" aria-pressed={muted}>
                     <span className="grid size-14 place-items-center rounded-full bg-white/15 hover:bg-white/25">
                       {muted ? <VolumeX className="size-6" aria-hidden /> : <Volume2 className="size-6" aria-hidden />}
                     </span>
-                    {muted ? "Unmute" : "Speaker"}
+                    {muted ? t("call.speakerOff") : t("call.speakerOn")}
                   </button>
                   <button
                     type="button"
@@ -684,19 +744,19 @@ export function CallScreen() {
                     <span className="grid size-14 place-items-center rounded-full bg-white/15 hover:bg-white/25">
                       {voiceInput ? <Mic className="size-6" aria-hidden /> : <MicOff className="size-6" aria-hidden />}
                     </span>
-                    {voiceInput ? "Mic on" : "Mic off"}
+                    {voiceInput ? t("call.micOn") : t("call.micOff")}
                   </button>
                   <button type="button" onClick={() => setShowKeypad((k) => !k)} className="flex flex-col items-center gap-1 text-xs" aria-pressed={showKeypad}>
                     <span className={cn("grid size-14 place-items-center rounded-full hover:bg-white/25", showKeypad ? "bg-white text-stone-900" : "bg-white/15")}>
                       <Grid3x3 className="size-6" aria-hidden />
                     </span>
-                    Keypad
+                    {t("call.keypad")}
                   </button>
-                  <button type="button" onClick={hangUp} className="flex flex-col items-center gap-1 text-xs" aria-label="End call">
+                  <button type="button" onClick={hangUp} className="flex flex-col items-center gap-1 text-xs" aria-label={pick("End call", "कॉल काटें")}>
                     <span className="grid size-14 place-items-center rounded-full bg-red-600 hover:bg-red-500">
                       <PhoneOff className="size-6" aria-hidden />
                     </span>
-                    End
+                    {pick("End", "काटें")}
                   </button>
                 </div>
               </div>
@@ -705,29 +765,32 @@ export function CallScreen() {
             {phase === "saving" && (
               <div className="mt-10 flex flex-1 flex-col items-center gap-3 text-white/80">
                 <Loader2 className="size-8 animate-spin" aria-hidden />
-                <p>Saving the session and messaging {elder.familyName}…</p>
+                <p>{pick(`Saving the session and messaging ${elder.familyName}…`, `सेशन सेव हो रहा है, ${elder.familyName} को संदेश जा रहा है…`)}</p>
               </div>
             )}
 
             {phase === "ended" && (
               <div className="mt-8 flex flex-1 flex-col items-center gap-4 text-center">
-                <p className="text-xl font-semibold">Call ended · कॉल समाप्त</p>
+                {engine?.redFlag && (
+                  <SafetyHaltBanner reason={redFlagReason(engine.redFlag)} familyName={elder.familyName} pick={pick} showSos />
+                )}
+                <p className="text-xl font-semibold">{pick("Call ended", "कॉल समाप्त")}</p>
                 {saveError ? (
                   <>
-                    <p className="text-red-300">Could not save: {saveError}</p>
+                    <p className="text-red-300">{pick("Could not save", "सेव नहीं हुआ")}: {saveError}</p>
                     <Button className="h-12 px-5 text-base" onClick={() => void save()}>
-                      Retry saving
+                      {pick("Retry saving", "फिर से सेव करें")}
                     </Button>
                   </>
                 ) : (
-                  <p className="text-white/70">Summary sent to {elder.familyName} on WhatsApp.</p>
+                  <p className="text-white/70">{pick(`Summary sent to ${elder.familyName} on WhatsApp.`, `${elder.familyName} को WhatsApp पर सारांश भेजा गया।`)}</p>
                 )}
                 <button
                   type="button"
                   onClick={resetCall}
                   className="mt-auto flex h-14 w-full items-center justify-center gap-2 rounded-full bg-emerald-500 text-lg font-bold hover:bg-emerald-400"
                 >
-                  <Phone className="size-5" aria-hidden /> New call · नई कॉल
+                  <Phone className="size-5" aria-hidden /> {pick("New call", "नई कॉल")}
                 </button>
               </div>
             )}
@@ -749,7 +812,7 @@ export function CallScreen() {
           <>
             <Card>
               <CardHeader>
-                <CardTitle className="text-xl">Today&apos;s result · आज का नतीजा</CardTitle>
+                <CardTitle className="text-xl">{pick("Today's result", "आज का नतीजा")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <CallResult
@@ -768,21 +831,35 @@ export function CallScreen() {
           <Card>
             <CardHeader>
               <CardTitle className="text-xl">
-                Today&apos;s call for {elder.salutation} · आज की कॉल
+                {pick(`Today's call for ${elder.salutation}`, `${elder.salutation} की आज की कॉल`)}
               </CardTitle>
               <CardDescription className="text-base">
-                {condition.en} · {condition.hi} — {LANGUAGE_LABELS[elder.language].en}, daily at {formatClock(elder.callTime)}
+                {locale === "en"
+                  ? `${condition.en} · ${LANGUAGE_LABELS[elder.language].en} · daily at ${formatClock(elder.callTime)}`
+                  : `${condition.hi} · ${LANGUAGE_LABELS[elder.language].hi} · रोज़ ${formatClock(elder.callTime)}`}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-base">
               <p>
-                Sahara greets {elder.salutation}, checks pain, guides 4 exercises with spoken counting, asks after each one if it felt okay, and
-                sends {elder.familyName} a WhatsApp summary.
+                {pick(
+                  `Sahara greets ${elder.salutation}, asks about pain, guides 4 chair exercises with spoken counting, checks after each one, and sends ${elder.familyName} a WhatsApp summary.`,
+                  `सहारा ${elder.salutation} को नमस्ते कहती है, दर्द पूछती है, गिनती के साथ 4 कुर्सी वाली कसरतें कराती है, हर कसरत के बाद हाल पूछती है, और ${elder.familyName} को WhatsApp पर सारांश भेजती है।`,
+                )}
               </p>
               <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
-                <li>Answer by speaking Hindi/Hinglish (Chrome or Edge), tapping the big buttons, typing, or the keypad (keys 1/2/3 work too).</li>
+                <li>
+                  {pick(
+                    "Answer by speaking Hindi or Hinglish (Chrome or Edge), tapping the big buttons, typing, or the keypad (keys 1/2/3 on your keyboard work too).",
+                    "हिंदी या हिंग्लिश में बोलकर (Chrome या Edge), बड़े बटन दबाकर, टाइप करके या कीपैड से जवाब दें (कीबोर्ड के 1/2/3 भी चलते हैं)।",
+                  )}
+                </li>
                 <li>{t("call.tipRedFlag")}</li>
-                <li>Type something unclear twice to see the keypad fallback; stay silent 8 seconds to hear &ldquo;aap wahan hain?&rdquo;</li>
+                <li>
+                  {pick(
+                    "Give an unclear answer twice to see the keypad fallback; stay silent for 8 seconds to hear “aap wahan hain?”",
+                    "दो बार अस्पष्ट जवाब दें तो कीपैड विकल्प आता है; 8 सेकंड चुप रहें तो सहारा पूछती है “आप वहाँ हैं?”",
+                  )}
+                </li>
               </ul>
               <Link href="/elder/profile" className={cn(buttonVariants({ variant: "outline" }), "h-11 px-4 text-base")}>
                 {t("call.profileLink")}
@@ -795,7 +872,7 @@ export function CallScreen() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="text-xl">{t("call.transcript")}</CardTitle>
-              {engine?.keypadMode && <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-900">Keypad mode</span>}
+              {engine?.keypadMode && <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-900">{pick("Keypad mode", "कीपैड मोड")}</span>}
             </CardHeader>
             <CardContent>
               <div className="max-h-[420px] overflow-y-auto pr-1">
@@ -816,11 +893,11 @@ export function CallScreen() {
                       setTyped(e.target.value);
                       if (listeningRef.current) armSilenceTimer();
                     }}
-                    placeholder="Type a reply, e.g. haan ji / thoda / theek hai"
+                    placeholder={pick("Type a reply, e.g. haan ji / thoda / theek hai", "जवाब लिखें, जैसे haan ji / thoda / theek hai")}
                     className="h-12 text-base md:text-base"
-                    aria-label="Type the elder's reply"
+                    aria-label={pick("Type the reply", "जवाब लिखें")}
                   />
-                  <Button type="submit" className="h-12 px-4" aria-label="Send reply" disabled={!listening}>
+                  <Button type="submit" className="h-12 px-4" aria-label={pick("Send reply", "जवाब भेजें")} disabled={!listening}>
                     <Send aria-hidden />
                   </Button>
                 </form>
@@ -848,10 +925,10 @@ export function CallScreen() {
             {practiceOpen && (
               <CardContent className="flex flex-wrap gap-2 pt-0">
                 <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => onSilence()} disabled={!listening}>
-                  Simulate 8s silence
+                  {pick("Simulate 8s silence", "8 सेकंड चुप्पी")}
                 </Button>
                 <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => sendText("hmm kya bola", "typed")} disabled={!listening}>
-                  Unclear reply
+                  {pick("Unclear reply", "अस्पष्ट जवाब")}
                 </Button>
                 <Button variant="destructive" className="h-10 px-3 text-sm" onClick={() => sendText("seene mein dard ho raha hai", "typed")} disabled={!listening}>
                   {t("call.redFlagBtn")}
