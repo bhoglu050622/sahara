@@ -9,11 +9,11 @@ import { eventTabs, prettyXml } from "@/lib/event-tabs";
 import type { ProviderEvent, ProviderEventKind } from "@/lib/types";
 import { useI18n } from "@/components/i18n-provider";
 
-const KINDS: { id: ProviderEventKind | "all"; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "telephony", label: "Telephony" },
-  { id: "whatsapp", label: "WhatsApp" },
-  { id: "llm", label: "LLM" },
+const KINDS: { id: ProviderEventKind | "all"; label: string; labelHi: string }[] = [
+  { id: "all", label: "All", labelHi: "सभी" },
+  { id: "telephony", label: "Telephony", labelHi: "कॉल" },
+  { id: "whatsapp", label: "WhatsApp", labelHi: "WhatsApp" },
+  { id: "llm", label: "LLM", labelHi: "LLM" },
 ];
 
 function formatPayload(body: ProviderEvent["request"]["body"], format: ProviderEvent["request"]["format"]): string {
@@ -103,11 +103,11 @@ export function ProviderEventLogPanel({
                 filter === k.id ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/80",
               )}
             >
-              {k.label}
+              {pick(k.label, k.labelHi)}
             </button>
           ))}
           <Button type="button" variant="outline" size="sm" className="h-7 text-xs" onClick={load}>
-            Refresh
+            {pick("Refresh", "रिफ़्रेश")}
           </Button>
         </div>
       </div>
