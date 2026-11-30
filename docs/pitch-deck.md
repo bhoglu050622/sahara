@@ -9,7 +9,7 @@ landing-hi-2x.png
 - Daily Hindi phone coach for elders healing at home; WhatsApp alerts for children in other cities.
 - **Why:** recovery happens on the pillow, not in an English-first app.
 - **Builder:** Aman Bhogal — product, voice flow, full stack (solo this hackathon).
-- Screenshot: landing with **हिंदी | English** switcher in the header.
+- **हिंदी | English** in the header; UI locale drives Chrome `hi-IN` / `en-IN` voice.
 
 # Slide 2
 
@@ -31,7 +31,7 @@ elder-session-2x.png
 - Sahara rings on schedule, greets by name, checks pain, runs chair-safe reps with *theek laga?*
 - **Step 1** schedule · **Step 2** Hindi dialogue · **Step 3** log session · **Step 4** family digest.
 - Browser demo mirrors telephony; keypad and practice panel are fallbacks when mic fails.
-- Screenshot: phone UI plus live transcript — **coach, not doctor**.
+- Transcript beside the phone UI — **coach, not doctor** — so family and elder see the same words.
 
 # Slide 4
 
@@ -47,8 +47,8 @@ family-whatsapp-reply-2x.png
 
 - *Seene mein dard* or red-flag phrases **halt** the session immediately — no diagnosis.
 - Family gets urgent WhatsApp plus dashboard alert; child taps **Main abhi call kar raha hoon**.
-- DPDP consent on signup; sandbox for judges without live API keys.
-- On-screen: **SAFETY HALT** plus WhatsApp quick-reply (see right).
+- DPDP consent on signup; elder data minimised; runs in **sandbox** without live vendor keys.
+- **SAFETY HALT** ends the call and opens an urgent family WhatsApp thread with quick reply.
 
 # Slide 5
 
@@ -65,7 +65,7 @@ language-menu-2x.png
 - Dashboard: pain trend, calendar, last session summary — no PDF chase.
 - Daily WhatsApp digest; one-tap urgent replies when red-flag fires.
 - **हिंदी | English** UI today; regional languages listed as **coming soon** (same voice locale hooks).
-- Screenshot: family dashboard · header language control visible on marketing and in-app chrome.
+- Same language switch on marketing, elder, and family chrome — cookie + `POST /api/user/locale`.
 
 # Slide 6
 
@@ -77,23 +77,22 @@ integrations-2x.png
 
 - **Browser + app:** Web Speech `hi-IN`/`en-IN` · Next.js session APIs.
 - **Adapters:** Exotel/Twilio + WhatsApp Cloud payload mirrors; LLM summaries mockable.
-- **`docker compose up`** — demo OTP, no vendor secrets in git (integrations screenshot →).
+- **`docker compose up`** — demo OTP, no vendor secrets in git; adapter payloads editable in settings.
 
 # Slide 7
 
-## Third-party dependencies — cost, risk, fallback
+## Dependencies — cost, risk, fallback
 
 :::table
 | Dependency | Unit cost (approx.) | Risk | Fallback |
-| Web Speech STT/TTS | ₹0 | Chrome; uneven hi-IN | Keypad + typed IVR |
-| Cloud voice APIs | credits [approx.] | quota / latency | Web Speech fallback |
-| Exotel / Twilio | ~₹0.5–2/min [approx.] | DLT templates | Browser demo first |
-| WhatsApp Cloud | ~₹0.3–1/msg [approx.] | template approval | SMS [not built] |
-| LLM summaries | ~₹0.1–1/call [approx.] | tone drift | Rule-based digest |
+| Web Speech | ₹0 | uneven hi-IN | Keypad + IVR |
+| Cloud voice APIs | credits [approx.] | quota | Web Speech |
+| Exotel / Twilio | ₹0.5–2/min [approx.] | DLT | Browser demo |
+| WhatsApp Cloud | ₹0.3–1/msg [approx.] | templates | SMS TBD |
+| LLM summaries | ₹0.1–1/call [approx.] | drift | Rule digest |
 :::
 
-- All costs marked **approximate** from public price pages — not contracted rates.
-- Hackathon build runs **without** live telephony or Meta keys; adapters are interface-tested only.
+- **Note:** approximate public pricing only; this build runs adapters locally without live telephony or Meta keys.
 
 # Slide 8
 

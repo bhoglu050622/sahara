@@ -160,9 +160,17 @@ function buildHtml(slides) {
 
       let tableHtml = "";
       if (s.tableRows) {
-        const { headers, body } = parseTable(s.tableRows);
-        tableHtml = `<table class="dep-table"><thead><tr>${headers.map((h) => `<th>${inlineFormat(h)}</th>`).join("")}</tr></thead>
-        <tbody>${body.map((row) => `<tr>${row.map((c) => `<td>${inlineFormat(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+        const { body } = parseTable(s.tableRows);
+        tableHtml = `<div class="dep-cards" data-dep-cards>${body
+          .map(
+            (row) => `<article class="dep-card">
+          <h3 class="dep-provider">${inlineFormat(row[0] ?? "")}</h3>
+          <p class="dep-line"><span>Cost</span> ${inlineFormat(row[1] ?? "")}</p>
+          <p class="dep-line"><span>Risk</span> ${inlineFormat(row[2] ?? "")}</p>
+          <p class="dep-line"><span>Fallback</span> ${inlineFormat(row[3] ?? "")}</p>
+        </article>`,
+          )
+          .join("")}</div>`;
       }
 
       const shotSrc = assetDataUrl(s.shot);
@@ -294,26 +302,44 @@ function buildHtml(slides) {
     .layout-split .shot-frame img { max-height: 2.12in; }
     .layout-split .media-col .shot-frame:only-child img { max-height: 4.82in; }
     .media-col { max-height: 100%; overflow: hidden; align-self: stretch; }
-    .dep-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14pt;
-      line-height: 1.16;
+    .layout-table h1 { font-size: 38pt; line-height: 1.08; margin-bottom: 0.01in; }
+    .layout-table .bullets li { font-size: 23pt; line-height: 1.14; margin: 0.015in 0; }
+    .layout-table .slide-inner { padding-top: 0.3in; }
+    .dep-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.08in 0.12in;
       margin-top: 0.04in;
+      flex: 1 1 auto;
     }
-    .dep-table th {
-      background: #0D7C66;
-      color: #fff;
-      text-align: left;
-      padding: 0.04in 0.06in;
+    .dep-card:nth-child(4) { grid-column: 1; }
+    .dep-card:nth-child(5) { grid-column: 2; }
+    .dep-card {
+      border: 2px solid #E8D8C4;
+      border-radius: 10px;
+      padding: 0.07in 0.1in 0.08in;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(42, 33, 24, 0.06);
+    }
+    .dep-provider {
+      font-family: "Mukta", sans-serif;
+      font-size: 24pt;
       font-weight: 700;
+      line-height: 1.12;
+      color: #0D7C66;
+      margin-bottom: 0.03in;
     }
-    .dep-table td {
-      border: 1px solid #E8D8C4;
-      padding: 0.035in 0.05in;
-      vertical-align: top;
+    .dep-line {
+      font-size: 22pt;
+      line-height: 1.22;
+      color: #2A2118;
+      margin: 0.02in 0;
     }
-    .dep-table tr:nth-child(even) td { background: rgba(13, 124, 102, 0.06); }
+    .dep-line span {
+      font-weight: 700;
+      color: #5C4A3A;
+      margin-right: 0.06in;
+    }
     .slide-footer {
       flex-shrink: 0;
       font-size: 14pt; color: #8A7968;
@@ -354,7 +380,7 @@ async function assertNoClip(page) {
         if (stack.scrollHeight > stack.clientHeight + 4) {
           out.push({ slide: n, type: "stack-scroll", scroll: stack.scrollHeight, client: stack.clientHeight });
         }
-        stack.querySelectorAll("h1, .callout, li, td, th").forEach((el) => {
+        stack.querySelectorAll("h1, .callout, li, .dep-card, .dep-provider, .dep-line").forEach((el) => {
           const r = el.getBoundingClientRect();
           if (r.bottom > ceiling) {
             out.push({
@@ -382,8 +408,8 @@ async function main() {
     const hw = s.headline.split(/\s+/).length;
     if (hw > 18) throw new Error(`Slide ${i + 1}: headline too long (${hw} words)`);
     if (s.tableRows) {
-      if (s.bullets.length < 1 || s.bullets.length > 3) {
-        throw new Error(`Slide ${i + 1}: table slide needs 1–3 bullets, got ${s.bullets.length}`);
+      if (s.bullets.length < 1 || s.bullets.length > 2) {
+        throw new Error(`Slide ${i + 1}: deps slide needs 1–2 bullets, got ${s.bullets.length}`);
       }
       continue;
     }
