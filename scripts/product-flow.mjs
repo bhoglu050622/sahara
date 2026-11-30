@@ -47,6 +47,19 @@ async function main() {
     },
   });
 
+  await page.goto(`${BASE}/signup`, { waitUntil: "networkidle" });
+  await page.getByPlaceholder(/Ramesh/).fill("Screenshot User");
+  await page.getByPlaceholder(/98XXX/).fill("9876501299");
+  await page.getByRole("button", { name: /Continue/i }).click();
+  await page.waitForTimeout(400);
+  await page.getByRole("button", { name: /elder doing exercises/i }).click();
+  await page.getByRole("button", { name: /Next/i }).click();
+  await page.waitForTimeout(400);
+  await page.locator('input[inputmode="numeric"]').first().fill("123456");
+  await page.getByRole("button", { name: /Create account/i }).click();
+  await page.waitForURL(/\/onboarding/, { timeout: 15000 }).catch(() => {});
+  await snap(page, "onboarding-desktop", `${BASE}/onboarding`, { width: 1280 });
+
   await demoLogin(page, "elder");
   await snap(page, "elder-session-1280", `${BASE}/elder/session?start=1`, { width: 1280, action: async (p) => p.waitForTimeout(2000) });
   await snap(page, "elder-session-800", `${BASE}/elder/session?start=1`, { width: 800, action: async (p) => p.waitForTimeout(2000) });
@@ -69,7 +82,8 @@ async function main() {
   await snap(page, "family-integrations", `${BASE}/family/settings/integrations`, { width: 1280 });
 
   await page.goto(`${BASE}/family/whatsapp`, { waitUntil: "networkidle" });
-  const reply = page.getByRole("button", { name: /call kar|अभी/i }).first();
+  await page.waitForTimeout(1500);
+  const reply = page.getByRole("button", { name: /Main abhi call|जवाब दें/i }).first();
   if (await reply.isVisible().catch(() => false)) {
     await reply.click();
     await page.waitForTimeout(800);
