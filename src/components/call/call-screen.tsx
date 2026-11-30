@@ -32,7 +32,8 @@ import { inferStepMeta, type IvrStage } from "@/lib/conversation/engine-meta";
 import { CONDITION_LABELS } from "@/lib/conversation/exercises";
 import { formatClock, LANGUAGE_LABELS } from "@/lib/conversation/language";
 import { useAppState } from "@/lib/client/use-app-state";
-import { playRingtone, SaharaVoice, speechRecognitionSupported } from "@/lib/client/voice";
+import { playRingtone, requestMicPermission, SaharaVoice, speechRecognitionSupported } from "@/lib/client/voice";
+import { micCheckToError, micErrorText, MicStatusPanel, type MicStatus } from "./mic-status";
 import { speechLocaleForUi, uiLocaleToEngineLanguage } from "@/lib/i18n";
 import { useI18n } from "@/components/i18n-provider";
 import { cn } from "@/lib/utils";
@@ -112,7 +113,8 @@ export function CallScreen() {
   const [speaking, setSpeaking] = useState(false);
   const [listening, setListening] = useState(false);
   const [micActive, setMicActive] = useState(false);
-  const [interim, setInterim] = useState("");
+  const [, setInterim] = useState("");
+  const [micStatus, setMicStatus] = useState<MicStatus>({ kind: "idle" });
   const [silenceDeadline, setSilenceDeadline] = useState<number | null>(null);
   const [typed, setTyped] = useState("");
   const [showKeypad, setShowKeypad] = useState(false);
@@ -140,6 +142,8 @@ export function CallScreen() {
   const voiceInputRef = useRef(false);
   const quickRef = useRef(true);
   const stopRecRef = useRef<(() => void) | null>(null);
+  const recRetryRef = useRef(0);
+  const recStartTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ringStopRef = useRef<(() => void) | null>(null);
   const startRef = useRef(0);
@@ -219,6 +223,8 @@ export function CallScreen() {
 
   const stopListening = () => {
     listeningRef.current = false;
+    if (recStartTimerRef.current) clearTimeout(recStartTimerRef.current);
+    recStartTimerRef.current = null;
     setListening(false);
     clearSilenceTimer();
     setSilenceDeadline(null);
@@ -228,50 +234,61 @@ export function CallScreen() {
     setInterim("");
   };
 
+  const micFailed = (err: string) => {
+    voiceInputRef.current = false;
+    setVoiceInput(false);
+    setMicActive(false);
+    setMicStatus({ kind: "error", text: micErrorText(err, pick) });
+  };
+
   const startRecognition = () => {
     const voice = voiceRef.current;
     if (!voice) return;
     stopRecRef.current?.();
-    let gotFinal = false;
-    setMicActive(true);
-    stopRecRef.current = voice.listen({
-      onInterim: (t) => {
-        setInterim(t);
-        armSilenceTimer();
-      },
-      onFinal: (heard) => {
-        gotFinal = true;
-        handleInput(
-          { type: "utterance", text: heard.text, alternatives: heard.alternatives, confidence: heard.confidence },
-          { text: heard.text, via: "voice", confidence: heard.confidence },
-        );
-      },
-      onError: (err) => {
-        if (err === "no-speech" || err === "aborted") return;
-        voiceInputRef.current = false;
-        setVoiceInput(false);
-        setMicActive(false);
-        setNotice(
-          err === "not-allowed" || err === "service-not-allowed"
-            ? pick(
-                "Microphone permission was blocked. Answer with the big buttons, typing or the keypad below.",
-                "माइक की अनुमति नहीं मिली। नीचे बड़े बटन, टाइप या कीपैड से जवाब दीजिए।",
-              )
-            : pick(
-                `Speech recognition is unavailable (${err}). Answer with the big buttons, typing or the keypad below.`,
-                `आवाज़ पहचान अभी उपलब्ध नहीं (${err})। नीचे बटन, टाइप या कीपैड से जवाब दीजिए।`,
-              ),
-        );
-      },
-      onEnd: () => {
-        setMicActive(false);
-        if (!gotFinal && listeningRef.current && voiceInputRef.current) {
-          setTimeout(() => {
-            if (listeningRef.current && voiceInputRef.current) startRecognition();
-          }, 250);
-        }
-      },
-    });
+    stopRecRef.current = null;
+    if (recStartTimerRef.current) clearTimeout(recStartTimerRef.current);
+    // Chrome allows one recognition session at a time; starting a new one in the same tick as
+    // aborting the old one often ends instantly with "aborted". Give it a moment to release the mic.
+    recStartTimerRef.current = setTimeout(() => {
+      recStartTimerRef.current = null;
+      if (!listeningRef.current || !voiceInputRef.current) return;
+      let gotFinal = false;
+      setMicStatus((m) => (m.kind === "heard" ? m : { kind: "listening" }));
+      stopRecRef.current = voice.listen({
+        onAudioStart: () => {
+          recRetryRef.current = 0;
+          setMicActive(true);
+          setMicStatus((m) => (m.kind === "heard" ? m : { kind: "listening" }));
+        },
+        onInterim: (t) => {
+          setInterim(t);
+          setMicStatus({ kind: "listening", text: t });
+          armSilenceTimer();
+        },
+        onFinal: (heard) => {
+          gotFinal = true;
+          setMicStatus({ kind: "heard", text: heard.text });
+          handleInput(
+            { type: "utterance", text: heard.text, alternatives: heard.alternatives, confidence: heard.confidence },
+            { text: heard.text, via: "voice", confidence: heard.confidence },
+          );
+        },
+        onError: (err) => {
+          if (err === "no-speech" || err === "aborted") return; // onend restarts it
+          if (err === "network" && recRetryRef.current < 3) {
+            recRetryRef.current += 1;
+            setMicStatus({ kind: "starting", text: pick("Reconnecting to speech service…", "आवाज़ सेवा से दोबारा जुड़ रही हूँ…") });
+            return; // onend restarts it
+          }
+          micFailed(err);
+        },
+        onEnd: () => {
+          setMicActive(false);
+          if (!gotFinal && listeningRef.current && voiceInputRef.current) startRecognition();
+        },
+      });
+      setMicActive(true);
+    }, 300);
   };
 
   const startListening = () => {
@@ -458,6 +475,14 @@ export function CallScreen() {
     ringStopRef.current = null;
     const voice = voiceRef.current!;
     voice.unlock();
+    if (voiceInputRef.current) {
+      recRetryRef.current = 0;
+      setMicStatus({ kind: "idle" });
+      // Ask for the mic inside this tap so Chrome shows its prompt now, not mid-sentence.
+      void requestMicPermission().then((r) => {
+        if (r !== "granted") micFailed(micCheckToError(r));
+      });
+    }
     voice.muted = muted;
     voice.simulatedPace = 1;
     quickRef.current = quick;
@@ -515,12 +540,24 @@ export function CallScreen() {
 
   const toggleMute = () => setSpeakerMuted(!muted);
 
+  const toggleMicOn = () => {
+    if (!voiceInputRef.current) toggleMic();
+  };
+
   const toggleMic = () => {
     const next = !voiceInput;
     setVoiceInput(next);
     voiceInputRef.current = next;
-    if (next && listeningRef.current) startRecognition();
+    if (next) {
+      recRetryRef.current = 0;
+      setMicStatus({ kind: "idle" });
+      void requestMicPermission().then((r) => {
+        if (r !== "granted") micFailed(micCheckToError(r));
+        else if (listeningRef.current && voiceInputRef.current) startRecognition();
+      });
+    }
     if (!next) {
+      setMicStatus({ kind: "off" });
       stopRecRef.current?.();
       stopRecRef.current = null;
       setMicActive(false);
@@ -706,7 +743,7 @@ export function CallScreen() {
                     {silenceDeadline && <SilenceCountdown deadline={silenceDeadline} />}
                   </div>
                 )}
-                {interim && <p className="text-center text-white/80">&ldquo;{interim}&rdquo;</p>}
+                {sttSupported && <MicStatusPanel status={micStatus} listening={listening} voiceInput={voiceInput} pick={pick} onRetry={toggleMicOn} />}
                 {kind && listening && !showKeypad && (
                   <div className="grid grid-cols-2 gap-2">
                     {QUICK_REPLIES[kind].map((q) => (

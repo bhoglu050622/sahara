@@ -22,6 +22,8 @@ interface SRInstance {
   onresult: ((e: SREvent) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
+  onaudiostart?: (() => void) | null;
+  onspeechstart?: (() => void) | null;
   start(): void;
   stop(): void;
   abort(): void;
@@ -39,6 +41,8 @@ export interface ListenHandlers {
   onFinal: (heard: HeardSpeech) => void;
   onError?: (error: string) => void;
   onEnd?: () => void;
+  /** The browser actually opened the microphone. */
+  onAudioStart?: () => void;
 }
 
 export interface Speakable {
@@ -75,8 +79,80 @@ export function speechSynthesisSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
 }
 
+/**
+ * Natural female voices first, by platform. Names are matched case-insensitively as substrings.
+ * Chrome on Mac/Windows/Android, Edge "Online (Natural)" neural voices, macOS/iOS system voices.
+ */
+const FEMALE_HI = [
+  "swara online (natural)", // Edge / Windows neural
+  "google हिन्दी", // Chrome desktop (female)
+  "lekha", // macOS / iOS
+  "kalpana", // Windows desktop
+  "hi-in-x-hia", // Android Google TTS female
+  "hi-in-x-hic",
+  "swara",
+  "google hindi",
+];
+const FEMALE_EN = [
+  "neerja online (natural)", // Edge / Windows neural, en-IN
+  "veena", // macOS en-IN
+  "isha", // macOS en-IN (newer)
+  "heera", // Windows en-IN
+  "en-in-x-ena", // Android en-IN female
+  "en-in-x-enc",
+  "google uk english female",
+  "aria online (natural)",
+  "jenny online (natural)",
+  "samantha", // macOS en-US fallback
+  "google us english",
+];
+const MALE = /\b(rishi|hemant|madhur|prabhat|ravi|aarav|kunal|daniel|alex|fred|david|mark|george|guy|male)\b|hi-in-x-hid|hi-in-x-hie|en-in-x-end|en-in-x-ene/i;
+
+/** Picks the most natural female voice for a language ("hi" or "en"), never a known male one. */
+export function pickFemaleVoice(voices: SpeechSynthesisVoice[], lang: "hi" | "en"): SpeechSynthesisVoice | null {
+  const norm = (v: SpeechSynthesisVoice) => v.lang.replace("_", "-").toLowerCase();
+  const pool = voices.filter((v) => (lang === "hi" ? norm(v).startsWith("hi") : norm(v).startsWith("en")));
+  const female = pool.filter((v) => !MALE.test(v.name));
+  const prefs = lang === "hi" ? FEMALE_HI : FEMALE_EN;
+  for (const pref of prefs) {
+    const hit = female.find((v) => v.name.toLowerCase().includes(pref));
+    if (hit) return hit;
+  }
+  if (lang === "en") {
+    const enIn = female.filter((v) => norm(v).startsWith("en-in"));
+    const named = enIn.find((v) => /female|natural|online/i.test(v.name)) ?? enIn[0];
+    if (named) return named;
+    return female.find((v) => /female/i.test(v.name)) ?? null;
+  }
+  return female.find((v) => /natural|online|google|female/i.test(v.name)) ?? female[0] ?? null;
+}
+
+export type MicCheck = "granted" | "denied" | "no-device" | "unsupported" | "insecure" | "error";
+
+/**
+ * Asks for the microphone up front (call this from the tap that starts the call) so Chrome shows
+ * its permission prompt at a sensible moment and we learn about a blocked or missing mic right away.
+ */
+export async function requestMicPermission(): Promise<MicCheck> {
+  if (typeof window === "undefined") return "unsupported";
+  if (!window.isSecureContext) return "insecure";
+  const md = navigator.mediaDevices;
+  if (!md?.getUserMedia) return "unsupported";
+  try {
+    const stream = await md.getUserMedia({ audio: true });
+    stream.getTracks().forEach((t) => t.stop());
+    return "granted";
+  } catch (err) {
+    const name = (err as DOMException)?.name;
+    if (name === "NotAllowedError" || name === "SecurityError") return "denied";
+    if (name === "NotFoundError" || name === "OverconstrainedError") return "no-device";
+    if (name === "NotReadableError") return "no-device";
+    return "error";
+  }
+}
+
 export class SaharaVoice {
-  rate = 0.85;
+  rate = 0.9;
   muted = false;
   /** hi-IN or en-IN — drives preferred synthesis and STT locale */
   speechLocale: "hi-IN" | "en-IN" = "hi-IN";
@@ -97,12 +173,8 @@ export class SaharaVoice {
     const voices = window.speechSynthesis.getVoices();
     if (!voices.length) return false;
     this.voicesLoaded = true;
-    const byLang = (prefix: string) => voices.filter((v) => v.lang.replace("_", "-").toLowerCase().startsWith(prefix));
-    const hindi = byLang("hi");
-    this.hindiVoice =
-      hindi.find((v) => /google/i.test(v.name)) ?? hindi.find((v) => /swara|kalpana|female/i.test(v.name)) ?? hindi[0] ?? null;
-    const enIn = byLang("en-in");
-    this.indianEnglishVoice = enIn.find((v) => /female|google/i.test(v.name)) ?? enIn[0] ?? null;
+    this.hindiVoice = pickFemaleVoice(voices, "hi");
+    this.indianEnglishVoice = pickFemaleVoice(voices, "en");
     return true;
   }
 
@@ -122,6 +194,8 @@ export class SaharaVoice {
   describeVoice(): string {
     if (this.muted) return "Muted (silent captions)";
     if (!speechSynthesisSupported()) return "No speech synthesis in this browser";
+    if (this.speechLocale.startsWith("en") && this.indianEnglishVoice)
+      return `${this.indianEnglishVoice.name} (${this.indianEnglishVoice.lang})`;
     if (this.hindiVoice) return `${this.hindiVoice.name} (${this.hindiVoice.lang})`;
     if (this.indianEnglishVoice) return `${this.indianEnglishVoice.name} — no Hindi voice installed`;
     return this.voicesLoaded ? "Default voice — no Hindi voice installed" : "Loading voices…";
@@ -181,7 +255,7 @@ export class SaharaVoice {
       utter.text = wantEn ? line.text : spoken;
     }
     utter.rate = this.rate;
-    utter.pitch = 1.05;
+    utter.pitch = 1.08;
     const budget = this.estimateMs(utter.text) * 2.5 + 4000;
     await new Promise<void>((resolve) => {
       let done = false;
@@ -245,6 +319,9 @@ export class SaharaVoice {
     };
     rec.onerror = (e) => {
       if (!stopped) handlers.onError?.(e.error);
+    };
+    rec.onaudiostart = () => {
+      if (!stopped) handlers.onAudioStart?.();
     };
     rec.onend = () => {
       if (!stopped) handlers.onEnd?.();
