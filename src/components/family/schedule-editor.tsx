@@ -1,35 +1,69 @@
 "use client";
 
 import { useState } from "react";
+import { Loader2 } from "lucide-react";
 import { useAppState } from "@/lib/client/use-app-state";
+import { formatClock } from "@/lib/conversation/language";
+import { useI18n } from "@/components/i18n-provider";
+import type { Elder } from "@/lib/types";
 
 export function ScheduleEditor() {
-  const { data, refresh } = useAppState();
-  const [time, setTime] = useState(data?.elder?.callTime ?? "07:30");
-  const [saved, setSaved] = useState(false);
+  const { data, loading, refresh } = useAppState();
+  const { pick } = useI18n();
 
-  if (!data?.elder) return null;
+  if (loading) {
+    return <Loader2 className="size-8 animate-spin text-[#6B5C4E]" aria-label={pick("Loading", "लोड हो रहा है")} />;
+  }
+  if (!data?.elder) return <p className="text-[#B42318]">{pick("No linked elder yet.", "अभी कोई बुज़ुर्ग जुड़े नहीं हैं।")}</p>;
+  // Keyed by the saved time so the input starts from the real value once data has loaded.
+  return <ScheduleForm key={data.elder.callTime} elder={data.elder} onSaved={refresh} />;
+}
+
+function ScheduleForm({ elder, onSaved }: { elder: Elder; onSaved: () => Promise<void> }) {
+  const { pick } = useI18n();
+  const [time, setTime] = useState(elder.callTime);
+  const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
 
   const save = async () => {
+    setStatus("saving");
     const res = await fetch("/api/elder", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...data.elder, callTime: time }),
+      body: JSON.stringify({ ...elder, callTime: time }),
     });
-    if (res.ok) {
-      setSaved(true);
-      await refresh();
-    }
+    setStatus(res.ok ? "saved" : "error");
+    if (res.ok) await onSaved();
   };
 
   return (
     <div className="max-w-md space-y-4 rounded-2xl border border-[#E8D8C4] bg-white p-6">
-      <p className="text-sm text-[#6B5C4E]">Daily voice call for {data.elder.salutation}</p>
-      <input type="time" className="w-full rounded-xl border border-[#E8D8C4] px-4 py-3 text-xl" value={time} onChange={(e) => setTime(e.target.value)} />
-      <button type="button" onClick={() => void save()} className="w-full rounded-xl bg-[#0D7C66] py-3 font-semibold text-white">
-        Save time
+      <p className="text-sm text-[#6B5C4E]">
+        {pick(`Sahara calls ${elder.salutation} every day at this time.`, `सहारा रोज़ इसी समय ${elder.salutation} को कॉल करती है।`)}
+      </p>
+      <input
+        type="time"
+        className="w-full rounded-xl border border-[#E8D8C4] px-4 py-3 text-xl"
+        value={time}
+        aria-label={pick("Daily call time", "रोज़ कॉल का समय")}
+        onChange={(e) => {
+          setTime(e.target.value);
+          setStatus("idle");
+        }}
+      />
+      <button
+        type="button"
+        disabled={status === "saving" || !time || time === elder.callTime}
+        onClick={() => void save()}
+        className="w-full rounded-xl bg-[#0D7C66] py-3 font-semibold text-white disabled:opacity-50"
+      >
+        {pick("Save time", "समय सेव करें")}
       </button>
-      {saved && <p className="text-sm text-[#0D7C66]">Saved (sandbox).</p>}
+      {status === "saved" && (
+        <p className="text-sm text-[#0D7C66]">
+          {pick(`Saved. Next call at ${formatClock(elder.callTime)}.`, `सेव हो गया। अगली कॉल ${formatClock(elder.callTime)} पर।`)}
+        </p>
+      )}
+      {status === "error" && <p className="text-sm text-[#B42318]">{pick("Could not save. Try again.", "सेव नहीं हुआ। फिर कोशिश करें।")}</p>}
     </div>
   );
 }

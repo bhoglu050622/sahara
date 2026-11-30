@@ -1,9 +1,10 @@
 import { ScheduleEditor } from "@/components/family/schedule-editor";
+import { PageTitle } from "@/components/page-title";
 
 export default function FamilySchedulePage() {
   return (
     <div>
-      <h1 className="mb-4 font-[family-name:var(--font-mukta)] text-2xl font-bold">कॉल का समय</h1>
+      <PageTitle en="Call time" hi="कॉल का समय" />
       <ScheduleEditor />
     </div>
   );

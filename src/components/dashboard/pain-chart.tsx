@@ -1,4 +1,7 @@
+"use client";
+
 import { PAIN_LABEL } from "@/lib/summary";
+import { useI18n } from "@/components/i18n-provider";
 import type { PainLevel, SessionRecord } from "@/lib/types";
 
 const W = 640;
@@ -9,13 +12,16 @@ const score = (p: PainLevel | null) => (p ? PAIN_LABEL[p].score : null);
 
 /** Line chart of pain before vs after each session (1 = kam, 2 = thoda, 3 = bahut). */
 export function PainChart({ sessions }: { sessions: SessionRecord[] }) {
+  const { locale, pick } = useI18n();
   const points = [...sessions]
     .filter((s) => s.painBefore || s.painAfter)
     .sort((a, b) => a.startedAt.localeCompare(b.startedAt))
     .slice(-14);
 
   if (points.length < 2) {
-    return <p className="py-10 text-center text-muted-foreground">Pain trend appears after two sessions with a pain check.</p>;
+    return <p className="py-10 text-center text-muted-foreground">
+        {pick("The pain trend appears after two sessions with a pain check.", "दो कॉल में दर्द पूछे जाने के बाद यहाँ रुझान दिखेगा।")}
+      </p>;
   }
 
   const innerW = W - PAD.left - PAD.right;
@@ -40,14 +46,14 @@ export function PainChart({ sessions }: { sessions: SessionRecord[] }) {
 
   return (
     <figure>
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Pain before and after each session">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={pick("Pain before and after each session", "हर कॉल से पहले और बाद का दर्द")}>
         {([1, 2, 3] as const).map((v) => {
           const level = (["low", "medium", "high"] as const)[v - 1];
           return (
             <g key={v}>
               <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} stroke="var(--border)" strokeDasharray="4 4" />
               <text x={PAD.left - 10} y={y(v) + 5} textAnchor="end" fontSize="14" fill="var(--muted-foreground)">
-                {PAIN_LABEL[level].roman} · {PAIN_LABEL[level].hi}
+                {locale === "en" ? PAIN_LABEL[level].en : PAIN_LABEL[level].hi}
               </text>
             </g>
           );
@@ -68,10 +74,10 @@ export function PainChart({ sessions }: { sessions: SessionRecord[] }) {
       </svg>
       <figcaption className="mt-2 flex flex-wrap gap-4 text-sm">
         <span className="flex items-center gap-2">
-          <span className="h-0.5 w-6 border-t-[3px] border-dashed border-[var(--chart-1)]" aria-hidden /> Before session · पहले
+          <span className="h-0.5 w-6 border-t-[3px] border-dashed border-[var(--chart-1)]" aria-hidden /> {pick("Before session", "कसरत से पहले")}
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-1 w-6 rounded bg-[var(--chart-2)]" aria-hidden /> After session · बाद में
+          <span className="h-1 w-6 rounded bg-[var(--chart-2)]" aria-hidden /> {pick("After session", "कसरत के बाद")}
         </span>
       </figcaption>
     </figure>

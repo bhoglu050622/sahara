@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { formatTimeIST } from "@/lib/dates";
 import { eventTabs, prettyXml } from "@/lib/event-tabs";
 import type { ProviderEvent, ProviderEventKind } from "@/lib/types";
+import { useI18n } from "@/components/i18n-provider";
 
 const KINDS: { id: ProviderEventKind | "all"; label: string }[] = [
   { id: "all", label: "All" },
@@ -41,6 +42,7 @@ export function ProviderEventLogPanel({
   className?: string;
   limit?: number;
 }) {
+  const { pick } = useI18n();
   const [events, setEvents] = useState<ProviderEvent[]>([]);
   const [filter, setFilter] = useState<ProviderEventKind | "all">("all");
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -83,8 +85,12 @@ export function ProviderEventLogPanel({
     <div className={cn("min-w-0 rounded-2xl border border-border bg-card shadow-sm", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div>
-          <p className="text-sm font-semibold">Provider Event Log · एपीआई लॉग</p>
-          {!compact && <p className="text-xs text-muted-foreground">Exact Twilio TwiML, Exotel ExoML, Meta WhatsApp JSON, OpenAI payloads</p>}
+          <p className="text-sm font-semibold">{pick("Provider event log", "प्रोवाइडर इवेंट लॉग")}</p>
+          {!compact && (
+            <p className="text-xs text-muted-foreground">
+              {pick("Exact Twilio TwiML, Exotel ExoML, Meta WhatsApp JSON and OpenAI payloads", "Twilio TwiML, Exotel ExoML, Meta WhatsApp JSON और OpenAI के असली पेलोड")}
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap gap-1">
           {KINDS.map((k) => (
@@ -107,9 +113,14 @@ export function ProviderEventLogPanel({
       </div>
 
       {loading && events.length === 0 ? (
-        <p className="p-4 text-sm text-muted-foreground">Loading wire events…</p>
+        <p className="p-4 text-sm text-muted-foreground">{pick("Loading events…", "इवेंट लोड हो रहे हैं…")}</p>
       ) : events.length === 0 ? (
-        <p className="p-4 text-sm text-muted-foreground">No events yet. Start a call or complete a session to populate the log.</p>
+        <p className="p-4 text-sm text-muted-foreground">
+          {pick(
+            "No events yet. Finish an exercise call (Taya ji's demo) and the Twilio/Exotel, WhatsApp and LLM payloads appear here.",
+            "अभी कोई इवेंट नहीं। ताया जी के डेमो में एक कसरत कॉल पूरी करें, फिर Twilio/Exotel, WhatsApp और LLM पेलोड यहाँ दिखेंगे।",
+          )}
+        </p>
       ) : (
         <ul className={cn("divide-y divide-border", compact ? "max-h-64 overflow-y-auto" : "max-h-[480px] overflow-y-auto")}>
           {events.map((event) => {

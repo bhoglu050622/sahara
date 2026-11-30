@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { dateKey } from "@/lib/dates";
 import { STATUS_META, STATUS_PRIORITY } from "@/lib/labels";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/i18n-provider";
 import type { SessionRecord, SessionStatus } from "@/lib/types";
 
 const WEEKDAYS = [
@@ -33,6 +34,7 @@ export function SessionCalendar({
   onSelect: (date: string) => void;
 }) {
   const today = dateKey();
+  const { locale, pick } = useI18n();
   const [cursor, setCursor] = useState(() => {
     const [y, m] = today.split("-").map(Number);
     return { y, m };
@@ -50,7 +52,7 @@ export function SessionCalendar({
   ];
   while (cells.length % 7) cells.push(null);
 
-  const monthLabel = first.toLocaleDateString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
+  const monthLabel = first.toLocaleDateString(locale === "en" ? "en-IN" : "hi-IN", { month: "long", year: "numeric", timeZone: "UTC" });
   const shift = (delta: number) =>
     setCursor(({ y, m }) => {
       const d = new Date(Date.UTC(y, m - 1 + delta, 1));
@@ -60,19 +62,18 @@ export function SessionCalendar({
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <Button variant="ghost" size="icon-lg" onClick={() => shift(-1)} aria-label="Previous month">
+        <Button variant="ghost" size="icon-lg" onClick={() => shift(-1)} aria-label={pick("Previous month", "पिछला महीना")}>
           <ChevronLeft aria-hidden />
         </Button>
         <p className="text-lg font-semibold">{monthLabel}</p>
-        <Button variant="ghost" size="icon-lg" onClick={() => shift(1)} aria-label="Next month">
+        <Button variant="ghost" size="icon-lg" onClick={() => shift(1)} aria-label={pick("Next month", "अगला महीना")}>
           <ChevronRight aria-hidden />
         </Button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">
         {WEEKDAYS.map(([en, hi]) => (
           <div key={en} className="pb-1">
-            <span className="block font-semibold">{en}</span>
-            <span className="hidden sm:block">{hi}</span>
+            <span className="block font-semibold">{locale === "en" ? en : hi}</span>
           </div>
         ))}
       </div>
@@ -90,7 +91,7 @@ export function SessionCalendar({
               type="button"
               disabled={!list.length}
               onClick={() => onSelect(date)}
-              aria-label={`${date}: ${meta ? meta.en : isFuture ? "upcoming" : "no call"}`}
+              aria-label={`${date}: ${meta ? (locale === "en" ? meta.en : meta.hi) : isFuture ? pick("upcoming", "आने वाला") : pick("no call", "कॉल नहीं")}`}
               aria-pressed={selectedDate === date}
               className={cn(
                 "relative flex aspect-square flex-col items-center justify-center rounded-xl text-sm font-semibold ring-1 transition",
@@ -112,7 +113,7 @@ export function SessionCalendar({
         {(Object.keys(STATUS_META) as SessionStatus[]).map((s) => (
           <li key={s} className="flex items-center gap-1.5">
             <span className={cn("size-3 rounded-full", STATUS_META[s].dot)} aria-hidden />
-            {STATUS_META[s].en} <span className="text-muted-foreground">· {STATUS_META[s].hi}</span>
+            {locale === "en" ? STATUS_META[s].en : STATUS_META[s].hi}
           </li>
         ))}
       </ul>

@@ -1,9 +1,10 @@
 import { WhatsAppInbox } from "@/components/whatsapp-inbox";
+import { PageTitle } from "@/components/page-title";
 
 export default function FamilyWhatsAppPage() {
   return (
     <div>
-      <h1 className="mb-4 font-[family-name:var(--font-mukta)] text-2xl font-bold">WhatsApp preview</h1>
+      <PageTitle en="WhatsApp updates" hi="WhatsApp अपडेट" />
       <WhatsAppInbox />
     </div>
   );

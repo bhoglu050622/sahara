@@ -2,7 +2,9 @@ import { randomUUID } from "node:crypto";
 import { runScript, type EngineConfig } from "@/lib/conversation/engine";
 import { dateKey, istInstant, shiftDateKey } from "@/lib/dates";
 import type { Elder, SessionRecord, StoreData, TranscriptLine, User } from "@/lib/types";
-import { DEMO_ELDER_PHONE, DEMO_FAMILY_PHONE } from "@/lib/auth/constants";
+import { DEMO_ELDER_PHONE, DEMO_FAMILY_PHONE, DEMO_IDS } from "@/lib/auth/constants";
+
+export { DEMO_IDS };
 import { buildArtifacts } from "./artifacts";
 
 export const DEFAULT_ELDER: Omit<Elder, "id" | "updatedAt"> = {
@@ -107,16 +109,6 @@ export function seedSession(elder: Elder, date: string, plan: DayPlan): SessionR
   };
 }
 
-/**
- * Stable ids for the demo accounts, so "Reset demo" (or a server restart that reseeds)
- * never invalidates the session cookie of someone who is signed in as Taya ji or Rohit.
- */
-export const DEMO_IDS = {
-  elder: "demo-elder-taya-ji",
-  elderUser: "demo-user-elder",
-  familyUser: "demo-user-family",
-  familyLink: "demo-link-rohit-taya-ji",
-} as const;
 
 export function buildSeedData(now: Date = new Date()): StoreData {
   const elder: Elder = {

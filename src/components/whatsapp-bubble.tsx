@@ -5,6 +5,7 @@ import { Check, CheckCheck, TriangleAlert } from "lucide-react";
 import { formatDateTimeIST } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import type { WhatsAppDeliveryStage, WhatsAppMessage } from "@/lib/types";
+import { useI18n } from "@/components/i18n-provider";
 
 function DeliveryTicks({ stage }: { stage: WhatsAppDeliveryStage }) {
   if (stage === "sending") return <Check className="size-3.5 text-stone-400" aria-label="sending" />;
@@ -17,11 +18,14 @@ export function WhatsAppBubble({
   message,
   compact = false,
   onQuickReply,
+  replying = false,
 }: {
   message: WhatsAppMessage;
   compact?: boolean;
   onQuickReply?: () => void;
+  replying?: boolean;
 }) {
+  const { pick } = useI18n();
   const inbound = message.direction === "inbound";
   const urgent = message.kind === "alert" && !inbound;
   const [stage, setStage] = useState<WhatsAppDeliveryStage>(message.deliveryStage ?? (inbound ? "read" : "sending"));
@@ -44,7 +48,7 @@ export function WhatsAppBubble({
       >
         {urgent && (
           <p className="mb-1 flex items-center gap-1.5 text-sm font-bold text-red-700">
-            <TriangleAlert className="size-4" aria-hidden /> Urgent alert · ज़रूरी
+            <TriangleAlert className="size-4" aria-hidden /> {pick("Urgent alert", "ज़रूरी अलर्ट")}
           </p>
         )}
         {inbound && <p className="mb-0.5 text-xs font-semibold text-stone-500">{message.toName}</p>}
@@ -52,7 +56,11 @@ export function WhatsAppBubble({
         <div className="mt-1 flex items-center justify-end gap-1.5 text-xs text-stone-500">
           {!compact && !inbound && (
             <span className="rounded bg-white/70 px-1.5 py-0.5 font-medium">
-              {message.status === "simulated" ? "Simulated" : message.status === "sent" ? `Sent via ${message.provider}` : "Failed"}
+              {message.status === "simulated"
+                ? pick("Simulated", "सिम्युलेटेड")
+                : message.status === "sent"
+                  ? pick(`Sent via ${message.provider}`, `${message.provider} से भेजा`)
+                  : pick("Failed", "नहीं गया")}
             </span>
           )}
           <span>{formatDateTimeIST(message.createdAt)}</span>
@@ -67,9 +75,10 @@ export function WhatsAppBubble({
           <button
             type="button"
             onClick={onQuickReply}
-            className="mt-2 w-full rounded-lg bg-white/80 px-3 py-2 text-left text-sm font-semibold text-emerald-800 ring-1 ring-emerald-300 hover:bg-white"
+            disabled={replying}
+            className="mt-2 w-full disabled:opacity-60 rounded-lg bg-white/80 px-3 py-2 text-left text-sm font-semibold text-emerald-800 ring-1 ring-emerald-300 hover:bg-white"
           >
-            Reply: Main abhi call kar raha hoon · जवाब दें
+            {pick("Quick reply: “Main abhi call kar raha hoon”", "तुरंत जवाब: “मैं अभी कॉल कर रहा हूँ”")}
           </button>
         )}
       </div>
