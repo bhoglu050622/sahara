@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { formatTimeIST } from "@/lib/dates";
 import { eventTabs, prettyXml } from "@/lib/event-tabs";
+import { eventLabelHi, eventModeHi } from "@/lib/event-labels";
 import type { ProviderEvent, ProviderEventKind } from "@/lib/types";
 import { useI18n } from "@/components/i18n-provider";
 
@@ -140,15 +141,15 @@ export function ProviderEventLogPanel({
                   onClick={() => setExpanded(open ? null : event.id)}
                 >
                   <span>
-                    <span className="block text-sm font-medium">{event.label}</span>
+                    <span className="block text-sm font-medium">{pick(event.label, eventLabelHi(event.label))}</span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                       <span className="rounded bg-muted px-1.5 py-0.5 font-mono">{event.kind}</span>
                       <span>{formatTimeIST(event.createdAt)} IST</span>
                       {event.durationMs != null && <span>{event.durationMs} ms</span>}
-                      <span className={event.mode === "mock" ? "text-amber-700" : "text-emerald-700"}>{event.mode}</span>
+                      <span className={event.mode === "mock" ? "text-amber-700" : "text-emerald-700"}>{pick(event.mode, eventModeHi(event.mode))}</span>
                     </span>
                     {event.demoNotice && (
-                      <span className="mt-1 block text-xs font-semibold text-amber-800">{event.demoNotice}</span>
+                      <span className="mt-1 block text-xs font-semibold text-amber-800">{pick(event.demoNotice, eventLabelHi(event.demoNotice))}</span>
                     )}
                   </span>
                   {open ? <ChevronUp className="size-4 shrink-0" /> : <ChevronDown className="size-4 shrink-0" />}

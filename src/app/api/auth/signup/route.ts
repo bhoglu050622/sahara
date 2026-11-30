@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { normalizePhone, verifyMockOtp } from "@/lib/auth/otp";
-import { createSessionToken, sessionCookieOptions, SESSION_COOKIE } from "@/lib/auth/session";
+import { issueSession } from "@/lib/auth/issue-session";
 import { readStore, updateStore } from "@/lib/server/store";
 import { UI_LOCALE_COOKIE, parseUiLocale } from "@/lib/i18n";
 import type { UserRole, UiLocale } from "@/lib/types";
@@ -44,9 +44,8 @@ export async function POST(req: Request) {
     return u;
   });
 
-  const token = createSessionToken(user.id, user.role, user.onboardingComplete);
+  await issueSession(user.id);
   const jar = await cookies();
-  jar.set({ ...sessionCookieOptions(), name: SESSION_COOKIE, value: token });
   jar.set(UI_LOCALE_COOKIE, user.uiLocale ?? "hi", { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 400 });
 
   return Response.json({ user: { id: user.id, role: user.role }, redirect: "/onboarding" });

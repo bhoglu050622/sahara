@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { cookies } from "next/headers";
 import { currentUser } from "@/lib/auth/server-user";
-import { createSessionToken, sessionCookieOptions, SESSION_COOKIE } from "@/lib/auth/session";
+import { findInviteInAccounts, hydrateSnapshot, inviteCodeFor } from "@/lib/auth/account-snapshot";
+import { issueSession, rememberedAccounts } from "@/lib/auth/issue-session";
 import { ensureFamilyLink } from "@/lib/server/elders";
 import { readStore, updateStore } from "@/lib/server/store";
 import type { Condition, Language } from "@/lib/types";
@@ -11,12 +11,6 @@ export const dynamic = "force-dynamic";
 
 const PLACEHOLDER_FAMILY_NAME = "Family";
 const PLACEHOLDER_FAMILY_WHATSAPP = "+919000000000";
-
-function refreshSession(userId: string) {
-  const u = readStore().users.find((x) => x.id === userId);
-  if (!u) return;
-  return createSessionToken(u.id, u.role, u.onboardingComplete);
-}
 
 export async function POST(req: Request) {
   const user = await currentUser();
@@ -73,7 +67,8 @@ export async function POST(req: Request) {
         elder!.familyWhatsapp = normalizePhone(String(body.familyPhone));
       }
 
-      const inviteCode = String(Math.floor(100000 + Math.random() * 900000));
+      // Derived from the elder id, so every serverless instance computes the same code.
+      const inviteCode = inviteCodeFor(elder!.id);
       data.invites = data.invites.filter((i) => i.elderId !== elder!.id);
       data.invites.push({
         code: inviteCode,
@@ -87,11 +82,7 @@ export async function POST(req: Request) {
       return { elder, inviteCode, user: u };
     });
 
-    const token = refreshSession(user.id);
-    if (token) {
-      const jar = await cookies();
-      jar.set({ ...sessionCookieOptions(), name: SESSION_COOKIE, value: token });
-    }
+    await issueSession(user.id);
     return Response.json({ ...updated, redirect: "/elder" });
   }
 
@@ -99,17 +90,31 @@ export async function POST(req: Request) {
   const code = String(body.inviteCode ?? "").trim();
   if (!code) return Response.json({ error: "Invite code required" }, { status: 400 });
 
-  const invite = readStore().invites.find((i) => i.code === code);
+  let invite = readStore().invites.find((i) => i.code === code);
+  if (!invite) {
+    // The elder may have signed up on another serverless instance, in this same browser.
+    const known = findInviteInAccounts(await rememberedAccounts(), code);
+    if (known) {
+      if (known.snapshot) hydrateSnapshot(known.snapshot);
+      updateStore((data) => {
+        if (!data.elders.some((e) => e.id === known.elder.id)) data.elders.push({ ...known.elder });
+        if (!data.invites.some((i) => i.code === code)) {
+          data.invites.push({ code, elderId: known.elder.id, elderUserId: known.elderUserId, createdAt: new Date().toISOString() });
+        }
+      });
+      invite = readStore().invites.find((i) => i.code === code);
+    }
+  }
   if (!invite) return Response.json({ error: "Invalid invite code" }, { status: 400 });
 
   const updated = updateStore((data) => {
-    ensureFamilyLink(data, { familyUserId: user.id, elderId: invite.elderId });
+    ensureFamilyLink(data, { familyUserId: user.id, elderId: invite!.elderId });
     const u = data.users.find((x) => x.id === user.id);
     if (u) {
       u.onboardingComplete = true;
       u.name = String(body.name ?? u.name);
     }
-    const elder = data.elders.find((e) => e.id === invite.elderId);
+    const elder = data.elders.find((e) => e.id === invite!.elderId);
     // An elder who signed up alone has placeholder family details; the first family member
     // to link becomes the WhatsApp recipient so alerts reach a real person.
     if (elder && u && (elder.familyName === PLACEHOLDER_FAMILY_NAME || elder.familyWhatsapp === PLACEHOLDER_FAMILY_WHATSAPP)) {
@@ -120,10 +125,6 @@ export async function POST(req: Request) {
     return { elder, user: u };
   });
 
-  const token = refreshSession(user.id);
-  if (token) {
-    const jar = await cookies();
-    jar.set({ ...sessionCookieOptions(), name: SESSION_COOKIE, value: token });
-  }
+  await issueSession(user.id);
   return Response.json({ ...updated, redirect: "/family" });
 }

@@ -2,6 +2,8 @@ import { cookies } from "next/headers";
 import { elderForUser, getUser } from "@/lib/server/elders";
 import { readStore } from "@/lib/server/store";
 import type { Elder, User } from "@/lib/types";
+import { decodeAccounts, hydrateSnapshot } from "./account-snapshot";
+import { ACCOUNTS_COOKIE } from "./constants";
 import { parseSessionToken, SESSION_COOKIE } from "./session";
 
 export function getSessionUserId(cookieHeader?: string): string | null {
@@ -18,8 +20,19 @@ export function getSessionUserId(cookieHeader?: string): string | null {
 export async function currentUser(): Promise<User | null> {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
-  const userId = parseSessionToken(token)?.userId;
+  const session = parseSessionToken(token);
+  const userId = session?.userId;
   if (!userId) return null;
+  // Serverless instances don't share /tmp: rebuild this account here if this instance never saw it.
+  try {
+    hydrateSnapshot(session.acct);
+    if (!getUser(readStore(), userId)) {
+      const remembered = decodeAccounts(jar.get(ACCOUNTS_COOKIE)?.value).find((a) => a.user?.id === userId);
+      hydrateSnapshot(remembered);
+    }
+  } catch (err) {
+    console.warn("[sahara] could not rehydrate account:", (err as Error).message);
+  }
   return getUser(readStore(), userId) ?? null;
 }
 

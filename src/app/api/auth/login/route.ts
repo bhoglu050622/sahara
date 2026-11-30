@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { normalizePhone, verifyMockOtp } from "@/lib/auth/otp";
-import { createSessionToken, sessionCookieOptions, SESSION_COOKIE } from "@/lib/auth/session";
+import { issueSession, rememberedAccounts } from "@/lib/auth/issue-session";
+import { hydrateSnapshot } from "@/lib/auth/account-snapshot";
 import { readStore, updateStore } from "@/lib/server/store";
 import { UI_LOCALE_COOKIE, parseUiLocale } from "@/lib/i18n";
 import type { UserRole } from "@/lib/types";
@@ -23,14 +24,17 @@ export async function POST(req: Request) {
     verifyMockOtp(phone, "123456");
   }
 
-  const user = readStore().users.find((u) => u.phone === phone);
+  let user = readStore().users.find((u) => u.phone === phone);
+  if (!user) {
+    // This instance may never have seen the account; this browser may remember it.
+    const remembered = (await rememberedAccounts()).find((a) => a.user?.phone === phone);
+    if (remembered && hydrateSnapshot(remembered)) user = readStore().users.find((u) => u.phone === phone);
+  }
   if (!user) {
     return Response.json({ error: "Account not found. Please sign up first.", code: "not_found" }, { status: 404 });
   }
 
-  const token = createSessionToken(user.id, user.role, user.onboardingComplete);
   const jar = await cookies();
-  jar.set({ ...sessionCookieOptions(), name: SESSION_COOKIE, value: token });
   // The language picked on this screen wins; otherwise fall back to the account's saved choice.
   const uiLocale = parseUiLocale(body.uiLocale ?? user.uiLocale ?? (user.englishUi ? "en" : "hi"));
   if (body.uiLocale && user.uiLocale !== uiLocale) {
@@ -42,6 +46,7 @@ export async function POST(req: Request) {
       }
     });
   }
+  await issueSession(user.id);
   jar.set(UI_LOCALE_COOKIE, uiLocale, { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 400 });
 
   return Response.json({

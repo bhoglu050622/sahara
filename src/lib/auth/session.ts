@@ -6,12 +6,15 @@ export { SESSION_COOKIE } from "./constants";
 const SECRET = process.env.SAHARA_SESSION_SECRET || "sahara-demo-session-secret-do-not-use-in-production";
 
 import type { UserRole } from "@/lib/types";
+import type { AccountSnapshot } from "./account-snapshot";
 
 export interface SessionPayload {
   userId: string;
   role: UserRole;
   onboardingComplete: boolean;
   exp: number;
+  /** Account rows, so a serverless instance that never saw this user can rebuild them. */
+  acct?: AccountSnapshot;
 }
 
 function sign(payload: SessionPayload): string {
@@ -40,8 +43,14 @@ function verify(token: string): SessionPayload | null {
   }
 }
 
-export function createSessionToken(userId: string, role: UserRole, onboardingComplete: boolean, days = 14): string {
-  return sign({ userId, role, onboardingComplete, exp: Date.now() + days * 86_400_000 });
+export function createSessionToken(
+  userId: string,
+  role: UserRole,
+  onboardingComplete: boolean,
+  days = 14,
+  acct?: AccountSnapshot,
+): string {
+  return sign({ userId, role, onboardingComplete, exp: Date.now() + days * 86_400_000, ...(acct ? { acct } : {}) });
 }
 
 export function parseSessionToken(token: string | undefined): SessionPayload | null {

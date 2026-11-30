@@ -158,6 +158,8 @@ export interface CallResult {
   provider: string;
   placed: boolean;
   detail: string;
+  /** Hindi wording of detail, for the Hindi UI. */
+  detailHi?: string;
 }
 
 export async function placeCall(elder: Elder, sessionId?: string | null): Promise<CallResult> {
@@ -184,7 +186,7 @@ export async function placeCall(elder: Elder, sessionId?: string | null): Promis
         response: { status: 201, body: json },
         durationMs: Date.now() - t0,
       });
-      return { provider, placed: true, detail: `Twilio is calling ${to}.` };
+      return { provider, placed: true, detail: `Twilio is calling ${to}.`, detailHi: `Twilio ${to} पर कॉल कर रहा है।` };
     }
     if (provider === "exotel") {
       const sid = env("EXOTEL_SID");
@@ -202,13 +204,19 @@ export async function placeCall(elder: Elder, sessionId?: string | null): Promis
         response: { status: 200, body: json },
         durationMs: Date.now() - t0,
       });
-      return { provider, placed: true, detail: `Exotel is calling ${to}.` };
+      return { provider, placed: true, detail: `Exotel is calling ${to}.`, detailHi: `Exotel ${to} पर कॉल कर रहा है।` };
     }
     logMockTelephonyCall(elder, sessionId);
-    return { provider: "mock", placed: false, detail: "Demo mode: the call runs in this browser." };
+    return { provider: "mock", placed: false, detail: "Demo mode: the call runs in this browser.", detailHi: "डेमो मोड: कॉल इसी ब्राउज़र में चलती है।" };
   } catch (err) {
     console.error(`[sahara] call via ${provider} failed:`, (err as Error).message);
-    return { provider, placed: false, detail: `Could not place a real call (${(err as Error).message}). Using the browser simulator.` };
+    const msg = (err as Error).message;
+    return {
+      provider,
+      placed: false,
+      detail: `Could not place a real call (${msg}). Using the browser simulator.`,
+      detailHi: `असली कॉल नहीं लग सकी (${msg})। ब्राउज़र सिम्युलेटर से कॉल चल रही है।`,
+    };
   }
 }
 

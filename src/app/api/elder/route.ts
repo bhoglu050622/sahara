@@ -1,3 +1,4 @@
+import { issueSession } from "@/lib/auth/issue-session";
 import { currentUser } from "@/lib/auth/server-user";
 import { elderForUser, getElder } from "@/lib/server/elders";
 import { readStore, updateStore } from "@/lib/server/store";
@@ -34,5 +35,6 @@ export async function PUT(request: Request) {
     Object.assign(target, value, { updatedAt: new Date().toISOString() });
     return target;
   });
+  await issueSession(user.id);
   return Response.json({ elder });
 }

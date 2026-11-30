@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { currentUser } from "@/lib/auth/server-user";
+import { issueSession } from "@/lib/auth/issue-session";
 import { UI_LOCALE_COOKIE, parseUiLocale, type UiLocale } from "@/lib/i18n";
 import { updateStore } from "@/lib/server/store";
 
@@ -18,6 +19,7 @@ export async function POST(request: Request) {
         u.englishUi = locale === "en";
       }
     });
+    await issueSession(user.id);
   }
 
   return Response.json({ locale });

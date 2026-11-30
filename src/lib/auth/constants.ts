@@ -28,3 +28,6 @@ export const DEMO_IDS = {
   familyUser: "demo-user-family",
   familyLink: "demo-link-rohit-taya-ji",
 } as const;
+
+/** Signed list of the accounts used in this browser; survives logout so serverless instances can rehydrate them. */
+export const ACCOUNTS_COOKIE = "sahara_accounts";
