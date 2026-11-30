@@ -303,8 +303,8 @@ function stopForRedFlag(s: EngineState, sp: Speaker, flag: RedFlag) {
   });
   sp.say(
     L(
-      "Aaram se baithe rahiye. Aaj ki kasrat yahin band. Takleef badhe to turant 108 par call kijiye.",
-      "आराम से बैठे रहिए। आज की कसरत यहीं बंद। तकलीफ़ बढ़े तो तुरंत 108 पर कॉल कीजिए।",
+      "Aaram se baithe rahiye. Aaj ki kasrat yahin band. Takleef badhe to turant 112 par call kijiye.",
+      "आराम से बैठे रहिए। आज की कसरत यहीं बंद। तकलीफ़ बढ़े तो तुरंत 112 पर कॉल कीजिए।",
     ),
     { kind: "alert", pauseAfterMs: 300 },
   );

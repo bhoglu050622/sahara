@@ -76,6 +76,8 @@ describe("conversation engine", () => {
     expect(r.state.redFlag?.category).toBe("dizzy");
     expect(r.state.exercisesDone).toBe(2);
     expect(allText(r)).toContain("Ruk jaiye, baith jaiye. Main ghar walon ko bata rahi hoon.");
+    expect(allText(r)).toContain("turant 112 par call kijiye");
+    expect(allText(r)).not.toContain("108");
   });
 
   it("treats 'tees' after an exercise as a red flag", () => {

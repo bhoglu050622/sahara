@@ -79,6 +79,6 @@ export function buildUrgentAlertMessage(elder: Elder, s: SessionRecord): string 
     `URGENT – Sahara alert for ${elder.name} (${elder.salutation})`,
     `Exercise ke dauraan ${redFlagReason(s.redFlag)} bataya: "${s.redFlag.quote}".`,
     "Session turant roka gaya aur unhe baithne ko kaha gaya.",
-    `Kripya abhi unhe call karein: ${formatPhone(elder.phone)}. Zaroorat ho to 108 (ambulance).`,
+    `Kripya abhi unhe call karein: ${formatPhone(elder.phone)}. Zaroorat ho to 112 par call karein (emergency aur ambulance).`,
   ].join("\n");
 }
