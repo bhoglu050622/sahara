@@ -326,6 +326,7 @@ export function CallScreen() {
       setCount(null);
     }
     setSpeaking(true);
+    voice.prefetch(lines);
     for (const line of lines) {
       if (run !== runIdRef.current) return;
       if (line.exercise) {

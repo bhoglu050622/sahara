@@ -1,5 +1,7 @@
 "use client";
 
+import { TTS_MAX_CHARS, ttsKey, ttsTextFor, type TtsLang } from "@/lib/tts";
+
 /* Minimal typings for the Web Speech API recognition interface (not in lib.dom for all TS versions). */
 interface SRAlternative {
   transcript: string;
@@ -61,6 +63,48 @@ export function textForHindiVoice(line: Speakable): string {
   const alt = line.alt?.trim();
   if (alt && DEVANAGARI.test(alt)) return alt;
   return (line.speak?.trim() || line.text).trim();
+}
+
+/** Pre-made clips under public/audio (see scripts/gen-audio.mts); loaded once per page. */
+let manifestPromise: Promise<Set<string>> | null = null;
+function loadManifest(): Promise<Set<string>> {
+  manifestPromise ??= fetch("/audio/manifest.json")
+    .then((r) => (r.ok ? (r.json() as Promise<string[]>) : []))
+    .then((keys) => new Set(keys))
+    .catch(() => new Set<string>());
+  return manifestPromise;
+}
+
+/** URL of the neural-voice MP3 for a line: a static clip when one exists, else the /api/tts route. */
+export async function clipUrl(line: Speakable, lang: TtsLang): Promise<string | null> {
+  const text = ttsTextFor(line, lang);
+  if (!text || text.length > TTS_MAX_CHARS) return null;
+  const key = ttsKey(lang, text);
+  const manifest = await loadManifest();
+  if (manifest.has(key)) return `/audio/${key}.mp3`;
+  return `/api/tts?lang=${lang}&text=${encodeURIComponent(text)}`;
+}
+
+/** 0.1 s of silence as a WAV blob, played on the call-answer tap so later clips may autoplay. */
+function silentWavUrl(): string {
+  const samples = 800;
+  const buf = new ArrayBuffer(44 + samples * 2);
+  const v = new DataView(buf);
+  const w = (o: number, str: string) => [...str].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF");
+  v.setUint32(4, 36 + samples * 2, true);
+  w(8, "WAVE");
+  w(12, "fmt ");
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true);
+  v.setUint32(28, 16000, true);
+  v.setUint16(32, 2, true);
+  v.setUint16(34, 16, true);
+  w(36, "data");
+  v.setUint32(40, samples * 2, true);
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
 }
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -162,6 +206,74 @@ export class SaharaVoice {
   private indianEnglishVoice: SpeechSynthesisVoice | null = null;
   private voicesLoaded = false;
   private speakToken = 0;
+  /** One reusable element: once it has played on a tap, the browser lets it keep playing. */
+  private audio: HTMLAudioElement | null = null;
+  /** Set after the neural voice fails (offline Docker, blocked network): use the device voice. */
+  private neuralDown = false;
+  private neuralPlayed = false;
+
+  /** Warms the browser cache for the next few lines so there is no gap between them. */
+  prefetch(lines: Speakable[]) {
+    if (this.muted || this.neuralDown || typeof window === "undefined") return;
+    const lang = this.ttsLang();
+    for (const line of lines.slice(0, 6)) {
+      void clipUrl(line, lang).then((url) => {
+        if (url) fetch(url).catch(() => {});
+      });
+    }
+  }
+
+  private ttsLang(): TtsLang {
+    return this.speechLocale.startsWith("en") ? "en" : "hi";
+  }
+
+  /** Plays the neural-voice clip. Resolves true when it played, false when we should fall back. */
+  private async playClip(line: Speakable, token: number): Promise<boolean> {
+    if (this.neuralDown || typeof Audio === "undefined") return false;
+    const url = await clipUrl(line, this.ttsLang());
+    if (!url || token !== this.speakToken) return url !== null;
+    const audio = (this.audio ??= new Audio());
+    audio.preload = "auto";
+    return new Promise<boolean>((resolve) => {
+      let started = false;
+      let settled = false;
+      const done = (ok: boolean) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(startTimer);
+        clearInterval(cancelTick);
+        audio.onended = audio.onerror = audio.onplaying = null;
+        resolve(ok);
+      };
+      // Dynamic lines are synthesised on demand; give up on the clip if it hasn't started soon.
+      const startTimer = setTimeout(() => {
+        if (!started) {
+          audio.pause();
+          done(false);
+        }
+      }, 8000);
+      const cancelTick = setInterval(() => {
+        if (token !== this.speakToken) {
+          audio.pause();
+          done(true);
+        }
+      }, 100);
+      audio.onplaying = () => {
+        started = true;
+        this.neuralPlayed = true;
+      };
+      audio.onended = () => done(true);
+      audio.onerror = () => {
+        if (!this.neuralPlayed) this.neuralDown = true;
+        done(started);
+      };
+      audio.src = url;
+      audio.play().catch((err: DOMException) => {
+        // NotAllowedError: no tap yet (autoplay policy). Fall back for this line only.
+        if (err?.name !== "AbortError") done(false);
+      });
+    });
+  }
 
   constructor() {
     if (!speechSynthesisSupported()) return;
@@ -193,6 +305,10 @@ export class SaharaVoice {
   /** Name of the voice Sahara will use, for showing in the UI. */
   describeVoice(): string {
     if (this.muted) return "Muted (silent captions)";
+    if (!this.neuralDown)
+      return this.speechLocale.startsWith("en")
+        ? "Neerja, Microsoft neural voice (en-IN)"
+        : "Swara, Microsoft neural voice (hi-IN)";
     if (!speechSynthesisSupported()) return "No speech synthesis in this browser";
     if (this.speechLocale.startsWith("en") && this.indianEnglishVoice)
       return `${this.indianEnglishVoice.name} (${this.indianEnglishVoice.lang})`;
@@ -203,6 +319,15 @@ export class SaharaVoice {
 
   /** Must be called from a click/tap: browsers only allow audio after a user gesture. */
   unlock() {
+    if (typeof Audio !== "undefined") {
+      try {
+        const audio = (this.audio ??= new Audio());
+        audio.src = silentWavUrl();
+        void audio.play().catch(() => {});
+      } catch {
+        /* ignore */
+      }
+    }
     if (!speechSynthesisSupported()) return;
     try {
       const synth = window.speechSynthesis;
@@ -219,6 +344,7 @@ export class SaharaVoice {
 
   cancel() {
     this.speakToken += 1;
+    this.audio?.pause();
     if (speechSynthesisSupported()) window.speechSynthesis.cancel();
   }
 
@@ -229,7 +355,14 @@ export class SaharaVoice {
   async speak(line: Speakable): Promise<void> {
     const token = ++this.speakToken;
     const spoken = (line.speak?.trim() || line.text).trim();
-    if (!speechSynthesisSupported() || this.muted) {
+    if (this.muted) {
+      await sleep(this.estimateMs(spoken || line.text) * this.simulatedPace);
+      return;
+    }
+    // Natural female neural voice first; the device's own voice only if that fails.
+    if (await this.playClip(line, token)) return;
+    if (token !== this.speakToken) return;
+    if (!speechSynthesisSupported()) {
       await sleep(this.estimateMs(spoken || line.text) * this.simulatedPace);
       return;
     }
