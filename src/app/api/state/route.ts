@@ -1,3 +1,4 @@
+import { withStore } from "@/lib/server/store";
 import { currentUser } from "@/lib/auth/server-user";
 import { elderForUser, linkedEldersForFamily } from "@/lib/server/elders";
 import { providerStatuses } from "@/lib/server/providers";
@@ -6,7 +7,7 @@ import { readStore } from "@/lib/server/store";
 export const dynamic = "force-dynamic";
 
 /** Scoped state for elder or family dashboards and call UI. */
-export async function GET() {
+async function handleGET() {
   const user = await currentUser();
   if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
 
@@ -40,3 +41,5 @@ export async function GET() {
     inviteCode: user.role === "elder" && elder ? (data.invites.find((i) => i.elderId === elder.id)?.code ?? null) : null,
   });
 }
+
+export const GET = withStore(handleGET);

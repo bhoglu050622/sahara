@@ -1,3 +1,4 @@
+import { withStore } from "@/lib/server/store";
 import { randomUUID } from "node:crypto";
 import { currentUser } from "@/lib/auth/server-user";
 import { findInviteInAccounts, hydrateSnapshot, inviteCodeFor } from "@/lib/auth/account-snapshot";
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
 const PLACEHOLDER_FAMILY_NAME = "Family";
 const PLACEHOLDER_FAMILY_WHATSAPP = "+919000000000";
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   const user = await currentUser();
   if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
 
@@ -128,3 +129,5 @@ export async function POST(req: Request) {
   await issueSession(user.id);
   return Response.json({ ...updated, redirect: "/family" });
 }
+
+export const POST = withStore(handlePOST);

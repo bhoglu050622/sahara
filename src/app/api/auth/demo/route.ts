@@ -1,3 +1,4 @@
+import { withStore } from "@/lib/server/store";
 import { cookies } from "next/headers";
 import { DEMO_ELDER_PHONE, DEMO_FAMILY_PHONE } from "@/lib/auth/constants";
 import { createSessionToken, sessionCookieOptions, SESSION_COOKIE } from "@/lib/auth/session";
@@ -7,7 +8,7 @@ import type { UserRole } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 /** One-click sandbox login for evaluators (landing page). */
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as { role?: UserRole };
   const role = body.role === "family" ? "family" : "elder";
   const phone = role === "family" ? DEMO_FAMILY_PHONE : DEMO_ELDER_PHONE;
@@ -28,3 +29,5 @@ export async function POST(req: Request) {
     user: { id: user.id, name: user.name, role: user.role },
   });
 }
+
+export const POST = withStore(handlePOST);

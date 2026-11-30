@@ -1,3 +1,4 @@
+import { withStore } from "@/lib/server/store";
 import { cookies } from "next/headers";
 import { normalizePhone, verifyMockOtp } from "@/lib/auth/otp";
 import { issueSession, rememberedAccounts } from "@/lib/auth/issue-session";
@@ -8,7 +9,7 @@ import type { UserRole } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as { phone?: string; otp?: string; demo?: boolean; uiLocale?: string };
   if (!body.phone?.trim()) return Response.json({ error: "Phone required" }, { status: 400 });
 
@@ -54,3 +55,5 @@ export async function POST(req: Request) {
     redirect: user.onboardingComplete ? (user.role === "elder" ? "/elder" : "/family") : "/onboarding",
   });
 }
+
+export const POST = withStore(handlePOST);

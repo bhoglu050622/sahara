@@ -1,9 +1,10 @@
+import { withStore } from "@/lib/server/store";
 import { sendMockOtp } from "@/lib/auth/otp";
 import { normalizeIndianPhone } from "@/lib/validation";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as { phone?: string };
   if (!body.phone?.trim()) return Response.json({ error: "Phone number required" }, { status: 400 });
   // Reject typos before an account gets created on a number nobody can receive an OTP on.
@@ -12,3 +13,5 @@ export async function POST(req: Request) {
   const result = sendMockOtp(phone);
   return Response.json(result);
 }
+
+export const POST = withStore(handlePOST);

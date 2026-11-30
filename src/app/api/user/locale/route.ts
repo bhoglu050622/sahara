@@ -1,10 +1,11 @@
+import { withStore } from "@/lib/server/store";
 import { cookies } from "next/headers";
 import { currentUser } from "@/lib/auth/server-user";
 import { issueSession } from "@/lib/auth/issue-session";
 import { UI_LOCALE_COOKIE, parseUiLocale, type UiLocale } from "@/lib/i18n";
 import { updateStore } from "@/lib/server/store";
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as { locale?: string };
   const locale: UiLocale = parseUiLocale(body.locale);
   const jar = await cookies();
@@ -24,3 +25,5 @@ export async function POST(request: Request) {
 
   return Response.json({ locale });
 }
+
+export const POST = withStore(handlePOST);

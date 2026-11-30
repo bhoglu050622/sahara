@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { elderForUser, getUser } from "@/lib/server/elders";
-import { readStore } from "@/lib/server/store";
+import { flushStore, readStore, syncStore } from "@/lib/server/store";
 import type { Elder, User } from "@/lib/types";
 import { decodeAccounts, hydrateSnapshot } from "./account-snapshot";
 import { ACCOUNTS_COOKIE } from "./constants";
@@ -23,6 +23,7 @@ export async function currentUser(): Promise<User | null> {
   const session = parseSessionToken(token);
   const userId = session?.userId;
   if (!userId) return null;
+  await syncStore();
   // Serverless instances don't share /tmp: rebuild this account here if this instance never saw it.
   try {
     hydrateSnapshot(session.acct);
@@ -33,6 +34,7 @@ export async function currentUser(): Promise<User | null> {
   } catch (err) {
     console.warn("[sahara] could not rehydrate account:", (err as Error).message);
   }
+  await flushStore();
   return getUser(readStore(), userId) ?? null;
 }
 

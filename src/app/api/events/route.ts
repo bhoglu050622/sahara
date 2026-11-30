@@ -1,10 +1,11 @@
+import { withStore } from "@/lib/server/store";
 import { readStore } from "@/lib/server/store";
 import type { ProviderEventKind } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 /** Recent provider wire events (telephony, WhatsApp, LLM) for the demo inspector. */
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const { searchParams } = new URL(request.url);
   const kind = searchParams.get("kind") as ProviderEventKind | null;
   const sessionId = searchParams.get("sessionId");
@@ -14,3 +15,5 @@ export async function GET(request: Request) {
   if (sessionId) events = events.filter((e) => e.sessionId === sessionId);
   return Response.json({ events: events.slice(0, limit) });
 }
+
+export const GET = withStore(handleGET);

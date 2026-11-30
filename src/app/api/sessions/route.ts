@@ -1,3 +1,4 @@
+import { withStore } from "@/lib/server/store";
 import { randomUUID } from "node:crypto";
 import { dateKey } from "@/lib/dates";
 import { buildArtifacts } from "@/lib/server/artifacts";
@@ -63,12 +64,12 @@ function sanitize(body: Record<string, unknown>, elderId: string): SessionRecord
   };
 }
 
-export async function GET() {
+async function handleGET() {
   const sessions = [...readStore().sessions].sort((a, b) => b.startedAt.localeCompare(a.startedAt));
   return Response.json({ sessions });
 }
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -99,3 +100,6 @@ export async function POST(request: Request) {
   });
   return Response.json({ session, alerts, messages }, { status: 201 });
 }
+
+export const GET = withStore(handleGET);
+export const POST = withStore(handlePOST);

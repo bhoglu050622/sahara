@@ -1,3 +1,4 @@
+import { withStore } from "@/lib/server/store";
 import { randomUUID } from "node:crypto";
 import { currentUser } from "@/lib/auth/server-user";
 import { elderForUser } from "@/lib/server/elders";
@@ -7,7 +8,7 @@ import type { WhatsAppMessage } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 /** Simulates a family quick-reply on WhatsApp and acknowledges the linked alert. */
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   let body: { body?: string; alertId?: string; sessionId?: string };
   try {
     body = await request.json();
@@ -50,3 +51,5 @@ export async function POST(request: Request) {
 
   return Response.json({ message, alert }, { status: 201 });
 }
+
+export const POST = withStore(handlePOST);

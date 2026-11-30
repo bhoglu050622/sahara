@@ -1,3 +1,4 @@
+import { withStore } from "@/lib/server/store";
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { normalizePhone, verifyMockOtp } from "@/lib/auth/otp";
@@ -8,7 +9,7 @@ import type { UserRole, UiLocale } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as {
     name?: string;
     phone?: string;
@@ -50,3 +51,5 @@ export async function POST(req: Request) {
 
   return Response.json({ user: { id: user.id, role: user.role }, redirect: "/onboarding" });
 }
+
+export const POST = withStore(handlePOST);

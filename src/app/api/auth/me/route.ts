@@ -1,10 +1,11 @@
+import { withStore } from "@/lib/server/store";
 import { currentUser } from "@/lib/auth/server-user";
 import { elderForUser, linkedEldersForFamily } from "@/lib/server/elders";
 import { readStore } from "@/lib/server/store";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+async function handleGET() {
   const user = await currentUser();
   if (!user) return Response.json({ user: null });
   const data = readStore();
@@ -16,3 +17,5 @@ export async function GET() {
     linkedElders: linked,
   });
 }
+
+export const GET = withStore(handleGET);

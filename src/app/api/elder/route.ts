@@ -1,3 +1,4 @@
+import { withStore } from "@/lib/server/store";
 import { issueSession } from "@/lib/auth/issue-session";
 import { currentUser } from "@/lib/auth/server-user";
 import { elderForUser, getElder } from "@/lib/server/elders";
@@ -6,7 +7,7 @@ import { validateElder } from "@/lib/validation";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+async function handleGET() {
   const user = await currentUser();
   if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
   const elder = elderForUser(readStore(), user);
@@ -14,7 +15,7 @@ export async function GET() {
   return Response.json({ elder });
 }
 
-export async function PUT(request: Request) {
+async function handlePUT(request: Request) {
   const user = await currentUser();
   if (!user) return Response.json({ error: "Forbidden" }, { status: 403 });
   if (user.role !== "elder" && user.role !== "family") return Response.json({ error: "Forbidden" }, { status: 403 });
@@ -38,3 +39,6 @@ export async function PUT(request: Request) {
   await issueSession(user.id);
   return Response.json({ elder });
 }
+
+export const GET = withStore(handleGET);
+export const PUT = withStore(handlePUT);

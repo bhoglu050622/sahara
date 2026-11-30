@@ -3,6 +3,7 @@ import path from "node:path";
 import type { StoreData } from "@/lib/types";
 import { buildSeedData, DEMO_IDS } from "./seed";
 import { migrateStore } from "./migrate";
+import { emptyBaseline, loadRemote, pushChanges, remoteEnabled, trySeedLock, type Baseline } from "./remote-store";
 
 // Resolved on every call, not at import time, so DATA_DIR set after the module loads
 // (tests, scripts) is respected instead of silently writing to ./data/sahara.json.
@@ -18,7 +19,13 @@ function dataFile(): string {
   return path.join(dataDir(), "sahara.json");
 }
 
-const globalStore = globalThis as unknown as { __saharaStore?: StoreData; __saharaWritable?: boolean };
+const globalStore = globalThis as unknown as {
+  __saharaStore?: StoreData;
+  __saharaWritable?: boolean;
+  /** What Redis held at the last sync, to work out this instance's changes. */
+  __saharaBase?: Baseline;
+  __saharaDirty?: boolean;
+};
 
 function isValid(data: unknown): data is StoreData {
   const d = data as StoreData;
@@ -26,6 +33,7 @@ function isValid(data: unknown): data is StoreData {
 }
 
 function persist(data: StoreData) {
+  if (remoteEnabled()) globalStore.__saharaDirty = true;
   try {
     fs.mkdirSync(dataDir(), { recursive: true });
     const file = dataFile();
@@ -105,5 +113,68 @@ export function resetStore(): StoreData {
 
 export function storageInfo() {
   readStore();
-  return { file: dataFile(), writable: globalStore.__saharaWritable !== false };
+  return { file: dataFile(), writable: globalStore.__saharaWritable !== false, shared: remoteEnabled() ? "redis" : "none" };
+}
+
+// ---- shared store (Upstash / Vercel KV), only when its env vars are set ----
+
+/** Read-through: refresh this instance's copy from Redis (after pushing any pending changes). */
+export async function syncStore(): Promise<void> {
+  if (!remoteEnabled()) return;
+  try {
+    if (globalStore.__saharaDirty) await flushStore();
+    let loaded = await loadRemote();
+    if (!loaded) {
+      if (await trySeedLock()) {
+        const seed = buildSeedData();
+        seed.events = seed.events ?? [];
+        const base = emptyBaseline();
+        await pushChanges(seed, base, { seed: true });
+        loaded = { data: seed, base };
+      } else {
+        for (let i = 0; i < 10 && !loaded; i++) {
+          await new Promise((r) => setTimeout(r, 300));
+          loaded = await loadRemote();
+        }
+      }
+    }
+    if (!loaded) return;
+    for (const k of ["elders", "users", "familyLinks", "invites", "sessions", "messages", "alerts", "events"] as const) {
+      if (!Array.isArray(loaded.data[k])) (loaded.data as unknown as Record<string, unknown[]>)[k] = [];
+    }
+    globalStore.__saharaStore = loaded.data;
+    globalStore.__saharaBase = loaded.base;
+    globalStore.__saharaDirty = false;
+  } catch (err) {
+    // Redis unreachable: keep serving this instance's copy rather than failing the request.
+    console.warn("[sahara] shared store read failed:", (err as Error).message);
+  }
+}
+
+/** Write-through: push the records this instance changed since the last sync. */
+export async function flushStore(): Promise<void> {
+  if (!remoteEnabled() || !globalStore.__saharaDirty || !globalStore.__saharaBase || !globalStore.__saharaStore) return;
+  globalStore.__saharaDirty = false;
+  try {
+    await pushChanges(globalStore.__saharaStore, globalStore.__saharaBase);
+  } catch (err) {
+    globalStore.__saharaDirty = true;
+    console.warn("[sahara] shared store write failed:", (err as Error).message);
+  }
+}
+
+/** Wraps a route handler: sync from Redis before it runs, push its changes before responding. */
+export function withStore<A extends unknown[], R>(handler: (...args: A) => R | Promise<R>) {
+  return async (...args: A): Promise<R> => {
+    await syncStore();
+    try {
+      return await handler(...args);
+    } finally {
+      await flushStore();
+    }
+  };
+}
+
+export function sharedStoreEnabled() {
+  return remoteEnabled();
 }
