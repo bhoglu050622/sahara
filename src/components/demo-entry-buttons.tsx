@@ -40,13 +40,13 @@ export function DemoEntryButtons({ className, compact = false }: { className?: s
         disabled={!!busy}
         onClick={() => start("elder")}
         className={cn(
-          "flex min-h-14 flex-1 flex-col items-start justify-center rounded-2xl border-2 border-[#0D7C66] bg-[#0D7C66] px-5 py-3 text-left text-white shadow-sm transition hover:bg-[#0a6b58] disabled:opacity-70",
+          "flex min-h-14 flex-1 flex-col items-start justify-center rounded-xl border border-[#0D7C66] bg-[#0D7C66] px-5 py-3 text-left text-white transition-colors hover:bg-[#0a6b58] disabled:opacity-70",
           compact && "min-h-12 py-2",
         )}
       >
         <span
           className={cn(
-            "flex w-full items-center gap-2 text-lg font-semibold",
+            "flex w-full items-center gap-2 text-lg font-medium",
             locale === "hi" && "font-[family-name:var(--font-mukta)]",
           )}
         >
@@ -60,13 +60,13 @@ export function DemoEntryButtons({ className, compact = false }: { className?: s
         disabled={!!busy}
         onClick={() => start("family")}
         className={cn(
-          "flex min-h-14 flex-1 flex-col items-start justify-center rounded-2xl border-2 border-[#E8D8C4] bg-white px-5 py-3 text-left text-[#2A2118] shadow-sm transition hover:border-[#C45C26]/40 hover:bg-[#FFFBF7] disabled:opacity-70",
+          "flex min-h-14 flex-1 flex-col items-start justify-center rounded-xl border border-[#2A2118]/12 bg-white px-5 py-3 text-left text-[#2A2118] transition-colors hover:border-[#0D7C66]/40 hover:bg-[#FFFDFA] disabled:opacity-70",
           compact && "min-h-12 py-2",
         )}
       >
         <span
           className={cn(
-            "flex w-full items-center gap-2 text-lg font-semibold",
+            "flex w-full items-center gap-2 text-lg font-medium",
             locale === "hi" && "font-[family-name:var(--font-mukta)]",
           )}
         >
