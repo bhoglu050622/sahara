@@ -6,9 +6,10 @@ export function TelecomStatusBar({ stage, dispatching, halted }: { stage: IvrSta
   const steps = telecomSteps(stage, { dispatching, halted });
   return (
     <div
-      className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-900/90 p-2 text-xs font-semibold tracking-wide text-white"
+      className="overflow-x-auto rounded-xl bg-slate-900/90 p-2 text-xs font-semibold tracking-wide text-white [-webkit-overflow-scrolling:touch]"
       aria-label="Call status"
     >
+      <div className="flex min-w-max flex-nowrap items-center gap-1">
       {steps.map((s, i) => (
         <span key={s.id} className="flex items-center gap-1">
           {i > 0 && <span className="text-white/40" aria-hidden>→</span>}
@@ -27,6 +28,7 @@ export function TelecomStatusBar({ stage, dispatching, halted }: { stage: IvrSta
           </span>
         </span>
       ))}
+      </div>
     </div>
   );
 }

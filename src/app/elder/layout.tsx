@@ -14,14 +14,14 @@ export default function ElderLayout({ children }: { children: React.ReactNode })
     <div className="min-h-screen pb-24">
       <SandboxBanner />
       <header className="border-b border-[#E8D8C4] bg-white px-4 py-3">
-        <div className="mx-auto flex max-w-lg items-center justify-between">
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
           <Link href="/elder" className="font-[family-name:var(--font-mukta)] text-xl font-bold text-[#0D7C66]">
             सहारा
           </Link>
           <AppLogoutButton />
         </div>
       </header>
-      <div className="mx-auto max-w-lg px-4 py-6">{children}</div>
+      <div className="mx-auto w-full max-w-6xl px-4 py-6">{children}</div>
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E8D8C4] bg-white px-2 py-2 md:hidden" aria-label="Elder navigation">
         <ul className="mx-auto grid max-w-lg grid-cols-4 gap-1">
           {tabs.map((t) => (

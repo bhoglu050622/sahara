@@ -30,7 +30,6 @@ export function middleware(request: NextRequest) {
     "/dashboard": "/family",
     "/whatsapp": "/family/whatsapp",
     "/setup": session.role === "elder" ? "/elder/profile" : "/family/settings",
-    "/tour": "/",
   };
   if (legacy[pathname]) return NextResponse.redirect(new URL(legacy[pathname], request.url));
 

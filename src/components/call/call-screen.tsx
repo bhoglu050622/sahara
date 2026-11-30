@@ -91,6 +91,7 @@ export function CallScreen() {
   const [muted, setMuted] = useState(false);
   const [quick, setQuick] = useState(true);
   const [voiceName, setVoiceName] = useState("");
+  const [practiceOpen, setPracticeOpen] = useState(false);
 
   const voiceRef = useRef<SaharaVoice | null>(null);
   const engineRef = useRef<EngineState | null>(null);
@@ -533,8 +534,8 @@ export function CallScreen() {
   const condition = CONDITION_LABELS[elder.condition];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_1fr]">
-      <section aria-label="Phone call" className="mx-auto w-full max-w-[420px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,420px)_minmax(340px,1fr)] lg:items-start">
+      <section aria-label="Phone call" className="mx-auto w-full max-w-[420px] justify-self-center xl:justify-self-start">
         <div className="relative overflow-hidden rounded-[2.5rem] border-[10px] border-stone-900 bg-gradient-to-b from-stone-900 via-[#3b1d12] to-stone-950 text-white shadow-2xl">
           <div className="mx-auto mt-2 h-5 w-28 rounded-full bg-black/80" aria-hidden />
           <div className="flex min-h-[640px] flex-col px-5 pt-4 pb-6">
@@ -724,7 +725,7 @@ export function CallScreen() {
         </div>
       </section>
 
-      <section className="min-w-0 space-y-4" aria-label="Call details">
+      <section className="min-w-0 w-full space-y-4 xl:max-w-none" aria-label="Call details">
         {(phase === "active" || phase === "saving" || phase === "ended") && (
           <TelecomStatusBar stage={ivrStage} dispatching={waDispatch} halted={Boolean(engine?.redFlag)} />
         )}
@@ -773,7 +774,7 @@ export function CallScreen() {
                 <li>Try saying or tapping &ldquo;chakkar aa raha hai&rdquo; after an exercise to see the safety stop and urgent family alert.</li>
                 <li>Type something unclear twice to see the keypad fallback; stay silent 8 seconds to hear &ldquo;aap wahan hain?&rdquo;</li>
               </ul>
-              <Link href="/setup" className={cn(buttonVariants({ variant: "outline" }), "h-11 px-4 text-base")}>
+              <Link href="/elder/profile" className={cn(buttonVariants({ variant: "outline" }), "h-11 px-4 text-base")}>
                 Change details · बदलें
               </Link>
             </CardContent>
@@ -820,21 +821,33 @@ export function CallScreen() {
 
         {phase === "active" && (
           <Card size="sm">
-            <CardHeader>
-              <CardTitle>Demo tools · जाँच के लिए</CardTitle>
-              <CardDescription>Trigger edge cases without waiting.</CardDescription>
+            <CardHeader className="pb-2">
+              <button
+                type="button"
+                className="flex w-full items-center justify-between text-left"
+                onClick={() => setPracticeOpen((o) => !o)}
+                aria-expanded={practiceOpen}
+              >
+                <span>
+                  <CardTitle className="text-base">Practice scenarios · अभ्यास</CardTitle>
+                  <CardDescription className="text-sm">Optional shortcuts for recording (collapsed by default).</CardDescription>
+                </span>
+                <span className="text-sm text-muted-foreground">{practiceOpen ? "Hide" : "Show"}</span>
+              </button>
             </CardHeader>
-            <CardContent className="flex flex-wrap gap-2">
-              <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => onSilence()} disabled={!listening}>
-                Simulate 8s silence
-              </Button>
-              <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => sendText("hmm kya bola", "typed")} disabled={!listening}>
-                Send unclear reply
-              </Button>
-              <Button variant="destructive" className="h-10 px-3 text-sm" onClick={() => sendText("seene mein dard ho raha hai", "typed")} disabled={!listening}>
-                Say &ldquo;seene mein dard&rdquo;
-              </Button>
-            </CardContent>
+            {practiceOpen && (
+              <CardContent className="flex flex-wrap gap-2 pt-0">
+                <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => onSilence()} disabled={!listening}>
+                  Simulate 8s silence
+                </Button>
+                <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => sendText("hmm kya bola", "typed")} disabled={!listening}>
+                  Unclear reply
+                </Button>
+                <Button variant="destructive" className="h-10 px-3 text-sm" onClick={() => sendText("seene mein dard ho raha hai", "typed")} disabled={!listening}>
+                  Red-flag: seene mein dard
+                </Button>
+              </CardContent>
+            )}
           </Card>
         )}
       </section>

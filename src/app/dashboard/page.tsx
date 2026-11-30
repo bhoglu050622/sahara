@@ -1,8 +1,5 @@
-import type { Metadata } from "next";
-import { Dashboard } from "@/components/dashboard/dashboard";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Family dashboard · डैशबोर्ड — Sahara" };
-
-export default function DashboardPage() {
-  return <Dashboard />;
+export default function LegacyDashboardRedirect() {
+  redirect("/family");
 }

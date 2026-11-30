@@ -66,7 +66,7 @@ npm test
 ## Pitch & demo video
 
 - `docs/demo-script.md` — ≤3:00 YouTube script (sign-up → voice session → red flag → family reply)
-- `docs/pitch-deck.md` / `docs/pitch-deck.pdf` — text-rich deck for judges
+- `docs/pitch-deck.md` / `docs/pitch-deck.pdf` — text-rich pitch deck (generate PDF with `node scripts/generate-pitch-pdf.mjs`)
 
 ## License
 

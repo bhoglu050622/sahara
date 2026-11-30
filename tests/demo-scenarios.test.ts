@@ -8,7 +8,7 @@ function playTurns(script: string[]) {
   return runScript(knee, script);
 }
 
-describe("judge demo scenarios", () => {
+describe("practice demo scenarios", () => {
   it("defines four personas", () => {
     expect(DEMO_SCENARIOS).toHaveLength(4);
     expect(DEMO_SCENARIOS.map((s) => s.id)).toEqual(["happy-path", "red-flag", "high-pain", "keypad-silence"]);
