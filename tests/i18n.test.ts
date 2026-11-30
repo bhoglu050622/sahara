@@ -50,3 +50,14 @@ describe("i18n dictionary", () => {
     expect(UI_LOCALE_COOKIE).toBe("sahara_ui_locale");
   });
 });
+import { isTabActive } from "@/components/app-nav";
+
+describe("navigation tabs", () => {
+  it("only highlights the section root on its own page", () => {
+    expect(isTabActive("/family", "/family", "/family")).toBe(true);
+    expect(isTabActive("/family/whatsapp", "/family", "/family")).toBe(false);
+    expect(isTabActive("/family/whatsapp", "/family/whatsapp", "/family")).toBe(true);
+    expect(isTabActive("/family/settings/integrations", "/family/settings", "/family")).toBe(true);
+    expect(isTabActive("/elder/session", "/elder", "/elder")).toBe(false);
+  });
+});
