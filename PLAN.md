@@ -79,7 +79,7 @@ Ranked by **Judge Impact ÷ Implementation Effort**. Build P0 and P1 first; P2 o
 - **Acceptance Criteria:**
   1. Every elder turn in the live transcript shows the detected intent badge (or `misheard #1` / `keypad fallback` / `RED FLAG`).
   2. The 5-step IVR timeline highlights the active phase in real time and marks `SAFETY HALT` in red on a red-flag stop.
-  3. Existing 108 Vitest tests continue to pass untouched (additive fields on `StepResult`).
+  3. Existing Vitest tests continue to pass untouched (additive fields on `StepResult`).
 
 ### P3 — Simulated WhatsApp Delivery Ticks + Family Quick-Reply Loop (Nice-to-Have)
 - **Impact:** Medium | **Effort:** Small (~30 min)
@@ -96,7 +96,7 @@ Ranked by **Judge Impact ÷ Implementation Effort**. Build P0 and P1 first; P2 o
 
 #### A. Clean-Room Boot & Health
 - [ ] Run `docker compose down -v && docker compose up --build` with **no `.env` file present**.
-- [ ] Confirm build output runs Vitest (`108+ passed`) and container reaches `(healthy)` status.
+- [ ] Confirm the build runs Vitest and container reaches `(healthy)` status.
 - [ ] Open `http://localhost:3000/api/health` → verify `status: "ok"`, `storage.writable: true`, all providers `demo: true`.
 - [ ] Open `http://localhost:3000` in **Chrome** → verify warm Sahara home page loads (no default Next.js page), "Demo mode: key not set" badge is visible in header.
 - [ ] Click "Demo mode: key not set" badge → verify popover lists Phone calls, WhatsApp, and Summary wording with required env var names.
@@ -235,7 +235,7 @@ Ranked by **Judge Impact ÷ Implementation Effort**. Build P0 and P1 first; P2 o
   - Add physiotherapist portal for custom rep progression & weekly adherence PDFs.
 
 ### Slide 10 — What's Working Today & Ask
-- **Live prototype highlights:** 5,400+ lines of own TypeScript/Next.js code, 108+ automated tests, one-command `docker compose up`, full voice/keypad/silence/red-flag engine, WhatsApp preview, Provider Event Log, 14-day dashboard.
+- **Live prototype highlights:** own TypeScript/Next.js code with automated tests, one-command `docker compose up`, full voice/keypad/silence/red-flag engine, WhatsApp preview, Provider Event Log, 14-day dashboard.
 - **Call to action:** Try `docker compose up` → open `localhost:3000` → click Judge Demo.
 
 ---
@@ -298,7 +298,7 @@ Ranked by **Judge Impact ÷ Implementation Effort**. Build P0 and P1 first; P2 o
 | Window (IST) | Block | Tasks | Owner | Exit Criteria |
 | --- | --- | --- | --- | --- |
 | **Sun 29 Nov, 4:00 – 6:30 PM** | **1. Code: High-Impact Mocks (2.5h)** | Implement **P0** (Provider Event Log + pure payload builders), **P1** (Judge Demo 4 autoplay personas), and **P2** (IVR timeline + intent badges). Skip P3 unless <15m left. | Agent (after user says go) | All 3 features live, `npm run lint` & `tsc` clean. |
-| **Sun 29 Nov, 6:30 – 7:30 PM** | **2. Automated & Clean Docker QA (1h)** | Add `tests/providers.test.ts`, `tests/api.test.ts`, `tests/demo-scenarios.test.ts`. Run full `docker compose down -v && docker compose up --build` from clean clone. Update `README.md` with new features. | Agent | 130+ tests green, clean Docker container healthy on `:3000`. |
+| **Sun 29 Nov, 6:30 – 7:30 PM** | **2. Automated & Clean Docker QA (1h)** | Add `tests/providers.test.ts`, `tests/api.test.ts`, `tests/demo-scenarios.test.ts`. Run full `docker compose down -v && docker compose up --build` from clean clone. Update `README.md` with new features. | Agent | Tests green, clean Docker container healthy on `:3000`. |
 | **Sun 29 Nov, 7:30 – 8:30 PM** | **3. Hand Testing on MacBook (1h)** | Aman runs Section 3.1 checklist on MacBook Chrome (including real Hindi voice + mic test). File any small polish tweaks. | User (Aman) | Every flow verified on Mac; code frozen for demo. |
 | **Mon 30 Nov, 10:00 AM – 12:30 PM** | **4. Pitch Deck PDF (2.5h)** | Draft final 10 slides from Section 5, verify market numbers & citations, export text-based PDF, verify selectable text & Devanagari rendering. | Agent + User review | `Sahara-Pitch-Deck.pdf` reviewed and finalized. |
 | **Mon 30 Nov, 2:00 – 4:00 PM** | **5. Demo Video Record & Upload (2h)** | Rehearse once, record 2:45 walkthrough following Section 4 shot list, trim cleanly, upload to YouTube (Unlisted or Public), verify audio & duration <= 3:00 in incognito. | User (Aman) | YouTube URL verified (`<= 2:55`), audio crisp. |

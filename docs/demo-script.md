@@ -56,7 +56,7 @@ Voice only on title card or B-roll of home phone.
 ## Slides 7–10 — Narration (6:15–9:30)
 
 - **Dependencies:** approximate public pricing; Web Speech fallback, SARVAM/Bhashini, carrier DLT risk.
-- **Built this hackathon:** 144 tests; silence, keypad, high pain, red-flag; i18n + responsive elder layout.
+- **Built this hackathon:** silence, keypad, high pain and red-flag handling; Hindi/English UI; responsive elder layout.
 - **Market/GTM:** Tier-2 clinics, RWAs, NRI payers — TAM/SAM/SOM labelled **[assumption]** in deck; no fake traction.
 - **Next 30/60/90:** real Exotel pilot, regional STT, three clinic partners.
 

@@ -1,122 +1,93 @@
-# Slide 1
+# Sahara pitch deck (text)
 
-## Sahara · सहारा — voice कसरत, family को भरोसा
+`docs/pitch-deck.pdf` is the source of truth. This file is its text, slide by slide, for
+reading and search. Sources are cited on the slides themselves.
 
-:::shot
-landing-hi-2x.png
-:::
+# Slide 1 — Sahara
+A Hindi voice that calls your parent every morning, guides their recovery exercises, and tells
+you the moment something sounds wrong.
+Aman Bhogal, solo builder · github.com/bhoglu050622/sahara · `docker compose up`
 
-- Daily Hindi phone coach for elders healing at home; WhatsApp alerts for children in other cities.
-- **Why:** recovery happens on the pillow, not in an English-first app.
-- **Builder:** Aman Bhogal — product, voice flow, full stack (solo this hackathon).
-- **हिंदी | English** in the header; UI locale drives Chrome `hi-IN` / `en-IN` voice.
+# Slide 2 — Why this matters
+After discharge, recovery moves home, and often no one younger is there to help.
+- 149M Indians aged 60+ in 2022, projected 347M by 2050 (UNFPA & IIPS, India Ageing Report 2023).
+- 26% of Indians 60+ live alone or only with a spouse (LASI Wave 1, 2017–18).
+- Discharge brings an exercise sheet; then it's up to the patient. Children in other cities
+  can't check in every morning. Most health apps need English, typing and an install.
 
-# Slide 2
+# Slide 3 — Our insight
+Sahara doesn't ask elders to learn an app. It talks to them, in Hindi.
+- **Voice, not typing:** Sahara speaks and listens. Tap buttons and a keypad are the backup.
+- **Hindi first:** understands "haan ji", "thoda dard", "bas". Hindi is the mother tongue of
+  52.8 crore Indians (Census 2011).
+- **Nothing to install:** today a browser tab; next, an ordinary phone call.
 
-## Why now — invisible risk after discharge
+# Slide 4 — How it works
+Every morning, one short call ends with an update for the family.
+1. Calls and greets by name: "Namaste Taya ji, main Sahara bol rahi hoon."
+2. Asks about pain first: kam, thoda or bahut. High pain, gentler moves.
+3. Guides 4 chair-safe exercises, counts every rep aloud, asks "theek laga?"
+4. Logs it and tells the family: pain before and after, plus a WhatsApp summary.
 
-- Hospital sends elders home with paper sheets; children cannot ring every morning from Udhampur or Dubai.
-- Apps need installs, typing, and English — skipped on keypad phones and low-literacy households.
-- Coaching must meet elders where they are: spoken Hindi on the handset they already trust.
-- **149M** Indians aged **60+** (UNFPA India Ageing Report **2023**) — largest ageing cohort in our lifetime.
+# Slide 5 — Safety by design
+If an elder says "seene mein dard", the session stops at once and family is alerted.
+- **Hear:** detects a red flag, even when speech is unclear.
+- **Stop:** halts the exercise. No diagnosis, no advice.
+- **Alert:** urgent WhatsApp quotes the elder's exact words.
+- **Reply:** family taps "Main abhi call kar raha hoon".
+Also stops on breathlessness, dizziness, a fall or bleeding. The elder sees a red banner and a
+112 button. Coach, not doctor: every message is signed "exercise coach, doctor nahi".
 
-# Slide 3
+# Slide 6 — The family side
+Family follows every session from another city and answers alerts in one tap.
+- WhatsApp: daily summaries, urgent alerts and a one-tap reply.
+- Dashboard: open alerts, pain trend and call transcripts.
 
-## Solution — one voice-first daily call
+# Slide 7 — Architecture
+One Next.js app, with every outside provider behind a swappable adapter.
+- Voice layer: Web Speech hi-IN / en-IN, keypad fallback.
+- Conversation engine: rule-based intents and red-flag stop. Red flags never wait on an LLM
+  or the network.
+- Adapters (sandbox): telephony (Exotel, Twilio), WhatsApp (Meta Cloud API, Twilio), optional
+  OpenAI-compatible LLM, summary builder (Hinglish templates), JSON session store on a Docker volume.
+- Zero keys needed; each adapter logs the exact request it would send live.
 
-:::shot
-elder-session-2x.png
-:::
+# Slide 8 — Dependencies: voice
+Voice is free in the browser today. A real phone call needs an Indian carrier.
+- Web Speech API: free in Chrome and Edge; behaviour varies by browser. Fallback: tap and keypad.
+- Exotel (planned): rate not public, plans from ₹9,999 + GST; TRAI consent rules.
+- Twilio Voice: blocks calls from +91 numbers since Aug 2024; Exotel is the India carrier.
+- Illustrative: a 10-minute daily call at ₹0.38/min ≈ ₹114 per elder a month, before speech-AI costs.
 
-- Sahara rings on schedule, greets by name, checks pain, runs chair-safe reps with *theek laga?*
-- **Step 1** schedule · **Step 2** Hindi dialogue · **Step 3** log session · **Step 4** family digest.
-- Browser demo mirrors telephony; keypad and practice panel are fallbacks when mic fails.
-- Transcript beside the phone UI — **coach, not doctor** — so family and elder see the same words.
+# Slide 9 — Dependencies: messages and AI
+Messages cost paise per family, and nothing critical depends on an LLM.
+- WhatsApp Cloud API: ₹0.115 per utility message; templates need Meta approval. Fallback: in-app inbox.
+- OpenAI gpt-4o-mini (optional): ≈ ₹0.02 per summary. Fallback: fixed Hinglish templates.
+- Next.js and Docker: open source. The JSON file store is for demos only; next is a managed database.
+- Per family, per month: 30 WhatsApp summaries ≈ ₹3.45, plus 30 optional LLM polishes ≈ ₹0.60.
 
-# Slide 4
+# Slide 10 — Built in this hackathon
+A working product, not a mockup.
+- Silence: asks again after 8 s; ends politely after two.
+- Mishearing: repeats once, then offers the keypad.
+- High pain: switches to a gentle routine.
+- Red flag: stops, even on unclear speech, and shows the elder a safety banner.
+- Cut-off reps: not counted if stopped mid-count.
+Shipped: mock phone-OTP sign-up and onboarding, elder voice session, red-flag halt, urgent
+WhatsApp with quick reply, family dashboard, Hindi/English UI, one-command Docker start.
 
-## Safety by design — stop, alert, consent
+# Slide 11 — Users, market and launch
+Start with one city's clinics, and let children in other cities pay.
+- The elder: healing at home after a fracture or joint pain. The family: an adult child in
+  another city, the payer.
+- ~39M elders live alone or only with a spouse (our estimate: 26% × 149M).
+- Launch: pilot with one clinic (QR code on the discharge sheet), family pays monthly
+  (test ₹199–299, unvalidated), grow clinic by clinic.
+- No users, revenue or partners yet.
 
-:::shot
-elder-red-flag-2x.png
-:::
-
-:::shot2
-family-whatsapp-reply-2x.png
-:::
-
-- *Seene mein dard* or red-flag phrases **halt** the session immediately — no diagnosis.
-- Family gets urgent WhatsApp plus dashboard alert; child taps **Main abhi call kar raha hoon**.
-- Elder data minimised (name, phone, call time, pain words); explicit DPDP consent step comes before live keys; runs in **sandbox** without vendor keys.
-- **SAFETY HALT** ends the call and opens an urgent family WhatsApp thread with quick reply.
-
-# Slide 5
-
-## Family side — see, reply, switch language
-
-:::shot
-family-dashboard-2x.png
-:::
-
-:::shot2
-language-menu-2x.png
-:::
-
-- Dashboard: pain trend, calendar, last session summary — no PDF chase.
-- Daily WhatsApp digest; one-tap urgent replies when red-flag fires.
-- **हिंदी | English** UI today; regional languages listed as **coming soon** (same voice locale hooks).
-- Same language switch on marketing, elder, and family chrome — cookie + `POST /api/user/locale`.
-
-# Slide 6
-
-## Architecture — adapters, sandbox, one compose file
-
-:::shot
-integrations-2x.png
-:::
-
-- **Browser + app:** Web Speech `hi-IN`/`en-IN` · Next.js session APIs.
-- **Adapters:** Exotel/Twilio + WhatsApp Cloud payload mirrors; LLM summaries mockable.
-- **`docker compose up`** — demo OTP, no vendor secrets in git; adapter payloads editable in settings.
-
-# Slide 7
-
-## Dependencies — cost, risk, fallback
-
-:::table
-| Dependency | Unit cost (approx.) | Risk | Fallback |
-| Web Speech | ₹0 | uneven hi-IN | Keypad + IVR |
-| Cloud voice APIs | credits [approx.] | quota | Web Speech |
-| Exotel / Twilio | ₹0.5–2/min [approx.] | DLT | Browser demo |
-| WhatsApp Cloud | ₹0.3–1/msg [approx.] | templates | SMS TBD |
-| LLM summaries | ₹0.1–1/call [approx.] | drift | Rule digest |
-:::
-
-- **Note:** approximate public pricing only; this build runs adapters locally without live telephony or Meta keys.
-
-# Slide 8
-
-## What we built and tested this hackathon
-
-- **Shipped:** elder session, red-flag halt, family dashboard, WhatsApp sandbox, OTP, i18n, integrations, `compose.yaml`.
-- **Tests:** **144** automated tests (vitest) — auth, call flow, i18n, safety, APIs.
-- **Edge cases:** silence/timeouts, keypad fallback, high pain reporting, red-flag stop, locale cookie sync.
-- **Hard parts:** reliable `hi-IN` Web Speech, elder layout under 1024px, bilingual UI vs voice locale.
-
-# Slide 9
-
-## Users, market, go-to-market (compact)
-
-- **Personas:** elder in Tier-2 home rehab; NRI/bhatija payer; physio clinic discharge coordinator.
-- **TAM [assumption]:** 40M elders with smartphone + child elsewhere × **₹2,400/yr** ≈ **₹9,600 Cr**.
-- **SAM [assumption]:** ~6M post-fracture elders ≈ **₹1,440 Cr**; SOM 25k families ≈ **₹6 Cr ARR**.
-- **GTM [assumption]:** clinic QR, RWAs, NRI ads; **₹199–499/mo** family plan.
-
-# Slide 10
-
-## Next 30 / 60 / 90 days
-
-- **30d:** Exotel morning-call pilot with one Indore clinic; record real `hi-IN` utterances for eval set.
-- **60d:** Marathi / Punjabi STT experiments via Sarvam; family digest templates in English for NRIs.
-- **90d:** 3 clinic partners, weekly pain report PDF optional export, DPDP audit checklist for prod keys.
-- **Close:** Elders matter at home — **Sahara** is the daily call keeping family in the loop.
+# Slide 12 — What's next
+Put Sahara on a real phone line and test it with real elders.
+- 30 days: Exotel morning calls to a few consenting families; measure Hindi speech accuracy.
+- 60 days: DPDP-ready consent and deletion, approved WhatsApp templates, SMS fallback.
+- 90 days: a physiotherapist signs off routines; test Sarvam or Bhashini for Marathi.
+सहारा, so no one recovers alone.
