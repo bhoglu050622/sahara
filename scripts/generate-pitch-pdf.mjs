@@ -376,7 +376,6 @@ async function assertNoClip(page) {
       const ceiling = footer.getBoundingClientRect().top - 8;
       const stack = slide.querySelector("[data-content-stack]");
       if (stack) {
-        const stackRect = stack.getBoundingClientRect();
         if (stack.scrollHeight > stack.clientHeight + 4) {
           out.push({ slide: n, type: "stack-scroll", scroll: stack.scrollHeight, client: stack.clientHeight });
         }

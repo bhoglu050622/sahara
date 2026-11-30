@@ -53,7 +53,7 @@ export function DemoEntryButtons({ className, compact = false }: { className?: s
           {busy === "elder" ? <Loader2 className="size-5 animate-spin" /> : null}
           {t("demo.elderCta")}
         </span>
-        <span className="text-sm text-white/85">{DEMO_ELDER.label}</span>
+        <span className="text-sm text-white/85">{locale === "en" ? DEMO_ELDER.label : DEMO_ELDER.labelHi}</span>
       </button>
       <button
         type="button"
@@ -73,7 +73,7 @@ export function DemoEntryButtons({ className, compact = false }: { className?: s
           {busy === "family" ? <Loader2 className="size-5 animate-spin" /> : null}
           {t("demo.familyCta")}
         </span>
-        <span className="text-sm text-[#6B5C4E]">{DEMO_FAMILY.label}</span>
+        <span className="text-sm text-[#6B5C4E]">{locale === "en" ? DEMO_FAMILY.label : DEMO_FAMILY.labelHi}</span>
       </button>
     </div>
   );

@@ -174,6 +174,8 @@ export function CallScreen() {
       ringStopRef.current?.();
       if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
     };
+    // Mount-only: one voice engine per screen. Locale changes are synced by the effect above.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const setPhaseBoth = (p: Phase) => {

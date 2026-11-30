@@ -1,5 +1,8 @@
 "use client";
 
+import { useI18n } from "@/components/i18n-provider";
+import { formatClock } from "@/lib/conversation/language";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Hand, Loader2, PersonStanding, Phone, Volume2, Activity, Bone } from "lucide-react";
@@ -109,6 +112,9 @@ function Field({
 
 export function SetupForm() {
   const { data, loading, error, refresh } = useAppState();
+  const { locale, pick } = useI18n();
+  /** Validation messages are bilingual ("Hinglish · English"); show the half for the active language. */
+  const fieldError = (msg?: string) => (msg ? (msg.includes(" · ") ? msg.split(" · ")[locale === "en" ? 1 : 0] : msg) : undefined);
   const [form, setForm] = useState<ElderInput>(EMPTY);
   const [customSalutation, setCustomSalutation] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -180,7 +186,7 @@ export function SetupForm() {
       const json = await res.json();
       if (!res.ok) {
         setErrors(json.errors ?? {});
-        throw new Error(json.error ?? "Could not save");
+        throw new Error(json.error ?? pick("Could not save", "सेव नहीं हुआ"));
       }
       setSaved(true);
       refresh();
@@ -194,7 +200,7 @@ export function SetupForm() {
   if (loading) {
     return (
       <div className="grid min-h-[40vh] place-items-center">
-        <Loader2 className="size-8 animate-spin text-muted-foreground" aria-label="Loading" />
+        <Loader2 className="size-8 animate-spin text-muted-foreground" aria-label={pick("Loading", "लोड हो रहा है")} />
       </div>
     );
   }
@@ -202,12 +208,12 @@ export function SetupForm() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Could not load the profile</CardTitle>
+          <CardTitle>{pick("Could not load the profile", "प्रोफ़ाइल नहीं खुली")}</CardTitle>
           <CardDescription>{error}</CardDescription>
         </CardHeader>
         <CardContent>
           <Button onClick={() => refresh()} className="h-11 px-4 text-base">
-            Try again
+            {pick("Try again", "फिर कोशिश करें")}
           </Button>
         </CardContent>
       </Card>
@@ -221,29 +227,29 @@ export function SetupForm() {
       <div className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-xl">Elder · बुज़ुर्ग</CardTitle>
-            <CardDescription className="text-base">Who will Sahara call every morning?</CardDescription>
+            <CardTitle className="text-xl">{pick("Your details", "आपकी जानकारी")}</CardTitle>
+            <CardDescription className="text-base">{pick("Sahara calls this number every morning.", "सहारा रोज़ सुबह इसी नंबर पर कॉल करती है।")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
-            <Field id="field-name" label="Elder's name · नाम" error={errors.name}>
+            <Field id="field-name" label={pick("Name", "नाम")} error={fieldError(errors.name)}>
               <Input
                 id="field-name"
                 value={form.name}
                 onChange={(e) => set("name", e.target.value)}
-                placeholder="e.g. Shyam Sundar Prasad"
+                placeholder={pick("e.g. Shyam Sundar Prasad", "जैसे श्याम सुंदर प्रसाद")}
                 className={inputClass}
                 aria-invalid={!!errors.name}
                 autoComplete="name"
               />
             </Field>
-            <Field id="field-salutation" label="How should Sahara address them? · कैसे बुलाएँ?" error={errors.salutation}>
+            <Field id="field-salutation" label={pick("How should Sahara address you?", "सहारा आपको क्या कहकर बुलाए?")} error={fieldError(errors.salutation)}>
               <div id="field-salutation" tabIndex={-1}>
                 <Chips
-                  label="Salutation"
+                  label={pick("Salutation", "संबोधन")}
                   value={customSalutation ? "__custom" : form.salutation}
                   options={[
-                    ...SALUTATIONS.slice(0, 8).map((s) => ({ value: s.roman, primary: s.roman, secondary: s.deva })),
-                    { value: "__custom", primary: "Other", secondary: "अन्य" },
+                    ...SALUTATIONS.slice(0, 8).map((s) => ({ value: s.roman, primary: locale === "en" ? s.roman : s.deva })),
+                    { value: "__custom", primary: pick("Other", "अन्य") },
                   ]}
                   onChange={(v) => {
                     if (v === "__custom") {
@@ -260,14 +266,14 @@ export function SetupForm() {
                 <Input
                   value={form.salutation}
                   onChange={(e) => set("salutation", e.target.value)}
-                  placeholder="e.g. Nanaji, Bade Papa, Masi ji"
+                  placeholder={pick("e.g. Nanaji, Bade Papa, Masi ji", "जैसे नानाजी, बड़े पापा, मासी जी")}
                   className={cn(inputClass, "mt-2")}
-                  aria-label="Custom salutation"
+                  aria-label={pick("Custom salutation", "अपना संबोधन")}
                 />
               )}
             </Field>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id="field-phone" label="Phone number · फ़ोन नंबर" hint="Works with keypad phones too" error={errors.phone}>
+              <Field id="field-phone" label={pick("Phone number", "फ़ोन नंबर")} hint={pick("Works with keypad phones too", "कीपैड फ़ोन पर भी चलता है")} error={fieldError(errors.phone)}>
                 <Input
                   id="field-phone"
                   type="tel"
@@ -279,21 +285,21 @@ export function SetupForm() {
                   aria-invalid={!!errors.phone}
                 />
               </Field>
-              <Field id="field-city" label="City · शहर" hint="Optional">
-                <Input id="field-city" value={form.city} onChange={(e) => set("city", e.target.value)} placeholder="Jamshedpur" className={inputClass} />
+              <Field id="field-city" label={pick("City", "शहर")} hint={pick("Optional", "वैकल्पिक")}>
+                <Input id="field-city" value={form.city} onChange={(e) => set("city", e.target.value)} placeholder={pick("e.g. Jamshedpur", "जैसे जमशेदपुर")} className={inputClass} />
               </Field>
             </div>
-            <Field id="field-language" label="Language · भाषा" error={errors.language}>
+            <Field id="field-language" label={pick("Language Sahara speaks", "सहारा किस भाषा में बोले")} error={fieldError(errors.language)}>
               <div id="field-language" tabIndex={-1}>
                 <Chips<Language>
-                  label="Language"
+                  label={pick("Language", "भाषा")}
                   value={form.language}
-                  options={LANGUAGES.map((l) => ({ value: l, primary: LANGUAGE_LABELS[l].en, secondary: LANGUAGE_LABELS[l].hi }))}
+                  options={LANGUAGES.map((l) => ({ value: l, primary: locale === "en" ? LANGUAGE_LABELS[l].en : LANGUAGE_LABELS[l].hi }))}
                   onChange={(v) => set("language", v)}
                 />
               </div>
             </Field>
-            <Field id="field-callTime" label="Daily call time · रोज़ कॉल का समय" error={errors.callTime}>
+            <Field id="field-callTime" label={pick("Daily call time", "रोज़ कॉल का समय")} error={fieldError(errors.callTime)}>
               <Input
                 id="field-callTime"
                 type="time"
@@ -303,15 +309,14 @@ export function SetupForm() {
                 aria-invalid={!!errors.callTime}
               />
             </Field>
-            <Field id="field-condition" label="Condition · तकलीफ़" error={errors.condition}>
+            <Field id="field-condition" label={pick("What are you recovering from?", "किस तकलीफ़ के लिए कसरत?")} error={fieldError(errors.condition)}>
               <div id="field-condition" tabIndex={-1}>
                 <Chips<Condition>
-                  label="Condition"
+                  label={pick("Condition", "तकलीफ़")}
                   value={form.condition}
                   options={CONDITIONS.map((c) => ({
                     value: c,
-                    primary: CONDITION_LABELS[c].en,
-                    secondary: CONDITION_LABELS[c].hi,
+                    primary: locale === "en" ? CONDITION_LABELS[c].en : CONDITION_LABELS[c].hi,
                     icon: CONDITION_ICONS[c],
                   }))}
                   onChange={(v) => set("condition", v)}
@@ -323,25 +328,25 @@ export function SetupForm() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-xl">Family · परिवार</CardTitle>
-            <CardDescription className="text-base">Who gets the daily WhatsApp update and urgent alerts?</CardDescription>
+            <CardTitle className="text-xl">{pick("Family", "परिवार")}</CardTitle>
+            <CardDescription className="text-base">{pick("Who gets the daily WhatsApp update and urgent alerts?", "रोज़ का WhatsApp अपडेट और ज़रूरी अलर्ट किसे जाए?")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id="field-familyName" label="Your name · आपका नाम" hint="Optional">
-                <Input id="field-familyName" value={form.familyName} onChange={(e) => set("familyName", e.target.value)} placeholder="Rohit Prasad" className={inputClass} />
+              <Field id="field-familyName" label={pick("Family member's name", "परिवार के सदस्य का नाम")} hint={pick("Optional", "वैकल्पिक")}>
+                <Input id="field-familyName" value={form.familyName} onChange={(e) => set("familyName", e.target.value)} placeholder={pick("e.g. Rohit Prasad", "जैसे रोहित प्रसाद")} className={inputClass} />
               </Field>
-              <Field id="field-familyRelation" label="Relation · रिश्ता" hint="Optional, e.g. Beta · Army, Udhampur">
+              <Field id="field-familyRelation" label={pick("Relation", "रिश्ता")} hint={pick("Optional, e.g. son, nephew", "वैकल्पिक, जैसे बेटा, भतीजा")}>
                 <Input
                   id="field-familyRelation"
                   value={form.familyRelation}
                   onChange={(e) => set("familyRelation", e.target.value)}
-                  placeholder="Beta · Indian Army"
+                  placeholder={pick("e.g. Nephew", "जैसे भतीजा")}
                   className={inputClass}
                 />
               </Field>
             </div>
-            <Field id="field-familyWhatsapp" label="Family WhatsApp number · व्हाट्सऐप नंबर" error={errors.familyWhatsapp}>
+            <Field id="field-familyWhatsapp" label={pick("Family WhatsApp number", "परिवार का WhatsApp नंबर")} error={fieldError(errors.familyWhatsapp)}>
               <Input
                 id="field-familyWhatsapp"
                 type="tel"
@@ -360,14 +365,14 @@ export function SetupForm() {
       <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Opening line · पहली बात</CardTitle>
+            <CardTitle className="text-lg">{pick("Opening line", "पहली बात")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <p className="rounded-2xl bg-secondary p-3 text-base text-secondary-foreground">
               &ldquo;Namaste {form.salutation || "…"}, main Sahara bol rahi hoon. Aaj ke 10 minute ki kasrat karein?&rdquo;
             </p>
             <Button type="button" variant="outline" className="h-11 w-full text-base" onClick={previewGreeting}>
-              <Volume2 aria-hidden /> Hear it · सुनिए
+              <Volume2 aria-hidden /> {pick("Hear it", "सुनिए")}
             </Button>
           </CardContent>
         </Card>
@@ -379,17 +384,19 @@ export function SetupForm() {
         {saved && (
           <div className="rounded-2xl bg-emerald-50 p-4 text-emerald-900 ring-1 ring-emerald-200" role="status">
             <p className="flex items-center gap-2 font-semibold">
-              <CheckCircle2 className="size-5" aria-hidden /> Saved · सेव हो गया
+              <CheckCircle2 className="size-5" aria-hidden /> {pick("Saved", "सेव हो गया")}
             </p>
-            <p className="mt-1 text-sm">Sahara will call {form.salutation} daily at {form.callTime}.</p>
-            <Link href="/call?start=1" className={cn(buttonVariants(), "mt-3 h-12 w-full text-base")}>
-              <Phone aria-hidden /> Start call now · अभी कॉल करें
+            <p className="mt-1 text-sm">
+              {pick(`Sahara will call ${form.salutation} daily at ${formatClock(form.callTime)}.`, `सहारा रोज़ ${formatClock(form.callTime)} पर ${form.salutation} को कॉल करेगी।`)}
+            </p>
+            <Link href="/elder/session?start=1" className={cn(buttonVariants(), "mt-3 h-12 w-full text-base")}>
+              <Phone aria-hidden /> {pick("Start today's exercise", "आज की कसरत शुरू करें")}
             </Link>
           </div>
         )}
         <Button type="submit" className="h-14 w-full text-lg" disabled={saving}>
           {saving ? <Loader2 className="animate-spin" aria-hidden /> : <CheckCircle2 aria-hidden />}
-          Save · सेव करें
+          {pick("Save", "सेव करें")}
         </Button>
       </aside>
     </form>

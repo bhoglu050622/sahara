@@ -23,7 +23,7 @@ export const en = {
   "landing.headline1": "Morning exercise for Mom and Dad,",
   "landing.headline2": "less worry for you in the evening.",
   "landing.body":
-    "Sahara calls your parent on their ordinary mobile, speaks clear English, counts every rep by voice, and sends you a WhatsApp line when something feels off — whether you are in Udhampur, Pune, or Dubai.",
+    "Sahara calls your parent on their ordinary mobile, speaks slow, simple Hindi, counts every rep out loud, and sends you a WhatsApp line when something feels off — whether you are in Udhampur, Pune, or Dubai.",
   "landing.voiceNote": "Voice-first: speak answers in Chrome; big buttons stay as backup.",
   "landing.todayTitle": "Today with Taya ji · Vijay Nagar, Indore",
   "landing.todayPhone": "7:32 AM — exercise on the phone",
