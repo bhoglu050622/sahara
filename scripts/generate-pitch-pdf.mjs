@@ -1,5 +1,5 @@
 /**
- * Generate docs/pitch-deck.pdf (16:9, 30pt bullets, strict overflow) from docs/pitch-deck.md
+ * Generate docs/pitch-deck.pdf (16:9 hackathon deck, 30pt body, images) from docs/pitch-deck.md
  * Usage: node scripts/generate-pitch-pdf.mjs
  */
 import fs from "node:fs";
@@ -11,10 +11,12 @@ const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const REPO = path.resolve(ROOT, "..");
 const MD = path.join(REPO, "docs/pitch-deck.md");
 const OUT = path.join(REPO, "docs/pitch-deck.pdf");
+const ASSETS = path.join(REPO, "docs/.deck-assets");
 const ART_PDF = "/opt/cursor/artifacts/pitch-deck.pdf";
 const ART_SHEET = "/opt/cursor/artifacts/deck-preview.png";
 const SLIDE_DIR = path.join(REPO, "docs", ".deck-slides");
 
+const SLIDE_COUNT = 10;
 /** 16:9 slide at 100 DPI (13.333in × 7.5in) */
 const DPI = 100;
 const SLIDE_W = Math.round(13.333 * DPI);
@@ -33,12 +35,39 @@ function parseSlides(md) {
     const bullets = [];
     let callout = null;
     let calloutDraft = null;
+    let shot = null;
+    let shot2 = null;
+    let shotDraft = null;
+    let tableRows = null;
+    let tableDraft = null;
 
     for (const line of lines) {
       const t = line.trim();
       if (!t || t === "---") continue;
       if (t.startsWith("## ")) {
         headline = t.slice(3).trim();
+        continue;
+      }
+      if (t === ":::shot") {
+        shotDraft = "shot";
+        continue;
+      }
+      if (t === ":::shot2") {
+        shotDraft = "shot2";
+        continue;
+      }
+      if (t === ":::table") {
+        tableDraft = [];
+        continue;
+      }
+      if (shotDraft === "shot" && !t.startsWith(":::")) {
+        shot = t.trim();
+        shotDraft = null;
+        continue;
+      }
+      if (shotDraft === "shot2" && !t.startsWith(":::")) {
+        shot2 = t.trim();
+        shotDraft = null;
         continue;
       }
       if (t === ":::callout") {
@@ -52,6 +81,12 @@ function parseSlides(md) {
       if (t === ":::") {
         if (calloutDraft) callout = calloutDraft;
         calloutDraft = null;
+        if (tableDraft) tableRows = tableDraft;
+        tableDraft = null;
+        continue;
+      }
+      if (tableDraft && t.startsWith("|")) {
+        if (!t.includes("---")) tableDraft.push(t);
         continue;
       }
       if (calloutDraft && !t.startsWith("-")) {
@@ -62,8 +97,28 @@ function parseSlides(md) {
     }
 
     if (!headline) headline = `Slide ${idx + 1}`;
-    return { headline, bullets, callout };
+    return { headline, bullets, callout, shot, shot2, tableRows };
   });
+}
+
+function parseTable(rows) {
+  if (!rows?.length) return { headers: [], body: [] };
+  const split = (row) =>
+    row
+      .split("|")
+      .map((c) => c.trim())
+      .filter((_, i, a) => i > 0 && i < a.length - 1);
+  const headers = split(rows[0]);
+  const body = rows.slice(1).map(split);
+  return { headers, body };
+}
+
+function assetDataUrl(filename) {
+  if (!filename) return null;
+  const file = path.join(ASSETS, filename);
+  if (!fs.existsSync(file)) throw new Error(`Missing deck asset: ${file}`);
+  const b64 = fs.readFileSync(file).toString("base64");
+  return `data:image/png;base64,${b64}`;
 }
 
 function inlineFormat(text) {
@@ -74,9 +129,20 @@ function inlineFormat(text) {
     .replace(/\*(.+?)\*/g, "<em>$1</em>");
 }
 
+function frameImage(src, label) {
+  if (!src) return "";
+  return `<figure class="shot-frame" aria-label="${label}">
+    <div class="browser-chrome"><span></span><span></span><span></span><small>${inlineFormat(label)}</small></div>
+    <img src="${src}" alt="${inlineFormat(label)}" />
+  </figure>`;
+}
+
 function buildHtml(slides) {
   const pages = slides
     .map((s, i) => {
+      const hasMedia = !!(s.shot || s.shot2);
+      const layoutClass = hasMedia ? "layout-split" : s.tableRows ? "layout-table" : "layout-stack";
+
       const calloutHtml = s.callout
         ? s.callout.kind === "safety"
           ? `<div class="callout callout-safety">
@@ -89,52 +155,86 @@ function buildHtml(slides) {
       </div>`
         : "";
 
-      const bulletsHtml = `<ul>${s.bullets.map((b) => `<li>${inlineFormat(b)}</li>`).join("")}</ul>`;
+      const bulletsHtml =
+        s.bullets.length > 0 ? `<ul class="bullets">${s.bullets.map((b) => `<li>${inlineFormat(b)}</li>`).join("")}</ul>` : "";
+
+      let tableHtml = "";
+      if (s.tableRows) {
+        const { headers, body } = parseTable(s.tableRows);
+        tableHtml = `<table class="dep-table"><thead><tr>${headers.map((h) => `<th>${inlineFormat(h)}</th>`).join("")}</tr></thead>
+        <tbody>${body.map((row) => `<tr>${row.map((c) => `<td>${inlineFormat(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      }
+
+      const shotSrc = assetDataUrl(s.shot);
+      const shot2Src = assetDataUrl(s.shot2);
+      const mediaHtml =
+        hasMedia &&
+        `<div class="media-col" data-media-col>
+          ${frameImage(shotSrc, "Product screenshot")}
+          ${shot2Src ? frameImage(shot2Src, "Product screenshot") : ""}
+        </div>`;
 
       return `
-    <section class="slide" data-slide="${i + 1}">
+    <section class="slide ${layoutClass}" data-slide="${i + 1}">
       <div class="slide-inner">
         <div class="content-stack" data-content-stack>
           <h1>${inlineFormat(s.headline)}</h1>
           ${calloutHtml}
-          <div class="body">${bulletsHtml}</div>
+          <div class="body">${bulletsHtml}${tableHtml}</div>
         </div>
-        <footer class="slide-footer">Sahara · सहारा · Build for Bharat</footer>
+        ${mediaHtml || ""}
+        <footer class="slide-footer">Sahara · सहारा · Hackathon build</footer>
       </div>
     </section>`;
     })
     .join("");
 
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Mukta:wght@500;600;700;800&display=swap" rel="stylesheet"/>
   <style>
     @page { size: 13.333in 7.5in; margin: 0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #2A2118; background: #111; }
+    body { margin: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; color: #2A2118; background: #111; }
     .slide {
       width: 13.333in; height: 7.5in; background: #FAF6F1;
       page-break-after: always; position: relative;
     }
     .slide-inner {
-      height: 7.5in; padding: 0.38in 0.58in 0.32in;
+      height: 7.5in; padding: 0.34in 0.48in 0.28in;
       display: flex; flex-direction: column;
+    }
+    .layout-split .slide-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+      column-gap: 0.24in;
+      align-items: start;
+    }
+    .layout-split .content-stack { grid-column: 1; grid-row: 1; min-height: 0; }
+    .layout-split .media-col { grid-column: 2; grid-row: 1; min-height: 0; }
+    .layout-split .slide-footer { grid-column: 1 / -1; grid-row: 2; }
+    .layout-table .slide-inner, .layout-stack .slide-inner {
+      display: flex;
+      flex-direction: column;
     }
     .content-stack {
       flex: 1 1 auto;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.1in;
+      gap: 0.06in;
       overflow: visible;
     }
     h1 {
-      font-size: 44pt; font-weight: 700; line-height: 1.14;
+      font-family: "Mukta", "Inter", sans-serif;
+      font-size: 44pt; font-weight: 700; line-height: 1.12;
       color: #0D7C66; flex-shrink: 0;
     }
     .callout {
       flex-shrink: 0;
-      padding: 0.1in 0.2in;
+      padding: 0.08in 0.16in;
       border-radius: 6px;
-      margin: 0.02in 0 0.06in;
+      margin: 0.02in 0 0.04in;
     }
     .callout-stat {
       background: rgba(13, 124, 102, 0.14);
@@ -145,23 +245,79 @@ function buildHtml(slides) {
       border-left: 8px solid #C62828;
     }
     .callout-big {
-      font-size: 56pt; font-weight: 800; line-height: 1.05;
+      font-family: "Mukta", sans-serif;
+      font-size: 52pt; font-weight: 800; line-height: 1.05;
       color: #0D7C66;
     }
     .callout-safety-big { color: #C62828; font-size: 44pt; }
     .callout-sub {
-      font-size: 24pt; color: #5C4A3A; margin-top: 0.04in; line-height: 1.2;
+      font-size: 22pt; color: #5C4A3A; margin-top: 0.03in; line-height: 1.18;
     }
     .body { flex-shrink: 0; overflow: visible; }
-    ul { list-style: disc; padding-left: 0.36in; }
-    li {
-      font-size: 30pt; line-height: 1.18; margin: 0.045in 0;
-      color: #2A2118;
+    .bullets { list-style: disc; padding-left: 0.32in; }
+    .layout-split .bullets li { font-size: 24pt; line-height: 1.14; margin: 0.025in 0; }
+    .layout-stack .bullets li, .layout-table .bullets li {
+      font-size: 30pt; line-height: 1.18; margin: 0.04in 0;
     }
+    li { color: #2A2118; }
+    .media-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12in;
+      justify-content: center;
+      max-height: 100%;
+    }
+    .shot-frame {
+      border: 2px solid #E8D8C4;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(42, 33, 24, 0.12);
+      overflow: hidden;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .browser-chrome {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 10px; background: #F0EBE4; border-bottom: 1px solid #E8D8C4;
+      font-size: 11pt; color: #6B5C4E;
+    }
+    .browser-chrome span {
+      width: 9px; height: 9px; border-radius: 50%; background: #C4B5A5;
+    }
+    .browser-chrome small { margin-left: auto; font-size: 10pt; }
+    .shot-frame img {
+      width: 100%; height: auto; max-height: 5.6in; object-fit: contain; object-position: top;
+      display: block;
+    }
+    .layout-split .shot-frame img { max-height: 2.12in; }
+    .layout-split .media-col .shot-frame:only-child img { max-height: 4.82in; }
+    .media-col { max-height: 100%; overflow: hidden; align-self: stretch; }
+    .dep-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14pt;
+      line-height: 1.16;
+      margin-top: 0.04in;
+    }
+    .dep-table th {
+      background: #0D7C66;
+      color: #fff;
+      text-align: left;
+      padding: 0.04in 0.06in;
+      font-weight: 700;
+    }
+    .dep-table td {
+      border: 1px solid #E8D8C4;
+      padding: 0.035in 0.05in;
+      vertical-align: top;
+    }
+    .dep-table tr:nth-child(even) td { background: rgba(13, 124, 102, 0.06); }
     .slide-footer {
       flex-shrink: 0;
-      font-size: 15pt; color: #8A7968;
-      padding-top: 0.1in;
+      font-size: 14pt; color: #8A7968;
+      padding-top: 0.08in;
       border-top: 1px solid #E8D8C4;
     }
   </style></head><body>${pages}</body></html>`;
@@ -175,6 +331,11 @@ function countDeckWords(slides) {
     if (s.callout) {
       for (const l of s.callout.lines) n += l.split(/\s+/).filter(Boolean).length;
     }
+    if (s.tableRows) {
+      for (const row of s.tableRows) {
+        n += row.replace(/\|/g, " ").split(/\s+/).filter(Boolean).length;
+      }
+    }
   }
   return n;
 }
@@ -186,24 +347,25 @@ async function assertNoClip(page) {
       const n = slide.getAttribute("data-slide");
       const footer = slide.querySelector(".slide-footer");
       if (!footer) return;
-      const ceiling = footer.getBoundingClientRect().top - 4;
+      const ceiling = footer.getBoundingClientRect().top - 8;
       const stack = slide.querySelector("[data-content-stack]");
-      if (!stack) return;
-      const stackRect = stack.getBoundingClientRect();
-      if (stack.scrollHeight > stack.clientHeight + 2) {
-        out.push({ slide: n, type: "stack-scroll", scroll: stack.scrollHeight, client: stack.clientHeight });
-      }
-      stack.querySelectorAll("h1, .callout, li").forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom > ceiling) {
-          out.push({
-            slide: n,
-            type: el.tagName + (el.className ? `.${el.className.split(" ")[0]}` : ""),
-            bottom: Math.round(r.bottom),
-            ceiling: Math.round(ceiling),
-          });
+      if (stack) {
+        const stackRect = stack.getBoundingClientRect();
+        if (stack.scrollHeight > stack.clientHeight + 4) {
+          out.push({ slide: n, type: "stack-scroll", scroll: stack.scrollHeight, client: stack.clientHeight });
         }
-      });
+        stack.querySelectorAll("h1, .callout, li, td, th").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.bottom > ceiling) {
+            out.push({
+              slide: n,
+              type: el.tagName + (el.className ? `.${String(el.className).split(" ")[0]}` : ""),
+              bottom: Math.round(r.bottom),
+              ceiling: Math.round(ceiling),
+            });
+          }
+        });
+      }
     });
     return out;
   });
@@ -213,18 +375,27 @@ async function assertNoClip(page) {
 async function main() {
   const md = fs.readFileSync(MD, "utf8");
   const slides = parseSlides(md);
-  if (slides.length > 20) throw new Error(`Too many slides: ${slides.length}`);
+  if (slides.length !== SLIDE_COUNT) throw new Error(`Expected ${SLIDE_COUNT} slides, got ${slides.length}`);
 
   for (let i = 0; i < slides.length; i++) {
     const s = slides[i];
     const hw = s.headline.split(/\s+/).length;
-    if (hw > 14) throw new Error(`Slide ${i + 1}: headline too long (${hw} words)`);
-    if (s.bullets.length < 2 || s.bullets.length > 4) {
-      throw new Error(`Slide ${i + 1}: need 2–4 bullets, got ${s.bullets.length}`);
+    if (hw > 18) throw new Error(`Slide ${i + 1}: headline too long (${hw} words)`);
+    if (s.tableRows) {
+      if (s.bullets.length < 1 || s.bullets.length > 3) {
+        throw new Error(`Slide ${i + 1}: table slide needs 1–3 bullets, got ${s.bullets.length}`);
+      }
+      continue;
     }
+    const maxBullets = s.shot || s.shot2 ? 5 : 4;
+    const minBullets = 2;
+    if (s.bullets.length < minBullets || s.bullets.length > maxBullets) {
+      throw new Error(`Slide ${i + 1}: need ${minBullets}–${maxBullets} bullets, got ${s.bullets.length}`);
+    }
+    const maxWords = s.shot ? 22 : 16;
     for (const b of s.bullets) {
       const w = b.split(/\s+/).filter(Boolean).length;
-      if (w > 14) throw new Error(`Slide ${i + 1}: bullet too long (${w} words): ${b}`);
+      if (w > maxWords) throw new Error(`Slide ${i + 1}: bullet too long (${w} words): ${b.slice(0, 60)}…`);
     }
   }
 
@@ -266,14 +437,14 @@ async function main() {
     preferCSSPageSize: true,
   });
 
-  const cols = 4;
+  const cols = 5;
   const rows = Math.ceil(slides.length / cols);
-  const thumbW = Math.round(SLIDE_W / 4);
-  const thumbH = Math.round(SLIDE_H / 4);
+  const thumbW = Math.round(SLIDE_W / 5);
+  const thumbH = Math.round(SLIDE_H / 5);
   const sheetW = cols * thumbW;
   const sheetH = rows * thumbH + 48;
   const sheetHtml = `<!DOCTYPE html><html><body style="margin:0;background:#222;">
-  <div style="font:18px sans-serif;color:#fff;padding:10px 14px;">Sahara pitch · ${slides.length} slides @ ${DPI}dpi</div>
+  <div style="font:18px sans-serif;color:#fff;padding:10px 14px;">Sahara hackathon pitch · ${slides.length} slides @ ${DPI}dpi</div>
   <div style="display:grid;grid-template-columns:repeat(${cols},${thumbW}px);gap:6px;padding:6px;">
   ${slidePngs
     .map(
@@ -302,10 +473,11 @@ async function main() {
   }
 
   const words = countDeckWords(slides);
+  const pdfBytes = fs.statSync(OUT).size;
   console.log("wrote", OUT);
   console.log("wrote", ART_PDF);
   console.log("wrote", ART_SHEET);
-  console.log("slides:", slides.length, "deck_words:", words);
+  console.log("slides:", slides.length, "deck_words:", words, "pdf_bytes:", pdfBytes);
   console.log("slide_png_100dpi:", SLIDE_DIR);
 }
 
