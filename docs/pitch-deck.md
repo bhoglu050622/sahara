@@ -47,7 +47,7 @@ family-whatsapp-reply-2x.png
 
 - *Seene mein dard* or red-flag phrases **halt** the session immediately — no diagnosis.
 - Family gets urgent WhatsApp plus dashboard alert; child taps **Main abhi call kar raha hoon**.
-- DPDP consent on signup; elder data minimised; runs in **sandbox** without live vendor keys.
+- Elder data minimised (name, phone, call time, pain words); explicit DPDP consent step comes before live keys; runs in **sandbox** without vendor keys.
 - **SAFETY HALT** ends the call and opens an urgent family WhatsApp thread with quick reply.
 
 # Slide 5

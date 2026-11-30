@@ -38,7 +38,7 @@ Voice only on title card or B-roll of home phone.
 | Screen | Say |
 |--------|-----|
 | Red-flag halt on elder session | "I say *seene mein dard* — session **stops**. Coach, not doctor. No diagnosis." |
-| `/family/whatsapp` — quick reply tapped | "Family gets urgent WhatsApp; child taps **Main abhi call kar raha hoon**. DPDP consent on signup; sandbox for judges without live keys." |
+| `/family/whatsapp` — quick reply tapped | "Family gets urgent WhatsApp; child taps **Main abhi call kar raha hoon**. Everything here runs in the sandbox, no live keys needed." |
 
 ## Slide 5 — Family + language (4:15–5:15)
 
