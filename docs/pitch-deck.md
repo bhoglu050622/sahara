@@ -1,174 +1,158 @@
 # Slide 1
 
-## Parents heal at home long after the hospital sends them back.
+## Home recovery should not mean invisible risk.
 
 :::callout
 149M
-Indians aged 60+ and rising · UNFPA 2023
+Indians aged 60+ · UNFPA 2023
 :::
 
-- Fracture and knee recovery happens in a Tier-2 bedroom, not daily physio.
-- Discharge sheets work for a week, then gather dust under the pillow.
-- Children in Udhampur, Dubai, or Bengaluru cannot ring every morning.
-- Guilt replaces adherence; muscles weaken; falls become more likely.
-- When chest pain or dizziness hits, someone far away may never know.
+- Tier-2 bedrooms replace daily hospital physio after fracture.
+- Discharge sheets fail within a week on the pillow.
+- Children in other cities cannot ring every morning.
+- Chest pain at home may never reach the family.
 
 # Slide 2
 
-## Voice on the phone they already answer is how Bharat moves at home.
+## Voice on the phone they already use.
 
-- Fitness apps need English, typing, and installs — elders opt out.
-- A normal call in Hindi — *haan ji, thoda dard* — needs no screen.
-- Tier-2 cities already negotiate life by voice, not app menus.
-- Keypad phones still dominate; voice must work without reading.
-- Coaching should bend to the elder, not the other way around.
+- Apps need English, typing, and installs elders skip.
+- Hindi calls — *haan ji, thoda dard* — need no screen.
+- Keypad phones still dominate many households.
+- Coaching must bend to the elder, not the UI.
 
 # Slide 3
 
-## Every morning: pain check, chair-safe reps, logged in Hindi.
+## Morning pain check, chair reps, Hindi log.
 
-- Sahara rings at the hour the family picks and greets by name.
-- She guides seated exercises and asks *theek laga?* after each set.
-- Pain before and after feeds the family trend line over weeks.
-- Voice answers first; tap, type, or keypad if listening fails.
-- Same step-by-step flow in browser demo and on real phone lines.
+- Sahara rings on time and greets by name.
+- Chair-safe reps with *theek laga?* after each set.
+- Voice first; tap, type, or keypad as backup.
+- Same steps in browser demo and live phone lines.
 
 # Slide 4
 
-## Chest pain means stop — family hears within seconds.
+## Red-flag phrases stop the session at once.
 
 :::safety
-Red-flag halt
-No more reps · dial 112 guidance · urgent family message
+Stop
+Chest pain · breathlessness · fall · dial 112
 :::
 
-- *Seene mein dard*, breathlessness, a fall, or sharp pain ends the session.
-- Sahara never diagnoses — coach talk and early warning only.
-- Urgent WhatsApp thread opens for the adult child immediately.
-- Dashboard shows red alert state beside the calendar and trend.
-- One-tap reply: *Main abhi call kar raha hoon.*
+- *Seene mein dard* or sharp pain ends all reps immediately.
+- Coach only — no diagnosis or prescription.
+- Urgent WhatsApp plus red alert on family dashboard.
+- Child taps *Main abhi call kar raha hoon.*
 
 # Slide 5
 
-## Sahara: Hindi morning कसरत for elders, visibility for family.
+## Sahara: voice कसरत plus family visibility.
 
-- Outbound voice coach plus calendar, pain chart, and session notes.
-- WhatsApp daily digest and urgent threads when risk sounds real.
-- Elder app for exercise; family app for alerts and history.
-- Landing path signs in as demo elder without API keys.
-- Settings page previews telephony and message provider payloads safely.
+- Outbound Hindi coach, pain trends, session calendar.
+- Daily WhatsApp digest and urgent safety threads.
+- Elder exercise app and family alert dashboard.
+- One-command demo needs no customer API keys.
 
 # Slide 6
 
-## Three people pay when recovery actually sticks.
+## Elder, family buyer, and clinic channel.
 
-- **Elder:** seventy-two, Indore — knee pain; wants spoken कसरत.
-- **Family:** bhatija in Udhampur — proof of movement and urgent pings.
-- **Clinic:** physio at discharge — home adherence via QR leaflet.
-- Wedge: post–fracture and chronic knee cohorts in Tier-2 cities.
-- Child living elsewhere is the buyer who feels the guilt first.
+- Elder: Indore, knee pain, wants spoken कसरत.
+- Family: bhatija elsewhere, pays for proof plus alerts.
+- Clinic: physio QR extends discharge home programme.
+- Wedge: post–fracture knee cohort, child in another city.
 
 # Slide 7
 
-## A large ageing population meets a willing-to-pay gap.
+## A large ageing population, a narrow first wedge.
 
 :::callout
 ₹9,600 Cr
-TAM [assumption] · 40M elders × ₹2,400/yr
+TAM [assumption] · 40M × ₹2,400/yr
 :::
 
-- **SAM:** six million elders with child elsewhere → ~₹1,440 Cr.
-- **SOM (24 mo):** twenty-five thousand families plus fifty clinics.
-- Revenue target ~₹6 Cr ARR in twenty-four months [planning estimate].
-- Wireless and WhatsApp reach make the funnel physically possible.
-- Price sensitivity tested in pilots — not claimed from national surveys.
+- **SAM:** ~6M elders, child elsewhere · ~₹1,440 Cr.
+- **SOM (24 mo):** 25k families, 50 clinics · ~₹6 Cr ARR.
+- Willingness-to-pay tested in pilots, not census data.
+- India phone plus WhatsApp reach makes delivery feasible.
 
 # Slide 8
 
-## Families subscribe; clinics extend discharge care.
+## Families subscribe; clinics share adherence revenue.
 
-- B2C **₹199–299/month** — calls, WhatsApp, dashboard, safety alerts.
-- B2B2C **₹80–120/patient/month** — adherence report and branded QR.
-- Upsell extra family logins and doctor-ready monthly PDF export.
-- Gross margin goal: **₹120–180** cost vs **₹249** ARPU at ten thousand elders.
-- Annual prepay discount for NRIs sponsoring parents in India.
+- B2C **₹199–299/mo** — calls, WhatsApp, dashboard, alerts.
+- B2B2C **₹80–120/patient/mo** — QR discharge and reports.
+- Upsell: extra family seats, doctor visit PDF.
+- Target **₹120–180** cost vs **₹249** ARPU at scale.
 
 # Slide 9
 
-## Others sell apps, nurses, or appointments — we sell daily voice.
+## Competitors sell apps, nurses, or appointments.
 
-- Fitness apps: English UI — Sahara is Hindi on any phone.
-- Unplanned family calls: no log — we store pain and completion.
-- Home nurse: **₹15k+/month** — we are software plus telephony.
-- Hospital tele-rehab books slots — we call outbound each morning.
-- Moat: Hindi phrases, red-flag words, India adapters, adherence memory.
+- Fitness apps: English UI — we are Hindi voice.
+- Random calls: no log — we record pain and reps.
+- Home nurse **₹15k+/mo** — we are software plus calls.
+- Tele-rehab uses slots — we outbound each morning.
 
 # Slide 10
 
-## Voice stack: cost, risk, and fallback.
+## Voice providers: unit cost, risk, fallback.
 
-- **Browser listening:** free · spotty on some browsers → tap and keypad.
-- **Cloud Hindi STT (Wispr, Sarvam):** per-minute · access risk → keypad mode.
-- **Hindi voice output (Sarvam, Bhashini):** usage · quality risk → cached clips.
-- **Back-up audio:** pre-recorded rep counts per exercise type.
-- Latency hurts trust; cached Hindi cues keep rhythm steady.
+- Browser listen: free; weak browsers → tap and keypad.
+- Cloud Hindi STT: per minute; risk → keypad-only mode.
+- Hindi voice output: usage; lag → cached rep audio clips.
+- Pre-recorded counts keep rhythm when latency spikes.
 
 # Slide 11
 
-## Calls, WhatsApp, and summaries — each with a plan B.
+## Phone and WhatsApp: unit cost, risk, fallback.
 
-- **Phone network (Exotel, Twilio):** ~₹0.5–1/min · outage → second carrier.
-- **WhatsApp Cloud:** ~₹0.3–0.8/chat · template delay → SMS plus in-app inbox.
-- **Summary line (light AI):** cents each · outage → fixed Hindi templates.
-- **Data store:** encrypted files today; managed database when scale demands.
-- Demo mode runs entirely without customer secrets in the repository.
+- Exotel/Twilio: ~₹0.5–1/min; outage → second carrier.
+- WhatsApp Cloud: ~₹0.3–0.8/chat; delay → SMS plus inbox.
+- Short summaries: cents each; outage → fixed Hindi lines.
+- Demo ships with no secrets stored in the repository.
 
 # Slide 12
 
 ## Trust: coach only, consent by design.
 
-- Not a doctor; never diagnosis, prescription, or device claims in scope.
-- Repeated voice and screen copy on **112** and emergency rooms.
-- **DPDP 2023:** OTP consent, WhatsApp opt-in, invite-only family link.
-- Transcripts trimmed; retention policy published before first paid user.
-- Optional human callback after family quick-reply on the roadmap.
+- Not a doctor; clear **112** and emergency guidance.
+- **DPDP 2023:** OTP consent, opt-in, invite-only family link.
+- Minimal transcripts; privacy policy before paid users.
+- Family quick-reply today; callback workflow later.
 
 # Slide 13
 
-## Tier-2 first: clinics, colonies, NRIs sponsoring parents.
+## Go-to-market: Tier-2 clinics, RWAs, NRIs.
 
-- Months 1–3: physio pilots Indore and Nagpur; RWA terrace demos.
-- NRI WhatsApp groups pay for parent subscription back home in India.
-- Months 4–6: Indian outbound numbers and approved business templates.
-- Warmer Hindi voice on phone lines via Sarvam-class providers.
-- Clinic view: weekly adherence percentage exportable for rounds.
+- Months 1–3: physio pilots Indore/Nagpur; RWA demos.
+- NRI groups sponsor parent subscriptions in India.
+- Months 4–6: Indian numbers, approved WhatsApp templates.
+- Channel order: doctors, NRI word of mouth, Hindi ads.
 
 # Slide 14
 
-## Shipped prototype and ninety-day proof points.
+## Shipped today; ninety-day proof targets.
 
-- **Now:** signup, onboarding, voice session, red-flag, family reply flow.
-- **Day 30:** fifty elder–family pairs and structured satisfaction survey.
-- **Day 60:** hundred completed phone sessions per day in pilot city.
-- **Day 90:** three paying clinics and **₹50k** monthly recurring revenue.
-- North stars: finish rate, pain trend, family weekly active rate.
+- **Now:** signup, voice session, red-flag, family reply.
+- **Day 30:** fifty pairs live; satisfaction survey.
+- **Day 60:** hundred sessions per day; keypad under five percent.
+- **Day 90:** three clinics; **₹50k** MRR; privacy policy live.
 
 # Slide 15
 
-## Team and what we need to pilot in hospitals.
+## Team and what we need next.
 
-- **Aman Bhogal** — product, both apps, Hindi dialogue, India provider mocks.
-- Building with Wispr Flow and Scaler Build for Bharat healthcare track.
-- **Ask:** GTM mentorship; phone and WhatsApp provider introductions.
-- Two hospital physiotherapy pilot slots in MP or Maharashtra preferred.
-- Runnable locally: `docker compose up` then open port three thousand.
+- **Aman Bhogal** — product, apps, Hindi dialogue engine.
+- Wispr × Scaler Build for Bharat healthcare track.
+- **Ask:** GTM mentorship; phone and WhatsApp intros.
+- Two hospital physio pilots in MP or Maharashtra.
 
 # Slide 16
 
-## Start with why elders matter; build voice and safety; scale what families buy.
+## Why, how, what — thank you.
 
-- **Why:** home recovery should not be invisible to the people who care.
-- **How:** voice session plus hard stop when risk phrases appear.
-- **What:** subscription Sahara for elder plus family visibility.
+- Start with elders alone at home after discharge.
+- Build voice sessions and hard safety stops.
+- Scale what families can subscribe to monthly.
 - Sahara · सहारा — कसरत on the phone; भरोसा on WhatsApp.
-- Dhanyavaad — every Taya ji deserves a morning that counts.

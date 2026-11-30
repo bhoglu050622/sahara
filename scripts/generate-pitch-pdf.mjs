@@ -1,5 +1,5 @@
 /**
- * Generate docs/pitch-deck.pdf (16:9, 30pt bullets, overflow-safe) from docs/pitch-deck.md
+ * Generate docs/pitch-deck.pdf (16:9, 30pt bullets, strict overflow) from docs/pitch-deck.md
  * Usage: node scripts/generate-pitch-pdf.mjs
  */
 import fs from "node:fs";
@@ -15,8 +15,10 @@ const ART_PDF = "/opt/cursor/artifacts/pitch-deck.pdf";
 const ART_SHEET = "/opt/cursor/artifacts/deck-preview.png";
 const SLIDE_DIR = path.join(REPO, "docs", ".deck-slides");
 
-const SLIDE_W = 1920;
-const SLIDE_H = 1080;
+/** 16:9 slide at 100 DPI (13.333in × 7.5in) */
+const DPI = 100;
+const SLIDE_W = Math.round(13.333 * DPI);
+const SLIDE_H = Math.round(7.5 * DPI);
 
 function parseSlides(md) {
   const chunks = md
@@ -30,7 +32,7 @@ function parseSlides(md) {
     let headline = "";
     const bullets = [];
     let callout = null;
-    let safety = false;
+    let calloutDraft = null;
 
     for (const line of lines) {
       const t = line.trim();
@@ -40,27 +42,27 @@ function parseSlides(md) {
         continue;
       }
       if (t === ":::callout") {
-        callout = { kind: "stat", lines: [] };
+        calloutDraft = { kind: "stat", lines: [] };
         continue;
       }
       if (t === ":::safety") {
-        safety = true;
-        callout = { kind: "safety", lines: [] };
+        calloutDraft = { kind: "safety", lines: [] };
         continue;
       }
       if (t === ":::") {
-        callout = null;
+        if (calloutDraft) callout = calloutDraft;
+        calloutDraft = null;
         continue;
       }
-      if (callout && !t.startsWith("-")) {
-        callout.lines.push(t);
+      if (calloutDraft && !t.startsWith("-")) {
+        calloutDraft.lines.push(t);
         continue;
       }
       if (t.startsWith("- ")) bullets.push(t.slice(2).trim());
     }
 
     if (!headline) headline = `Slide ${idx + 1}`;
-    return { headline, bullets, callout, safety };
+    return { headline, bullets, callout };
   });
 }
 
@@ -77,25 +79,27 @@ function buildHtml(slides) {
     .map((s, i) => {
       const calloutHtml = s.callout
         ? s.callout.kind === "safety"
-          ? `<div class="callout safety" aria-label="Safety">
-        <span class="callout-big safety-big">${inlineFormat(s.callout.lines[0] ?? "Safety halt")}</span>
-        <span class="callout-sub">${inlineFormat(s.callout.lines.slice(1).join(" · "))}</span>
+          ? `<div class="callout callout-safety">
+        <div class="callout-big callout-safety-big">${inlineFormat(s.callout.lines[0] ?? "Stop")}</div>
+        <div class="callout-sub">${inlineFormat(s.callout.lines.slice(1).join(" · "))}</div>
       </div>`
-          : `<div class="callout">
-        <span class="callout-big">${inlineFormat(s.callout.lines[0] ?? "")}</span>
-        <span class="callout-sub">${inlineFormat(s.callout.lines.slice(1).join(" · "))}</span>
+          : `<div class="callout callout-stat">
+        <div class="callout-big">${inlineFormat(s.callout.lines[0] ?? "")}</div>
+        <div class="callout-sub">${inlineFormat(s.callout.lines.slice(1).join(" · "))}</div>
       </div>`
         : "";
 
       const bulletsHtml = `<ul>${s.bullets.map((b) => `<li>${inlineFormat(b)}</li>`).join("")}</ul>`;
 
       return `
-    <section class="slide${s.safety ? " is-safety" : ""}" data-slide="${i + 1}">
+    <section class="slide" data-slide="${i + 1}">
       <div class="slide-inner">
-        <h1>${inlineFormat(s.headline)}</h1>
-        ${calloutHtml}
-        <div class="body">${bulletsHtml}</div>
-        <footer>Sahara · सहारा · Build for Bharat</footer>
+        <div class="content-stack" data-content-stack>
+          <h1>${inlineFormat(s.headline)}</h1>
+          ${calloutHtml}
+          <div class="body">${bulletsHtml}</div>
+        </div>
+        <footer class="slide-footer">Sahara · सहारा · Build for Bharat</footer>
       </div>
     </section>`;
     })
@@ -108,49 +112,57 @@ function buildHtml(slides) {
     body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #2A2118; background: #111; }
     .slide {
       width: 13.333in; height: 7.5in; background: #FAF6F1;
-      page-break-after: always; overflow: hidden;
-      position: relative;
+      page-break-after: always; position: relative;
     }
     .slide-inner {
-      height: 100%; padding: 0.5in 0.65in 0.42in;
+      height: 7.5in; padding: 0.38in 0.58in 0.32in;
       display: flex; flex-direction: column;
-      gap: 0.14in;
+    }
+    .content-stack {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1in;
+      overflow: visible;
     }
     h1 {
-      font-size: 48pt; font-weight: 700; line-height: 1.12;
+      font-size: 44pt; font-weight: 700; line-height: 1.14;
       color: #0D7C66; flex-shrink: 0;
     }
     .callout {
       flex-shrink: 0;
-      background: rgba(13, 124, 102, 0.1);
-      border-left: 6px solid #0D7C66;
-      padding: 0.12in 0.22in;
-      border-radius: 4px;
+      padding: 0.1in 0.2in;
+      border-radius: 6px;
+      margin: 0.02in 0 0.06in;
     }
-    .callout.safety {
-      background: rgba(198, 40, 40, 0.08);
-      border-left-color: #C62828;
+    .callout-stat {
+      background: rgba(13, 124, 102, 0.14);
+      border-left: 8px solid #0D7C66;
+    }
+    .callout-safety {
+      background: rgba(198, 40, 40, 0.1);
+      border-left: 8px solid #C62828;
     }
     .callout-big {
-      display: block;
-      font-size: 52pt; font-weight: 800; color: #0D7C66; line-height: 1.05;
+      font-size: 56pt; font-weight: 800; line-height: 1.05;
+      color: #0D7C66;
     }
-    .safety-big { color: #C62828; font-size: 40pt; }
+    .callout-safety-big { color: #C62828; font-size: 44pt; }
     .callout-sub {
-      display: block;
-      font-size: 22pt; color: #5C4A3A; margin-top: 0.06in; line-height: 1.25;
+      font-size: 24pt; color: #5C4A3A; margin-top: 0.04in; line-height: 1.2;
     }
-    .body {
-      flex: 1 1 auto; min-height: 0; overflow: hidden;
-    }
-    ul { list-style: disc; padding-left: 0.38in; }
+    .body { flex-shrink: 0; overflow: visible; }
+    ul { list-style: disc; padding-left: 0.36in; }
     li {
-      font-size: 30pt; line-height: 1.22; margin: 0.07in 0;
+      font-size: 30pt; line-height: 1.18; margin: 0.045in 0;
       color: #2A2118;
     }
-    footer {
+    .slide-footer {
       flex-shrink: 0;
-      font-size: 16pt; color: #8A7968; padding-top: 0.08in;
+      font-size: 15pt; color: #8A7968;
+      padding-top: 0.1in;
+      border-top: 1px solid #E8D8C4;
     }
   </style></head><body>${pages}</body></html>`;
 }
@@ -158,13 +170,44 @@ function buildHtml(slides) {
 function countDeckWords(slides) {
   let n = 0;
   for (const s of slides) {
-    n += s.headline.split(/\s+/).length;
+    n += s.headline.split(/\s+/).filter(Boolean).length;
     for (const b of s.bullets) n += b.split(/\s+/).filter(Boolean).length;
     if (s.callout) {
       for (const l of s.callout.lines) n += l.split(/\s+/).filter(Boolean).length;
     }
   }
   return n;
+}
+
+async function assertNoClip(page) {
+  const issues = await page.evaluate(() => {
+    const out = [];
+    document.querySelectorAll(".slide").forEach((slide) => {
+      const n = slide.getAttribute("data-slide");
+      const footer = slide.querySelector(".slide-footer");
+      if (!footer) return;
+      const ceiling = footer.getBoundingClientRect().top - 4;
+      const stack = slide.querySelector("[data-content-stack]");
+      if (!stack) return;
+      const stackRect = stack.getBoundingClientRect();
+      if (stack.scrollHeight > stack.clientHeight + 2) {
+        out.push({ slide: n, type: "stack-scroll", scroll: stack.scrollHeight, client: stack.clientHeight });
+      }
+      stack.querySelectorAll("h1, .callout, li").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > ceiling) {
+          out.push({
+            slide: n,
+            type: el.tagName + (el.className ? `.${el.className.split(" ")[0]}` : ""),
+            bottom: Math.round(r.bottom),
+            ceiling: Math.round(ceiling),
+          });
+        }
+      });
+    });
+    return out;
+  });
+  return issues;
 }
 
 async function main() {
@@ -174,12 +217,14 @@ async function main() {
 
   for (let i = 0; i < slides.length; i++) {
     const s = slides[i];
-    if (s.bullets.length < 2 || s.bullets.length > 6) {
-      throw new Error(`Slide ${i + 1}: need 2–6 bullets, got ${s.bullets.length}`);
+    const hw = s.headline.split(/\s+/).length;
+    if (hw > 14) throw new Error(`Slide ${i + 1}: headline too long (${hw} words)`);
+    if (s.bullets.length < 2 || s.bullets.length > 4) {
+      throw new Error(`Slide ${i + 1}: need 2–4 bullets, got ${s.bullets.length}`);
     }
     for (const b of s.bullets) {
-      const w = b.split(/\s+/).length;
-      if (w > 18) throw new Error(`Slide ${i + 1}: bullet too long (${w} words): ${b}`);
+      const w = b.split(/\s+/).filter(Boolean).length;
+      if (w > 14) throw new Error(`Slide ${i + 1}: bullet too long (${w} words): ${b}`);
     }
   }
 
@@ -191,19 +236,9 @@ async function main() {
   await page.setViewportSize({ width: SLIDE_W, height: SLIDE_H });
   await page.setContent(html, { waitUntil: "networkidle" });
 
-  const overflows = await page.evaluate(() => {
-    const out = [];
-    document.querySelectorAll(".slide").forEach((slide) => {
-      const slideEl = slide;
-      const n = slide.getAttribute("data-slide");
-      const over = slideEl.scrollHeight > slideEl.clientHeight + 2;
-      if (over) out.push({ slide: n });
-    });
-    return out;
-  });
-
-  if (overflows.length) {
-    console.error("OVERFLOW:", JSON.stringify(overflows, null, 2));
+  let issues = await assertNoClip(page);
+  if (issues.length) {
+    console.error("LAYOUT_CLIP:", JSON.stringify(issues, null, 2));
     await browser.close();
     process.exit(1);
   }
@@ -212,8 +247,15 @@ async function main() {
   for (let i = 0; i < slides.length; i++) {
     const loc = page.locator(`.slide[data-slide="${i + 1}"]`);
     const file = path.join(SLIDE_DIR, `slide-${String(i + 1).padStart(2, "0")}.png`);
-    await loc.screenshot({ path: file });
+    await loc.screenshot({ path: file, scale: "css" });
     slidePngs.push(file);
+  }
+
+  issues = await assertNoClip(page);
+  if (issues.length) {
+    console.error("LAYOUT_CLIP_AFTER_PNG:", JSON.stringify(issues, null, 2));
+    await browser.close();
+    process.exit(1);
   }
 
   await page.pdf({
@@ -226,17 +268,17 @@ async function main() {
 
   const cols = 4;
   const rows = Math.ceil(slides.length / cols);
-  const thumbW = 480;
-  const thumbH = 270;
+  const thumbW = Math.round(SLIDE_W / 4);
+  const thumbH = Math.round(SLIDE_H / 4);
   const sheetW = cols * thumbW;
-  const sheetH = rows * thumbH + 60;
+  const sheetH = rows * thumbH + 48;
   const sheetHtml = `<!DOCTYPE html><html><body style="margin:0;background:#222;">
-  <div style="font:20px sans-serif;color:#fff;padding:12px 16px;">Sahara pitch deck · ${slides.length} slides</div>
-  <div style="display:grid;grid-template-columns:repeat(${cols},${thumbW}px);gap:8px;padding:8px;">
+  <div style="font:18px sans-serif;color:#fff;padding:10px 14px;">Sahara pitch · ${slides.length} slides @ ${DPI}dpi</div>
+  <div style="display:grid;grid-template-columns:repeat(${cols},${thumbW}px);gap:6px;padding:6px;">
   ${slidePngs
     .map(
       (p, i) =>
-        `<div><img src="file://${p}" width="${thumbW}" height="${thumbH}" style="object-fit:cover;border:1px solid #444"/><div style="color:#aaa;font:14px sans-serif;text-align:center">${i + 1}</div></div>`,
+        `<div><img src="file://${p}" width="${thumbW}" height="${thumbH}" style="object-fit:contain;border:1px solid #444;background:#FAF6F1"/><div style="color:#aaa;font:12px sans-serif;text-align:center">${i + 1}</div></div>`,
     )
     .join("")}
   </div></body></html>`;
@@ -253,8 +295,7 @@ async function main() {
 
   try {
     execSync(`pdftotext "${OUT}" /tmp/pitch-verify.txt`);
-    const pages = execSync(`pdfinfo "${OUT}" | grep Pages`).toString().trim();
-    console.log(pages);
+    console.log(execSync(`pdfinfo "${OUT}" | grep Pages`).toString().trim());
     console.log("pdftotext words:", execSync("wc -w < /tmp/pitch-verify.txt").toString().trim());
   } catch {
     console.warn("pdftotext/pdfinfo skipped");
@@ -265,6 +306,7 @@ async function main() {
   console.log("wrote", ART_PDF);
   console.log("wrote", ART_SHEET);
   console.log("slides:", slides.length, "deck_words:", words);
+  console.log("slide_png_100dpi:", SLIDE_DIR);
 }
 
 main().catch((e) => {
