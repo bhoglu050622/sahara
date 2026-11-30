@@ -33,7 +33,7 @@ export function DesktopNav({ tabs, rootHref, label }: { tabs: NavTab[]; rootHref
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "rounded-lg px-3 py-2 text-sm font-medium font-[family-name:var(--font-mukta)]",
-                  active ? "bg-[#F0FAF7] text-[#0D7C66]" : "text-[#5C4A3A] hover:bg-[#F0FAF7]",
+                  active ? "bg-[#F0FAF7] text-[#0D7C66]" : "text-[#5C4A3A] transition-colors hover:bg-[#F3EEE6]",
                 )}
               >
                 {t(tab.key)}
@@ -62,7 +62,7 @@ export function MobileNav({ tabs, rootHref, label }: { tabs: NavTab[]; rootHref:
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex min-h-14 flex-col items-center justify-center rounded-xl text-xs font-medium",
-                  active ? "bg-[#F0FAF7] text-[#0D7C66]" : "text-[#5C4A3A] hover:bg-[#F0FAF7]",
+                  active ? "bg-[#F0FAF7] text-[#0D7C66]" : "text-[#5C4A3A] transition-colors hover:bg-[#F3EEE6]",
                 )}
               >
                 <span className="font-[family-name:var(--font-mukta)]">{t(tab.key)}</span>

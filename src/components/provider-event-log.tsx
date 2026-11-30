@@ -142,7 +142,7 @@ export function ProviderEventLogPanel({
                   <span>
                     <span className="block text-sm font-medium">{event.label}</span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      <span className="rounded bg-muted px-1.5 py-0.5 font-mono uppercase">{event.kind}</span>
+                      <span className="rounded bg-muted px-1.5 py-0.5 font-mono">{event.kind}</span>
                       <span>{formatTimeIST(event.createdAt)} IST</span>
                       {event.durationMs != null && <span>{event.durationMs} ms</span>}
                       <span className={event.mode === "mock" ? "text-amber-700" : "text-emerald-700"}>{event.mode}</span>

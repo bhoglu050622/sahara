@@ -382,7 +382,7 @@ export function SetupForm() {
           </p>
         )}
         {saved && (
-          <div className="rounded-2xl bg-emerald-50 p-4 text-emerald-900 ring-1 ring-emerald-200" role="status">
+          <div className="rounded-2xl bg-[#E6F2EF] p-4 text-[#0B5F4F] ring-1 ring-[#0D7C66]/20" role="status">
             <p className="flex items-center gap-2 font-semibold">
               <CheckCircle2 className="size-5" aria-hidden /> {pick("Saved", "सेव हो गया")}
             </p>

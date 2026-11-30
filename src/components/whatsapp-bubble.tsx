@@ -47,7 +47,7 @@ export function WhatsAppBubble({
         )}
       >
         {urgent && (
-          <p className="mb-1 flex items-center gap-1.5 text-sm font-bold text-red-700">
+          <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-red-700">
             <TriangleAlert className="size-4" aria-hidden /> {pick("Urgent alert", "ज़रूरी अलर्ट")}
           </p>
         )}

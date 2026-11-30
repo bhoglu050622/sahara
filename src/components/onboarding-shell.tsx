@@ -11,7 +11,7 @@ export function OnboardingShell({ user }: { user: User }) {
     <div className="min-h-screen bg-[#FAF6F1]">
       <MarketingHeader showAuth={false} />
       <main className="px-4 py-10">
-        <h1 className={locale === "hi" ? "text-center font-[family-name:var(--font-mukta)] text-3xl font-bold" : "text-center text-3xl font-bold"}>
+        <h1 className={locale === "hi" ? "text-center font-[family-name:var(--font-mukta)] text-3xl font-semibold" : "text-center text-3xl font-semibold"}>
           {t("onboarding.title")}
         </h1>
         <p className="mt-2 text-center text-[#6B5C4E]">{t("onboarding.sub")}</p>

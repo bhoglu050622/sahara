@@ -82,7 +82,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
       )}
 
       {step === "phone" && (
-        <div className="space-y-4 rounded-2xl border border-[#E8D8C4] bg-white p-6 shadow-sm">
+        <div className="space-y-4 rounded-2xl border border-[#2A2118]/10 bg-white p-6">
           {mode === "signup" && (
             <label className="block">
               <span className="text-sm font-medium text-[#5C4A3A]">{t("auth.nameLabel")}</span>
@@ -109,7 +109,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
             type="button"
             disabled={busy || (mode === "signup" && name.length < 2) || phone.length < 8}
             onClick={() => void sendOtp()}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D7C66] py-3.5 text-base font-semibold text-white hover:bg-[#0a6b58] disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D7C66] py-3.5 text-base font-medium text-white transition-colors hover:bg-[#0a6b58] disabled:opacity-50"
           >
             {busy ? <Loader2 className="size-5 animate-spin" /> : null}
             {t("auth.continue")}
@@ -118,26 +118,26 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
       )}
 
       {step === "role" && mode === "signup" && (
-        <div className="space-y-3 rounded-2xl border border-[#E8D8C4] bg-white p-6">
+        <div className="space-y-3 rounded-2xl border border-[#2A2118]/10 bg-white p-6">
           <p className="font-[family-name:var(--font-mukta)] text-lg font-semibold">{t("auth.whoTitle")}</p>
           <button
             type="button"
             onClick={() => setRole("elder")}
-            className={`w-full rounded-xl border-2 px-4 py-4 text-left ${role === "elder" ? "border-[#0D7C66] bg-[#F0FAF7]" : "border-[#E8D8C4]"}`}
+            className={`w-full rounded-xl border px-4 py-4 text-left transition-colors ${role === "elder" ? "border-[#0D7C66] bg-[#F0FAF7]" : "border-[#2A2118]/12 hover:bg-[#FFFDFA]"}`}
           >
-            <span className="font-semibold">{t("auth.whoElder")}</span>
+            <span className="font-medium">{t("auth.whoElder")}</span>
           </button>
           <button
             type="button"
             onClick={() => setRole("family")}
-            className={`w-full rounded-xl border-2 px-4 py-4 text-left ${role === "family" ? "border-[#0D7C66] bg-[#F0FAF7]" : "border-[#E8D8C4]"}`}
+            className={`w-full rounded-xl border px-4 py-4 text-left transition-colors ${role === "family" ? "border-[#0D7C66] bg-[#F0FAF7]" : "border-[#2A2118]/12 hover:bg-[#FFFDFA]"}`}
           >
-            <span className="font-semibold">{t("auth.whoFamily")}</span>
+            <span className="font-medium">{t("auth.whoFamily")}</span>
           </button>
           <button
             type="button"
             onClick={() => setStep("otp")}
-            className="w-full rounded-xl bg-[#0D7C66] py-3 font-semibold text-white"
+            className="w-full rounded-xl bg-[#0D7C66] py-3 font-medium text-white transition-colors hover:bg-[#0a6b58]"
           >
             {t("auth.next")}
           </button>
@@ -145,9 +145,9 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
       )}
 
       {step === "otp" && (
-        <div className="space-y-4 rounded-2xl border border-[#E8D8C4] bg-white p-6">
-          <p className="rounded-lg bg-[#FFF8F0] px-3 py-2 text-sm text-[#5C4A3A]">
-            {t("auth.demoOtpHint")} <strong className="text-lg tracking-widest">{demoCode}</strong>
+        <div className="space-y-4 rounded-2xl border border-[#2A2118]/10 bg-white p-6">
+          <p className="rounded-lg bg-[#F3EEE6] px-3 py-2 text-sm text-[#5C4A3A]">
+            {t("auth.demoOtpHint")} <strong className="text-lg font-medium tracking-[0.2em] tabular-nums">{demoCode}</strong>
           </p>
           <input
             className="w-full rounded-xl border border-[#E8D8C4] px-4 py-3 text-center text-2xl tracking-[0.35em]"
@@ -161,7 +161,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
             type="button"
             disabled={busy}
             onClick={() => void submit()}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D7C66] py-3.5 font-semibold text-white disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D7C66] py-3.5 font-medium text-white transition-colors hover:bg-[#0a6b58] disabled:opacity-50"
           >
             {busy ? <Loader2 className="size-5 animate-spin" /> : null}
             {mode === "login" ? t("auth.logIn") : t("auth.createAccount")}

@@ -54,7 +54,7 @@ function ScheduleForm({ elder, onSaved }: { elder: Elder; onSaved: () => Promise
         type="button"
         disabled={status === "saving" || !time || time === elder.callTime}
         onClick={() => void save()}
-        className="w-full rounded-xl bg-[#0D7C66] py-3 font-semibold text-white disabled:opacity-50"
+        className="w-full rounded-xl bg-[#0D7C66] py-3 font-medium text-white transition-colors hover:bg-[#0a6b58] disabled:opacity-50"
       >
         {pick("Save time", "समय सेव करें")}
       </button>

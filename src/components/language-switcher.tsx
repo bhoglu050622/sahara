@@ -57,7 +57,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex size-10 items-center justify-center rounded-xl border border-[#E8D8C4] bg-white text-sm font-bold text-[#0D7C66] sm:hidden"
+        className="flex size-10 items-center justify-center rounded-xl border border-[#E8D8C4] bg-white text-sm font-semibold text-[#0D7C66] sm:hidden"
         aria-expanded={open}
         aria-label={t("lang.menuAria")}
       >
@@ -95,7 +95,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               {t("lang.english")}
             </button>
           </div>
-          <p className="px-2 py-1 text-xs font-medium uppercase tracking-wide text-[#8A7968]">
+          <p className="px-2 py-1 text-xs text-[#8A7968]">
             {locale === "hi" ? "क्षेत्रीय भाषाएँ" : "Regional languages"}
           </p>
           <ul className="max-h-48 overflow-y-auto">
@@ -110,7 +110,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
                     <span className="font-[family-name:var(--font-mukta)]">{lang.hi}</span>
                     <span className="ml-2 text-xs text-[#A89888]">{lang.en}</span>
                   </span>
-                  <span className="shrink-0 rounded-full bg-[#F0E6D8] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#6B5C4E]">
+                  <span className="shrink-0 text-xs text-[#8A7968]">
                     {t("lang.comingSoon")}
                   </span>
                 </button>

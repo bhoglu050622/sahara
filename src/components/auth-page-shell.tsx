@@ -13,8 +13,8 @@ export function AuthPageShell({ mode }: { mode: "login" | "signup" }) {
         <h1
           className={
             locale === "hi"
-              ? "text-center font-[family-name:var(--font-mukta)] text-3xl font-bold"
-              : "text-center text-3xl font-bold"
+              ? "text-center font-[family-name:var(--font-mukta)] text-3xl font-semibold"
+              : "text-center text-3xl font-semibold"
           }
         >
           {mode === "login" ? t("auth.loginTitle") : t("auth.signupTitle")}

@@ -72,7 +72,7 @@ export function OnboardingForm({ user }: { user: User }) {
   if (user.role === "family") {
     return (
       <div className="mx-auto max-w-md space-y-4 rounded-2xl border border-[#E8D8C4] bg-white p-6">
-        <h2 className="font-[family-name:var(--font-mukta)] text-2xl font-bold">{pick("Link your parent's profile", "माता-पिता की प्रोफ़ाइल जोड़ें")}</h2>
+        <h2 className="font-[family-name:var(--font-mukta)] text-2xl font-semibold">{pick("Link your parent's profile", "माता-पिता की प्रोफ़ाइल जोड़ें")}</h2>
         <p className="text-sm text-[#6B5C4E]">
           {pick("Enter the 6-digit family code shown on your parent's Sahara home screen. Sandbox code: ", "माता-पिता की सहारा होम स्क्रीन पर दिखा 6 अंकों का परिवार कोड डालिए। सैंडबॉक्स कोड: ")}
           <strong>482916</strong>
@@ -86,7 +86,7 @@ export function OnboardingForm({ user }: { user: User }) {
           aria-label={pick("Family code", "परिवार कोड")}
         />
         {error && <p className="text-sm text-[#B42318]">{error}</p>}
-        <button type="button" disabled={busy || inviteCode.length < 6} onClick={() => void submit()} className="w-full rounded-xl bg-[#0D7C66] py-3 font-semibold text-white disabled:opacity-50">
+        <button type="button" disabled={busy || inviteCode.length < 6} onClick={() => void submit()} className="w-full rounded-xl bg-[#0D7C66] py-3 font-medium text-white transition-colors hover:bg-[#0a6b58] disabled:opacity-50">
           {pick("Link profile", "प्रोफ़ाइल जोड़ें")}
         </button>
       </div>
@@ -95,7 +95,7 @@ export function OnboardingForm({ user }: { user: User }) {
 
   return (
     <div className="mx-auto max-w-lg space-y-4 rounded-2xl border border-[#E8D8C4] bg-white p-6">
-      <h2 className="font-[family-name:var(--font-mukta)] text-2xl font-bold">{pick("About you", "आपके बारे में")}</h2>
+      <h2 className="font-[family-name:var(--font-mukta)] text-2xl font-semibold">{pick("About you", "आपके बारे में")}</h2>
       <label className="block text-sm">
         {pick("Your name", "आपका नाम")}
         <input className="mt-1 w-full rounded-lg border border-[#E8D8C4] px-3 py-2 text-lg" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -151,7 +151,7 @@ export function OnboardingForm({ user }: { user: User }) {
         {pick("Send my family a WhatsApp update after each call", "हर कॉल के बाद परिवार को WhatsApp पर जानकारी भेजें")}
       </label>
       {error && <p className="text-sm text-[#B42318]">{error}</p>}
-      <button type="button" disabled={busy} onClick={() => void submit()} className="w-full rounded-xl bg-[#0D7C66] py-3 font-semibold text-white disabled:opacity-50">
+      <button type="button" disabled={busy} onClick={() => void submit()} className="w-full rounded-xl bg-[#0D7C66] py-3 font-medium text-white transition-colors hover:bg-[#0a6b58] disabled:opacity-50">
         {pick("Save and continue", "सेव करें और आगे बढ़ें")}
       </button>
     </div>
