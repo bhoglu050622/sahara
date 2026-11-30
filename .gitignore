@@ -46,3 +46,6 @@ next-env.d.ts
 
 # judge audit output
 /audit-screenshots/
+
+# pitch deck render cache
+/docs/.deck-slides/
