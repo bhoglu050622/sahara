@@ -1,73 +1,61 @@
-# Sahara — hackathon demo script (~10 min, matches pitch deck)
+# Sahara demo video script (3:00)
 
-**Deck order:** hook + landing → problem → elder session → safety + WhatsApp → family dashboard + language → architecture + integrations → dependencies → build proof → market/GTM → next steps.
+## Before recording
 
-## Pre-recording checklist
+- Chrome, full screen, 1280×720 or 1920×1080. Allow the microphone (check at `/mic-test`).
+- Live site https://sahara-woad-eight.vercel.app, or `docker compose up --build` and http://localhost:3000.
+- Log in as family (`+919800011002`, OTP `123456`) and tap **Reset demo**.
+- Keep two tabs open: elder (`+919800011001`) and the family dashboard.
 
-- [ ] **Server:** `docker compose up --build` or `PORT=43124 npm start` after `npm run build` (restart if auth buttons stay disabled on a stale process).
-- [ ] **Browser:** Google Chrome (latest); allow microphone for voice demo.
-- [ ] **Language:** Show **हिंदी | English** in the header on landing, then switch once on family chrome (deck slide 5).
-- [ ] **Data:** Reset sandbox if you already fired a red-flag — Family dashboard → reset, or `POST /api/reset`.
-- [ ] **Viewport:** 1280×720 or 1920×1080; elder grid stacks below 1024px width.
-- [ ] **Demo phones:** Elder `+919800011001` · family `+919800011002` · OTP `123456`.
+## 0:00–0:20 · Landing
 
-## Slide 1 — Hook + team (0:00–0:45)
+Show `/`.
 
-| Screen | Say |
-|--------|-----|
-| Landing `/` with **हिंदी** UI and language toggle | "I'm Aman — solo builder on Sahara · सहारा: a morning Hindi coach on the phone elders already use, and WhatsApp when something sounds wrong. Voice-first daily कसरत, family को भरोसा." |
+"Hi, I'm Aman, and I built Sahara on my own. After a hospital discharge, most elders in India recover at home while their children live in other cities. Health apps expect English and typing. Sahara is a Hindi voice coach for the daily check-in, and it tells the family when something sounds wrong."
 
-## Slide 2 — Why / problem (0:45–1:30)
+## 0:20–1:20 · Elder session in Hindi
 
-Voice only on title card or B-roll of home phone.
+Open `/elder/session?start=1` and tap **बोलिए**.
 
-- After discharge, elders recover at home; children are in other cities.
-- Apps need English and typing — skipped on keypad phones.
-- **149M** Indians **60+** (UNFPA India Ageing Report **2023**) — the gap is daily check-ins, not another PDF.
+"Sahara greets Papa by name, asks about pain and walks him through chair exercises, all by voice in Hindi."
 
-## Slide 3 — Solution + elder session (1:30–3:00)
+Say into the mic, letting Sahara reply each time:
 
-| Screen | Say |
-|--------|-----|
-| `/elder/session?start=1` — phone UI + transcript | "Four steps: schedule → Hindi dialogue → session log → family digest. Sahara greets by name, asks pain, runs chair-safe reps with *theek laga?* Mic first; keypad backup." |
+1. "Haan ji, chalo."
+2. "Thoda dard hai."
+3. "Theek hai."
 
-**Speak to Sahara:** "Haan ji, chalo." · "Thoda dard hai." · "Theek hai." after reps.
+"If the mic doesn't work, the tap buttons and keypad still do."
 
-## Slide 4 — Safety (3:00–4:15)
+## 1:20–1:55 · Red flag
 
-| Screen | Say |
-|--------|-----|
-| Red-flag halt on elder session | "I say *seene mein dard* — session **stops**. Coach, not doctor. No diagnosis." |
-| `/family/whatsapp` — quick reply tapped | "Family gets urgent WhatsApp; child taps **Main abhi call kar raha hoon**. Everything here runs in the sandbox, no live keys needed." |
+Tap **बोलिए** and say "Seene mein dard ho raha hai." The session stops.
 
-## Slide 5 — Family + language (4:15–5:15)
+"Sahara is a coach, not a doctor. A red-flag phrase ends the session straight away."
 
-| Screen | Say |
-|--------|-----|
-| `/family` dashboard | "Pain trend, calendar, last session — no chasing PDFs." |
-| Header **हिंदी \| English** | "UI switches today; regional languages are listed coming soon — same hooks for voice locale." |
+Switch to `/family/whatsapp`.
 
-## Slide 6 — Architecture + integrations (5:15–6:15)
+"The family gets an urgent WhatsApp message, and the son replies *Main abhi call kar raha hoon*." Tap the quick reply.
 
-| Screen | Say |
-|--------|-----|
-| `/family/settings/integrations` | "Web Speech hi-IN/en-IN in browser; Next.js app; Exotel/Twilio and WhatsApp Cloud payload mirrors; LLM summaries mockable. `docker compose up` — no vendor secrets in repo." |
+## 1:55–2:25 · Family dashboard
 
-## Slides 7–10 — Narration (6:15–9:30)
+Open `/family`.
 
-- **Dependencies:** approximate public pricing; Web Speech fallback, SARVAM/Bhashini, carrier DLT risk.
-- **Built this hackathon:** silence, keypad, high pain and red-flag handling; Hindi/English UI; responsive elder layout.
-- **Market/GTM:** Tier-2 clinics, RWAs, NRI payers — TAM/SAM/SOM labelled **[assumption]** in deck; no fake traction.
-- **Next 30/60/90:** real Exotel pilot, regional STT, three clinic partners.
+"The family sees the pain trend, the session calendar and the last check-in." Tap the **हिंदी | English** toggle once. "The whole app works in Hindi and English."
 
-## Close (9:30–10:00)
+## 2:25–2:50 · How it runs
 
-Landing + optional terminal `docker compose up`.
+Open `/family/settings/integrations`.
 
-"Dhanyavaad — clone, run local, try elder and family demos. Sahara keeps family in the loop."
+"Phone calls, WhatsApp and summaries go through Twilio, Exotel, Meta and OpenAI connectors that run in demo mode without keys. Anyone can start it with `docker compose up`, and it's live on Vercel today."
 
-## YouTube metadata (optional cut-down)
+## 2:50–3:00 · Close
 
-**Title:** `Sahara hackathon demo — Hindi voice coach + family WhatsApp (हिंदी | English UI)`
+Back to `/`.
 
-**Description:** Matches deck slide order; cites UNFPA 2023 for 149M 60+; sandbox OTP 123456; not medical advice.
+"Sahara keeps the family in the loop every morning. Dhanyavaad."
+
+## YouTube
+
+- Title: Sahara: Hindi voice coach for elders, with family WhatsApp alerts
+- Check the uploaded length is under 3:00. If you run long, cut the integrations part to one sentence.

@@ -81,7 +81,7 @@ export function updateStore<T>(fn: (data: StoreData) => T): T {
 }
 
 /**
- * Restores the demo elder's two weeks of history. Accounts that judges created themselves
+ * Restores the demo elder's two weeks of history. Accounts that visitors created themselves
  * (and their elders, links, invites and sessions) are kept, so nobody is signed out.
  */
 export function resetStore(): StoreData {

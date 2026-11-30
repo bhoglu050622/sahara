@@ -44,6 +44,8 @@ next-env.d.ts
 /data
 !.env.example
 
-# judge audit output
+# local screenshots and tool notes
 /audit-screenshots/
+/screenshots/
+AGENTS.md
 

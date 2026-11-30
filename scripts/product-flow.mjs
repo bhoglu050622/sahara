@@ -1,13 +1,13 @@
 /**
  * Product flow screenshots.
- * Usage: PORT=43123 npm start & BASE_URL=http://127.0.0.1:43123 OUT_DIR=/opt/cursor/artifacts node scripts/product-flow.mjs
+ * Usage: PORT=43123 npm start & BASE_URL=http://127.0.0.1:43123 OUT_DIR=./screenshots node scripts/product-flow.mjs
  */
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:43123";
-const OUT = process.env.OUT_DIR ?? "/opt/cursor/artifacts";
+const OUT = process.env.OUT_DIR ?? "./screenshots";
 
 async function demoLogin(page, role) {
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });

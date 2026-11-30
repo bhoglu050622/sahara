@@ -1,7 +1,10 @@
+import fs from "node:fs";
 import { chromium } from "playwright";
 
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:43123";
-const OUT = "/opt/cursor/artifacts/family-alert-quick-reply.png";
+const OUT_DIR = process.env.OUT_DIR ?? "./screenshots";
+const OUT = `${OUT_DIR}/family-alert-quick-reply.png`;
+fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const browser = await chromium.launch();
 const page = await browser.newPage();

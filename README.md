@@ -1,71 +1,59 @@
 # Sahara · सहारा
 
-Voice-first daily exercise calls for elders at home, with WhatsApp updates for family in another city. Built for **Scaler × Wispr · Build for Bharat (Healthcare access)**.
+Sahara is a voice-first daily exercise check-in for elders recovering at home, with WhatsApp updates for family who live in another city. Built for Scaler × Wispr Build for Bharat (Healthcare access).
 
-## Live demo (no login wall)
+## Live demo
 
-**https://sahara-woad-eight.vercel.app** — hosted on Vercel, sandbox mode, no keys.
+https://sahara-woad-eight.vercel.app (no login wall, demo mode, no keys)
 
-- Elder: `+919800011001` · Family: `+919800011002` · OTP `123456`
-- Best in desktop Chrome: allow the microphone when you answer the call. The call screen shows "Mic is on. Speak now." or a card that explains how to fix the mic; the tap buttons and keypad always work.
-- Sahara speaks in the most natural female Hindi / Indian-English voice your browser offers.
-- New sign-ups on the live site are demo data and may be reset; the two demo accounts are always there.
-- The live site keeps shared state (accounts, family codes, sessions, alerts) in a free Upstash Redis store attached on Vercel, so every serverless instance sees the same data. `docker compose up` needs no keys and uses the local file store.
+- Elder: `+919800011001`, family: `+919800011002`, OTP `123456`
+- Use desktop Chrome and allow the microphone. Tap **बोलिए / Tap to speak** and answer in Hindi. The tap buttons and keypad always work if the mic doesn't. `/mic-test` checks your mic on its own.
+- Sahara speaks with neural voices: Hindi (hi-IN Swara) and Indian English (en-IN Neerja). Common lines are pre-generated clips in `public/audio`, other lines come from `/api/tts`, and the browser's own voice is only a fallback.
+- Sign-ups on the live site are demo data and may be reset. The two demo accounts are always there.
+- The live site keeps accounts, family codes, sessions and alerts in a free Upstash Redis store on Vercel, so every serverless instance sees the same data. Docker uses a local file store and needs no keys.
 
-## Quickstart (one command)
+## Quickstart
 
 ```bash
 docker compose up --build
 ```
 
-Open **http://localhost:3000** — no `.env` file required.
+Open http://localhost:3000. No `.env` file is needed.
 
-### Evaluator fast path (1 click, no OTP)
+To skip login, tap **बुज़ुर्ग के रूप में आज़माएँ** on the landing page. It opens the elder's voice session (`/elder/session?start=1`).
 
-On the landing page, tap **बुज़ुर्ग के रूप में आज़माएँ** → voice exercise session (`/elder/session?start=1`). Use Chrome with speaker + mic for the hackathon voice requirement.
-
-### Demo accounts (sandbox OTP `123456` or any 6 digits)
+### Demo accounts (OTP `123456`, or any 6 digits)
 
 | Role | Phone | After login |
 |------|-------|-------------|
 | Elder (Taya ji, Indore) | `+919800011001` | `/elder` |
 | Family (Rohit) | `+919800011002` | `/family` |
 
-Family link code for new sign-ups: **482916** (seed data).
+Family link code for new sign-ups: `482916`.
 
-## What is mocked (and why)
+## What is mocked
 
-| Area | Sandbox behaviour | Live fallback |
-|------|-------------------|---------------|
-| Login | OTP shown on screen; no SMS | Real SMS provider in production |
-| Phone calls | Browser call UI + optional mock Twilio/Exotel payloads | Twilio or Exotel when env set |
-| WhatsApp | In-app inbox + mock Graph/Twilio bodies | Meta Cloud API or Twilio WhatsApp |
-| LLM summaries | Template text; optional OpenAI polish | `OPENAI_*` env vars |
-| Integrations log | Settings → Integrations (family) | Same wire format as production |
+| Area | Demo mode | With keys |
+|------|-----------|-----------|
+| Login | OTP shown on screen, no SMS | SMS provider |
+| Phone calls | Call screen in the browser, Twilio/Exotel payloads logged | Twilio or Exotel |
+| WhatsApp | In-app inbox, Meta/Twilio message bodies logged | Meta Cloud API or Twilio WhatsApp |
+| Summaries | Template text | OpenAI (`OPENAI_*`) |
+| Integrations log | Family → Settings → Integrations | Same payload format |
 
-## Local dev (without Docker)
+## Local dev without Docker
 
 ```bash
 npm ci
-npm test && npm run build
+npm run build
 npm start
 ```
 
-Data file: `./data/sahara.json` (auto-created). Docker uses `DATA_DIR=/data` volume.
+Data is saved to `./data/sahara.json` (created on first run). Docker stores it in the `/data` volume.
 
 ## Environment variables
 
-Copy `.env.example` → `.env` only if you need live providers. Every variable is optional.
-
-Key sandbox variable:
-
-- `SAHARA_SESSION_SECRET` — cookie signing (default built-in for demo)
-
-See `.env.example` for Twilio, Exotel, Meta WhatsApp, and OpenAI.
-
-## Voice-first session
-
-Elder flow: **Speak aloud** + **Mic on** (Chrome/Edge, `hi-IN`). Sahara reads Hindi via Web Speech API; answers by voice, with large tap buttons and keypad as backup.
+All optional. Copy `.env.example` to `.env` only if you want real providers. `SAHARA_SESSION_SECRET` signs the session cookie and has a demo default. A provider is used only when all of its variables are set.
 
 ## Tests
 
@@ -73,11 +61,11 @@ Elder flow: **Speak aloud** + **Mic on** (Chrome/Edge, `hi-IN`). Sahara reads Hi
 npm test
 ```
 
-## Pitch & demo video
+## Pitch and demo video
 
-- `docs/demo-script.md` — ≤3:00 YouTube script (sign-up → voice session → red flag → family reply)
-- `docs/pitch-deck.pdf` — the pitch deck (12 slides); `docs/pitch-deck.md` has its text
+- `docs/demo-script.md`: the 3-minute video script
+- `docs/pitch-deck.pdf`: the pitch deck (`docs/pitch-deck.md` has its text)
 
 ## License
 
-Hackathon prototype · not medical advice.
+Hackathon prototype. Not medical advice.

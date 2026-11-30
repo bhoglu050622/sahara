@@ -4,7 +4,7 @@ services:
     image: sahara:latest
     ports:
       - "3000:3000"
-    # All optional. Values come from a .env file next to this compose file if one
+    # All optional. Values come from a .env file next to docker-compose.yml if one
     # exists (copy .env.example); empty values keep that service in demo/mock mode.
     environment:
       TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}

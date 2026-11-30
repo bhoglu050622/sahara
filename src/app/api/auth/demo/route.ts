@@ -7,7 +7,7 @@ import type { UserRole } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-/** One-click sandbox login for evaluators (landing page). */
+/** One-click sandbox login from the landing page. */
 async function handlePOST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as { role?: UserRole };
   const role = body.role === "family" ? "family" : "elder";

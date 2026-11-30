@@ -33,7 +33,7 @@ export function verifyMockOtp(phone: string, otp: string): boolean {
     pending.delete(normalized);
     return true;
   }
-  // Sandbox: accept any 6-digit code (judges and demos).
+  // Sandbox: accept any 6-digit code (demo mode).
   if (/^\d{6}$/.test(clean)) {
     pending.delete(normalized);
     return true;

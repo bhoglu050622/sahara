@@ -1,13 +1,13 @@
 /**
  * Screenshots: landing + elder session in hi/en, language menu open.
- * Usage: BASE_URL=http://127.0.0.1:43123 OUT_DIR=/opt/cursor/artifacts node scripts/language-screenshots.mjs
+ * Usage: BASE_URL=http://127.0.0.1:43123 OUT_DIR=./screenshots node scripts/language-screenshots.mjs
  */
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:43123";
-const OUT = process.env.OUT_DIR ?? "/opt/cursor/artifacts";
+const OUT = process.env.OUT_DIR ?? "./screenshots";
 
 async function setLocale(page, locale) {
   const origin = new URL(BASE).origin;

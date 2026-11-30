@@ -49,7 +49,7 @@ describe("store and provider events API data", () => {
     expect(readStore().events).toEqual([]);
   });
 
-  it("reset keeps demo user ids stable so signed-in judges stay signed in", () => {
+  it("reset keeps demo user ids stable so signed-in visitors stay signed in", () => {
     const before = readStore().users.map((u) => u.id).sort();
     resetStore();
     const after = readStore().users.map((u) => u.id).sort();
