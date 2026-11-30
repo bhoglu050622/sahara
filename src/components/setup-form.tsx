@@ -150,6 +150,7 @@ export function SetupForm() {
     const voice = voiceRef.current;
     voice.unlock();
     voice.cancel();
+    voice.speechLocale = form.language === "english" ? "en-IN" : "hi-IN";
     const { lines } = step(
       createEngine({ salutation: form.salutation || "ji", condition: form.condition, language: form.language, callTime: form.callTime }),
       { type: "start" },

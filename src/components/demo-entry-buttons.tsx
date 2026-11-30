@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { DEMO_ELDER, DEMO_FAMILY } from "@/lib/auth/constants";
 import { cn } from "@/lib/utils";
@@ -11,6 +12,7 @@ type Role = "elder" | "family";
 export function DemoEntryButtons({ className, compact = false }: { className?: string; compact?: boolean }) {
   const [busy, setBusy] = useState<Role | null>(null);
   const { t, locale } = useI18n();
+  const router = useRouter();
 
   const start = async (role: Role) => {
     setBusy(role);
@@ -22,7 +24,10 @@ export function DemoEntryButtons({ className, compact = false }: { className?: s
       });
       const data = (await res.json()) as { redirect?: string; error?: string };
       if (!res.ok) throw new Error(data.error ?? "Demo login failed");
-      window.location.href = data.redirect ?? (role === "elder" ? "/elder/session?start=1" : "/family");
+      // Client-side navigation keeps this tap's user activation, so the browser lets Sahara
+      // speak as soon as the call auto-answers (a full page load would start muted).
+      router.push(data.redirect ?? (role === "elder" ? "/elder/session?start=1" : "/family"));
+      router.refresh();
     } catch {
       setBusy(null);
     }

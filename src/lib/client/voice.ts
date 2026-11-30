@@ -46,6 +46,17 @@ export interface Speakable {
   speak: string;
   /** Roman fallback for voices that cannot read Devanagari. */
   text: string;
+  /** Devanagari subtitle; preferred whenever a real Hindi voice is speaking. */
+  alt?: string;
+}
+
+const DEVANAGARI = /[\u0900-\u097F]/;
+
+/** A Hindi voice reads Devanagari natively; Roman Hinglish comes out with English letter sounds. */
+export function textForHindiVoice(line: Speakable): string {
+  const alt = line.alt?.trim();
+  if (alt && DEVANAGARI.test(alt)) return alt;
+  return (line.speak?.trim() || line.text).trim();
 }
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -163,7 +174,7 @@ export class SaharaVoice {
     } else if (!wantEn && this.hindiVoice) {
       utter.voice = this.hindiVoice;
       utter.lang = this.hindiVoice.lang;
-      utter.text = spoken;
+      utter.text = textForHindiVoice(line);
     } else {
       if (this.indianEnglishVoice) utter.voice = this.indianEnglishVoice;
       utter.lang = wantEn ? "en-IN" : this.hindiVoice?.lang ?? "hi-IN";
@@ -192,7 +203,15 @@ export class SaharaVoice {
       // Some browsers never fire onend; never let the call hang on it.
       const timer = setTimeout(finish, budget);
       utter.onend = finish;
-      utter.onerror = finish;
+      utter.onerror = (e: Event) => {
+        // "not-allowed" means the page has no user gesture yet (e.g. autostart after a reload):
+        // keep the caption on screen for a natural reading time instead of racing ahead.
+        const code = (e as SpeechSynthesisErrorEvent | undefined)?.error;
+        if (code === "not-allowed" || code === "audio-busy" || code === "synthesis-failed") {
+          clearTimeout(timer);
+          setTimeout(finish, this.estimateMs(utter.text) * this.simulatedPace);
+        } else finish();
+      };
       if (token !== this.speakToken) return finish();
       synth.speak(utter);
     });

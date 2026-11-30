@@ -49,6 +49,21 @@ describe("SaharaVoice", () => {
     expect(speakCalls).toEqual(["नमस्ते"]);
   });
 
+  it("reads the Devanagari subtitle with a Hindi voice even when the engine speaks Hinglish", async () => {
+    const voice = new SaharaVoice();
+    voice.muted = false;
+    await voice.speak({ speak: "Aaj ke 10 minute ki kasrat karein?", text: "Aaj ke 10 minute ki kasrat karein?", alt: "आज के 10 मिनट की कसरत करें?" });
+    expect(speakCalls).toEqual(["आज के 10 मिनट की कसरत करें?"]);
+  });
+
+  it("keeps Roman text for an English (en-IN) session", async () => {
+    voices.push({ name: "Google English India", lang: "en-IN", default: false, localService: true, voiceURI: "en" } as SpeechSynthesisVoice);
+    const voice = new SaharaVoice();
+    voice.speechLocale = "en-IN";
+    await voice.speak({ speak: "Namaste", text: "Namaste", alt: "नमस्ते" });
+    expect(speakCalls).toEqual(["Namaste"]);
+  });
+
   it("falls back to Roman text when muted", async () => {
     const voice = new SaharaVoice();
     voice.muted = true;
