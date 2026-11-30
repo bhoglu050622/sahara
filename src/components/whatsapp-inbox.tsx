@@ -93,7 +93,7 @@ export function WhatsAppInbox() {
       <section className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[2rem] border-[10px] border-stone-900 shadow-2xl" aria-label={pick("WhatsApp chat", "WhatsApp चैट")}>
         <header className="flex items-center gap-3 bg-whatsapp-dark px-3 py-3 text-white">
           <ArrowLeft className="size-5 opacity-80" aria-hidden />
-          <span className="grid size-10 place-items-center rounded-full bg-orange-500 text-lg font-bold">स</span>
+          <span className="grid size-10 place-items-center rounded-full bg-[#0D7C66] font-[family-name:var(--font-mukta)] text-lg font-semibold">स</span>
           <div className="min-w-0 flex-1 leading-tight">
             <p className="truncate font-semibold">{pick(`Sahara · ${data.elder.salutation} updates`, `सहारा · ${data.elder.salutation} की जानकारी`)}</p>
             <p className="truncate text-xs text-white/75">

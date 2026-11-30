@@ -29,6 +29,7 @@ export function PainChart({ sessions }: { sessions: SessionRecord[] }) {
   const x = (i: number) => PAD.left + (points.length === 1 ? innerW / 2 : (i / (points.length - 1)) * innerW);
   const y = (v: number) => PAD.top + innerH - ((v - 1) / 2) * innerH;
 
+  /** Straight segments between readings (pain is three levels, so no curve between them); a gap breaks the line. */
   const path = (key: "painBefore" | "painAfter") => {
     let d = "";
     let pen = false;
@@ -51,7 +52,7 @@ export function PainChart({ sessions }: { sessions: SessionRecord[] }) {
           const level = (["low", "medium", "high"] as const)[v - 1];
           return (
             <g key={v}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} stroke="var(--border)" strokeDasharray="4 4" />
+              <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} stroke="#2A2118" strokeOpacity="0.08" />
               <text x={PAD.left - 10} y={y(v) + 5} textAnchor="end" fontSize="14" fill="var(--muted-foreground)">
                 {locale === "en" ? PAIN_LABEL[level].en : PAIN_LABEL[level].hi}
               </text>
@@ -63,21 +64,21 @@ export function PainChart({ sessions }: { sessions: SessionRecord[] }) {
             {Number(s.date.slice(8))}
           </text>
         ))}
-        <path d={path("painBefore")} fill="none" stroke="var(--chart-1)" strokeWidth="3" strokeDasharray="7 5" strokeLinecap="round" />
-        <path d={path("painAfter")} fill="none" stroke="var(--chart-2)" strokeWidth="3.5" strokeLinecap="round" />
+        <path d={path("painBefore")} fill="none" stroke="#B5A898" strokeWidth="2" strokeDasharray="6 6" strokeLinecap="round" />
+        <path d={path("painAfter")} fill="none" stroke="#0D7C66" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         {points.map((s, i) => (
           <g key={`p${s.id}`}>
-            {s.painBefore && <circle cx={x(i)} cy={y(score(s.painBefore)!)} r="5" fill="var(--card)" stroke="var(--chart-1)" strokeWidth="2.5" />}
-            {s.painAfter && <circle cx={x(i)} cy={y(score(s.painAfter)!)} r="5.5" fill="var(--chart-2)" />}
+            {s.painBefore && <circle cx={x(i)} cy={y(score(s.painBefore)!)} r="4" fill="var(--card)" stroke="#B5A898" strokeWidth="2" />}
+            {s.painAfter && <circle cx={x(i)} cy={y(score(s.painAfter)!)} r="4.5" fill="#0D7C66" />}
           </g>
         ))}
       </svg>
-      <figcaption className="mt-2 flex flex-wrap gap-4 text-sm">
+      <figcaption className="mt-2 flex flex-wrap gap-4 text-sm text-muted-foreground">
         <span className="flex items-center gap-2">
-          <span className="h-0.5 w-6 border-t-[3px] border-dashed border-[var(--chart-1)]" aria-hidden /> {pick("Before session", "कसरत से पहले")}
+          <span className="w-6 border-t-2 border-dashed border-[#B5A898]" aria-hidden /> {pick("Before session", "कसरत से पहले")}
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-1 w-6 rounded bg-[var(--chart-2)]" aria-hidden /> {pick("After session", "कसरत के बाद")}
+          <span className="h-[3px] w-6 rounded bg-[#0D7C66]" aria-hidden /> {pick("After session", "कसरत के बाद")}
         </span>
       </figcaption>
     </figure>

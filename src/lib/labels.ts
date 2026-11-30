@@ -1,11 +1,11 @@
 import type { SessionStatus } from "@/lib/types";
 
 export const STATUS_META: Record<SessionStatus, { hi: string; en: string; dot: string; chip: string }> = {
-  completed: { hi: "पूरा", en: "Completed", dot: "bg-emerald-600", chip: "bg-emerald-100 text-emerald-900 ring-emerald-300" },
-  stopped: { hi: "रोका गया", en: "Stopped", dot: "bg-red-600", chip: "bg-red-100 text-red-900 ring-red-300" },
-  skipped: { hi: "छोड़ा", en: "Skipped", dot: "bg-amber-500", chip: "bg-amber-100 text-amber-950 ring-amber-300" },
-  rescheduled: { hi: "बाद में", en: "Rescheduled", dot: "bg-sky-600", chip: "bg-sky-100 text-sky-950 ring-sky-300" },
-  no_response: { hi: "जवाब नहीं", en: "No response", dot: "bg-stone-500", chip: "bg-stone-200 text-stone-900 ring-stone-400" },
+  completed: { hi: "पूरा", en: "Completed", dot: "bg-[#0D7C66]", chip: "bg-[#E6F2EF] text-[#0B5F4F] ring-[#0D7C66]/20" },
+  stopped: { hi: "रोका गया", en: "Stopped", dot: "bg-[#B42318]", chip: "bg-[#FEF3F2] text-[#B42318] ring-[#B42318]/20" },
+  skipped: { hi: "छोड़ा", en: "Skipped", dot: "bg-[#C08A2E]", chip: "bg-[#F7EEDD] text-[#7A5418] ring-[#C08A2E]/25" },
+  rescheduled: { hi: "बाद में", en: "Rescheduled", dot: "bg-[#6B7FA3]", chip: "bg-[#EBEFF5] text-[#3F5274] ring-[#6B7FA3]/25" },
+  no_response: { hi: "जवाब नहीं", en: "No response", dot: "bg-[#A89888]", chip: "bg-[#F0EBE4] text-[#5C4A3A] ring-[#A89888]/30" },
 };
 
 /** When a day has several calls, the calendar shows the most important outcome. */

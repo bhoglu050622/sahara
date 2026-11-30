@@ -73,7 +73,7 @@ export function SessionCalendar({
       <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">
         {WEEKDAYS.map(([en, hi]) => (
           <div key={en} className="pb-1">
-            <span className="block font-semibold">{locale === "en" ? en : hi}</span>
+            <span className="block">{locale === "en" ? en : hi}</span>
           </div>
         ))}
       </div>
@@ -94,17 +94,17 @@ export function SessionCalendar({
               aria-label={`${date}: ${meta ? (locale === "en" ? meta.en : meta.hi) : isFuture ? pick("upcoming", "आने वाला") : pick("no call", "कॉल नहीं")}`}
               aria-pressed={selectedDate === date}
               className={cn(
-                "relative flex aspect-square flex-col items-center justify-center rounded-xl text-sm font-semibold ring-1 transition",
-                meta ? meta.chip : "bg-card text-muted-foreground ring-border/60",
+                "relative flex aspect-square flex-col items-center justify-center rounded-lg text-sm tabular-nums ring-1 transition-colors",
+                meta ? "bg-card text-foreground ring-[#2A2118]/10" : "bg-transparent text-muted-foreground ring-transparent",
                 isFuture && "opacity-50",
                 isToday && "outline-2 outline-offset-1 outline-primary",
-                selectedDate === date && "ring-2 ring-foreground",
-                list.length ? "hover:brightness-95" : "cursor-default",
+                selectedDate === date && "ring-2 ring-[#0D7C66]",
+                list.length ? "hover:bg-[#F3EEE6]" : "cursor-default",
               )}
             >
               {Number(date.slice(8))}
               {meta && <span className={cn("mt-1 size-2 rounded-full", meta.dot)} aria-hidden />}
-              {list.length > 1 && <span className="absolute top-0.5 right-1 text-xs font-bold">×{list.length}</span>}
+              {list.length > 1 && <span className="absolute top-0.5 right-1 text-xs text-muted-foreground">×{list.length}</span>}
             </button>
           );
         })}
@@ -112,7 +112,7 @@ export function SessionCalendar({
       <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
         {(Object.keys(STATUS_META) as SessionStatus[]).map((s) => (
           <li key={s} className="flex items-center gap-1.5">
-            <span className={cn("size-3 rounded-full", STATUS_META[s].dot)} aria-hidden />
+            <span className={cn("size-2 rounded-full", STATUS_META[s].dot)} aria-hidden />
             {locale === "en" ? STATUS_META[s].en : STATUS_META[s].hi}
           </li>
         ))}

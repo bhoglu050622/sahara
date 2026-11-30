@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { BellRing, CheckCircle2, Flame, Loader2, MessageCircle, RotateCcw, TrendingDown, TriangleAlert } from "lucide-react";
+import { Loader2, MessageCircle, RotateCcw, TriangleAlert } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -30,20 +30,14 @@ import { DEMO_IDS } from "@/lib/auth/constants";
 import { PainChart } from "./pain-chart";
 import { SessionCalendar } from "./session-calendar";
 
-function Stat({ icon: Icon, label, hi, value, tone }: { icon: typeof Flame; label: string; hi: string; value: string; tone: string }) {
-  const { pick } = useI18n();
+/** A dashboard figure: label, the number, and what the number is measured against. */
+function Stat({ label, value, sub, urgent = false }: { label: string; value: string; sub: string; urgent?: boolean }) {
   return (
     <Card size="sm">
-      <CardContent className="flex items-center gap-3">
-        <span className={cn("grid size-12 shrink-0 place-items-center rounded-2xl", tone)}>
-          <Icon className="size-6" aria-hidden />
-        </span>
-        <div>
-          <p className="text-2xl leading-none font-bold">{value}</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {pick(label, hi)}
-          </p>
-        </div>
+      <CardContent>
+        <p className="text-sm text-muted-foreground">{label}</p>
+        <p className={cn("mt-2 text-3xl leading-none font-medium tabular-nums", urgent && "text-[#B42318]")}>{value}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{sub}</p>
       </CardContent>
     </Card>
   );
@@ -56,7 +50,7 @@ function SessionDetail({ session, elderLabel }: { session: SessionRecord; elderL
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className={cn("rounded-full px-3 py-1 text-sm font-semibold ring-1", meta.chip)}>
+        <span className={cn("rounded-md px-2 py-0.5 text-sm font-medium ring-1", meta.chip)}>
           {locale === "en" ? meta.en : meta.hi}
         </span>
         <span className="text-muted-foreground">
@@ -69,17 +63,17 @@ function SessionDetail({ session, elderLabel }: { session: SessionRecord; elderL
       <dl className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded-xl bg-muted p-2">
           <dt className="text-xs text-muted-foreground">{pick("Exercises", "कसरत")}</dt>
-          <dd className="text-lg font-bold">
+          <dd className="text-lg font-semibold">
             {session.exercisesDone}/{session.exercisesTotal}
           </dd>
         </div>
         <div className="rounded-xl bg-muted p-2">
           <dt className="text-xs text-muted-foreground">{pick("Pain before", "पहले दर्द")}</dt>
-          <dd className="text-lg font-bold">{pain(session.painBefore)}</dd>
+          <dd className="text-lg font-semibold">{pain(session.painBefore)}</dd>
         </div>
         <div className="rounded-xl bg-muted p-2">
           <dt className="text-xs text-muted-foreground">{pick("Pain after", "बाद में दर्द")}</dt>
-          <dd className="text-lg font-bold">{pain(session.painAfter)}</dd>
+          <dd className="text-lg font-semibold">{pain(session.painAfter)}</dd>
         </div>
       </dl>
       {session.redFlag && (
@@ -163,7 +157,7 @@ export function Dashboard() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">
+          <h1 className="text-3xl font-semibold tracking-tight">
             {pick(`${elder.salutation}'s progress`, `${elder.salutation} की प्रगति`)}
           </h1>
           <p className="text-muted-foreground">
@@ -205,21 +199,18 @@ export function Dashboard() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat icon={CheckCircle2} label="Done this week" hi="इस हफ़्ते" value={`${stats.weekDone}/7`} tone="bg-emerald-100 text-emerald-800" />
-        <Stat icon={Flame} label="Day streak" hi="लगातार दिन" value={String(stats.streak)} tone="bg-orange-100 text-orange-800" />
+        <Stat label={pick("Done this week", "इस हफ़्ते पूरी")} value={String(stats.weekDone)} sub={pick("of 7 mornings", "7 में से सुबह")} />
+        <Stat label={pick("Streak", "लगातार")} value={String(stats.streak)} sub={pick(stats.streak === 1 ? "day in a row" : "days in a row", "दिन लगातार")} />
         <Stat
-          icon={TrendingDown}
-          label="Avg pain drop"
-          hi="दर्द में कमी"
+          label={pick("Pain change", "दर्द में बदलाव")}
           value={stats.avgDrop === null ? "—" : `${stats.avgDrop >= 0 ? "−" : "+"}${Math.abs(stats.avgDrop).toFixed(1)}`}
-          tone="bg-teal-100 text-teal-800"
+          sub={pick("levels, after vs before a call", "स्तर, कॉल के बाद बनाम पहले")}
         />
         <Stat
-          icon={BellRing}
-          label="Open alerts"
-          hi="ज़रूरी सूचना"
+          label={pick("Open alerts", "खुली सूचनाएँ")}
           value={String(stats.openAlerts)}
-          tone={stats.openAlerts ? "bg-red-100 text-red-800" : "bg-stone-100 text-stone-700"}
+          sub={stats.openAlerts ? pick(`call ${elder.salutation} now`, `${elder.salutation} को अभी कॉल करें`) : pick("nothing waiting", "कुछ बाकी नहीं")}
+          urgent={stats.openAlerts > 0}
         />
       </div>
 

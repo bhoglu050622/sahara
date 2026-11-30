@@ -14,7 +14,7 @@ export default function FamilySettingsPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="font-[family-name:var(--font-mukta)] text-2xl font-bold">{pick("Settings", "सेटिंग")}</h1>
+      <h1 className="font-[family-name:var(--font-mukta)] text-2xl font-semibold">{pick("Settings", "सेटिंग")}</h1>
 
       {loading ? (
         <Loader2 className="size-6 animate-spin text-[#6B5C4E]" aria-label={pick("Loading", "लोड हो रहा है")} />
@@ -65,7 +65,7 @@ export default function FamilySettingsPage() {
                       ? pick("Summary wording (LLM)", "सारांश की भाषा (LLM)")
                       : p.label}
                 </span>
-                <span className={p.demo ? "rounded-full bg-[#FFF8F0] px-2 py-0.5 text-[#8A5A2B] ring-1 ring-[#E8D8C4]" : "rounded-full bg-[#F0FAF7] px-2 py-0.5 text-[#0D7C66]"}>
+                <span className={p.demo ? "text-[#8A7968]" : "text-[#0D7C66]"}>
                   {p.demo ? pick("Sandbox · key not set", "सैंडबॉक्स · key सेट नहीं") : pick(`Live · ${p.provider}`, `लाइव · ${p.provider}`)}
                 </span>
               </li>
@@ -76,10 +76,10 @@ export default function FamilySettingsPage() {
 
       <Link
         href="/family/settings/integrations"
-        className="flex items-center justify-between gap-3 rounded-2xl border border-[#E8D8C4] bg-white p-5 hover:border-[#0D7C66]/40"
+        className="flex items-center justify-between gap-3 rounded-2xl border border-[#E8D8C4] bg-white p-5 transition-colors hover:border-[#0D7C66]/40"
       >
         <span className="flex items-start gap-3">
-          <PlugZap className="mt-0.5 size-5 text-[#0D7C66]" aria-hidden />
+          <PlugZap className="mt-0.5 size-5 text-[#8A7968]" strokeWidth={1.75} aria-hidden />
           <span>
             <span className="block font-semibold">{pick("Integrations (sandbox)", "इंटीग्रेशन (सैंडबॉक्स)")}</span>
             <span className="mt-1 block text-sm text-[#6B5C4E]">
