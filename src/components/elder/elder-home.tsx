@@ -1,16 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { Loader2, Mic, Phone } from "lucide-react";
+import { Loader2, MessageCircle, Mic, Phone } from "lucide-react";
 import { useAppState } from "@/lib/client/use-app-state";
-import { streakDays, todaySession } from "@/lib/elder-home";
+import { latestFamilyReply, streakDays, todaySession } from "@/lib/elder-home";
 import { formatClock } from "@/lib/conversation/language";
 import { STATUS_META } from "@/lib/labels";
 import { formatPhone } from "@/lib/validation";
+import { formatTimeIST } from "@/lib/dates";
 import { useI18n } from "@/components/i18n-provider";
 
 export function ElderHome() {
-  const { data, loading, error } = useAppState();
+  const { data, loading, error } = useAppState({ pollMs: 5000 });
   const { locale, pick } = useI18n();
 
   if (loading) {
@@ -27,6 +28,8 @@ export function ElderHome() {
   const streak = streakDays(data.sessions);
   const today = todaySession(data.sessions);
   const status = today ? STATUS_META[today.status] : null;
+  // Close the loop for the elder: show the family's latest WhatsApp reply from the last day.
+  const familyReply = latestFamilyReply(data.messages);
 
   return (
     <div className="space-y-6">
@@ -35,6 +38,16 @@ export function ElderHome() {
         <h1 className="font-[family-name:var(--font-mukta)] text-3xl font-bold">{data.elder.salutation}</h1>
         <p className="text-[#6B5C4E]">{data.elder.city}</p>
       </div>
+
+      {familyReply && (
+        <div className="rounded-2xl border border-[#0D7C66]/40 bg-[#F0FAF7] p-4" data-testid="family-reply">
+          <p className="flex items-center gap-2 text-sm font-semibold text-[#0D7C66]">
+            <MessageCircle className="size-4" aria-hidden />
+            {pick(`${familyReply.toName} replied on WhatsApp`, `${familyReply.toName} ने WhatsApp पर जवाब दिया`)} · {formatTimeIST(familyReply.createdAt)}
+          </p>
+          <p className="mt-1 text-lg">“{familyReply.body}”</p>
+        </div>
+      )}
 
       <div className="rounded-2xl border-2 border-[#0D7C66] bg-white p-5 shadow-sm">
         <p className="text-sm font-semibold text-[#0D7C66]">{pick("Today's exercise", "आज की कसरत")}</p>
@@ -73,6 +86,21 @@ export function ElderHome() {
           <p className="text-xs text-[#8A7968]">{formatPhone(data.elder.phone)}</p>
         </div>
       </div>
+
+      {data.inviteCode && (
+        <div className="rounded-2xl border border-[#E8D8C4] bg-white p-4">
+          <p className="text-sm text-[#6B5C4E]">{pick("Family code", "परिवार कोड")}</p>
+          <p className="text-3xl font-bold tracking-[0.3em]" data-testid="invite-code">
+            {data.inviteCode}
+          </p>
+          <p className="mt-1 text-sm text-[#6B5C4E]">
+            {pick(
+              "Share this with your son or daughter. They enter it after signing up to get your daily WhatsApp updates and alerts.",
+              "यह कोड अपने बेटे या बेटी को भेजिए। साइन अप के बाद वे इसे डालेंगे तो उन्हें रोज़ WhatsApp पर जानकारी और अलर्ट मिलेंगे।",
+            )}
+          </p>
+        </div>
+      )}
 
       <Link
         href="/elder/sos"

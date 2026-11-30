@@ -9,6 +9,9 @@ import { normalizePhone } from "@/lib/auth/otp";
 
 export const dynamic = "force-dynamic";
 
+const PLACEHOLDER_FAMILY_NAME = "Family";
+const PLACEHOLDER_FAMILY_WHATSAPP = "+919000000000";
+
 function refreshSession(userId: string) {
   const u = readStore().users.find((x) => x.id === userId);
   if (!u) return;
@@ -32,7 +35,8 @@ export async function POST(req: Request) {
           id: randomUUID(),
           name: String(body.name ?? u.name),
           salutation: String(body.salutation ?? "ji"),
-          phone: normalizePhone(String(body.phone ?? u.phone)),
+          // The sign-up phone is the number Sahara calls unless the form gave another one.
+          phone: body.phone ? normalizePhone(String(body.phone)) : u.phone,
           age: Number(body.age ?? 70),
           language: (body.language as Language) ?? "hindi",
           callTime: String(body.callTime ?? "07:30"),
@@ -40,9 +44,9 @@ export async function POST(req: Request) {
           doctorLimits: String(body.doctorLimits ?? ""),
           whatsappOptIn: body.whatsappOptIn !== false,
           city: String(body.city ?? ""),
-          familyName: String(body.familyName ?? "Family"),
+          familyName: String(body.familyName || PLACEHOLDER_FAMILY_NAME),
           familyRelation: String(body.familyRelation ?? "Family member"),
-          familyWhatsapp: normalizePhone(String(body.familyWhatsapp ?? "+919000000000")),
+          familyWhatsapp: body.familyWhatsapp ? normalizePhone(String(body.familyWhatsapp)) : PLACEHOLDER_FAMILY_WHATSAPP,
           updatedAt: new Date().toISOString(),
         };
         data.elders.push(elder);
@@ -51,7 +55,7 @@ export async function POST(req: Request) {
         Object.assign(elder, {
           name: String(body.name ?? elder.name),
           salutation: String(body.salutation ?? elder.salutation),
-          phone: normalizePhone(String(body.phone ?? elder.phone)),
+          phone: body.phone ? normalizePhone(String(body.phone)) : elder.phone,
           age: Number(body.age ?? elder.age ?? 70),
           language: (body.language as Language) ?? elder.language,
           callTime: String(body.callTime ?? elder.callTime),
@@ -59,7 +63,8 @@ export async function POST(req: Request) {
           doctorLimits: String(body.doctorLimits ?? elder.doctorLimits ?? ""),
           whatsappOptIn: body.whatsappOptIn !== false,
           city: String(body.city ?? elder.city),
-          familyWhatsapp: normalizePhone(String(body.familyWhatsapp ?? elder.familyWhatsapp)),
+          familyWhatsapp: body.familyWhatsapp ? normalizePhone(String(body.familyWhatsapp)) : elder.familyWhatsapp,
+          familyName: body.familyName ? String(body.familyName) : elder.familyName,
           updatedAt: new Date().toISOString(),
         });
       }
@@ -105,6 +110,13 @@ export async function POST(req: Request) {
       u.name = String(body.name ?? u.name);
     }
     const elder = data.elders.find((e) => e.id === invite.elderId);
+    // An elder who signed up alone has placeholder family details; the first family member
+    // to link becomes the WhatsApp recipient so alerts reach a real person.
+    if (elder && u && (elder.familyName === PLACEHOLDER_FAMILY_NAME || elder.familyWhatsapp === PLACEHOLDER_FAMILY_WHATSAPP)) {
+      elder.familyName = u.name;
+      elder.familyWhatsapp = u.phone;
+      elder.updatedAt = new Date().toISOString();
+    }
     return { elder, user: u };
   });
 

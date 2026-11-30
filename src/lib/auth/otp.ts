@@ -1,8 +1,11 @@
+import { normalizeIndianPhone } from "@/lib/validation";
 import { DEMO_OTP } from "./constants";
 
 const pending = new Map<string, { code: string; exp: number }>();
 
 export function normalizePhone(input: string): string {
+  const indian = normalizeIndianPhone(input);
+  if (indian) return indian;
   const digits = input.replace(/\D/g, "");
   if (digits.length === 10) return `+91${digits}`;
   if (digits.length === 12 && digits.startsWith("91")) return `+${digits}`;

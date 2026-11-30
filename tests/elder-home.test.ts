@@ -26,3 +26,18 @@ describe("elder home stats", () => {
     expect(todaySession(sessions, "2026-11-30")?.status).toBe("completed");
   });
 });
+
+import { latestFamilyReply } from "@/lib/elder-home";
+import type { WhatsAppMessage } from "@/lib/types";
+
+describe("family reply on elder home", () => {
+  const msg = (id: string, direction: "inbound" | "outbound", createdAt: string) => ({ id, direction, createdAt, body: id }) as WhatsAppMessage;
+  const now = new Date("2026-11-30T08:00:00.000Z").getTime();
+  it("shows the newest family reply from the last 24 hours", () => {
+    const list = [msg("old", "inbound", "2026-11-28T08:00:00.000Z"), msg("a", "inbound", "2026-11-30T07:00:00.000Z"), msg("b", "inbound", "2026-11-30T07:30:00.000Z"), msg("out", "outbound", "2026-11-30T07:59:00.000Z")];
+    expect(latestFamilyReply(list, now)?.id).toBe("b");
+  });
+  it("ignores stale replies", () => {
+    expect(latestFamilyReply([msg("old", "inbound", "2026-11-28T08:00:00.000Z")], now)).toBeUndefined();
+  });
+});

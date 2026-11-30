@@ -36,5 +36,7 @@ export async function GET() {
     alerts,
     events: [...(data.events ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 50),
     providers: providerStatuses(),
+    // The elder shares this code with family so they can link from their own phone.
+    inviteCode: user.role === "elder" && elder ? (data.invites.find((i) => i.elderId === elder.id)?.code ?? null) : null,
   });
 }

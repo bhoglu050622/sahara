@@ -9,8 +9,18 @@ import { useI18n } from "@/components/i18n-provider";
 
 type Mode = "login" | "signup";
 
+/** Server errors are English; show the Hindi wording for the ones a person can actually hit. */
+const ERROR_HI: Record<string, string> = {
+  "Invalid OTP": "OTP गलत है। 6 अंक डालिए।",
+  "Account not found. Please sign up first.": "यह नंबर रजिस्टर नहीं है। पहले खाता बनाइए।",
+  "Phone already registered. Log in instead.": "यह नंबर पहले से रजिस्टर है। लॉग इन कीजिए।",
+  "Name, phone, and role required": "नाम, फ़ोन और भूमिका ज़रूरी है।",
+  "Enter a valid 10-digit Indian mobile number": "सही 10 अंकों का मोबाइल नंबर डालिए।",
+};
+
 export function PhoneAuthForm({ mode }: { mode: Mode }) {
-  const { t } = useI18n();
+  const { t, locale, pick } = useI18n();
+  const localizeError = (msg: string) => (locale === "hi" ? (ERROR_HI[msg] ?? msg) : msg);
   const [step, setStep] = useState<"phone" | "otp" | "role">("phone");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -30,7 +40,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
         body: JSON.stringify({ phone }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Could not send OTP");
+      if (!res.ok) throw new Error(data.error ?? pick("Could not send OTP", "OTP नहीं भेजा जा सका"));
       setDemoCode(data.demoCode ?? DEMO_OTP);
       setStep(mode === "signup" ? "role" : "otp");
     } catch (e) {
@@ -49,11 +59,11 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
       const url = mode === "login" ? "/api/auth/login" : "/api/auth/signup";
       const body =
         mode === "login"
-          ? { phone: p, otp: o, demo: !!useDemoPhone }
-          : { name, phone: p, otp: o, role };
+          ? { phone: p, otp: o, demo: !!useDemoPhone, uiLocale: locale }
+          : { name, phone: p, otp: o, role, uiLocale: locale };
       const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Failed");
+      if (!res.ok) throw new Error(data.error ?? pick("Something went wrong. Try again.", "कुछ गड़बड़ हुई। फिर कोशिश करें।"));
       window.location.href = data.redirect ?? "/";
     } catch (e) {
       setError((e as Error).message);
@@ -94,7 +104,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
               inputMode="tel"
             />
           </label>
-          {error && <p className="text-sm text-[#B42318]">{error}</p>}
+          {error && <p className="text-sm text-[#B42318]">{localizeError(error)}</p>}
           <button
             type="button"
             disabled={busy || (mode === "signup" && name.length < 2) || phone.length < 8}
@@ -146,7 +156,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
             placeholder="······"
             inputMode="numeric"
           />
-          {error && <p className="text-sm text-[#B42318]">{error}</p>}
+          {error && <p className="text-sm text-[#B42318]">{localizeError(error)}</p>}
           <button
             type="button"
             disabled={busy}
@@ -159,10 +169,10 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
           {mode === "login" && (
             <div className="flex gap-2">
               <button type="button" className="flex-1 rounded-lg border border-[#E8D8C4] py-2 text-sm" onClick={() => void submit("elder")}>
-                Demo elder
+                {pick("Demo elder", "डेमो बुज़ुर्ग")}
               </button>
               <button type="button" className="flex-1 rounded-lg border border-[#E8D8C4] py-2 text-sm" onClick={() => void submit("family")}>
-                Demo family
+                {pick("Demo family", "डेमो परिवार")}
               </button>
             </div>
           )}

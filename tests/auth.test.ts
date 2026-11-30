@@ -9,6 +9,12 @@ describe("mock auth", () => {
     expect(normalizePhone("9876543210")).toBe("+919876543210");
   });
 
+  it("normalizes a leading 0 or spaces the same way as the OTP screen", () => {
+    expect(normalizePhone("09811122233")).toBe("+919811122233");
+    expect(normalizePhone("98111 22233")).toBe("+919811122233");
+    expect(normalizePhone("+91-98111-22233")).toBe("+919811122233");
+  });
+
   it("accepts sandbox OTP", () => {
     sendMockOtp(DEMO_ELDER_PHONE);
     expect(verifyMockOtp(DEMO_ELDER_PHONE, "123456")).toBe(true);

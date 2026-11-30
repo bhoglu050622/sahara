@@ -1,5 +1,5 @@
 import { dateKey, shiftDateKey } from "@/lib/dates";
-import type { SessionRecord } from "@/lib/types";
+import type { SessionRecord, WhatsAppMessage } from "@/lib/types";
 
 /**
  * Consecutive days with a completed session. Today only counts once it is done, so a
@@ -22,4 +22,11 @@ export function todaySession(sessions: SessionRecord[], today = dateKey(new Date
   return sessions
     .filter((s) => s.date === today)
     .sort((a, b) => (a.startedAt < b.startedAt ? 1 : -1))[0];
+}
+
+/** The family's latest WhatsApp reply from the last day, shown on the elder's home screen. */
+export function latestFamilyReply(messages: WhatsAppMessage[], now: number = Date.now()): WhatsAppMessage | undefined {
+  return messages
+    .filter((m) => m.direction === "inbound" && now - new Date(m.createdAt).getTime() < 24 * 60 * 60 * 1000)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
 }

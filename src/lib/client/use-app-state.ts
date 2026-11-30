@@ -10,9 +10,15 @@ export interface AppState {
   messages: WhatsAppMessage[];
   alerts: Alert[];
   providers: ProviderStatus[];
+  /** Elder accounts only: the 6-digit code family members use to link. */
+  inviteCode?: string | null;
 }
 
-export function useAppState() {
+/**
+ * Loads /api/state. Pass pollMs on screens that should update by themselves (family dashboard,
+ * WhatsApp view, elder home), so a red flag or a family reply shows up without a manual reload.
+ */
+export function useAppState({ pollMs }: { pollMs?: number } = {}) {
   const [data, setData] = useState<AppState | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -35,6 +41,14 @@ export function useAppState() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh();
   }, [refresh]);
+
+  useEffect(() => {
+    if (!pollMs) return;
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") void refresh();
+    }, pollMs);
+    return () => clearInterval(timer);
+  }, [pollMs, refresh]);
 
   return { data, error, loading, refresh };
 }
