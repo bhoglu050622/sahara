@@ -609,8 +609,17 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
           if (answer) break;
         }
       }
-      if (answer) apply(s, sp, answer, event.text);
-      else misheard(s, sp);
+      if (answer) {
+        apply(s, sp, answer, event.text);
+        break;
+      }
+      // "bas" / "ruko" while we are asking about pain still means "stop the session",
+      // not "I didn't understand the question".
+      if ((s.awaiting === "pain_before" || s.awaiting === "pain_probe") && candidates.some((c) => matchFeedback(c) === "stop")) {
+        gentleStop(s, sp, event.text);
+        break;
+      }
+      misheard(s, sp);
       break;
     }
   }

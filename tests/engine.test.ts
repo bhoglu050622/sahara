@@ -18,6 +18,20 @@ describe("conversation engine", () => {
     expect(state.awaiting).toBe("consent");
   });
 
+  it("stops gently when the elder says bas at the pain question", () => {
+    const r = runScript(knee, ["haan ji", "bas"]);
+    expect(r.state.status).toBe("stopped");
+    expect(r.state.ended).toBe(true);
+    expect(allText(r)).toContain("Aaj yahin rok dete hain");
+    expect(allText(r)).not.toContain("Maaf kijiye");
+  });
+
+  it("still reads 'thoda, bas' as a pain answer", () => {
+    const r = runScript(knee, ["haan ji", "thoda dard bas"]);
+    expect(r.state.painBefore).toBe("medium");
+    expect(r.state.ended).toBe(false);
+  });
+
   it("runs a full knee session to completion", () => {
     const r = runScript(knee, ["haan ji", "thoda", "theek hai", "haan", "theek", "koi dard nahi", "kam", "haan"]);
     expect(r.state.status).toBe("completed");
