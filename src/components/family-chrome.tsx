@@ -23,8 +23,8 @@ export function FamilyChrome({ children }: { children: ReactNode }) {
       <header className="border-b border-[#2A2118]/8 bg-white px-4 py-3">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
           <Link href="/family" className="flex items-center gap-2 text-xl font-semibold">
-            <span className="grid size-8 place-items-center rounded-lg bg-[#0D7C66] font-[family-name:var(--font-mukta)] text-base font-semibold text-white" aria-hidden>स</span>
-            {locale === "en" ? t("common.brand") : t("common.brandHi")} <span className="text-sm font-medium text-[#6B5C4E]">· {t("nav.familyTag")}</span>
+            <span className="grid size-8 place-items-center rounded-lg md:hidden lg:grid bg-[#0D7C66] font-[family-name:var(--font-mukta)] text-base font-semibold text-white" aria-hidden>स</span>
+            {locale === "en" ? t("common.brand") : t("common.brandHi")} <span className="text-sm font-medium text-[#6B5C4E] md:hidden lg:inline">· {t("nav.familyTag")}</span>
           </Link>
           <DesktopNav tabs={paths} rootHref="/family" label="Family navigation" />
           <div className="flex items-center gap-2">
