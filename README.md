@@ -2,6 +2,15 @@
 
 Voice-first daily exercise calls for elders at home, with WhatsApp updates for family in another city. Built for **Scaler × Wispr · Build for Bharat (Healthcare access)**.
 
+## Live demo (no login wall)
+
+**https://sahara-woad-eight.vercel.app** — hosted on Vercel, sandbox mode, no keys.
+
+- Elder: `+919800011001` · Family: `+919800011002` · OTP `123456`
+- Best in desktop Chrome: allow the microphone when you answer the call. The call screen shows "Mic is on. Speak now." or a card that explains how to fix the mic; the tap buttons and keypad always work.
+- Sahara speaks in the most natural female Hindi / Indian-English voice your browser offers.
+- New sign-ups on the live site are demo data and may be reset; the two demo accounts are always there.
+
 ## Quickstart (one command)
 
 ```bash
