@@ -126,6 +126,7 @@ export function buildSeedData(now: Date = new Date()): StoreData {
       role: "elder",
       elderId: elder.id,
       onboardingComplete: true,
+      uiLocale: "hi",
       createdAt: now.toISOString(),
     },
     {
@@ -134,6 +135,7 @@ export function buildSeedData(now: Date = new Date()): StoreData {
       phone: DEMO_FAMILY_PHONE,
       role: "family",
       onboardingComplete: true,
+      uiLocale: "hi",
       createdAt: now.toISOString(),
     },
   ];

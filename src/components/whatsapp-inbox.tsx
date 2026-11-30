@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "@/components/i18n-provider";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Loader2, MoreVertical, RefreshCw, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +16,7 @@ import { latestAlertMessage } from "@/lib/messages";
 type Filter = "all" | "alert";
 
 export function WhatsAppInbox() {
+  const { t } = useI18n();
   const { data, loading, error, refresh } = useAppState();
   const [filter, setFilter] = useState<Filter>("all");
   const endRef = useRef<HTMLDivElement>(null);
@@ -129,8 +132,8 @@ export function WhatsAppInbox() {
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter messages">
               {(
                 [
-                  ["all", `All · सभी (${data.messages.length})`],
-                  ["alert", `Urgent · ज़रूरी (${alertCount})`],
+                  ["all", `${t("whatsapp.all")} (${data.messages.length})`],
+                  ["alert", `${t("whatsapp.alerts")} (${alertCount})`],
                 ] as const
               ).map(([value, label]) => (
                 <button

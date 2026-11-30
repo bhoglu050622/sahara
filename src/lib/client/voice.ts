@@ -67,6 +67,8 @@ export function speechSynthesisSupported(): boolean {
 export class SaharaVoice {
   rate = 0.85;
   muted = false;
+  /** hi-IN or en-IN — drives preferred synthesis and STT locale */
+  speechLocale: "hi-IN" | "en-IN" = "hi-IN";
   /** Multiplier for simulated speaking time when no audio is played. */
   simulatedPace = 0.55;
   private hindiVoice: SpeechSynthesisVoice | null = null;
@@ -153,14 +155,19 @@ export class SaharaVoice {
     synth.resume();
 
     const utter = new SpeechSynthesisUtterance();
-    if (this.hindiVoice) {
+    const wantEn = this.speechLocale.startsWith("en");
+    if (wantEn && this.indianEnglishVoice) {
+      utter.voice = this.indianEnglishVoice;
+      utter.lang = this.indianEnglishVoice.lang;
+      utter.text = line.text;
+    } else if (!wantEn && this.hindiVoice) {
       utter.voice = this.hindiVoice;
       utter.lang = this.hindiVoice.lang;
       utter.text = spoken;
     } else {
       if (this.indianEnglishVoice) utter.voice = this.indianEnglishVoice;
-      utter.lang = this.indianEnglishVoice?.lang ?? "hi-IN";
-      utter.text = line.text;
+      utter.lang = wantEn ? "en-IN" : this.hindiVoice?.lang ?? "hi-IN";
+      utter.text = wantEn ? line.text : spoken;
     }
     utter.rate = this.rate;
     utter.pitch = 1.05;
@@ -192,14 +199,15 @@ export class SaharaVoice {
   }
 
   /** Starts one recognition attempt in hi-IN. Returns a function that aborts it. */
-  listen(handlers: ListenHandlers, lang = "hi-IN"): () => void {
+  listen(handlers: ListenHandlers, lang?: string): () => void {
+    const recLang = lang ?? this.speechLocale;
     const Ctor = recognitionCtor();
     if (!Ctor) {
       handlers.onError?.("unsupported");
       return () => {};
     }
     const rec = new Ctor();
-    rec.lang = lang;
+    rec.lang = recLang;
     rec.interimResults = true;
     rec.maxAlternatives = 3;
     rec.continuous = false;

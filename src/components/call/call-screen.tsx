@@ -32,6 +32,8 @@ import { CONDITION_LABELS } from "@/lib/conversation/exercises";
 import { formatClock, LANGUAGE_LABELS } from "@/lib/conversation/language";
 import { useAppState } from "@/lib/client/use-app-state";
 import { playRingtone, SaharaVoice, speechRecognitionSupported } from "@/lib/client/voice";
+import { speechLocaleForUi, uiLocaleToEngineLanguage } from "@/lib/i18n";
+import { useI18n } from "@/components/i18n-provider";
 import { cn } from "@/lib/utils";
 import { formatPhone } from "@/lib/validation";
 import type { Alert, InputVia, SessionRecord, TranscriptLine, WhatsAppMessage } from "@/lib/types";
@@ -64,6 +66,8 @@ function useCallClock(startedAt: number | null) {
 
 export function CallScreen() {
   const { data, error, loading, refresh } = useAppState();
+  const { locale, t } = useI18n();
+  const sessionLanguage = uiLocaleToEngineLanguage(locale);
   const elder = data?.elder;
 
   const [phase, setPhase] = useState<Phase>("idle");
@@ -111,7 +115,13 @@ export function CallScreen() {
   const keyHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
   const autostartRef = useRef(false);
   useEffect(() => {
+    const v = voiceRef.current;
+    if (v) v.speechLocale = speechLocaleForUi(locale);
+  }, [locale]);
+
+  useEffect(() => {
     const voice = new SaharaVoice();
+    voice.speechLocale = speechLocaleForUi(locale);
     voiceRef.current = voice;
     const supported = speechRecognitionSupported();
     // Browser capabilities are only knowable after mount (the server render has no window).
@@ -413,7 +423,7 @@ export function CallScreen() {
     const st = createEngine({
       salutation: elder.salutation,
       condition: elder.condition,
-      language: elder.language,
+      language: sessionLanguage,
       callTime: elder.callTime,
       quick,
     });
@@ -433,7 +443,7 @@ export function CallScreen() {
     ringStopRef.current = null;
     if (!elder) return;
     engineRef.current = step(
-      createEngine({ salutation: elder.salutation, condition: elder.condition, language: elder.language, callTime: elder.callTime }),
+      createEngine({ salutation: elder.salutation, condition: elder.condition, language: sessionLanguage, callTime: elder.callTime }),
       { type: "hangup" },
     ).state;
     startRef.current = nowMs();
@@ -604,13 +614,13 @@ export function CallScreen() {
                     <span className="grid size-18 place-items-center rounded-full bg-red-600 hover:bg-red-500">
                       <PhoneOff className="size-8" aria-hidden />
                     </span>
-                    <span className="text-sm">Decline</span>
+                    <span className="text-sm">{t("call.decline")}</span>
                   </button>
                   <button type="button" onClick={accept} className="flex flex-col items-center gap-2" aria-label="Accept call">
                     <span className="grid size-18 animate-ring-pulse place-items-center rounded-full bg-emerald-500 hover:bg-emerald-400">
                       <Phone className="size-8" aria-hidden />
                     </span>
-                    <span className="text-sm">Accept · उठाएँ</span>
+                    <span className="text-sm">{t("call.accept")}</span>
                   </button>
                 </div>
               </div>
@@ -771,11 +781,11 @@ export function CallScreen() {
               </p>
               <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
                 <li>Answer by speaking Hindi/Hinglish (Chrome or Edge), tapping the big buttons, typing, or the keypad (keys 1/2/3 work too).</li>
-                <li>Try saying or tapping &ldquo;chakkar aa raha hai&rdquo; after an exercise to see the safety stop and urgent family alert.</li>
+                <li>{t("call.tipRedFlag")}</li>
                 <li>Type something unclear twice to see the keypad fallback; stay silent 8 seconds to hear &ldquo;aap wahan hain?&rdquo;</li>
               </ul>
               <Link href="/elder/profile" className={cn(buttonVariants({ variant: "outline" }), "h-11 px-4 text-base")}>
-                Change details · बदलें
+                {t("call.profileLink")}
               </Link>
             </CardContent>
           </Card>
@@ -784,7 +794,7 @@ export function CallScreen() {
         {(phase === "active" || phase === "saving" || phase === "ended") && (
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-xl">Live transcript · बातचीत</CardTitle>
+              <CardTitle className="text-xl">{t("call.transcript")}</CardTitle>
               {engine?.keypadMode && <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-900">Keypad mode</span>}
             </CardHeader>
             <CardContent>
@@ -829,10 +839,10 @@ export function CallScreen() {
                 aria-expanded={practiceOpen}
               >
                 <span>
-                  <CardTitle className="text-base">Practice scenarios · अभ्यास</CardTitle>
-                  <CardDescription className="text-sm">Optional shortcuts for recording (collapsed by default).</CardDescription>
+                  <CardTitle className="text-base">{t("call.practiceTitle")}</CardTitle>
+                  <CardDescription className="text-sm">{t("call.practiceSub")}</CardDescription>
                 </span>
-                <span className="text-sm text-muted-foreground">{practiceOpen ? "Hide" : "Show"}</span>
+                <span className="text-sm text-muted-foreground">{practiceOpen ? t("call.practiceHide") : t("call.practiceShow")}</span>
               </button>
             </CardHeader>
             {practiceOpen && (
@@ -844,7 +854,7 @@ export function CallScreen() {
                   Unclear reply
                 </Button>
                 <Button variant="destructive" className="h-10 px-3 text-sm" onClick={() => sendText("seene mein dard ho raha hai", "typed")} disabled={!listening}>
-                  Red-flag: seene mein dard
+                  {t("call.redFlagBtn")}
                 </Button>
               </CardContent>
             )}

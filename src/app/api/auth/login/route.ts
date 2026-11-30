@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { normalizePhone, verifyMockOtp } from "@/lib/auth/otp";
 import { createSessionToken, sessionCookieOptions, SESSION_COOKIE } from "@/lib/auth/session";
 import { readStore } from "@/lib/server/store";
+import { UI_LOCALE_COOKIE, parseUiLocale } from "@/lib/i18n";
 import type { UserRole } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +31,8 @@ export async function POST(req: Request) {
   const token = createSessionToken(user.id, user.role, user.onboardingComplete);
   const jar = await cookies();
   jar.set({ ...sessionCookieOptions(), name: SESSION_COOKIE, value: token });
+  const uiLocale = parseUiLocale(user.uiLocale ?? (user.englishUi ? "en" : "hi"));
+  jar.set(UI_LOCALE_COOKIE, uiLocale, { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 400 });
 
   return Response.json({
     user: { id: user.id, name: user.name, role: user.role as UserRole, onboardingComplete: user.onboardingComplete },

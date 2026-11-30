@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { Inter, Mukta } from "next/font/google";
+import { I18nProvider } from "@/components/i18n-provider";
+import { parseUiLocale, UI_LOCALE_COOKIE } from "@/lib/i18n";
 import "./globals.css";
 
 const inter = Inter({
@@ -27,10 +30,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const jar = await cookies();
+  const initialLocale = parseUiLocale(jar.get(UI_LOCALE_COOKIE)?.value);
   return (
-    <html lang="hi-IN" className={`${inter.variable} ${mukta.variable} h-full antialiased`}>
-      <body className="min-h-full bg-[#FAF6F1] font-sans text-[#2A2118]">{children}</body>
+    <html
+      lang={initialLocale === "en" ? "en-IN" : "hi-IN"}
+      className={`${inter.variable} ${mukta.variable} h-full antialiased`}
+    >
+      <body className="min-h-full bg-[#FAF6F1] font-sans text-[#2A2118]">
+        <I18nProvider initialLocale={initialLocale}>{children}</I18nProvider>
+      </body>
     </html>
   );
 }

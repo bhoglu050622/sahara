@@ -5,10 +5,12 @@ import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { DEMO_ELDER, DEMO_FAMILY, DEMO_OTP } from "@/lib/auth/constants";
 import { DemoEntryButtons } from "@/components/demo-entry-buttons";
+import { useI18n } from "@/components/i18n-provider";
 
 type Mode = "login" | "signup";
 
 export function PhoneAuthForm({ mode }: { mode: Mode }) {
+  const { t } = useI18n();
   const [step, setStep] = useState<"phone" | "otp" | "role">("phone");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -65,7 +67,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
       {mode === "login" && (
         <>
           <DemoEntryButtons />
-          <p className="text-center text-sm text-[#6B5C4E]">or sign in with your phone</p>
+          <p className="text-center text-sm text-[#6B5C4E]">{t("auth.demoOrPhone")}</p>
         </>
       )}
 
@@ -73,7 +75,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
         <div className="space-y-4 rounded-2xl border border-[#E8D8C4] bg-white p-6 shadow-sm">
           {mode === "signup" && (
             <label className="block">
-              <span className="text-sm font-medium text-[#5C4A3A]">Your name</span>
+              <span className="text-sm font-medium text-[#5C4A3A]">{t("auth.nameLabel")}</span>
               <input
                 className="mt-1 w-full rounded-xl border border-[#E8D8C4] px-4 py-3 text-lg"
                 value={name}
@@ -83,7 +85,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
             </label>
           )}
           <label className="block">
-            <span className="text-sm font-medium text-[#5C4A3A]">Mobile (+91)</span>
+            <span className="text-sm font-medium text-[#5C4A3A]">{t("auth.phoneLabel")}</span>
             <input
               className="mt-1 w-full rounded-xl border border-[#E8D8C4] px-4 py-3 text-lg tracking-wide"
               value={phone}
@@ -100,36 +102,34 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D7C66] py-3.5 text-base font-semibold text-white hover:bg-[#0a6b58] disabled:opacity-50"
           >
             {busy ? <Loader2 className="size-5 animate-spin" /> : null}
-            Continue · आगे बढ़ें
+            {t("auth.continue")}
           </button>
         </div>
       )}
 
       {step === "role" && mode === "signup" && (
         <div className="space-y-3 rounded-2xl border border-[#E8D8C4] bg-white p-6">
-          <p className="font-[family-name:var(--font-mukta)] text-lg font-semibold">आप कौन हैं?</p>
+          <p className="font-[family-name:var(--font-mukta)] text-lg font-semibold">{t("auth.whoTitle")}</p>
           <button
             type="button"
             onClick={() => setRole("elder")}
             className={`w-full rounded-xl border-2 px-4 py-4 text-left ${role === "elder" ? "border-[#0D7C66] bg-[#F0FAF7]" : "border-[#E8D8C4]"}`}
           >
-            <span className="font-semibold">मैं व्यायाम करने वाले/बुज़ुर्ग हूँ</span>
-            <span className="mt-1 block text-sm text-[#6B5C4E]">I am the elder doing exercises at home</span>
+            <span className="font-semibold">{t("auth.whoElder")}</span>
           </button>
           <button
             type="button"
             onClick={() => setRole("family")}
             className={`w-full rounded-xl border-2 px-4 py-4 text-left ${role === "family" ? "border-[#0D7C66] bg-[#F0FAF7]" : "border-[#E8D8C4]"}`}
           >
-            <span className="font-semibold">मैं परिवार/देखभाल करने वाला हूँ</span>
-            <span className="mt-1 block text-sm text-[#6B5C4E]">I monitor my parent from another city</span>
+            <span className="font-semibold">{t("auth.whoFamily")}</span>
           </button>
           <button
             type="button"
             onClick={() => setStep("otp")}
             className="w-full rounded-xl bg-[#0D7C66] py-3 font-semibold text-white"
           >
-            Next · अगला
+            {t("auth.next")}
           </button>
         </div>
       )}
@@ -137,8 +137,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
       {step === "otp" && (
         <div className="space-y-4 rounded-2xl border border-[#E8D8C4] bg-white p-6">
           <p className="rounded-lg bg-[#FFF8F0] px-3 py-2 text-sm text-[#5C4A3A]">
-            Demo OTP on screen: <strong className="text-lg tracking-widest">{demoCode}</strong>
-            <span className="mt-1 block text-xs">Any 6 digits also work in sandbox.</span>
+            {t("auth.demoOtpHint")} <strong className="text-lg tracking-widest">{demoCode}</strong>
           </p>
           <input
             className="w-full rounded-xl border border-[#E8D8C4] px-4 py-3 text-center text-2xl tracking-[0.35em]"
@@ -155,7 +154,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D7C66] py-3.5 font-semibold text-white disabled:opacity-50"
           >
             {busy ? <Loader2 className="size-5 animate-spin" /> : null}
-            {mode === "login" ? "Log in" : "Create account"}
+            {mode === "login" ? t("auth.logIn") : t("auth.createAccount")}
           </button>
           {mode === "login" && (
             <div className="flex gap-2">
@@ -173,11 +172,17 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
       <p className="text-center text-sm text-[#6B5C4E]">
         {mode === "login" ? (
           <>
-            New here? <Link href="/signup" className="font-medium text-[#0D7C66] underline-offset-2 hover:underline">Sign up</Link>
+            {t("auth.newHere")}{" "}
+            <Link href="/signup" className="font-medium text-[#0D7C66] underline-offset-2 hover:underline">
+              {t("nav.signup")}
+            </Link>
           </>
         ) : (
           <>
-            Already registered? <Link href="/login" className="font-medium text-[#0D7C66] underline-offset-2 hover:underline">Log in</Link>
+            {t("auth.alreadyRegistered")}{" "}
+            <Link href="/login" className="font-medium text-[#0D7C66] underline-offset-2 hover:underline">
+              {t("nav.login")}
+            </Link>
           </>
         )}
       </p>

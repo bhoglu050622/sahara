@@ -7,6 +7,7 @@ export type Condition =
   | "general_strength"
   | "general_mobility";
 export type UserRole = "elder" | "family";
+export type UiLocale = "hi" | "en";
 export type PainLevel = "low" | "medium" | "high";
 export type SessionStatus = "completed" | "skipped" | "rescheduled" | "stopped" | "no_response";
 export type Routine = "standard" | "gentle";
@@ -38,6 +39,9 @@ export interface User {
   /** Elder profile when role is elder. */
   elderId?: string;
   onboardingComplete: boolean;
+  /** UI language preference */
+  uiLocale?: UiLocale;
+  /** @deprecated use uiLocale */
   englishUi?: boolean;
   createdAt: string;
 }

@@ -1,6 +1,9 @@
 "use client";
 
+import { useI18n } from "@/components/i18n-provider";
+
 export function AppLogoutButton() {
+  const { t } = useI18n();
   return (
     <button
       type="button"
@@ -10,7 +13,7 @@ export function AppLogoutButton() {
         window.location.href = "/";
       }}
     >
-      Log out
+      {t("nav.logout")}
     </button>
   );
 }

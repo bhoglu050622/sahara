@@ -4,11 +4,13 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { DEMO_ELDER, DEMO_FAMILY } from "@/lib/auth/constants";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/i18n-provider";
 
 type Role = "elder" | "family";
 
 export function DemoEntryButtons({ className, compact = false }: { className?: string; compact?: boolean }) {
   const [busy, setBusy] = useState<Role | null>(null);
+  const { t, locale } = useI18n();
 
   const start = async (role: Role) => {
     setBusy(role);
@@ -37,13 +39,16 @@ export function DemoEntryButtons({ className, compact = false }: { className?: s
           compact && "min-h-12 py-2",
         )}
       >
-        <span className="flex w-full items-center gap-2 text-lg font-semibold font-[family-name:var(--font-mukta)]">
+        <span
+          className={cn(
+            "flex w-full items-center gap-2 text-lg font-semibold",
+            locale === "hi" && "font-[family-name:var(--font-mukta)]",
+          )}
+        >
           {busy === "elder" ? <Loader2 className="size-5 animate-spin" /> : null}
-          बुज़ुर्ग के रूप में आज़माएँ
+          {t("demo.elderCta")}
         </span>
-        <span className="text-sm text-white/85">
-          {DEMO_ELDER.label} · voice session in one tap
-        </span>
+        <span className="text-sm text-white/85">{DEMO_ELDER.label}</span>
       </button>
       <button
         type="button"
@@ -54,11 +59,16 @@ export function DemoEntryButtons({ className, compact = false }: { className?: s
           compact && "min-h-12 py-2",
         )}
       >
-        <span className="flex w-full items-center gap-2 text-lg font-semibold font-[family-name:var(--font-mukta)]">
+        <span
+          className={cn(
+            "flex w-full items-center gap-2 text-lg font-semibold",
+            locale === "hi" && "font-[family-name:var(--font-mukta)]",
+          )}
+        >
           {busy === "family" ? <Loader2 className="size-5 animate-spin" /> : null}
-          परिवार डैशबोर्ड देखें
+          {t("demo.familyCta")}
         </span>
-        <span className="text-sm text-[#6B5C4E]">{DEMO_FAMILY.label} · alerts &amp; WhatsApp preview</span>
+        <span className="text-sm text-[#6B5C4E]">{DEMO_FAMILY.label}</span>
       </button>
     </div>
   );

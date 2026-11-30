@@ -78,7 +78,8 @@ export function praiseFor(language: Language): Bilingual {
 
 /** Hinglish is spoken from the Roman text; the Hindi variants from Devanagari for a natural hi-IN voice. */
 export function speakText(line: Bilingual, language: Language): string {
-  return language === "hinglish" ? line.roman : line.deva;
+  if (language === "hinglish" || language === "english") return line.roman;
+  return line.deva;
 }
 
 export function formatClock(hhmm: string): string {
