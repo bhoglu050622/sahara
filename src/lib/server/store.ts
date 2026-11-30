@@ -4,8 +4,15 @@ import type { StoreData } from "@/lib/types";
 import { buildSeedData, DEMO_IDS } from "./seed";
 import { migrateStore } from "./migrate";
 
-const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
-const DATA_FILE = path.join(DATA_DIR, "sahara.json");
+// Resolved on every call, not at import time, so DATA_DIR set after the module loads
+// (tests, scripts) is respected instead of silently writing to ./data/sahara.json.
+function dataDir(): string {
+  return process.env.DATA_DIR || path.join(process.cwd(), "data");
+}
+
+function dataFile(): string {
+  return path.join(dataDir(), "sahara.json");
+}
 
 const globalStore = globalThis as unknown as { __saharaStore?: StoreData; __saharaWritable?: boolean };
 
@@ -16,15 +23,16 @@ function isValid(data: unknown): data is StoreData {
 
 function persist(data: StoreData) {
   try {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    const tmp = `${DATA_FILE}.${process.pid}.tmp`;
+    fs.mkdirSync(dataDir(), { recursive: true });
+    const file = dataFile();
+    const tmp = `${file}.${process.pid}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
-    fs.renameSync(tmp, DATA_FILE);
+    fs.renameSync(tmp, file);
     globalStore.__saharaWritable = true;
   } catch (err) {
     // Keep serving from memory if the volume is read-only; the demo must not crash.
     globalStore.__saharaWritable = false;
-    console.warn(`[sahara] could not write ${DATA_FILE}:`, (err as Error).message);
+    console.warn(`[sahara] could not write ${dataFile()}:`, (err as Error).message);
   }
 }
 
@@ -32,7 +40,7 @@ export function readStore(): StoreData {
   if (globalStore.__saharaStore) return globalStore.__saharaStore;
   let data: StoreData | null = null;
   try {
-    const parsed = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+    const parsed = JSON.parse(fs.readFileSync(dataFile(), "utf8"));
     if (isValid(parsed)) data = parsed;
     else {
       const migrated = migrateStore(parsed);
@@ -93,5 +101,5 @@ export function resetStore(): StoreData {
 
 export function storageInfo() {
   readStore();
-  return { file: DATA_FILE, writable: globalStore.__saharaWritable !== false };
+  return { file: dataFile(), writable: globalStore.__saharaWritable !== false };
 }

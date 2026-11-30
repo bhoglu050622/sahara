@@ -33,7 +33,9 @@ describe("onboarding route", () => {
   });
 
   afterEach(() => {
-    process.env.DATA_DIR = prev;
+    // Assigning undefined would store the string "undefined", so delete instead.
+    if (prev === undefined) delete process.env.DATA_DIR;
+    else process.env.DATA_DIR = prev;
     fs.rmSync(tmp, { recursive: true, force: true });
     delete (globalThis as { __saharaStore?: unknown }).__saharaStore;
   });

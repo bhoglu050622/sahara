@@ -21,7 +21,9 @@ describe("store and provider events API data", () => {
   });
 
   afterEach(() => {
-    process.env.DATA_DIR = prev;
+    // Assigning undefined would store the string "undefined", so delete instead.
+    if (prev === undefined) delete process.env.DATA_DIR;
+    else process.env.DATA_DIR = prev;
     fs.rmSync(tmp, { recursive: true, force: true });
     delete (globalThis as { __saharaStore?: unknown }).__saharaStore;
   });
@@ -94,5 +96,22 @@ describe("store and provider events API data", () => {
       if (a) a.acknowledged = true;
     });
     expect(readStore().alerts.find((a) => a.id === "a1")?.acknowledged).toBe(true);
+  });
+});
+describe("store location", () => {
+  it("follows DATA_DIR set after the store module was imported", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sahara-late-"));
+    const prev = process.env.DATA_DIR;
+    try {
+      process.env.DATA_DIR = dir;
+      delete (globalThis as { __saharaStore?: unknown }).__saharaStore;
+      readStore();
+      expect(fs.existsSync(path.join(dir, "sahara.json"))).toBe(true);
+    } finally {
+      if (prev === undefined) delete process.env.DATA_DIR;
+      else process.env.DATA_DIR = prev;
+      delete (globalThis as { __saharaStore?: unknown }).__saharaStore;
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
