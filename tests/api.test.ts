@@ -4,7 +4,8 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { resetStore, readStore, updateStore } from "@/lib/server/store";
 import { logMockTelephonyCall, logMockWhatsApp } from "@/lib/server/provider-events";
-import { buildSeedData } from "@/lib/server/seed";
+import { buildSeedData, DEMO_IDS } from "@/lib/server/seed";
+import { DEMO_ELDER_PHONE, DEMO_FAMILY_PHONE } from "@/lib/auth/constants";
 
 describe("store and provider events API data", () => {
   const tmp = path.join(os.tmpdir(), `sahara-test-${process.pid}`);
@@ -44,6 +45,35 @@ describe("store and provider events API data", () => {
     logMockTelephonyCall(readStore().elders[0]);
     resetStore();
     expect(readStore().events).toEqual([]);
+  });
+
+  it("reset keeps demo user ids stable so signed-in judges stay signed in", () => {
+    const before = readStore().users.map((u) => u.id).sort();
+    resetStore();
+    const after = readStore().users.map((u) => u.id).sort();
+    expect(after).toEqual(before);
+    expect(after).toContain(DEMO_IDS.elderUser);
+    expect(readStore().elders[0].id).toBe(DEMO_IDS.elder);
+  });
+
+  it("reset keeps accounts created by sign-up", () => {
+    updateStore((data) => {
+      data.elders.push({ ...data.elders[0], id: "e-new", name: "Kamla Devi", phone: "+919811122233" });
+      data.users.push({ id: "u-new", name: "Kamla Devi", phone: "+919811122233", role: "elder", elderId: "e-new", onboardingComplete: true, createdAt: new Date().toISOString() });
+      data.users.push({ id: "f-new", name: "Neha", phone: "+919811122244", role: "family", onboardingComplete: true, createdAt: new Date().toISOString() });
+      data.familyLinks.push({ id: "l-new", familyUserId: "f-new", elderId: "e-new", createdAt: new Date().toISOString() });
+    });
+    resetStore();
+    const data = readStore();
+    expect(data.users.map((u) => u.id)).toEqual(expect.arrayContaining(["u-new", "f-new", DEMO_IDS.familyUser]));
+    expect(data.elders.map((e) => e.id)).toEqual(expect.arrayContaining(["e-new", DEMO_IDS.elder]));
+    expect(data.familyLinks.some((l) => l.id === "l-new")).toBe(true);
+  });
+
+  it("demo elder profile uses the same phones as the demo logins", () => {
+    const elder = buildSeedData().elders[0];
+    expect(elder.phone).toBe(DEMO_ELDER_PHONE);
+    expect(elder.familyWhatsapp).toBe(DEMO_FAMILY_PHONE);
   });
 
   it("acknowledges alert via store update pattern", () => {

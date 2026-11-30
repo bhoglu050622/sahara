@@ -8,14 +8,14 @@ import { buildArtifacts } from "./artifacts";
 export const DEFAULT_ELDER: Omit<Elder, "id" | "updatedAt"> = {
   name: "Shyam Sundar Prasad",
   salutation: "Taya ji",
-  phone: "+919835041267",
+  phone: DEMO_ELDER_PHONE,
   language: "hindi",
   callTime: "07:30",
   condition: "knee_pain",
   city: "Indore (Vijay Nagar)",
   familyName: "Rohit Prasad",
   familyRelation: "Bhatija · Indian Army, Udhampur",
-  familyWhatsapp: "+919419122834",
+  familyWhatsapp: DEMO_FAMILY_PHONE,
 };
 
 type ScriptItem = Parameters<typeof runScript>[1][number];
@@ -107,17 +107,28 @@ export function seedSession(elder: Elder, date: string, plan: DayPlan): SessionR
   };
 }
 
+/**
+ * Stable ids for the demo accounts, so "Reset demo" (or a server restart that reseeds)
+ * never invalidates the session cookie of someone who is signed in as Taya ji or Rohit.
+ */
+export const DEMO_IDS = {
+  elder: "demo-elder-taya-ji",
+  elderUser: "demo-user-elder",
+  familyUser: "demo-user-family",
+  familyLink: "demo-link-rohit-taya-ji",
+} as const;
+
 export function buildSeedData(now: Date = new Date()): StoreData {
   const elder: Elder = {
     ...DEFAULT_ELDER,
-    id: randomUUID(),
+    id: DEMO_IDS.elder,
     updatedAt: now.toISOString(),
     age: 72,
     doctorLimits: "No high-impact jumps; stop if sharp knee pain.",
     whatsappOptIn: true,
   };
-  const elderUserId = randomUUID();
-  const familyUserId = randomUUID();
+  const elderUserId = DEMO_IDS.elderUser;
+  const familyUserId = DEMO_IDS.familyUser;
   const users: User[] = [
     {
       id: elderUserId,
@@ -145,7 +156,7 @@ export function buildSeedData(now: Date = new Date()): StoreData {
     seededAt: now.toISOString(),
     elders: [elder],
     users,
-    familyLinks: [{ id: randomUUID(), familyUserId, elderId: elder.id, createdAt: now.toISOString() }],
+    familyLinks: [{ id: DEMO_IDS.familyLink, familyUserId, elderId: elder.id, createdAt: now.toISOString() }],
     invites: [{ code: "482916", elderId: elder.id, elderUserId, createdAt: now.toISOString() }],
     sessions: [],
     messages: [],

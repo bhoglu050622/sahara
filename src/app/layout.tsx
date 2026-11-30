@@ -30,7 +30,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const jar = await cookies();
   const initialLocale = parseUiLocale(jar.get(UI_LOCALE_COOKIE)?.value);
   return (

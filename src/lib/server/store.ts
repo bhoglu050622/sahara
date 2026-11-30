@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { StoreData } from "@/lib/types";
-import { buildSeedData } from "./seed";
+import { buildSeedData, DEMO_IDS } from "./seed";
 import { migrateStore } from "./migrate";
 
 const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
@@ -60,8 +60,32 @@ export function updateStore<T>(fn: (data: StoreData) => T): T {
   return result;
 }
 
+/**
+ * Restores the demo elder's two weeks of history. Accounts that judges created themselves
+ * (and their elders, links, invites and sessions) are kept, so nobody is signed out.
+ */
 export function resetStore(): StoreData {
   const data = buildSeedData();
+  const prev = globalStore.__saharaStore;
+  if (prev) {
+    const demoUserIds = new Set<string>([DEMO_IDS.elderUser, DEMO_IDS.familyUser]);
+    const demoPhones = new Set(data.users.map((u) => u.phone));
+    const keptUsers = (prev.users ?? []).filter((u) => !demoUserIds.has(u.id) && !demoPhones.has(u.phone));
+    const keptUserIds = new Set(keptUsers.map((u) => u.id));
+    const keptElders = (prev.elders ?? []).filter((e) => e.id !== DEMO_IDS.elder);
+    const keptElderIds = new Set(keptElders.map((e) => e.id));
+    data.users.push(...keptUsers);
+    data.elders.push(...keptElders);
+    data.familyLinks.push(
+      ...(prev.familyLinks ?? []).filter(
+        (l) => keptUserIds.has(l.familyUserId) && (keptElderIds.has(l.elderId) || l.elderId === DEMO_IDS.elder),
+      ),
+    );
+    data.invites.push(...(prev.invites ?? []).filter((i) => keptElderIds.has(i.elderId)));
+    data.sessions.push(...prev.sessions.filter((x) => keptElderIds.has(x.elderId)));
+    data.messages.push(...(prev.messages ?? []).filter((m) => keptElderIds.has(m.elderId)));
+    data.alerts.push(...(prev.alerts ?? []).filter((a) => keptElderIds.has(a.elderId)));
+  }
   globalStore.__saharaStore = data;
   persist(data);
   return data;
