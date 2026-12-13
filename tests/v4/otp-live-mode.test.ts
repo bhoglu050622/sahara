@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { issueOtp, OtpDeliveryError, resetOtpStateForTests } from "@/lib/auth/otp";
+import { issueOtp, resetOtpStateForTests, verifyOtp } from "@/lib/auth/otp";
 import { resetOtpDeliveryLogForTests } from "@/v4/server/otp-delivery-log";
 import { resetSaharaEnvCache } from "@/lib/env";
 import { clearStoreSlotsForTests } from "@/lib/server/store";
@@ -105,25 +105,22 @@ describe("OTP live mode", () => {
     expect(result.demoCode).toMatch(/^\d{6}$/);
   });
 
-  it("returns whatsapp_not_joined when Twilio rejects sandbox numbers", async () => {
+  it("falls back to an on-screen code when Twilio rejects the WhatsApp send", async () => {
     const { sendTwilioWhatsApp } = await import("@/lib/server/whatsapp/twilio");
     vi.mocked(sendTwilioWhatsApp).mockResolvedValue({
       ok: false,
-      error: 'Twilio HTTP 400 {"code":63015,"message":"sandbox"}',
+      error: 'Twilio HTTP 400 {"code":21654,"message":"ContentSid Required"}',
       request: { url: "", form: {} },
     });
-    try {
-      await issueOtp("+919876543210");
-      expect.unreachable("expected OtpDeliveryError");
-    } catch (e) {
-      expect(e).toBeInstanceOf(OtpDeliveryError);
-      expect((e as OtpDeliveryError).code).toBe("whatsapp_not_joined");
-    }
+    const result = await issueOtp("+919876543210");
+    expect(result.channel).toBe("on_screen");
+    expect(result.verificationCode).toMatch(/^\d{6}$/);
+    expect(await verifyOtp("+919876543210", result.verificationCode!)).toEqual({ ok: true });
   });
 
-  it("returns phone_not_allowlisted when number is not on the list", async () => {
-    await expect(issueOtp("+919900011122")).rejects.toMatchObject({
-      code: "phone_not_allowlisted",
-    });
+  it("falls back to an on-screen code when number is not on the list", async () => {
+    const result = await issueOtp("+919900011122");
+    expect(result.channel).toBe("on_screen");
+    expect(result.verificationCode).toMatch(/^\d{6}$/);
   });
 });

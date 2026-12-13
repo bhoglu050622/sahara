@@ -17,9 +17,16 @@ export type OtpChallenge = {
   attempts: number;
 };
 
+export type OtpChannel = "whatsapp" | "sms" | "on_screen";
+
 export type IssueOtpResult = {
+  ok?: true;
   phone: string;
   demoCode?: string;
+  /** Set only when neither WhatsApp nor SMS could deliver; the user enters it from the screen. */
+  verificationCode?: string;
+  channel?: OtpChannel;
+  expiresInSec?: number;
   message: string;
 };
 
@@ -292,10 +299,25 @@ export async function issueOtp(phoneInput: string, req?: Request): Promise<Issue
   const demoRuntime = !appLive;
   const code = demoRuntime && isDemoPhone(phone) ? DEMO_OTP : randomSixDigitCode();
 
+  let channel: OtpChannel = "on_screen";
   if (whatsappLive) {
-    await deliverOtpLiveWhatsApp(phone, code);
+    try {
+      await deliverOtpLiveWhatsApp(phone, code);
+      channel = "whatsapp";
+    } catch (e) {
+      const reason = e instanceof OtpDeliveryError ? e.code : "whatsapp_error";
+      const smsOk = await tryDeliverOtpSms(phone, code);
+      if (smsOk) {
+        channel = "sms";
+        console.info("[otp] fallback sms", { reason });
+      } else {
+        channel = "on_screen";
+        console.info("[otp] fallback on_screen", { reason });
+      }
+    }
   } else if (appLive) {
     await logOtpDelivery(phone, "skipped", "skipped", { errorCode: "whatsapp_demo_mode" });
+    channel = "on_screen";
   }
 
   await saveChallenge(phone, {
@@ -304,20 +326,82 @@ export async function issueOtp(phoneInput: string, req?: Request): Promise<Issue
     attempts: 0,
   });
 
+  const expiresInSec = Math.round(OTP_TTL_MS / 1000);
+
   if (demoRuntime) {
     return {
+      ok: true,
       phone,
       demoCode: code,
-      message: "Sandbox: no SMS sent. Use the code shown on screen.",
+      verificationCode: code,
+      channel: "on_screen",
+      expiresInSec,
+      message: "Use the 6-digit code shown on screen.",
+    };
+  }
+
+  if (channel === "on_screen") {
+    return {
+      ok: true,
+      phone,
+      channel,
+      verificationCode: code,
+      expiresInSec,
+      message: "Use the 6-digit verification code shown on screen.",
     };
   }
 
   return {
+    ok: true,
     phone,
-    message: whatsappLive
-      ? "If this number can receive OTP, a code was sent on WhatsApp."
-      : "If this number can receive OTP, a code was sent.",
+    channel,
+    expiresInSec,
+    message: channel === "sms" ? "A 6-digit code was sent by SMS." : "A 6-digit code was sent on WhatsApp.",
   };
+}
+
+/** Plain Twilio SMS fallback (allow-listed numbers only, 3 s budget). Never throws. */
+async function tryDeliverOtpSms(phone: string, code: string): Promise<boolean> {
+  try {
+    const sid = (process.env.TWILIO_ACCOUNT_SID ?? "").trim();
+    const token = (process.env.TWILIO_AUTH_TOKEN ?? "").trim();
+    const fromRaw = (process.env.TWILIO_SMS_FROM ?? process.env.TWILIO_WHATSAPP_FROM ?? "").trim();
+    const from = fromRaw.replace(/^whatsapp:/i, "");
+    if (!sid || !token || !from) return false;
+    const { isPhoneOnLiveAllowlist } = await import("@/v4/server/allowlist");
+    if (!isPhoneOnLiveAllowlist(phone)) return false;
+    const res = await fetch(
+      "https://api.twilio.com/2010-04-01/Accounts/" + encodeURIComponent(sid) + "/Messages.json",
+      {
+        method: "POST",
+        headers: {
+          Authorization: "Basic " + Buffer.from(sid + ":" + token).toString("base64"),
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams({
+          From: from,
+          To: phone,
+          Body: "Your Sahara sign-in code is " + code + ". Valid for 5 minutes.",
+        }).toString(),
+        signal: AbortSignal.timeout(3_000),
+      },
+    );
+    if (!res.ok) {
+      let twilioCode: number | null = null;
+      try {
+        const c = (JSON.parse(await res.text()) as { code?: unknown }).code;
+        if (typeof c === "number") twilioCode = c;
+      } catch {
+        /* ignore */
+      }
+      console.error("[otp] twilio sms_send_failed", { httpStatus: res.status, twilioCode });
+      return false;
+    }
+    return true;
+  } catch {
+    console.error("[otp] twilio sms_send_failed", { httpStatus: 0 });
+    return false;
+  }
 }
 
 /** Verifies an OTP; consumes the challenge on success. */

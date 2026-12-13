@@ -24,7 +24,14 @@ import {
   StaggerList,
 } from "@/components/ui/motion-primitives";
 
-type AuthError = { error?: string; code?: string; redirect?: string; demoCode?: string };
+type AuthError = {
+  error?: string;
+  code?: string;
+  redirect?: string;
+  demoCode?: string;
+  verificationCode?: string;
+  channel?: "whatsapp" | "sms" | "on_screen";
+};
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const focusRing =
@@ -96,6 +103,8 @@ function SignInInner() {
   const [error, setError] = useState<string | null>(null);
   const [deliveryFailed, setDeliveryFailed] = useState(false);
   const [resendIn, setResendIn] = useState(0);
+  const [channel, setChannel] = useState<"whatsapp" | "sms" | "on_screen">("whatsapp");
+  const [shownCode, setShownCode] = useState<string | null>(null);
 
   const digits = phone.replace(/\D/g, "").slice(-10);
 
@@ -126,8 +135,11 @@ function SignInInner() {
           setError(null);
           return;
         }
-        throw new Error(data.error || "Could not send the WhatsApp code.");
+        throw new Error(data.error || "Could not send the code.");
       }
+      const screenCode = data.verificationCode || data.demoCode || null;
+      setChannel(screenCode ? "on_screen" : data.channel === "sms" ? "sms" : "whatsapp");
+      setShownCode(screenCode);
       setStep("otp");
       setOtp("");
       setResendIn(30);
@@ -430,10 +442,32 @@ function SignInInner() {
                               Change number
                             </button>
                           </div>
-                          <p className="mb-4 text-[14px] text-ink-3">
-                            Sent to{" "}
-                            <span className="font-mono text-ink tabular-nums">{formatPhoneDisplay(digits)}</span>
-                          </p>
+                          {channel === "on_screen" && shownCode ? (
+                            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-btn border border-terracotta/30 bg-terracotta/5 px-4 py-3">
+                              <p className="text-[14px] text-ink-2">
+                                Your 6-digit verification code:{" "}
+                                <span className="font-mono text-[18px] font-bold tracking-[0.2em] text-ink tabular-nums">
+                                  {shownCode}
+                                </span>
+                              </p>
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => {
+                                  setOtp(shownCode);
+                                  void verify(shownCode);
+                                }}
+                                className={`min-h-11 rounded-btn bg-terracotta px-4 text-[14px] font-bold text-sheet transition-colors hover:bg-terracotta-dark disabled:opacity-50 ${focusRing}`}
+                              >
+                                Use this code
+                              </button>
+                            </div>
+                          ) : (
+                            <p className="mb-4 text-[14px] text-ink-3">
+                              {channel === "sms" ? "We sent a 6-digit code by SMS to " : "We sent a 6-digit code on WhatsApp to "}
+                              <span className="font-mono text-ink tabular-nums">{formatPhoneDisplay(digits)}</span>
+                            </p>
+                          )}
                           <OtpBoxes
                             value={otp}
                             onChange={setOtp}
@@ -455,7 +489,7 @@ function SignInInner() {
                                 onClick={() => void send()}
                                 className={`min-h-11 px-2 text-[13px] font-bold text-terracotta transition-colors hover:text-terracotta-dark disabled:opacity-50 ${focusRing} rounded-btn`}
                               >
-                                Resend code on WhatsApp
+                                {channel === "whatsapp" ? "Resend code on WhatsApp" : "Get a new code"}
                               </button>
                             )}
                           </div>
