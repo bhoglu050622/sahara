@@ -36,7 +36,7 @@ function randomEvent(): EngineEvent {
 for (const [lang, language] of [["hi", "hinglish"], ["en", "english"]] as [TtsLang, Language][]) {
   for (const condition of CONDITIONS) {
     for (const quick of [true, false]) {
-      const cfg = { salutation: "Taya ji", condition, language, callTime: "07:30", quick };
+      const cfg = { salutation: "Papa ji", condition, language, callTime: "07:30", quick };
       const walks = condition === "knee_pain" ? 300 : 60;
       for (let w = 0; w < walks; w++) {
         let res: { state: EngineState; lines: SpokenLine[] } = step(createEngine(cfg), { type: "start" });

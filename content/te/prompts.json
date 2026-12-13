@@ -1,0 +1,258 @@
+{
+  "greeting.open": {
+    "display": "{greet} {sal}, nenu Sahara matladutunnanu.",
+    "spoken": "{greetDeva} {salDeva}, నేను సహార మాట్లాడుతున్నాను."
+  },
+  "disclosure.short": {
+    "display": "Nenu Sahara - computer gonthu, doctor kaanu. Maatalu raasukuntaamu, voice save kaadu.",
+    "spoken": "నేను సహారా - కంప్యూటర్ గొంతు, డాక్టర్ కాను. మాటలు రాసుకుంటాము, వాయిస్ సేవ్ కాదు."
+  },
+  "consent.ledger.intro": {
+    "display": "{family} idi set chesaru. Nenu roju vyayamaalu chupistanu, kutumbaniki chinna update istanu, mariyu avasaramaina safety alert. 'Cheppakdu' ante kevalam routine update aagutundi; safety alert untundi. Avunu ante 1, kadu ante 2.",
+    "spoken": "{familyDeva} ఇది సెట్ చేశారు. నేను రోజు వ్యాయామాలు చూపిస్తాను, కుటుంబానికి చిన్న అప్డేట్ ఇస్తాను, మరియు అవసరమైన సేఫ్టీ అలర్ట్. 'చెప్పొద్దు' అంటే కేవలం రూటిన్ అప్డేట్ ఆగుతుంది; సేఫ్టీ అలర్ట్ ఉంటుంది. అవును అంటే 1, కాదు అంటే 2."
+  },
+  "question.consent.ledger": {
+    "display": "Nenu meeku sahayam cheyacha? Avunu ante 1, kadu ante 2.",
+    "spoken": "నేను మీకు సహాయం చేయొచ్చా? అవును అంటే 1, కాదు అంటే 2."
+  },
+  "question.consent.ledger.short": {
+    "display": "Avunu ante 1, kadu ante 2.",
+    "spoken": "అవును అంటే 1, కాదు అంటే 2."
+  },
+  "response.consent.ledger.yes": {
+    "display": "Dhanyavadalu. Ikapai ivala vyayamaalu modalu pedudam.",
+    "spoken": "ధన్యవాదాలు. ఇకపై ఇవాల్టి వ్యాయామాలు మొదలు పెడుదాం."
+  },
+  "response.consent.ledger.no": {
+    "display": "Parledu ledi, ivaltiki ikkade aapeddaam. Mee kutumbaniki chebutaamu - ippudu sammati ivvaledu ani.",
+    "spoken": "పర్లేదు లేడి, ఇవాల్టికి ఇక్కడే ఆపేద్దాం. మీ కుటుంబానికి చెప్తాము - ఇప్పుడు సమ్మతి ఇవ్వలేదు అని."
+  },
+  "response.consent.privacy": {
+    "display": "Artham ayyindi - roju updates aapesthunnam. Ainaa avasaramaina safety alerts vasthaayi.",
+    "spoken": "అర్థం అయ్యింది - రోజు అప్‌డేట్స్ ఆపేస్తున్నాం. అయినా అవసరమైన సేఫ్టీ అలర్ట్స్ వస్తాయి."
+  },
+  "response.consent.revoked": {
+    "display": "Sare. Ikapai nundi Sahara call cheyyadu. Kutumbaniki chebutamu.",
+    "spoken": "సరే. ఇకపై నుండి సహారా కాల్ చేయదు. కుటుంబానికి చెప్తాము."
+  },
+  "alert.stop_now": {
+    "display": "Aapandi, kurchondi. Nenu inti vallaku chebutunnanu.",
+    "spoken": "ఆపండి, కూర్చోండి. నేను ఇంటి వాళ్లకు చెబుతున్నాను."
+  },
+  "alert.stop_rest": {
+    "display": "Prasangamga kurchoni undandi. Ivala vyayamam ikkadike aapudam. Noppilu ekkuvaitte ventane 112 ki call cheyandi.",
+    "spoken": "ప్రశాంతంగా కూర్చుని ఉండండి. ఇవాల్టి వ్యాయామం ఇక్కడికే ఆపుదాం. నొప్పులు ఎక్కువైతే వెంటనే 112 కి కాల్ చేయండి."
+  },
+  "count.tick": {
+    "display": "{word}...",
+    "spoken": "{wordDeva}..."
+  },
+  "exercise.count_reps": {
+    "display": "Nenu lekka pedutanu. Modalu పెట్టండి.",
+    "spoken": "నేను లెక్క పెడుతాను. మొదలు పెట్టండి."
+  },
+  "exercise.count_seconds": {
+    "display": "Nenu {countLabel} varaku lekka pedutanu. Modalu పెట్టండి.",
+    "spoken": "నేను {countLabelDeva} వరకు లెక్క పెడుతాను. మొదలు పెట్టండి."
+  },
+  "exercise.intro": {
+    "display": "{ordinal} vyayamam: {exName}.",
+    "spoken": "{ordinalDeva} వ్యాయామం: {exNameDeva}."
+  },
+  "gentle.user_stop": {
+    "display": "Parledu, {sal}. Ivala ikkadike aapestunnam. Vishrantithiskondi mariyu neellu thagandi. Nenu inti vallaku chebutanu. Namaste.",
+    "spoken": "పర్వాలేదు, {salDeva}. ఇవాల్టి ఇక్కడికే ఆపేస్తున్నాం. విశ్రాంతి తీసుకోండి మరియు నీళ్లు తాగండి. నేను ఇంటి వాళ్లకు చెప్తాను. నమస్తే."
+  },
+  "keypad.feedback": {
+    "display": "Bane unte 1 nokkandi. Noppi unte 2 nokkandi.",
+    "spoken": "బానే ఉంటే 1 నొక్కండి. నొప్పి ఉంటే 2 నొక్కండి."
+  },
+  "keypad.pain": {
+    "display": "Koncham aithe 1, parledante 2, ekkuva aithe 3 nokkandi.",
+    "spoken": "కొంచం అయితే 1, పర్వడంటే 2, ఎక్కువ అయితే 3 నొక్కండి."
+  },
+  "keypad.probe": {
+    "display": "Koncham noppi unte 1, ekkuva unte 2 nokkandi.",
+    "spoken": "కొంచం నొప్పి ఉంటే 1, ఎక్కువ ఉంటే 2 నొక్కండి."
+  },
+  "keypad.yesno": {
+    "display": "Avunu ante 1 nokkandi. Kadu ante 2 nokkandi.",
+    "spoken": "అవును అంటే 1 నొక్కండి. కాదు అంటే 2 నొక్కండి."
+  },
+  "praise.shabash": {
+    "display": "Sabash!",
+    "spoken": "షాబాష్!"
+  },
+  "question.confirm_tomorrow": {
+    "display": "{timeCap} malli call cheyyana?",
+    "spoken": "{timeDevaSuffix} మళ్ళీ కాల్ చేయనా?"
+  },
+  "question.consent": {
+    "display": "Ivala padhi nimishala vyayamam cheddama?",
+    "spoken": "ఇవాల్టి పది నిమిషాల వ్యాయామం చేద్దామా?"
+  },
+  "question.consent.short": {
+    "display": "Ivala vyayamam cheddama? Avuna kada?",
+    "spoken": "ఇవాల్టి వ్యాయామం చేద్దామా? అవునా కాదా?"
+  },
+  "question.feedback": {
+    "display": "Bane undha? Emaina noppula?",
+    "spoken": "బానే ఉందా? ఏమైనా నొప్పులా?"
+  },
+  "question.gate_fall": {
+    "display": "Gatha varam evarina padipovadam leda padipoyina anubhavam kaliginda?",
+    "spoken": "గత వారం ఎవరైనా పడిపోవడం లేదా పడిపోయిన అనుభవం కలిగిందా?"
+  },
+  "question.gate_fall.short": {
+    "display": "Padipovadam leda ala anipinchinda? Avuna kada?",
+    "spoken": "పడిపోవడం లేదా అలా అనిపించిందా? అవునా కాదా?"
+  },
+  "question.gate_q1": {
+    "display": "Ivala gundelo noppi, oopiri thippukovadam lo istabandi leda thirugudu la anipinchinda?",
+    "spoken": "ఇవాల్టి గుండెలో నొప్పి, ఊపిరి టిప్పుకోవడంలో ఇస్తబంది లేదా తిరుగుడు లా అనిపించిందా?"
+  },
+  "question.gate_q1.short": {
+    "display": "Gunde, oopiri leda thirugudu? Avuna kada?",
+    "spoken": "గుండె, ఊపిరి లేదా తిరుగుడు? అవునా కాదా?"
+  },
+  "question.gate_q2": {
+    "display": "Ivala jvaram, kottha vaapu leda debba thagalaru kada?",
+    "spoken": "ఇవాల్టి జ్వరం, కొత్త వాపు లేదా దెబ్బ తగలరు కదా?"
+  },
+  "question.gate_q2.short": {
+    "display": "Jvaram, vaapu leda debba? Avuna kada?",
+    "spoken": "జ్వరం, వాపు లేదా దెబ్బ? అవునా కాదా?"
+  },
+  "question.pain_after": {
+    "display": "Ippudu {bodyPart} noppi ela undi? Konchama, parledha, leka ekkuva?",
+    "spoken": "ఇప్పుడు {bodyPartDeva} నొప్పి ఎలా ఉంది? కొంచమా, పర్లేదా, లేక ఎక్కువ?"
+  },
+  "question.pain_before": {
+    "display": "Ivala {bodyPart} noppi entha undi? Konchama, parledha, leka ekkuva?",
+    "spoken": "ఇవాల్టి {bodyPartDeva} నొప్పి ఎంత ఉంది? కొంచమా, పర్లేదా, లేక ఎక్కువ?"
+  },
+  "question.pain_probe": {
+    "display": "Noppi konchama leka ekkuva?",
+    "spoken": "నొప్పి కొంచమా లేక ఎక్కువ?"
+  },
+  "question.reschedule": {
+    "display": "Ardha ganta taruvata call cheyyana?",
+    "spoken": "అర్ధ గంట తరువాత కాల్ చేయనా?"
+  },
+  "response.four_moves": {
+    "display": "Ivala nalugu sulabhaina vyayamaalu unnai.",
+    "spoken": "ఇవాల్టి నాలుగు సులభమైన వ్యాయామాలు ఉన్నాయి."
+  },
+  "response.gate_skip_rest": {
+    "display": "Ivala vyayamam ledu. Vishranthi thiskondi, {sal}. Nenu inti vallaku chebutanu. Namaste.",
+    "spoken": "ఇవాల్టి వ్యాయామం లేదు. విశ్రాంతి తీసుకోండి, {salDeva}. నేను ఇంటి వాళ్లకు చెప్తాను. నమస్తే."
+  },
+  "response.gate_unsure_retry": {
+    "display": "Artham ayyindi. Oka sari malli alochinchi cheppandi. Avuna kada?",
+    "spoken": "అర్థం అయ్యింది. ఒక సారి మళ్ళీ ఆలోచించి చెప్పండి. అవునా కాదా?"
+  },
+  "response.gentle_routine": {
+    "display": "Parledu. Ivala manam kevalam తేలికైన oopiri mariyu stretching chestamu.",
+    "spoken": "పర్వాలేదు. ఇవాల్టి మనం కేవలం తేలికైన ఊపిరి మరియు స్ట్రెచింగ్ చేస్తాము."
+  },
+  "response.great": {
+    "display": "Chala manchi!",
+    "spoken": "చాలా మంచి!"
+  },
+  "response.limit_omitted": {
+    "display": "Doctor parimitula valla ivala {move} ledu. Migatha vati nundi modalu pedudam.",
+    "spoken": "డాక్టర్ పరిమితుల వల్ల ఇవాల్టి {moveDeva} లేదు. మిగతా వాటి నుండి మొదలు పెడుదాం."
+  },
+  "response.ok": {
+    "display": "Parledu.",
+    "spoken": "పర్వాలేదు."
+  },
+  "response.pain_after_good": {
+    "display": "Idi vini chala santosham anipinchindi.",
+    "spoken": "ఇది విని చాలా సంతోషం అనిపించింది."
+  },
+  "response.pain_after_ok": {
+    "display": "Sare. Koncham visranthi thiskondi.",
+    "spoken": "సరే. కొంచం విశ్రాంతి తీసుకోండి."
+  },
+  "response.pain_after_rest": {
+    "display": "Vishranthi thiskondi. Nenu inti vallaku chebutanu.",
+    "spoken": "విశ్రాంతి తీసుకోండి. నేను ఇంటి వాళ్లకు చెప్తాను."
+  },
+  "response.pain_low_good": {
+    "display": "Idi vini chala santosham!",
+    "spoken": "ఇది విని చాలా సంతోషం!"
+  },
+  "response.reschedule_half": {
+    "display": "Sare {sal}, nenu ardha ganta taruvata malli call chestanu. Namaste.",
+    "spoken": "సరే {salDeva}, నేను అర్ధ గంట తరువాత మళ్ళీ కాల్ చేస్తాను. నమస్తే."
+  },
+  "response.reschedule_skip": {
+    "display": "Sare, nenu {timePhrase} malli call chestanu. Jagratha ga undandi. Namaste.",
+    "spoken": "సరే, నేను {timePhraseDeva} మళ్ళీ కాల్ చేస్తాను. జాగ్రత్తగా ఉండండి. నమస్తే."
+  },
+  "response.slow_pace": {
+    "display": "Sare, ivala mellaga chestamu.",
+    "spoken": "సరే, ఇవాల్టి మెల్లగా చేస్తాము."
+  },
+  "response.slower_next": {
+    "display": "Sare, taruvata vyayamam inka mellaga chestamu.",
+    "spoken": "సరే, తరువాత వ్యాయామం ఇంకా మెల్లగా చేస్తాము."
+  },
+  "response.tomorrow_change": {
+    "display": "Parledu. Nenu inti vallaku samayam marusthunnaru ani chebutanu. Jagratha ga undandi. Namaste!",
+    "spoken": "పర్వాలేదు. నేను ఇంటి వాళ్లకు సమయం మరుస్తున్నారు అని చెప్తాను. జాగ్రత్తగా ఉండండి. నమస్తే!"
+  },
+  "response.tomorrow_yes": {
+    "display": "Chala manchi. {timeCap} matladudam. Jagratha ga undandi. Namaste!",
+    "spoken": "చాలా మంచి. {timeDevaClause} మాట్లాడుదాం. జాగ్రత్తగా ఉండండి. నమస్తే!"
+  },
+  "retry.feedback": {
+    "display": "Kshaminchandi, malli cheppandi. Bane undha, leka noppa?",
+    "spoken": "క్షమించండి, మళ్ళీ చెప్పండి. బానే ఉందా, లేక నొప్పా?"
+  },
+  "retry.pain": {
+    "display": "Kshaminchandi, malli cheppandi. Konchama, parledha, leka ekkuva?",
+    "spoken": "క్షమించండి, మళ్ళీ చెప్పండి. కొంచమా, పర్లేదా, లేక ఎక్కువ?"
+  },
+  "retry.probe": {
+    "display": "Kshaminchandi, malli cheppandi. Konchama leka ekkuva?",
+    "spoken": "క్షమించండి, మళ్ళీ చెప్పండి. కొంచమా లేక ఎక్కువ?"
+  },
+  "retry.yesno": {
+    "display": "Kshaminchandi, malli cheppandi. Avuna kada?",
+    "spoken": "క్షమించండి, మళ్ళీ చెప్పండి. అవునా కాదా?"
+  },
+  "session.complete": {
+    "display": "{praise} {sal}, ivala pani aipoindi!",
+    "spoken": "{praiseDeva} {salDeva}, ఇవాల్టి పని అయిపోయింది!"
+  },
+  "silence.are_you_there": {
+    "display": "{sal}, meeru ikkade unnara?",
+    "spoken": "{salDeva}, మీరు ఇక్కడే ఉన్నారా?"
+  },
+  "silence.goodbye": {
+    "display": "Chustunte ippudu matladalekapotunnaru. Nenu taruvata malli prayatnistanu. Jagratha ga undandi, {sal}. Namaste.",
+    "spoken": "చూస్తుంటే ఇప్పుడు మాట్లాడలేకపోతున్నారు. నేను తరువాత మళ్ళీ ప్రయత్నిస్తాను. జాగ్రత్తగా ఉండండి, {salDeva}. నమస్తే."
+  },
+  "transition.next": {
+    "display": "Chala manchi. Ikapai taruvata vyayamam.",
+    "spoken": "చాలా మంచి. ఇకపై తరువాత వ్యాయామం."
+  },
+  "ui.stop.you_said": {
+    "display": "You said:",
+    "spoken": "మీరు చెప్పారు:"
+  },
+  "ui.stop.call_112": {
+    "display": "Call 112",
+    "spoken": "112 కి కాల్ చేయండి"
+  },
+  "ui.stop.call_family": {
+    "display": "Call {name}",
+    "spoken": "{name} కి ఫోన్ చేయండి"
+  },
+  "ui.stop.end_call": {
+    "display": "End call",
+    "spoken": "కాల్ ముగించండి"
+  }
+}

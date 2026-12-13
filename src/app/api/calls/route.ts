@@ -1,23 +1,53 @@
-import { withStore } from "@/lib/server/store";
+import { withAuth, type AuthContext } from "@/lib/server/with-auth";
 import { cookies } from "next/headers";
-import { placeCall } from "@/lib/server/providers";
-import { currentUser } from "@/lib/auth/server-user";
-import { elderForUser } from "@/lib/server/elders";
+import { canPlaceManualCall } from "@/lib/server/consent";
+import { placeCall, telephonyProvider } from "@/lib/server/providers";
+import { getSaharaEnv } from "@/lib/env";
+import { isAllowedPhone } from "@/lib/server/allowed-phones";
+import { toE164 } from "@/lib/phone";
 import { readStore } from "@/lib/server/store";
+import { rateLimitRequest } from "@/lib/server/ratelimit";
 import { UI_LOCALE_COOKIE, parseUiLocale } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
-/** "Start call now": rings the elder's phone when a telephony key is set; the browser simulator runs either way. */
-async function handlePOST() {
-  const user = await currentUser();
-  if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
-  const elder = elderForUser(readStore(), user);
+/** "Start call now": places a telephony call when a carrier key is set; the browser simulator runs either way. */
+async function handlePOST(request: Request, auth: AuthContext) {
+  const elder = auth.elder;
   if (!elder) return Response.json({ error: "No elder profile" }, { status: 404 });
+  const limited = await rateLimitRequest(request, "calls-elder-hour", elder.id);
+  if (limited) return limited;
+
+  const consents = readStore().consents ?? [];
+  if (!canPlaceManualCall(elder.id, consents)) {
+    return Response.json(
+      {
+        error: "Calls paused",
+        detail: "Elder declined or revoked consent. Scheduled calls are off until they agree again.",
+        detailHi: "बुज़ुर्ग ने सहमति नहीं दी या कॉल रोक दी। दोबारा हाँ कहने तक रोज़ की कॉल बंद रहेगी।",
+      },
+      { status: 403 },
+    );
+  }
+
+  const mode = getSaharaEnv().mode;
+  const tel = telephonyProvider();
+  if (mode === "live" && (tel === "vobiz" || tel === "exotel_ivr") && !isAllowedPhone(toE164(elder.phone))) {
+    return Response.json(
+      {
+        error: "Not allow-listed",
+        detail: "This phone is not on SAHARA_ALLOWED_PHONES. Refused before dialing.",
+        detailHi: "यह नंबर SAHARA_ALLOWED_PHONES पर नहीं है। डायल करने से पहले रोक दिया।",
+        placed: false,
+        provider: tel,
+      },
+      { status: 403 },
+    );
+  }
+
   const result = await placeCall(elder);
-  // The ringing screen shows `detail` as-is, so answer in the UI language.
-  const locale = parseUiLocale((await cookies()).get(UI_LOCALE_COOKIE)?.value ?? user.uiLocale);
+  const locale = parseUiLocale((await cookies()).get(UI_LOCALE_COOKIE)?.value ?? auth.user.uiLocale);
   return Response.json(locale === "hi" && result.detailHi ? { ...result, detail: result.detailHi } : result);
 }
 
-export const POST = withStore(handlePOST);
+export const POST = withAuth(handlePOST, { elderScope: true });

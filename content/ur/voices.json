@@ -1,0 +1,13 @@
+{
+  "locale": "ur",
+  "azure": {
+    "voice": "ur-IN-GulNeural",
+    "rate": "-5%"
+  },
+  "bulbul": null,
+  "sarvam": {
+    "language_code": "ur-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

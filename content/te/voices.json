@@ -1,0 +1,17 @@
+{
+  "locale": "te",
+  "azure": {
+    "voice": "te-IN-ShrutiNeural",
+    "rate": "-5%"
+  },
+  "bulbul": {
+    "model": "bulbul:v4-flash",
+    "language_code": "te-IN",
+    "speaker": "roopa_hi_companion"
+  },
+  "sarvam": {
+    "language_code": "te-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

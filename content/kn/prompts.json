@@ -1,0 +1,258 @@
+{
+  "greeting.open": {
+    "display": "{greet} {sal}, nanu Sahara matadtiddini.",
+    "spoken": "{greetDeva} {salDeva}, ನಾನು ಸಹರಾ ಮಾತನಾಡುತ್ತಿದ್ದೇನೆ."
+  },
+  "disclosure.short": {
+    "display": "Main Sahara hoon — computer awaaz, doctor nahi. Baat likhi jaati hai; awaaz save nahi hoti.",
+    "spoken": "मैं सहारा हूँ — कंप्यूटर आवाज़, डॉक्टर नहीं। बात लिखी जाती है; आवाज़ सेव नहीं होती।"
+  },
+  "consent.ledger.intro": {
+    "display": "{family} ne yeh setup kiya. Main roz kasrat guide karungi, family ko chhota update bhejungi, aur zaruri safety alert. 'Mat batana' bolne par sirf routine update band; safety alert rehti hai. Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "{familyDeva} ने यह सेटअप किया। मैं रोज़ कसरत गाइड करूँगी, परिवार को छोटा अपडेट और ज़रूरी सुरक्षा अलर्ट। 'मत बताना' पर सिर्फ़ रोज़ का अपडेट बंद; सुरक्षा अलर्ट रहती है। हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "question.consent.ledger": {
+    "display": "Kya main aapki madad kar sakti hoon? Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "क्या मैं आपकी मदद कर सकती हूँ? हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "question.consent.ledger.short": {
+    "display": "Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "response.consent.ledger.yes": {
+    "display": "Dhanyavaad. Ab aaj ki kasrat shuru karte hain.",
+    "spoken": "धन्यवाद। अब आज की कसरत शुरू करते हैं।"
+  },
+  "response.consent.ledger.no": {
+    "display": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili.",
+    "spoken": "ठीक है। आज यहीं रुकते हैं। परिवार को बता देंगे — अभी सहमति नहीं मिली।"
+  },
+  "response.consent.privacy": {
+    "display": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi.",
+    "spoken": "समझ गई — रोज़ के अपडेट बंद। ज़रूरी सुरक्षा अलर्ट फिर भी जाएँगी।"
+  },
+  "response.consent.revoked": {
+    "display": "Theek hai. Ab aage se Sahara call nahi karegi. Parivar ko bata denge.",
+    "spoken": "ठीक है। अब आगे से सहारा कॉल नहीं करेगी। परिवार को बता देंगे।"
+  },
+  "alert.stop_now": {
+    "display": "Nillisi, kulithukolli. Naanu mane janarige helutteeni.",
+    "spoken": "ನಿಲ್ಲಿಸಿ, ಕುಳಿತುಕೊಳ್ಳಿ. ನಾನು ಮನೆ ಜನರಿಗೆ ಹೇಳುತ್ತೀನಿ."
+  },
+  "alert.stop_rest": {
+    "display": "Vishraanthiyaagi kulithukolli. Ee dina vyayaama illige nillide. Thandare hechhidare thakshana 112ge kare maadi.",
+    "spoken": "ವಿಶ್ರಾಂತಿಯಾಗಿ ಕುಳಿತುಕೊಳ್ಳಿ. ಈ ದಿನ ವ್ಯಾಯಾಮ ಇಲ್ಲಿಗೆ ನಿಲ್ಲಿದೆ. ತೊಂದರೆ ಹೆಚ್ಚಿದರೆ ತಕ್ಷಣ 112ಗೆ ಕರೆ ಮಾಡಿ."
+  },
+  "count.tick": {
+    "display": "{word}...",
+    "spoken": "{wordDeva}..."
+  },
+  "exercise.count_reps": {
+    "display": "naanu ennutteeni. Shuru maadi.",
+    "spoken": "ನಾನು ಎನ್ನುತ್ತೇನೆ. ಶುರು ಮಾಡಿ."
+  },
+  "exercise.count_seconds": {
+    "display": "naanu {countLabel} varegu ennutteeni. Shuru maadi.",
+    "spoken": "ನಾನು {countLabelDeva} ವರೆಗೂ ಎನ್ನುತ್ತೇನೆ. ಶುರು ಮಾಡಿ."
+  },
+  "exercise.intro": {
+    "display": "{ordinal} vyayaama: {exName}.",
+    "spoken": "{ordinalDeva} ವ್ಯಾಯಾಮ: {exNameDeva}."
+  },
+  "gentle.user_stop": {
+    "display": "Yaavude samasye illa, {sal}. Ee dina illige nillisthiddeevi. Vishraanthi thogoLi mattu neer കുdidi. Naanu mane janarige tilustheeni. Namaste.",
+    "spoken": "ಯಾವದೇ ಸಮಸ್ಯೆ ಇಲ್ಲ, {salDeva}. ಈ ದಿನ ಇಲ್ಲಿಗೆ ನಿಲ್ಲಿಸುತ್ತಿದ್ದೇವೆ. ವಿಶ್ರಾಂತಿ ತಗೊಳ್ಳಿ ಮತ್ತು ನೀರು ಕುಡಿಯಿರಿ. ನಾನು ಮನೆ ಜನರಿಗೆ ತಿಳಿಸುತ್ತೇನೆ. ನಮಸ್ತೆ."
+  },
+  "keypad.feedback": {
+    "display": "Chennaagiddre 1 otti. Noviddre 2 otti.",
+    "spoken": "ಚೆನ್ನಾಗಿದ್ದರೆ 1 ಒತ್ತಿ. ನೋವಿದ್ದರೆ 2 ಒತ್ತಿ."
+  },
+  "keypad.pain": {
+    "display": "Kammi andre 1, swalpa andre 2, thumba andre 3 otti.",
+    "spoken": "ಕಮ್ಮಿ ಅಂದ್ರೆ 1, ಸ್ವಲ್ಪ ಅಂದ್ರೆ 2, ತುಂಬಾ ಅಂದ್ರೆ 3 ಒತ್ತಿ."
+  },
+  "keypad.probe": {
+    "display": "Swalpa noviddre 1, thumba iddhre 2 otti.",
+    "spoken": "ಸ್ವಲ್ಪ ನೋವಿದ್ದರೆ 1, ತುಂಬಾ ಇದ್ದರೆ 2 ಒತ್ತಿ."
+  },
+  "keypad.yesno": {
+    "display": "Houthu andre 1 otti. Illa andre 2 otti.",
+    "spoken": "ಹೌದು ಅಂದ್ರೆ 1 ಒತ್ತಿ. ಇಲ್ಲ ಅಂದ್ರೆ 2 ಒತ್ತಿ."
+  },
+  "praise.shabash": {
+    "display": "Shabash!",
+    "spoken": "ಶಾಬಾಶ್!"
+  },
+  "question.confirm_tomorrow": {
+    "display": "{timeCap} matthe kare maadla?",
+    "spoken": "{timeDevaSuffix}"
+  },
+  "question.consent": {
+    "display": "ee Dina hattu nimishada vyayaama maadona?",
+    "spoken": "ಈ ದಿನ ಹತ್ತು ನಿಮಿಷದ ವ್ಯಾಯಾಮ ಮಾಡೋಣ?"
+  },
+  "question.consent.short": {
+    "display": "ee Dina vyayaama maadona? Houthu illa andre illa?",
+    "spoken": "ಈ ದಿನ ವ್ಯಾಯಾಮ ಮಾಡೋಣ? ಹೌದು ಅಥವಾ ಇಲ್ಲ?"
+  },
+  "question.feedback": {
+    "display": "chennaagittu anstida? Yaavude novide?",
+    "spoken": "ಚೆನ್ನಾಗಿತು ಅನಿಸಿದೆಯಾ? ಯಾವುದೇ ನೋವಿದೆಯಾ?"
+  },
+  "question.gate_fall": {
+    "display": "Pichhle hafte koi girna ya girne jaisa laga?",
+    "spoken": "पिछले हफ़्ते कोई गिरना या गिरने जैसा लगा?"
+  },
+  "question.gate_fall.short": {
+    "display": "Koi girna ya girne jaisa laga? Haan ya na?",
+    "spoken": "कोई गिरना या गिरने जैसा लगा? हाँ या ना?"
+  },
+  "question.gate_q1": {
+    "display": "Aaj seene mein dard, saans ki takleef ya chakkar to nahi?",
+    "spoken": "आज सीने में दर्द, साँस की तकलीफ या चक्कर तो नहीं?"
+  },
+  "question.gate_q1.short": {
+    "display": "Seene, saans ya chakkar? Haan ya na?",
+    "spoken": "सीने, साँस या चक्कर? हाँ या ना?"
+  },
+  "question.gate_q2": {
+    "display": "Aaj bukhar, nayi sujan ya chot to nahi?",
+    "spoken": "आज बुखार, नई सूजन या चोट तो नहीं?"
+  },
+  "question.gate_q2.short": {
+    "display": "Bukhar, sujan ya chot? Haan ya na?",
+    "spoken": "बुखार, सूजन या चोट? हाँ या ना?"
+  },
+  "question.pain_after": {
+    "display": "eega {bodyPart} novu hegide? Kammi, swalpa, illa thumba?",
+    "spoken": "ಈಗ {bodyPartDeva} ನೋವು ಹೇಗಿದೆ? ಕಮ್ಮಿ, ಸ್ವಲ್ಪ, ಅಥವಾ ತುಂಬಾ?"
+  },
+  "question.pain_before": {
+    "display": "ee Dina {bodyPart} novu eshtu ide? Swalpa, adrustakke, illa thumba?",
+    "spoken": "ಈ ದಿನ {bodyPartDeva} ನೋವು ಎಷ್ಟು ಇದೆ? ಕಮ್ಮಿ, ಸ್ವಲ್ಪ, ಅಥವಾ ತುಂಬಾ?"
+  },
+  "question.pain_probe": {
+    "display": "novi swalpa ideya illa thumba ideya?",
+    "spoken": "ನೋವು ಸ್ವಲ್ಪ ಇದೆಯಾ ಅಥವಾ ತುಂಬಾ ಇದೆಯಾ?"
+  },
+  "question.reschedule": {
+    "display": "ardha ghante nantara kare maadla?",
+    "spoken": "ಅರ್ಧ ಗಂಟೆ ನಂತರ ಕರೆ ಮಾಡ್ಲಾ?"
+  },
+  "response.four_moves": {
+    "display": "ee Dina naalu sulabha vyayaamagalu ive.",
+    "spoken": "ಈ ದಿನ ನಾಲ್ಕು ಸುಲಭ ವ್ಯಾಯಾಮಗಳು ಇವೆ."
+  },
+  "response.gate_skip_rest": {
+    "display": "Aaj kasrat nahi. Aaram kijiye, {sal}. Main ghar walon ko bata dungi. Namaste.",
+    "spoken": "आज कसरत नहीं। आराम कीजिए, {salDeva}। मैं घर वालों को बता दूँगी। नमस्ते।"
+  },
+  "response.gate_unsure_retry": {
+    "display": "Samajh gayi. Ek baar phir soch kar boliye. Haan ya na?",
+    "spoken": "समझ गई। एक बार फिर सोच कर बोलिए। हाँ या ना?"
+  },
+  "response.gentle_routine": {
+    "display": "Yaavude samasye illa. Ee dina naavu kevala sanna usuru mattu stretching maadona.",
+    "spoken": "ಯಾವದೇ ಸಮಸ್ಯೆ ಇಲ್ಲ. ಈ ದಿನ ನಾವು ಕೇವಲ ಸಣ್ಣ ಉಸಿರು ಮತ್ತು ಸ್ಟ್ರೆಚಿಂಗ್ ಮಾಡೋಣ."
+  },
+  "response.great": {
+    "display": "Bahala chennaagide!",
+    "spoken": "ಬಹಳ ಚೆನ್ನಾಗಿದೆ!"
+  },
+  "response.limit_omitted": {
+    "display": "Doctor ke limit ke kaaran aaj {move} nahi. Baaki se shuru karte hain.",
+    "spoken": "डॉक्टर के लिमिट के कारण आज {moveDeva} नहीं। बाकी से शुरू करते हैं।"
+  },
+  "response.ok": {
+    "display": "Yaavude samasye illa.",
+    "spoken": "ಯಾವದೇ ಸಮಸ್ಯೆ ಇಲ್ಲ."
+  },
+  "response.pain_after_good": {
+    "display": "Idu keli bahala khushiyaythu.",
+    "spoken": "ಇದು ಕೇಳಿ ಬಹಳ ಖುಷಿಯಾಯಿತು."
+  },
+  "response.pain_after_ok": {
+    "display": "Sari. Swalpa vishraanthi thogoLi.",
+    "spoken": "ಸರಿ. ಸ್ವಲ್ಪ ವಿಶ್ರಾಂತಿ ತಗೊಳ್ಳಿ."
+  },
+  "response.pain_after_rest": {
+    "display": "Vishraanthi thogoLi. Naanu mane janarige tilustheeni.",
+    "spoken": "ವಿಶ್ರಾಂತಿ ತಗೊಳ್ಳಿ. ನಾನು ಮನೆ ಜನರಿಗೆ ತಿಳಿಸುತ್ತೇನೆ."
+  },
+  "response.pain_low_good": {
+    "display": "Idu keli thumba khushiyaythu!",
+    "spoken": "ಇದು ಕೇಳಿ ತುಂಬಾ ಖುಷಿಯಾಯಿತು!"
+  },
+  "response.reschedule_half": {
+    "display": "Sari {sal}, naanu ardha ghante nantara matthe kare maadutheeni. Namaste.",
+    "spoken": "ಸರಿ {salDeva}, ನಾನು ಅರ್ಧ ಗಂಟೆ ನಂತರ ಮತ್ತೆ ಕರೆ ಮಾಡುತ್ತೇನೆ. ನಮಸ್ತೆ."
+  },
+  "response.reschedule_skip": {
+    "display": "Sari, naanu {timePhrase} matthe kare maadutheeni. Nimma dhyaana irali. Namaste.",
+    "spoken": "ಸರಿ, ನಾನು {timePhraseDeva} ಮತ್ತೆ ಕರೆ ಮಾಡುತ್ತೇನೆ. ನಿಮ್ಮ ಧ್ಯಾನ ಇರಲಿ. ನಮಸ್ತೆ."
+  },
+  "response.slow_pace": {
+    "display": "Sari, ee dina nidhana-nidhana maadona.",
+    "spoken": "ಸರಿ, ಈ ದಿನ ನಿಧಾನ-ನಿಧಾನ ಮಾಡೋಣ."
+  },
+  "response.slower_next": {
+    "display": "Sari, mundina vyayaama innu nidhana maadona.",
+    "spoken": "ಸರಿ, ಮುಂದಿನ ವ್ಯಾಯಾಮ ಇನ್ನು ನಿಧಾನ ಮಾಡೋಣ."
+  },
+  "response.tomorrow_change": {
+    "display": "Yaavude samasye illa. Naanu mane janarige samaya badalaayisalu tilustheeni. Nimma dhyaana irali. Namaste!",
+    "spoken": "ಯಾವದೇ ಸಮಸ್ಯೆ ಇಲ್ಲ. ನಾನು ಮನೆ ಜನರಿಗೆ ಸಮಯ ಬದಲಾಯಿಸಲು ತಿಳಿಸುತ್ತೇನೆ. ನಿಮ್ಮ ಧ್ಯಾನ ಇರಲಿ. ನಮಸ್ತೆ!"
+  },
+  "response.tomorrow_yes": {
+    "display": "Bahala chennaagide. {timeCap} maathanaadona. Nimma dhyaana irali. Namaste!",
+    "spoken": "ಬಹಳ ಚೆನ್ನಾಗಿದೆ. {timeDevaClause} ಮಾತನಾಡೋಣ. ನಿಮ್ಮ ಧ್ಯಾನ ಇರಲಿ. ನಮಸ್ತೆ!"
+  },
+  "retry.feedback": {
+    "display": "Kshmisi, matthe heli. Chennaagideya, illa novideya?",
+    "spoken": "ಕ್ಷಮಿಸಿ, ಮತ್ತೆ ಹೇಳಿ. ಚೆನ್ನಾಗಿದೆಯಾ, ಅಥವಾ ನೋವಿದೆಯಾ?"
+  },
+  "retry.pain": {
+    "display": "Kshmisi, matthe heli. Kammi, swalpa, illa thumba?",
+    "spoken": "ಕ್ಷಮಿಸಿ, ಮತ್ತೆ ಹೇಳಿ. ಕಮ್ಮಿ, ಸ್ವಲ್ಪ, ಅಥವಾ ತುಂಬಾ?"
+  },
+  "retry.probe": {
+    "display": "Kshmisi, matthe heli. Swalpa illa thumba?",
+    "spoken": "ಕ್ಷಮಿಸಿ, ಮತ್ತೆ ಹೇಳಿ. ಸ್ವಲ್ಪ ಅಥವಾ ತುಂಬಾ?"
+  },
+  "retry.yesno": {
+    "display": "Kshmisi, matthe heli. Houthu illa illa?",
+    "spoken": "ಕ್ಷಮಿಸಿ, ಮತ್ತೆ ಹೇಳಿ. ಹೌದು ಅಥವಾ ಇಲ್ಲ?"
+  },
+  "session.complete": {
+    "display": "{praise} {sal}, ee dina kelasa mugiyitu!",
+    "spoken": "{praiseDeva} {salDeva}, ಈ ದಿನ ಕೆಲಸ ಮುಗಿಯಿತು!"
+  },
+  "silence.are_you_there": {
+    "display": "{sal}, neevu alli iddeera?",
+    "spoken": "{salDeva}, ನೀವು ಅಲ್ಲಿ ಇದ್ದೀರಾ?"
+  },
+  "silence.goodbye": {
+    "display": "Kaanthide eega maathaadalu saadhyavaaguttilla. Naanu nantara matthe prayatnisi maadutheeni. Nimma dhyaana irali, {sal}. Namaste.",
+    "spoken": "ಕಾಣ್ತಿದೆ ಈಗ ಮಾತನಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ನಾನು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುತ್ತೇನೆ. ನಿಮ್ಮ ಧ್ಯಾನ ಇರಲಿ, {salDeva}. ನಮಸ್ತೆ."
+  },
+  "transition.next": {
+    "display": "Bahala chennaagide. Eega mundina vyayaama.",
+    "spoken": "ಬಹಳ ಚೆನ್ನಾಗಿದೆ. ಈಗ ಮುಂದಿನ ವ್ಯಾಯಾಮ."
+  },
+  "ui.stop.you_said": {
+    "display": "You said:",
+    "spoken": "ನೀವು ಹೇಳಿದ್ದು:"
+  },
+  "ui.stop.call_112": {
+    "display": "Call 112",
+    "spoken": "112 ಗೆ ಕರೆ ಮಾಡಿ"
+  },
+  "ui.stop.call_family": {
+    "display": "Call {name}",
+    "spoken": "{name} ಗೆ ಫೋನ್ ಮಾಡಿ"
+  },
+  "ui.stop.end_call": {
+    "display": "End call",
+    "spoken": "ಕರೆ ಮುಗಿಸಿ"
+  }
+}

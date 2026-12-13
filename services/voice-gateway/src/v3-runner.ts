@@ -1,0 +1,414 @@
+import { isLocale, type Locale } from "@/lib/content";
+import {
+  CALM_CHECK_DELAY_MS,
+  KEYS,
+  type CallLang,
+  type Digit,
+  type ExpectKind,
+  type FlowInput,
+  type FlowOutput,
+  type SayItem,
+} from "@/v3/contracts";
+import { renderPrompt } from "@/v3/domain/prompts";
+import type { CarrierPort, CallStartMeta } from "./carriers/types";
+import type { SttAdapter } from "./stt/types";
+import { shouldStopOnInterim } from "./stop-spotter";
+import {
+  postGatewayCallEvent,
+  postGatewayFlowInput,
+  postGatewayFlowStart,
+} from "./web-client";
+import { readClipBytes } from "./tts/clips";
+import { synthesizeDynamicLine } from "./tts/bulbul";
+import { accumulateRmsDb, moodFromUtterance, wordsPerSec } from "./mood-metrics";
+import { detect } from "@/lib/conversation/safety/detect";
+import { detectSafety, type TtsLocale } from "@/v4/live/lang";
+import type { LiveToolCall } from "@/v4/live/tools";
+import {
+  GeminiBrain,
+  isDeterministicTurn,
+  phoneBrainMode,
+  ttsLocaleToPackLocale,
+  type PhoneBrainMode,
+} from "./brain/gemini-brain";
+
+const STOP_CLEAR_DEADLINE_MS = 300;
+const SILENCE_TIMEOUT_MS = 12_000;
+
+export type V3RunnerMetrics = {
+  lastClearAudioAtMs: number | null;
+  lastStopKeyAtMs: number | null;
+  clearLatencyMs: number | null;
+};
+
+export type V3RunnerDeps = {
+  startFlow?: typeof postGatewayFlowStart;
+  deliverInput?: typeof postGatewayFlowInput;
+  postEvent?: typeof postGatewayCallEvent;
+  now?: () => number;
+  /** Phone brain (Gemini Flash-Lite streaming). Default: built when SAHARA_PHONE_BRAIN resolves to cascade/live. */
+  brain?: Pick<GeminiBrain, "respond" | "configured"> | null;
+  brainMode?: PhoneBrainMode;
+  synth?: typeof synthesizeDynamicLine;
+};
+
+export class V3CallRunner {
+  private meta: CallStartMeta | null = null;
+  private carrier: CarrierPort | null = null;
+  private stt: SttAdapter | null = null;
+  private locale: Locale = "hi";
+  private callId = "";
+  private expect: ExpectKind = "none";
+  private ended = false;
+  private bargeInStopped = false;
+  private localStopPlayed = false;
+  private calmTimer: ReturnType<typeof setTimeout> | null = null;
+  private silenceTimer: ReturnType<typeof setTimeout> | null = null;
+  private utteranceStartedAt = 0;
+  private utteranceFrames: Uint8Array[] = [];
+  private simMs = 0;
+  private brainGen = 0;
+  private history: string[] = [];
+  /** Language Papa ji used last turn: the brain + Bulbul voice follow him turn by turn (mid-call switches). */
+  private replyLocale: TtsLocale | null = null;
+  private readonly brainMode: PhoneBrainMode;
+  private readonly brain: Pick<GeminiBrain, "respond" | "configured"> | null;
+  readonly metrics: V3RunnerMetrics = {
+    lastClearAudioAtMs: null,
+    lastStopKeyAtMs: null,
+    clearLatencyMs: null,
+  };
+
+  constructor(private readonly deps: V3RunnerDeps = {}) {
+    this.brainMode = deps.brainMode ?? phoneBrainMode();
+    this.brain = deps.brain !== undefined ? deps.brain : this.brainMode === "clips" ? null : new GeminiBrain();
+    if (this.brainMode === "live") console.info("[sahara-gateway] SAHARA_PHONE_BRAIN=live → cascade (Live phone bridge not shipped yet)");
+  }
+
+  private now(): number {
+    return this.deps.now?.() ?? Date.now();
+  }
+
+  async begin(meta: CallStartMeta, carrier: CarrierPort, stt: SttAdapter): Promise<void> {
+    this.meta = meta;
+    this.carrier = carrier;
+    this.stt = stt;
+    this.callId = meta.callId;
+    this.locale = isLocale(meta.persona ?? "") ? (meta.persona as Locale) : "hi";
+
+    stt.reset();
+    stt.onHypothesis((h) => void this.onSttHypothesis(h));
+
+    const start = this.deps.startFlow ?? postGatewayFlowStart;
+    try {
+      const { output } = await start({
+        elderId: meta.elderId,
+        carrier: "vobiz_stream",
+        callId: meta.callId,
+      });
+      console.log("[sahara-gateway] v3 flow start ok: say=" + output.say.map((s) => s.promptId).join(",") + " phase=" + output.next.phase);
+      await this.applyOutput(output);
+    } catch (err) {
+      console.error("[sahara-gateway] v3 flow start failed:", err instanceof Error ? err.message : String(err));
+      carrier.hangup();
+    }
+  }
+
+  onMedia(frame: Uint8Array): void {
+    if (this.utteranceStartedAt === 0) this.utteranceStartedAt = this.now();
+    this.utteranceFrames.push(frame);
+    this.stt?.pushAudio(frame);
+  }
+
+  onDtmf(digit: string): void {
+    this.simMs += 20;
+    this.stt?.tick?.(this.simMs);
+    if (digit === KEYS.STOP) {
+      void this.fastStop();
+      void this.deliver({ type: "dtmf", digit: KEYS.STOP });
+      return;
+    }
+    void this.deliver({ type: "dtmf", digit: digit as Digit });
+  }
+
+  tick(simMs: number): void {
+    this.simMs = simMs;
+    this.stt?.tick?.(simMs);
+  }
+
+  async onHangup(): Promise<void> {
+    this.clearTimers();
+    if (!this.ended) {
+      await this.deliver({ type: "hangup" });
+    }
+    this.stt?.close();
+    this.carrier?.hangup();
+  }
+
+  private async onSttHypothesis(h: {
+    text: string;
+    confidence?: number;
+    isFinal: boolean;
+    alternatives?: string[];
+    language?: string;
+  }): Promise<void> {
+    if (!this.meta || this.ended) return;
+    this.resetSilenceTimer();
+
+    if (!h.isFinal) {
+      if (shouldStopOnInterim(h.text)) {
+        if (!this.bargeInStopped) {
+          this.bargeInStopped = true;
+          void this.fastStop();
+          void this.deliver({
+            type: "speech",
+            text: h.text,
+            confidence: h.confidence,
+            final: true,
+          });
+        }
+      }
+      return;
+    }
+
+    if (this.bargeInStopped) return;
+
+    // Deterministic (no model): stop words in all 11 languages on the final transcript (interims are handled above).
+    const safety = detectSafety(h.text);
+    if (shouldStopOnInterim(h.text) || safety.kind === "stop") {
+      this.bargeInStopped = true;
+      void this.fastStop();
+      await this.deliver({ type: "speech", text: h.text, confidence: h.confidence, final: true });
+      return;
+    }
+    // Severe pain in any language ("bahut dard", "romba vali", "chest pain") → same path as key 9.
+    // Mild, non-negated pain stays with the flow's pain scale / the brain's report_pain.
+    if (safety.kind === "pain" && safety.severe) {
+      this.bargeInStopped = true;
+      void this.fastStop();
+      void (this.deps.postEvent ?? postGatewayCallEvent)({
+        callId: this.callId,
+        carrier: "vobiz_stream",
+        kind: "pain.reported",
+        data: { level: "bahut", where: null, source: "phone_safety", lang: safety.lang },
+      });
+      await this.deliver({ type: "dtmf", digit: KEYS.STOP });
+      return;
+    }
+
+    const durationMs = this.utteranceStartedAt > 0 ? Math.max(1, this.now() - this.utteranceStartedAt) : 0;
+    const rmsDb = accumulateRmsDb(this.utteranceFrames);
+    const wps = wordsPerSec(h.text, durationMs);
+    const mood = moodFromUtterance(h.text, { wordsPerSec: wps, rmsDb });
+    void (this.deps.postEvent ?? postGatewayCallEvent)({
+      callId: this.callId,
+      carrier: "vobiz_stream",
+      kind: "mood.signal",
+      data: { mood: mood.mood, energy: mood.energy, basis: mood.basis },
+    });
+
+    this.utteranceStartedAt = 0;
+    this.utteranceFrames = [];
+
+    await this.deliverSpeech(h.text, h.confidence, h.language, h.alternatives);
+  }
+
+  /**
+   * Free speech: the deterministic flow still owns state (phase, reps, pain). In cascade mode the Gemini
+   * brain voices its next step in Papa ji's language; safety/consent/stop/red-flag turns stay verbatim clips.
+   */
+  private async deliverSpeech(text: string, confidence?: number, language?: string, alternatives?: string[]): Promise<void> {
+    const input: FlowInput = { type: "speech", text, confidence, final: true };
+    const brain = this.brain;
+    const redFlag = detect(text, alternatives ?? [], this.locale);
+    if (this.brainMode === "clips" || !brain?.configured || redFlag) {
+      await this.deliver(input);
+      return;
+    }
+    if (this.ended) return;
+    const send = this.deps.deliverInput ?? postGatewayFlowInput;
+    let out: FlowOutput;
+    try {
+      out = await send(this.callId, input, "vobiz_stream");
+    } catch (err) {
+      console.error("[sahara-gateway] v3 flow input failed:", err instanceof Error ? err.message : String(err));
+      return;
+    }
+    if (isDeterministicTurn(out) || this.localStopPlayed) {
+      await this.applyOutput(out);
+      return;
+    }
+
+    const gen = ++this.brainGen;
+    const synth = this.deps.synth ?? synthesizeDynamicLine;
+    let chain: Promise<void> = Promise.resolve();
+    let played = 0;
+    const live = () => gen === this.brainGen && !this.localStopPlayed && !this.ended;
+    const res = await brain.respond(
+      {
+        utterance: text,
+        sttLanguage: language,
+        callLocale: this.locale,
+        previousLocale: this.replyLocale,
+        script: out.say,
+        history: this.history,
+      },
+      (sentence, loc) => {
+        if (!live()) return;
+        const pending = synth(ttsLocaleToPackLocale(loc), sentence, { format: "ulaw" });
+        pending.catch(() => undefined);
+        chain = chain.then(async () => {
+          if (!live()) return;
+          try {
+            const audio = await pending;
+            if (!live()) return;
+            this.carrier?.play({ kind: "pcm", encoding: "mulaw8k", payload: audio.ulaw });
+          } catch {
+            if (!live()) return;
+            this.carrier?.play({ kind: "clip", clipId: "dynamic", text: sentence });
+          }
+          played += 1;
+        });
+      },
+    );
+    await chain;
+    this.replyLocale = res.locale;
+    this.history.push("Papa ji: " + text.slice(0, 200));
+    if (res.sentences.length) this.history.push("Sahara: " + res.sentences.join(" ").slice(0, 240));
+    this.history = this.history.slice(-8);
+    console.log(
+      "[sahara-gateway] brain " + (res.ok ? "ok" : "fallback:" + (res.reason ?? "none")) +
+        " locale=" + res.locale + " first=" + (res.firstSentenceMs ?? "-") + "ms sentences=" + res.sentences.length,
+    );
+    if (gen !== this.brainGen || this.localStopPlayed) return;
+    // Never silent: if Gemini timed out / failed before any audio, play the flow's own clips.
+    await this.applyOutput(res.ok && played > 0 ? { ...out, say: [] } : out);
+    if (res.toolCalls.length) await this.handleBrainTools(res.toolCalls);
+  }
+
+  private async handleBrainTools(calls: LiveToolCall[]): Promise<void> {
+    const post = this.deps.postEvent ?? postGatewayCallEvent;
+    for (const c of calls) {
+      if (c.name === "report_pain") {
+        void post({ callId: this.callId, carrier: "vobiz_stream", kind: "pain.reported", data: { level: c.args.level, where: c.args.where, source: "phone_brain" } });
+        if (c.args.level === "bahut") {
+          // Same deterministic path as key 9.
+          void this.fastStop();
+          await this.deliver({ type: "dtmf", digit: KEYS.STOP });
+        }
+      } else if (c.name === "log_rep") {
+        void post({ callId: this.callId, carrier: "vobiz_stream", kind: "rep.voice_confirm", data: { n: c.args.n ?? null } });
+      } else if (c.name === "end_session") {
+        void post({ callId: this.callId, carrier: "vobiz_stream", kind: "session.end_requested", data: { reason: c.args.reason ?? null } });
+      }
+    }
+  }
+
+  private async fastStop(): Promise<void> {
+    if (this.localStopPlayed) return;
+    this.localStopPlayed = true;
+    this.brainGen += 1; // drop any Gemini sentences still synthesising
+    this.metrics.lastStopKeyAtMs = this.now();
+    this.carrier?.clearAudio();
+    this.metrics.lastClearAudioAtMs = this.now();
+    if (this.metrics.lastStopKeyAtMs !== null) {
+      this.metrics.clearLatencyMs = this.metrics.lastClearAudioAtMs - this.metrics.lastStopKeyAtMs;
+    }
+
+    const planLang: CallLang = this.locale === "pa" ? "pa" : this.locale === "en-IN" ? "en" : "hi";
+    const items: SayItem[] = [
+      { promptId: "v3.stop", text: renderPrompt("v3.stop", planLang) },
+      { promptId: "v3.in30", text: renderPrompt("v3.in30", planLang) },
+    ];
+    void this.playSay(items);
+    this.scheduleCalm(CALM_CHECK_DELAY_MS);
+  }
+
+  private scheduleCalm(ms: number): void {
+    if (this.calmTimer) clearTimeout(this.calmTimer);
+    this.calmTimer = setTimeout(() => {
+      void this.deliver({ type: "timer", name: "calm_check" });
+    }, ms);
+  }
+
+  private resetSilenceTimer(): void {
+    if (this.silenceTimer) clearTimeout(this.silenceTimer);
+    if (this.expect === "none" || this.ended) return;
+    this.silenceTimer = setTimeout(() => {
+      void this.deliver({ type: "timeout" });
+    }, SILENCE_TIMEOUT_MS);
+  }
+
+  private clearTimers(): void {
+    if (this.calmTimer) clearTimeout(this.calmTimer);
+    if (this.silenceTimer) clearTimeout(this.silenceTimer);
+    this.calmTimer = null;
+    this.silenceTimer = null;
+  }
+
+  private async deliver(input: FlowInput): Promise<void> {
+    if (this.ended && input.type !== "hangup") return;
+    const send = this.deps.deliverInput ?? postGatewayFlowInput;
+    try {
+      const out = await send(this.callId, input, "vobiz_stream");
+      await this.applyOutput(out);
+    } catch (err) {
+      console.error("[sahara-gateway] v3 flow input failed:", err instanceof Error ? err.message : String(err));
+      if (input.type === "dtmf" && input.digit === KEYS.STOP && !this.localStopPlayed) {
+        await this.fastStop();
+      }
+    }
+  }
+
+  private async applyOutput(out: FlowOutput): Promise<void> {
+    this.expect = out.expect;
+    if (out.hangup || out.next.phase === "ended" || out.next.phase === "red_flag") {
+      this.ended = true;
+      this.clearTimers();
+    }
+    if (out.say.length > 0 && !(this.localStopPlayed && out.next.phase === "stopped")) {
+      await this.playSay(out.say);
+    }
+    for (const t of out.timers) {
+      if (t.name === "calm_check") this.scheduleCalm(t.ms);
+    }
+    this.resetSilenceTimer();
+    if (out.hangup) {
+      this.ended = true;
+      this.clearTimers();
+      this.stt?.close();
+      this.carrier?.hangup();
+    }
+  }
+
+  private async playSay(items: SayItem[]): Promise<void> {
+    if (!this.carrier) return;
+    for (const item of items) {
+      const clip = readClipBytes(this.locale, item.promptId, "ulaw");
+      console.log("[sahara-gateway] say " + item.promptId + " locale=" + this.locale + " clipBytes=" + (clip?.length ?? 0));
+      if (clip?.length) {
+        this.carrier.play({ kind: "clip", clipId: item.promptId, text: item.text });
+        continue;
+      }
+      try {
+        if (!process.env.SARVAM_API_KEY) {
+          this.carrier.play({ kind: "clip", clipId: "dynamic", text: item.text });
+          continue;
+        }
+        const synth = await synthesizeDynamicLine(this.locale, item.text, { format: "ulaw" });
+        console.log("[sahara-gateway] dynamic TTS ok bytes=" + synth.ulaw.length);
+        this.carrier.play({ kind: "pcm", encoding: "mulaw8k", payload: synth.ulaw });
+      } catch (err) {
+        console.error("[sahara-gateway] dynamic TTS failed:", err instanceof Error ? err.message : String(err));
+        this.carrier.play({ kind: "clip", clipId: "dynamic", text: item.text });
+      }
+    }
+  }
+}
+
+export function assertV3StopClearWithin(metrics: V3RunnerMetrics, maxMs = STOP_CLEAR_DEADLINE_MS): void {
+  if (metrics.clearLatencyMs === null) throw new Error("No STOP clear latency recorded");
+  if (metrics.clearLatencyMs > maxMs) {
+    throw new Error(`clearAudio latency ${metrics.clearLatencyMs}ms exceeds ${maxMs}ms`);
+  }
+}

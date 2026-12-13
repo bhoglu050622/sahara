@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Check } from "lucide-react";
+import { MarketingHeader } from "@/components/marketing-header";
+import { useI18n } from "@/components/i18n-provider";
+import { useDebug } from "@/lib/debug";
 import { micPermissionState, openMic, releaseMic, startStt, sttImplementation, type MicPermission, type SttSession } from "@/lib/client/stt";
+import { cn } from "@/lib/utils";
 
 interface LogLine {
   at: string;
@@ -12,25 +17,24 @@ interface LogLine {
 
 interface Env {
   secure: boolean;
-  impl: string;
+  sttOk: boolean;
   synth: boolean;
-  voices: string[];
-  ua: string;
+  voiceCount: number;
   online: boolean;
 }
 
-const stamp = () => new Date().toLocaleTimeString("en-IN", { hour12: false });
-
 function Row({ k, v, bad }: { k: string; v: string; bad?: boolean }) {
   return (
-    <div className="flex justify-between gap-4 border-b border-[#E8DFD3] py-2 text-sm last:border-0">
-      <span className="text-[#6B5E50]">{k}</span>
-      <span className={bad ? "text-right font-semibold text-[#B42318]" : "text-right font-medium"}>{v}</span>
+    <div className="flex justify-between gap-4 border-b border-rule py-2 text-small last:border-0">
+      <span className="text-ink-3">{k}</span>
+      <span className={cn("text-right font-medium", bad && "font-semibold text-laal-600")}>{v}</span>
     </div>
   );
 }
 
 export function MicTest() {
+  const debug = useDebug();
+  const { t } = useI18n();
   const [env, setEnv] = useState<Env | null>(null);
   const [perm, setPerm] = useState<MicPermission>("unknown");
   const [devices, setDevices] = useState<string[]>([]);
@@ -46,73 +50,85 @@ export function MicTest() {
   const sttRef = useRef<SttSession | null>(null);
   const meterStop = useRef<(() => void) | null>(null);
 
-  const add = (text: string, tone?: LogLine["tone"]) => setLog((l) => [...l.slice(-80), { at: stamp(), text, tone }]);
+  const stamp = () =>
+    new Date().toLocaleTimeString("en-IN", { hour12: false, timeZone: "Asia/Kolkata" });
+
+  const add = (text: string, tone?: LogLine["tone"]) => {
+    if (!debug) return;
+    setLog((l) => [...l.slice(-80), { at: stamp(), text, tone }]);
+  };
+
+  const sanitizeDeviceLabel = (label: string) => {
+    if (debug) return label;
+    return label.replace(/^Fake\s+/i, "").replace(/\(.*SpeechRecognition.*\)/i, "").trim() || t("mic.inputs");
+  };
 
   const refreshDevices = async () => {
     try {
       const list = await navigator.mediaDevices?.enumerateDevices();
-      setDevices((list ?? []).filter((d) => d.kind === "audioinput").map((d) => d.label || "(name hidden until mic is allowed)"));
+      setDevices(
+        (list ?? [])
+          .filter((d) => d.kind === "audioinput")
+          .map((d) => sanitizeDeviceLabel(d.label || t("mic.inputsHidden"))),
+      );
     } catch {
       setDevices([]);
     }
   };
 
   useEffect(() => {
-    const readVoices = () =>
-      typeof window !== "undefined" && "speechSynthesis" in window
-        ? window.speechSynthesis
-            .getVoices()
-            .filter((v) => /^(hi|en-IN)/i.test(v.lang.replace("_", "-")))
-            .map((v) => `${v.name} (${v.lang})${v.localService ? "" : " · online"}`)
-        : [];
     const fill = () =>
       setEnv({
         secure: window.isSecureContext,
-        impl: sttImplementation(),
+        sttOk: sttImplementation() !== "none",
         synth: "speechSynthesis" in window,
-        voices: readVoices(),
-        ua: navigator.userAgent,
+        voiceCount:
+          typeof window !== "undefined" && "speechSynthesis" in window
+            ? window.speechSynthesis.getVoices().filter((v) => /^(hi|en-IN)/i.test(v.lang.replace("_", "-"))).length
+            : 0,
         online: navigator.onLine,
       });
-    // Browser capabilities only exist after mount (the server render has no window).
     fill();
     window.speechSynthesis?.addEventListener?.("voiceschanged", fill);
-    void micPermissionState().then(setPerm);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void refreshDevices();
-    let status: PermissionStatus | null = null;
-    navigator.permissions
-      ?.query({ name: "microphone" as PermissionName })
-      .then((s) => {
-        status = s;
-        s.onchange = () => setPerm(s.state as MicPermission);
-      })
-      .catch(() => {});
+    void micPermissionState().then((p) => {
+      setPerm(p);
+      void refreshDevices();
+    });
     return () => {
       window.speechSynthesis?.removeEventListener?.("voiceschanged", fill);
-      if (status) status.onchange = null;
       sttRef.current?.abort();
       meterStop.current?.();
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debug]);
+
+  const heardOk = peak >= 3 || Boolean(finalText.trim());
+
+  const permLabel =
+    perm === "granted" ? t("mic.permGranted") : perm === "denied" ? t("mic.permDenied") : t("mic.permUnknown");
+
+  const inputsSummary = debug
+    ? devices.length
+      ? devices.join(" · ")
+      : t("mic.inputsHidden")
+    : devices.length
+      ? t("mic.inputsFound").replace("{count}", String(devices.length))
+      : t("mic.inputsHidden");
 
   const startMeter = async () => {
     sttRef.current?.abort();
     meterStop.current?.();
     setPeak(0);
-    add("getUserMedia({audio:true}) …");
     let stream: MediaStream;
     try {
       stream = await openMic({ audio: { echoCancellation: true, noiseSuppression: true } });
     } catch (err) {
       const e = err as DOMException;
       setLastError(`${e.name}: ${e.message}`);
-      add(`getUserMedia failed: ${e.name} — ${e.message}`, "err");
+      add(`getUserMedia failed: ${e.name}`, "err");
       void micPermissionState().then(setPerm);
       return;
     }
-    const track = stream.getAudioTracks()[0];
-    add(`Mic opened: "${track?.label || "unknown device"}" · muted=${track?.muted} · state=${track?.readyState}`, "ok");
     void micPermissionState().then(setPerm);
     void refreshDevices();
     const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -129,8 +145,7 @@ export function MicTest() {
       analyser.getFloatTimeDomainData(buf);
       let sum = 0;
       for (const v of buf) sum += v * v;
-      const rms = Math.sqrt(sum / buf.length);
-      const pct = Math.min(100, Math.round(rms * 400));
+      const pct = Math.min(100, Math.round(Math.sqrt(sum / buf.length) * 400));
       maxSeen = Math.max(maxSeen, pct);
       setLevel(pct);
       setPeak(maxSeen);
@@ -147,7 +162,7 @@ export function MicTest() {
       setMeterOn(false);
       setLevel(0);
       meterStop.current = null;
-      add(maxSeen < 3 ? `Level test done: peak ${maxSeen}% — the mic is giving SILENCE (wrong input device or muted).` : `Level test done: peak ${maxSeen}% — the mic hears sound.`, maxSeen < 3 ? "err" : "ok");
+      add(`Level peak ${maxSeen}%`, maxSeen < 3 ? "err" : "ok");
     };
     meterStop.current = stop;
   };
@@ -160,24 +175,12 @@ export function MicTest() {
     setFinalText("");
     setLastError(null);
     setListening(lang);
-    add(`recognition.start() lang=${lang} (${sttImplementation()})`);
     sttRef.current = startStt(
       {
-        onStart: () => add("start — recognizer running", "muted"),
-        onAudioStart: () => add("audiostart — microphone opened", "ok"),
-        onSound: () => add("soundstart — sound detected", "ok"),
-        onInterim: (t) => setInterim(t),
-        onFinal: (r) => {
-          setFinalText(r.text);
-          add(`FINAL: "${r.text}"${r.confidence ? ` (confidence ${r.confidence.toFixed(2)})` : ""}`, "ok");
-        },
-        onLangFallback: (from, to) => add(`${from} not supported → retrying in ${to}`, "err"),
-        onError: (code, l) => {
-          setLastError(code);
-          add(`ERROR: ${code} (lang ${l})`, "err");
-        },
-        onEnd: ({ gotFinal, lang: l }) => {
-          add(`end — ${gotFinal ? "got a result" : "no result"} (lang ${l})`, "muted");
+        onInterim: (tx) => setInterim(tx),
+        onFinal: (r) => setFinalText(r.text),
+        onError: (code) => setLastError(code),
+        onEnd: () => {
           setListening(null);
           sttRef.current = null;
           void micPermissionState().then(setPerm);
@@ -189,145 +192,123 @@ export function MicTest() {
   };
 
   const speakTest = () => {
-    if (!("speechSynthesis" in window)) return add("speechSynthesis not available", "err");
+    if (!("speechSynthesis" in window)) return;
     const synth = window.speechSynthesis;
     synth.cancel();
     const u = new SpeechSynthesisUtterance("नमस्ते, मैं सहारा हूँ। क्या आप मुझे सुन पा रहे हैं?");
     u.lang = "hi-IN";
-    const hi = synth.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase().startsWith("hi"));
-    if (hi) u.voice = hi;
-    u.onstart = () => add(`TTS start (${hi ? hi.name : "default voice"})`, "muted");
-    u.onend = () => add("TTS end", "muted");
-    u.onerror = (e) => add(`TTS error: ${(e as SpeechSynthesisErrorEvent).error}`, "err");
     synth.speak(u);
   };
 
-  const report = () =>
-    [
-      `Sahara mic test · ${new Date().toString()}`,
-      `URL: ${typeof location !== "undefined" ? location.href : ""}`,
-      `Browser: ${env?.ua}`,
-      `Secure context: ${env?.secure} · online: ${env?.online}`,
-      `Speech recognition: ${env?.impl}`,
-      `Speech synthesis: ${env?.synth} · Hindi/en-IN voices: ${env?.voices.join("; ") || "none"}`,
-      `Mic permission: ${perm}`,
-      `Mic inputs: ${devices.join("; ") || "none listed"}`,
-      `Level peak: ${peak}%`,
-      `Last error: ${lastError ?? "none"}`,
-      `Last transcript: ${finalText || interim || "(none)"}`,
-      "Log:",
-      ...log.map((l) => `  ${l.at} ${l.text}`),
-    ].join("\n");
-
   const copy = async () => {
+    const body = `peak=${peak}% transcript=${finalText || interim || ""} permission=${perm}`;
     try {
-      await navigator.clipboard.writeText(report());
+      await navigator.clipboard.writeText(body);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      add("Could not copy; select the log text instead.", "err");
+      /* ignore */
     }
   };
 
   return (
-    <main className="mx-auto min-h-screen max-w-2xl bg-[#FAF6F1] px-4 py-8 text-[#2A2118]">
-      <div className="flex items-baseline justify-between">
-        <h1 className="text-2xl font-semibold">Mic test · माइक टेस्ट</h1>
-        <Link href="/" className="text-sm text-[#0D7C66] underline">
-          Sahara home
-        </Link>
-      </div>
-      <p className="mt-2 text-sm text-[#6B5E50]">
-        Checks whether this browser can hear you. No login needed. Use Chrome. Tap a button, speak, then copy the report and send it to us.
-      </p>
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
+      <MarketingHeader showAuth={false} />
+      <main className="mx-auto w-full max-w-2xl px-4 py-8">
+        <header className="flex items-baseline justify-between gap-4">
+          <h1 className="font-display text-h2 font-semibold">{t("mic.title")}</h1>
+          <Link href="/" className="text-small font-semibold text-neem-800 underline">
+            {t("mic.homeLink")}
+          </Link>
+        </header>
+        <p className="mt-2 text-body text-ink-2">{t("mic.sub")}</p>
 
-      <section className="mt-6 rounded-2xl bg-white p-4 ring-1 ring-[#E8DFD3]">
-        <h2 className="mb-1 font-semibold">This browser</h2>
-        {env ? (
-          <>
-            <Row k="Secure page (https)" v={env.secure ? "yes" : "NO"} bad={!env.secure} />
-            <Row k="Speech recognition" v={env.impl === "none" ? "NOT SUPPORTED — use Chrome" : env.impl} bad={env.impl === "none"} />
-            <Row k="Speech synthesis" v={env.synth ? "yes" : "no"} bad={!env.synth} />
-            <Row k="Hindi / Indian English voices" v={env.voices.length ? String(env.voices.length) : "none installed"} />
-            <Row k="Mic permission" v={perm} bad={perm === "denied"} />
-            <Row k="Mic inputs" v={devices.length ? devices.join(" · ") : "none found"} bad={!devices.length} />
-            <Row k="Online" v={env.online ? "yes" : "NO (Chrome speech needs internet)"} bad={!env.online} />
-          </>
-        ) : (
-          <p className="text-sm">Checking…</p>
-        )}
-      </section>
+        {heardOk ? (
+          <p className="mt-4 inline-flex items-center gap-2 rounded-md border border-neem-700/30 bg-neem-700/10 px-3 py-2 text-body font-semibold text-neem-800" data-testid="mic-hear-ok">
+            <Check className="size-5 shrink-0" aria-hidden />
+            {t("mic.hearOk")}
+          </p>
+        ) : null}
 
-      <section className="mt-4 rounded-2xl bg-white p-4 ring-1 ring-[#E8DFD3]">
-        <h2 className="font-semibold">1 · Does the mic pick up sound?</h2>
-        <p className="mt-1 text-sm text-[#6B5E50]">Tap, then talk for a few seconds. The bar should jump when you speak.</p>
-        <button type="button" onClick={() => (meterOn ? meterStop.current?.() : void startMeter())} className="mt-3 min-h-12 rounded-xl bg-[#0D7C66] px-5 font-medium text-white">
-          {meterOn ? "Stop level test" : "Test mic level"}
-        </button>
-        <div className="mt-3 h-4 w-full overflow-hidden rounded-full bg-[#EFE7DC]" aria-label="Mic level">
-          <div className="h-full bg-[#0D7C66] transition-[width] duration-75" style={{ width: `${level}%` }} />
-        </div>
-        <p className="mt-1 text-xs text-[#6B5E50]">Peak: {peak}%</p>
-      </section>
-
-      <section className="mt-4 rounded-2xl bg-white p-4 ring-1 ring-[#E8DFD3]">
-        <h2 className="font-semibold">2 · Does speech recognition hear words?</h2>
-        <p className="mt-1 text-sm text-[#6B5E50]">Tap a button and say “haan”, “nahi” or “mera ghutna dard kar raha hai”.</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" onClick={() => listen("hi-IN")} disabled={!!listening} className="min-h-14 rounded-xl bg-[#0D7C66] px-5 text-lg font-semibold text-white disabled:opacity-50">
-            बोलिए (Hindi)
-          </button>
-          <button type="button" onClick={() => listen("en-IN")} disabled={!!listening} className="min-h-14 rounded-xl bg-[#2A2118] px-5 text-lg font-semibold text-white disabled:opacity-50">
-            Speak (English)
-          </button>
-          {listening && (
-            <button type="button" onClick={() => sttRef.current?.stop()} className="min-h-14 rounded-xl border border-[#2A2118] px-5 font-medium">
-              Done speaking
-            </button>
+        <section className="mt-6 rounded-md border border-rule bg-sheet p-4">
+          <h2 className="font-semibold">{t("mic.browserTitle")}</h2>
+          {env ? (
+            <div className="mt-2">
+              <Row k={t("mic.secure")} v={env.secure ? t("mic.yes") : t("mic.no")} bad={!env.secure} />
+              <Row k={t("mic.stt")} v={env.sttOk ? t("mic.yes") : t("mic.sttNone")} bad={!env.sttOk} />
+              <Row k={t("mic.tts")} v={env.synth ? t("mic.yes") : t("mic.no")} bad={!env.synth} />
+              <Row k={t("mic.voices")} v={env.voiceCount ? String(env.voiceCount) : "0"} />
+              <Row k={t("mic.permission")} v={permLabel} bad={perm === "denied"} />
+              <Row k={t("mic.inputs")} v={inputsSummary} bad={!devices.length} />
+              <Row k={t("mic.online")} v={env.online ? t("mic.yes") : t("mic.no")} bad={!env.online} />
+            </div>
+          ) : (
+            <p className="mt-2 text-small text-ink-2">{t("mic.checking")}</p>
           )}
-        </div>
-        <div className="mt-3 min-h-16 rounded-xl bg-[#FAF6F1] p-3" aria-live="polite">
-          {listening && <p className="text-xs font-medium text-[#0D7C66]">Listening in {listening}…</p>}
-          <p className="text-lg">{finalText || interim || <span className="text-[#9A8B7A]">Transcript appears here</span>}</p>
-          {lastError && <p className="mt-1 font-mono text-sm text-[#B42318]">Error: {lastError}</p>}
-        </div>
-      </section>
+        </section>
 
-      <section className="mt-4 rounded-2xl bg-white p-4 ring-1 ring-[#E8DFD3]">
-        <h2 className="font-semibold">3 · Can you hear Sahara?</h2>
-        <button type="button" onClick={speakTest} className="mt-3 min-h-12 rounded-xl border border-[#0D7C66] px-5 font-medium text-[#0D7C66]">
-          Play a Hindi test line
-        </button>
-      </section>
-
-      <section className="mt-4 rounded-2xl bg-white p-4 ring-1 ring-[#E8DFD3]">
-        <div className="flex items-center justify-between">
-          <h2 className="font-semibold">Event log</h2>
-          <button type="button" onClick={() => void copy()} className="rounded-lg bg-[#2A2118] px-3 py-1.5 text-sm text-white">
-            {copied ? "Copied" : "Copy report"}
+        <section className="mt-4 rounded-md border border-rule bg-sheet p-4">
+          <h2 className="font-semibold">{t("mic.step1Title")}</h2>
+          <p className="mt-1 text-small text-ink-2">{t("mic.step1Sub")}</p>
+          <button
+            type="button"
+            onClick={() => (meterOn ? meterStop.current?.() : void startMeter())}
+            className="mt-3 min-h-12 rounded-md bg-neem-700 px-5 font-semibold text-sheet"
+          >
+            {meterOn ? t("mic.step1Stop") : t("mic.step1Start")}
           </button>
-        </div>
-        <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap text-xs leading-relaxed" data-testid="mic-log">
-          {log.length
-            ? log.map((l, i) => (
-                <span key={i} className={l.tone === "err" ? "text-[#B42318]" : l.tone === "ok" ? "text-[#0D7C66]" : l.tone === "muted" ? "text-[#9A8B7A]" : ""}>
-                  {l.at} {l.text}
-                  {"\n"}
-                </span>
-              ))
-            : "Nothing yet."}
-        </pre>
-      </section>
+          <div className="mt-3 h-4 w-full overflow-hidden rounded-full bg-paper-2" aria-label={t("mic.step1Title")}>
+            <div className="h-full bg-neem-700 transition-[width] duration-75" style={{ width: `${level}%` }} />
+          </div>
+          <p className="mt-1 text-caption text-ink-3">
+            {t("mic.peak")}: {peak}%
+          </p>
+        </section>
 
-      <section className="mt-4 rounded-2xl bg-[#FFF4D6] p-4 text-sm leading-relaxed">
-        <h2 className="font-semibold">If it doesn&apos;t hear you</h2>
-        <ul className="mt-1 list-disc pl-5">
-          <li><b>not-allowed</b>: click the icon left of the address bar → Microphone → Allow, then reload.</li>
-          <li><b>audio-capture</b> or <b>NotAllowedError</b> right away: Mac System Settings → Privacy &amp; Security → Microphone → turn on Google Chrome, then quit and reopen Chrome.</li>
-          <li><b>Peak stays 0%</b> or <b>no-speech</b>: Chrome is using a silent input (ManyCam, VB-Cable, Wonder Speaker). Open chrome://settings/content/microphone and pick “MacBook Pro Microphone”.</li>
-          <li><b>network</b>: Chrome&apos;s speech service is blocked; turn off VPN or switch network.</li>
-        </ul>
-      </section>
-    </main>
+        <section className="mt-4 rounded-md border border-rule bg-sheet p-4">
+          <h2 className="font-semibold">{t("mic.step2Title")}</h2>
+          <p className="mt-1 text-small text-ink-2">{t("mic.step2Sub")}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" onClick={() => listen("hi-IN")} disabled={!!listening} className="min-h-14 rounded-md bg-neem-700 px-5 text-lg font-semibold text-sheet disabled:opacity-50">
+              {t("mic.step2Hindi")}
+            </button>
+            <button type="button" onClick={() => listen("en-IN")} disabled={!!listening} className="min-h-14 rounded-md bg-ink px-5 text-lg font-semibold text-sheet disabled:opacity-50">
+              {t("mic.step2English")}
+            </button>
+            {listening ? (
+              <button type="button" onClick={() => sttRef.current?.stop()} className="min-h-14 rounded-md border border-ink px-5 font-medium">
+                {t("mic.step2Done")}
+              </button>
+            ) : null}
+          </div>
+          <div className="mt-3 min-h-16 rounded-md bg-paper p-3" aria-live="polite">
+            {listening ? <p className="text-caption font-medium text-neem-800">{t("mic.listening")}</p> : null}
+            <p className="text-elder">{finalText || interim || <span className="text-ink-3">{t("mic.transcriptPlaceholder")}</span>}</p>
+            {lastError && debug ? <p className="mt-1 font-mono text-small text-laal-600">{lastError}</p> : null}
+          </div>
+        </section>
+
+        <section className="mt-4 rounded-md border border-rule bg-sheet p-4">
+          <h2 className="font-semibold">{t("mic.step3Title")}</h2>
+          <button type="button" onClick={speakTest} className="mt-3 min-h-12 rounded-md border border-neem-700 px-5 font-semibold text-neem-800">
+            {t("mic.step3Btn")}
+          </button>
+        </section>
+
+        {debug ? (
+          <section className="mt-4 rounded-md border border-rule bg-sheet p-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-semibold">{t("mic.logTitle")}</h2>
+              <button type="button" onClick={() => void copy()} className="rounded-md bg-ink px-3 py-1.5 text-small text-sheet">
+                {copied ? t("mic.copied") : t("mic.copyReport")}
+              </button>
+            </div>
+            <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap text-caption leading-relaxed" data-testid="mic-log">
+              {log.length ? log.map((l) => `${l.at} ${l.text}\n`).join("") : t("mic.logEmpty")}
+            </pre>
+          </section>
+        ) : null}
+      </main>
+    </div>
   );
 }

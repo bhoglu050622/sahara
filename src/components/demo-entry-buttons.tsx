@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
-import { DEMO_ELDER, DEMO_FAMILY } from "@/lib/auth/constants";
+import { demoElderEntryLabel, demoFamilyEntryLabel } from "@/lib/i18n/persona-display";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/i18n-provider";
 
@@ -40,7 +40,7 @@ export function DemoEntryButtons({ className, compact = false }: { className?: s
         disabled={!!busy}
         onClick={() => start("elder")}
         className={cn(
-          "flex min-h-14 flex-1 flex-col items-start justify-center rounded-xl border border-[#0D7C66] bg-[#0D7C66] px-5 py-3 text-left text-white transition-colors hover:bg-[#0a6b58] disabled:opacity-70",
+          "flex min-h-14 flex-1 flex-col items-start justify-center rounded-md border border-neem-700 bg-neem-700 px-5 py-3 text-left text-sheet transition-colors hover:bg-neem-800 disabled:opacity-70",
           compact && "min-h-12 py-2",
         )}
       >
@@ -53,14 +53,14 @@ export function DemoEntryButtons({ className, compact = false }: { className?: s
           {busy === "elder" ? <Loader2 className="size-5 animate-spin" /> : null}
           {t("demo.elderCta")}
         </span>
-        <span className="text-sm text-white/85">{locale === "en" ? DEMO_ELDER.label : DEMO_ELDER.labelHi}</span>
+        <span className="text-sm text-white/85">{demoElderEntryLabel(locale)}</span>
       </button>
       <button
         type="button"
         disabled={!!busy}
         onClick={() => start("family")}
         className={cn(
-          "flex min-h-14 flex-1 flex-col items-start justify-center rounded-xl border border-[#2A2118]/12 bg-white px-5 py-3 text-left text-[#2A2118] transition-colors hover:border-[#0D7C66]/40 hover:bg-[#FFFDFA] disabled:opacity-70",
+          "flex min-h-14 flex-1 flex-col items-start justify-center rounded-md border border-ink/15 bg-sheet px-5 py-3 text-left text-ink transition-colors hover:border-neem-700/40 hover:bg-paper disabled:opacity-70",
           compact && "min-h-12 py-2",
         )}
       >
@@ -73,7 +73,7 @@ export function DemoEntryButtons({ className, compact = false }: { className?: s
           {busy === "family" ? <Loader2 className="size-5 animate-spin" /> : null}
           {t("demo.familyCta")}
         </span>
-        <span className="text-sm text-[#6B5C4E]">{locale === "en" ? DEMO_FAMILY.label : DEMO_FAMILY.labelHi}</span>
+        <span className="text-sm text-ink-2">{demoFamilyEntryLabel(locale)}</span>
       </button>
     </div>
   );

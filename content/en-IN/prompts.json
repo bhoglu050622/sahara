@@ -1,0 +1,258 @@
+{
+  "greeting.open": {
+    "display": "{greet} {sal}, I am Sahara.",
+    "spoken": "{greet} {sal}, I am Sahara."
+  },
+  "disclosure.short": {
+    "display": "I'm Sahara — a computer voice, not a doctor. Calls are transcribed; voice is not saved.",
+    "spoken": "I'm Sahara — a computer voice, not a doctor. Calls are transcribed; voice is not saved."
+  },
+  "consent.ledger.intro": {
+    "display": "{family} set this up. I'll guide daily exercises, send short family updates, and urgent safety alerts. Say 'mat batana' to turn off routine updates only. Press 1 for yes, 2 for no.",
+    "spoken": "{family} set this up. I'll guide daily exercises, send short family updates, and urgent safety alerts. Say 'mat batana' to turn off routine updates only. Press 1 for yes, 2 for no."
+  },
+  "question.consent.ledger": {
+    "display": "Kya main aapki madad kar sakti hoon? Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "Kya main aapki madad kar sakti hoon? Haan ke liye 1, nahi ke liye 2."
+  },
+  "question.consent.ledger.short": {
+    "display": "Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "Haan ke liye 1, nahi ke liye 2."
+  },
+  "response.consent.ledger.yes": {
+    "display": "Dhanyavaad. Ab aaj ki kasrat shuru karte hain.",
+    "spoken": "Dhanyavaad. Ab aaj ki kasrat shuru karte hain."
+  },
+  "response.consent.ledger.no": {
+    "display": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili.",
+    "spoken": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili."
+  },
+  "response.consent.privacy": {
+    "display": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi.",
+    "spoken": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi."
+  },
+  "response.consent.revoked": {
+    "display": "Theek hai. Ab aage se Sahara call nahi karegi. Parivar ko bata denge.",
+    "spoken": "Theek hai. Ab aage se Sahara call nahi karegi. Parivar ko bata denge."
+  },
+  "alert.stop_now": {
+    "display": "Please stop and sit. I am telling your family.",
+    "spoken": "Please stop and sit. I am telling your family."
+  },
+  "alert.stop_rest": {
+    "display": "Rest seated. We stop here. If worse, call one one two now.",
+    "spoken": "Rest seated. We stop here. If worse, call one one two now."
+  },
+  "count.tick": {
+    "display": "{word}...",
+    "spoken": "{word}..."
+  },
+  "exercise.count_reps": {
+    "display": "I will count. Begin when ready.",
+    "spoken": "I will count. Begin when ready."
+  },
+  "exercise.count_seconds": {
+    "display": "I will count to {countLabel}. Begin when ready.",
+    "spoken": "I will count to {countLabel}. Begin when ready."
+  },
+  "exercise.intro": {
+    "display": "{ordinal} move: {exName}.",
+    "spoken": "{ordinal} move: {exName}."
+  },
+  "gentle.user_stop": {
+    "display": "No worry, {sal}. We stop here. Rest and drink water. I will tell family. Goodbye.",
+    "spoken": "No worry, {sal}. We stop here. Rest and drink water. I will tell family. Goodbye."
+  },
+  "keypad.feedback": {
+    "display": "Press 1 if fine. Press 2 if pain.",
+    "spoken": "Press 1 if fine. Press 2 if pain."
+  },
+  "keypad.pain": {
+    "display": "Press 1 low, 2 some, 3 a lot.",
+    "spoken": "Press 1 low, 2 some, 3 a lot."
+  },
+  "keypad.probe": {
+    "display": "Press 1 for a little. Press 2 for a lot.",
+    "spoken": "Press 1 for a little. Press 2 for a lot."
+  },
+  "keypad.yesno": {
+    "display": "Press 1 for yes. Press 2 for no.",
+    "spoken": "Press 1 for yes. Press 2 for no."
+  },
+  "praise.shabash": {
+    "display": "Well done!",
+    "spoken": "Well done!"
+  },
+  "question.confirm_tomorrow": {
+    "display": "{timeCap} shall I call again?",
+    "spoken": "{timeDevaSuffix}"
+  },
+  "question.consent": {
+    "display": "Shall we do ten minutes of exercise today?",
+    "spoken": "Shall we do ten minutes of exercise today?"
+  },
+  "question.consent.short": {
+    "display": "Exercise today? Yes or no?",
+    "spoken": "Exercise today? Yes or no?"
+  },
+  "question.feedback": {
+    "display": "Was that okay? Any pain?",
+    "spoken": "Was that okay? Any pain?"
+  },
+  "question.gate_fall": {
+    "display": "Any fall or near-fall last week?",
+    "spoken": "Any fall or near-fall last week?"
+  },
+  "question.gate_fall.short": {
+    "display": "Fall last week? Yes or no?",
+    "spoken": "Fall last week? Yes or no?"
+  },
+  "question.gate_q1": {
+    "display": "Today any chest pain, breath trouble or dizziness?",
+    "spoken": "Today any chest pain, breath trouble or dizziness?"
+  },
+  "question.gate_q1.short": {
+    "display": "Chest, breath or dizziness? Yes or no?",
+    "spoken": "Chest, breath or dizziness? Yes or no?"
+  },
+  "question.gate_q2": {
+    "display": "Today fever, new swelling or injury?",
+    "spoken": "Today fever, new swelling or injury?"
+  },
+  "question.gate_q2.short": {
+    "display": "Fever, swelling or injury? Yes or no?",
+    "spoken": "Fever, swelling or injury? Yes or no?"
+  },
+  "question.pain_after": {
+    "display": "Now how is {bodyPart} pain? Low, some, or a lot?",
+    "spoken": "Now how is {bodyPart} pain? Low, some, or a lot?"
+  },
+  "question.pain_before": {
+    "display": "How much {bodyPart} pain today? Low, some, or a lot?",
+    "spoken": "How much {bodyPart} pain today? Low, some, or a lot?"
+  },
+  "question.pain_probe": {
+    "display": "A little pain or a lot?",
+    "spoken": "A little pain or a lot?"
+  },
+  "question.reschedule": {
+    "display": "Shall I call back in half an hour?",
+    "spoken": "Shall I call back in half an hour?"
+  },
+  "response.four_moves": {
+    "display": "Today there are four easy moves.",
+    "spoken": "Today there are four easy moves."
+  },
+  "response.gate_skip_rest": {
+    "display": "No exercise today. Rest, {sal}. I will tell your family. Bye.",
+    "spoken": "No exercise today. Rest, {sal}. I will tell your family. Bye."
+  },
+  "response.gate_unsure_retry": {
+    "display": "Okay. Think once more. Yes or no?",
+    "spoken": "Okay. Think once more. Yes or no?"
+  },
+  "response.gentle_routine": {
+    "display": "No worry. Today only light breathing and stretching.",
+    "spoken": "No worry. Today only light breathing and stretching."
+  },
+  "response.great": {
+    "display": "Very good!",
+    "spoken": "Very good!"
+  },
+  "response.limit_omitted": {
+    "display": "With the doctor limit, skipping {move} today. We start the rest.",
+    "spoken": "With the doctor limit, skipping {move} today. We start the rest."
+  },
+  "response.ok": {
+    "display": "No worry.",
+    "spoken": "No worry."
+  },
+  "response.pain_after_good": {
+    "display": "That is good to hear.",
+    "spoken": "That is good to hear."
+  },
+  "response.pain_after_ok": {
+    "display": "Fine. Rest a little.",
+    "spoken": "Fine. Rest a little."
+  },
+  "response.pain_after_rest": {
+    "display": "Please rest. I will tell your family.",
+    "spoken": "Please rest. I will tell your family."
+  },
+  "response.pain_low_good": {
+    "display": "Glad to hear that.",
+    "spoken": "Glad to hear that."
+  },
+  "response.reschedule_half": {
+    "display": "Fine {sal}, I will call in half an hour. Goodbye.",
+    "spoken": "Fine {sal}, I will call in half an hour. Goodbye."
+  },
+  "response.reschedule_skip": {
+    "display": "Fine, I will call {timePhrase}. Take care. Goodbye.",
+    "spoken": "Fine, I will call {timePhrase}. Take care. Goodbye."
+  },
+  "response.slow_pace": {
+    "display": "Fine, we will go slowly today.",
+    "spoken": "Fine, we will go slowly today."
+  },
+  "response.slower_next": {
+    "display": "Fine, next move even slower.",
+    "spoken": "Fine, next move even slower."
+  },
+  "response.tomorrow_change": {
+    "display": "No worry. I will ask family to change the time. Take care. Goodbye!",
+    "spoken": "No worry. I will ask family to change the time. Take care. Goodbye!"
+  },
+  "response.tomorrow_yes": {
+    "display": "Good. {timeCap} we will talk. Take care. Goodbye!",
+    "spoken": "Good. {timeDevaClause} Take care. Goodbye!"
+  },
+  "retry.feedback": {
+    "display": "Sorry, again. Fine or pain?",
+    "spoken": "Sorry, again. Fine or pain?"
+  },
+  "retry.pain": {
+    "display": "Sorry, again please. Low, some, or a lot?",
+    "spoken": "Sorry, again please. Low, some, or a lot?"
+  },
+  "retry.probe": {
+    "display": "Sorry, again. A little or a lot?",
+    "spoken": "Sorry, again. A little or a lot?"
+  },
+  "retry.yesno": {
+    "display": "Sorry, please say again. Yes or no?",
+    "spoken": "Sorry, please say again. Yes or no?"
+  },
+  "session.complete": {
+    "display": "{praise} {sal}, you finished today!",
+    "spoken": "{praise} {sal}, you finished today!"
+  },
+  "silence.are_you_there": {
+    "display": "{sal}, are you there?",
+    "spoken": "{sal}, are you there?"
+  },
+  "silence.goodbye": {
+    "display": "I cannot reach you now. I will try later. Take care, {sal}. Goodbye.",
+    "spoken": "I cannot reach you now. I will try later. Take care, {sal}. Goodbye."
+  },
+  "transition.next": {
+    "display": "Good. Next move.",
+    "spoken": "Good. Next move."
+  },
+  "ui.stop.you_said": {
+    "display": "You said:",
+    "spoken": "You said:"
+  },
+  "ui.stop.call_112": {
+    "display": "Call 112",
+    "spoken": "Call one one two"
+  },
+  "ui.stop.call_family": {
+    "display": "Call {name}",
+    "spoken": "Call {name}"
+  },
+  "ui.stop.end_call": {
+    "display": "End call",
+    "spoken": "End call"
+  }
+}

@@ -1,5 +1,7 @@
-import { AuthPageShell } from "@/components/auth-page-shell";
+import { SignIn } from "@/components/login/sign-in";
+
+export const metadata = { title: "Sign in" };
 
 export default function LoginPage() {
-  return <AuthPageShell mode="login" />;
+  return <SignIn />;
 }

@@ -1,0 +1,38 @@
+/* Sahara design tokens — shared by every page. Owner: marketing builder. */
+:root{
+  --chalk:#FFFDF8; --haldi:#F6C343; --haldi-hover:#D4A424; --haldi-tint:#FFEFD3;
+  --neel:#14213D; --call:#0F7B4F; --call-tint:#E9F7EF; --stop:#C62828; --stop-tint:#FFEDEA;
+  --ink-muted:#3A4664;
+  --font-head:'Baloo 2', 'Mukta', system-ui, sans-serif;
+  --font-body:'Mukta', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r-sm:12px; --r-md:20px; --r-lg:28px; --r-xl:40px; --r-pill:999px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:72px; --space-9:112px;
+  --maxw:1200px;
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --dur-1:160ms; --dur-2:320ms; --dur-3:640ms; --dur-theme:900ms;
+}
+html[data-theme="day"], :root{
+  --bg:#FFFDF8; --bg-2:#FFF6E4; --surface:#FFFFFF; --surface-2:#FFF9EE; --surface-warm:#F7F1E3;
+  --ink:#14213D; --muted:#4A5573; --line:#EBDDC2; --line-strong:#D9C49B;
+  --accent:#F6C343; --on-accent:#14213D;
+  --shadow-color:32 40% 45%;
+  --shadow:0 1px 2px hsl(var(--shadow-color) / .10), 0 8px 24px -8px hsl(var(--shadow-color) / .28), 0 24px 48px -24px hsl(var(--shadow-color) / .30);
+  --shadow-lg:0 2px 4px hsl(var(--shadow-color) / .10), 0 18px 40px -12px hsl(var(--shadow-color) / .35), 0 48px 80px -40px hsl(var(--shadow-color) / .40);
+  --shadow-press:0 4px 0 0 #14213D;
+  --sky-1:#FFE7A8; --sky-2:#FFF4DA; --sky-3:#FFFDF8;
+  --paper-opacity:.5;
+  color-scheme:light;
+}
+html[data-theme="night"]{
+  --bg:#0E1830; --bg-2:#14213D; --surface:#1D2D4E; --surface-2:#22355A; --surface-warm:#26385E;
+  --ink:#FFFDF8; --muted:#C9D3E6; --line:#344975; --line-strong:#4A6196;
+  --accent:#F6C343; --on-accent:#14213D;
+  --call-tint:#123B30; --stop-tint:#3A1F2A; --haldi-tint:#3A3424;
+  --shadow-color:225 70% 4%;
+  --shadow:0 1px 2px hsl(var(--shadow-color) / .5), 0 8px 24px -8px hsl(var(--shadow-color) / .7), 0 24px 48px -24px hsl(230 60% 2% / .8);
+  --shadow-lg:0 2px 4px hsl(var(--shadow-color) / .5), 0 18px 40px -12px hsl(var(--shadow-color) / .75), 0 0 0 1px #344975;
+  --shadow-press:0 4px 0 0 #050B18;
+  --sky-1:#0B1430; --sky-2:#1A2A55; --sky-3:#0E1830;
+  --paper-opacity:.18;
+  color-scheme:dark;
+}

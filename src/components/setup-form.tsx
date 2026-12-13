@@ -12,12 +12,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createEngine, step } from "@/lib/conversation/engine";
 import { CONDITION_LABELS } from "@/lib/conversation/exercises";
-import { LANGUAGE_LABELS, SALUTATIONS } from "@/lib/conversation/language";
+import { SALUTATIONS } from "@/lib/conversation/language";
+import { callLocaleOptions } from "@/lib/content/call-locales";
+import { languageToLocale, localeToLanguage, type Locale } from "@/lib/content/locales";
 import { useAppState } from "@/lib/client/use-app-state";
 import { SaharaVoice } from "@/lib/client/voice";
 import { cn } from "@/lib/utils";
-import { CONDITIONS, formatPhone, LANGUAGES, validateElder, type FieldErrors } from "@/lib/validation";
-import type { Condition, ElderInput, Language } from "@/lib/types";
+import { CONDITIONS, formatPhone, validateElder, type FieldErrors } from "@/lib/validation";
+import type { Condition, ElderInput } from "@/lib/types";
+import { isEnglishUi, uiStatusTagKey } from "@/lib/i18n";
+import { canonicalizeDemoElderFields, localizeDemoElderFields } from "@/lib/i18n/persona-display";
 
 const CONDITION_ICONS: Record<Condition, typeof Bone> = {
   knee_pain: Bone,
@@ -30,7 +34,7 @@ const CONDITION_ICONS: Record<Condition, typeof Bone> = {
 
 const EMPTY: ElderInput = {
   name: "",
-  salutation: "Taya ji",
+  salutation: "Papa ji",
   phone: "",
   language: "hindi",
   callTime: "07:30",
@@ -112,9 +116,9 @@ function Field({
 
 export function SetupForm() {
   const { data, loading, error, refresh } = useAppState();
-  const { locale, pick } = useI18n();
+  const { locale, pick, t } = useI18n();
   /** Validation messages are bilingual ("Hinglish · English"); show the half for the active language. */
-  const fieldError = (msg?: string) => (msg ? (msg.includes(" · ") ? msg.split(" · ")[locale === "en" ? 1 : 0] : msg) : undefined);
+  const fieldError = (msg?: string) => (msg ? (msg.includes(" · ") ? msg.split(" · ")[isEnglishUi(locale) ? 1 : 0] : msg) : undefined);
   const [form, setForm] = useState<ElderInput>(EMPTY);
   const [customSalutation, setCustomSalutation] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -128,21 +132,32 @@ export function SetupForm() {
     if (!data || loadedRef.current) return;
     loadedRef.current = true;
     const e = data.elder;
+    const localized =
+      e.isDemo && !isEnglishUi(locale)
+        ? localizeDemoElderFields(locale, {
+            name: e.name,
+            salutation: e.salutation,
+            city: e.city,
+            familyName: e.familyName,
+          })
+        : null;
     const next: ElderInput = {
-      name: e.name,
-      salutation: e.salutation,
+      name: localized?.name ?? e.name,
+      salutation: localized?.salutation ?? e.salutation,
       phone: formatPhone(e.phone),
       language: e.language,
+      callLocale: e.callLocale ?? languageToLocale(e.language),
       callTime: e.callTime,
       condition: e.condition,
-      city: e.city,
-      familyName: e.familyName,
+      city: localized?.city ?? e.city,
+      familyName: localized?.familyName ?? e.familyName,
       familyRelation: e.familyRelation,
       familyWhatsapp: formatPhone(e.familyWhatsapp),
     };
     // Populate the form once from the loaded profile.
     setForm(next);
     setCustomSalutation(!SALUTATIONS.some((s) => s.roman === e.salutation));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load server profile once; locale-specific labels are cosmetic for demo
   }, [data]);
 
   const set = <K extends keyof ElderInput>(key: K, value: ElderInput[K]) => {
@@ -169,7 +184,11 @@ export function SetupForm() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setServerError(null);
-    const { value, errors: found } = validateElder(form);
+    const toValidate =
+      data?.elder.isDemo && !isEnglishUi(locale)
+        ? { ...form, ...canonicalizeDemoElderFields(locale, form) }
+        : form;
+    const { value, errors: found } = validateElder(toValidate);
     setErrors(found);
     if (!value) {
       const first = Object.keys(found)[0];
@@ -228,7 +247,12 @@ export function SetupForm() {
         <Card>
           <CardHeader>
             <CardTitle className="text-xl">{pick("Your details", "आपकी जानकारी")}</CardTitle>
-            <CardDescription className="text-base">{pick("Sahara calls this number every morning.", "सहारा रोज़ सुबह इसी नंबर पर कॉल करती है।")}</CardDescription>
+            <CardDescription className="text-base">
+              {pick(
+                "Next, Sahara will call this number every morning. Today: the call runs in this app.",
+                "आगे चलकर सहारा इसी नंबर पर रोज़ सुबह कॉल करेगी। आज: कॉल इसी ऐप में।",
+              )}
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <Field id="field-name" label={pick("Name", "नाम")} error={fieldError(errors.name)}>
@@ -248,7 +272,7 @@ export function SetupForm() {
                   label={pick("Salutation", "संबोधन")}
                   value={customSalutation ? "__custom" : form.salutation}
                   options={[
-                    ...SALUTATIONS.slice(0, 8).map((s) => ({ value: s.roman, primary: locale === "en" ? s.roman : s.deva })),
+                    ...SALUTATIONS.slice(0, 8).map((s) => ({ value: s.roman, primary: isEnglishUi(locale) ? s.roman : s.deva })),
                     { value: "__custom", primary: pick("Other", "अन्य") },
                   ]}
                   onChange={(v) => {
@@ -273,7 +297,12 @@ export function SetupForm() {
               )}
             </Field>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id="field-phone" label={pick("Phone number", "फ़ोन नंबर")} hint={pick("Works with keypad phones too", "कीपैड फ़ोन पर भी चलता है")} error={fieldError(errors.phone)}>
+              <Field
+                id="field-phone"
+                label={pick("Phone number", "फ़ोन नंबर")}
+                hint={pick("Next: keypad phones too · आगे: कीपैड फ़ोन पर भी", "आगे: कीपैड फ़ोन पर भी · Next: keypad phones too")}
+                error={fieldError(errors.phone)}
+              >
                 <Input
                   id="field-phone"
                   type="tel"
@@ -290,13 +319,32 @@ export function SetupForm() {
               </Field>
             </div>
             <Field id="field-language" label={pick("Language Sahara speaks", "सहारा किस भाषा में बोले")} error={fieldError(errors.language)}>
-              <div id="field-language" tabIndex={-1}>
-                <Chips<Language>
-                  label={pick("Language", "भाषा")}
-                  value={form.language}
-                  options={LANGUAGES.map((l) => ({ value: l, primary: locale === "en" ? LANGUAGE_LABELS[l].en : LANGUAGE_LABELS[l].hi }))}
-                  onChange={(v) => set("language", v)}
-                />
+              <div id="field-language" tabIndex={-1} className="flex flex-wrap gap-2" role="radiogroup" aria-label={pick("Language", "भाषा")}>
+                {callLocaleOptions({ simulator: true }).map((opt) => {
+                  const selected = (form.callLocale ?? languageToLocale(form.language)) === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      disabled={!opt.selectable}
+                      onClick={() => {
+                        const loc = opt.id as Locale;
+                        set("callLocale", loc);
+                        set("language", localeToLanguage(loc));
+                      }}
+                      className={cn(
+                        "flex min-h-12 flex-col items-start rounded-2xl px-4 py-2 text-left text-base ring-1 transition-colors",
+                        selected ? "bg-primary text-primary-foreground ring-primary" : "bg-card ring-border hover:bg-muted",
+                        !opt.selectable && "opacity-50",
+                      )}
+                    >
+                      <span className="font-semibold leading-tight">{opt.native}</span>
+                      <span className="text-sm opacity-80">{t(uiStatusTagKey(opt.id))}</span>
+                    </button>
+                  );
+                })}
               </div>
             </Field>
             <Field id="field-callTime" label={pick("Daily call time", "रोज़ कॉल का समय")} error={fieldError(errors.callTime)}>
@@ -316,7 +364,7 @@ export function SetupForm() {
                   value={form.condition}
                   options={CONDITIONS.map((c) => ({
                     value: c,
-                    primary: locale === "en" ? CONDITION_LABELS[c].en : CONDITION_LABELS[c].hi,
+                    primary: isEnglishUi(locale) ? CONDITION_LABELS[c].en : CONDITION_LABELS[c].hi,
                     icon: CONDITION_ICONS[c],
                   }))}
                   onChange={(v) => set("condition", v)}
@@ -336,12 +384,12 @@ export function SetupForm() {
               <Field id="field-familyName" label={pick("Family member's name", "परिवार के सदस्य का नाम")} hint={pick("Optional", "वैकल्पिक")}>
                 <Input id="field-familyName" value={form.familyName} onChange={(e) => set("familyName", e.target.value)} placeholder={pick("e.g. Rohit Prasad", "जैसे रोहित प्रसाद")} className={inputClass} />
               </Field>
-              <Field id="field-familyRelation" label={pick("Relation", "रिश्ता")} hint={pick("Optional, e.g. son, nephew", "वैकल्पिक, जैसे बेटा, भतीजा")}>
+              <Field id="field-familyRelation" label={pick("Relation", "रिश्ता")} hint={pick("Optional, e.g. son, daughter", "वैकल्पिक, जैसे बेटा, बेटी")}>
                 <Input
                   id="field-familyRelation"
                   value={form.familyRelation}
                   onChange={(e) => set("familyRelation", e.target.value)}
-                  placeholder={pick("e.g. Nephew", "जैसे भतीजा")}
+                  placeholder={pick("e.g. Son", "जैसे बेटा")}
                   className={inputClass}
                 />
               </Field>

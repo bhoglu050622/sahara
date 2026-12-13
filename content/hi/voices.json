@@ -1,0 +1,17 @@
+{
+  "locale": "hi",
+  "azure": {
+    "voice": "hi-IN-SwaraNeural",
+    "rate": "-5%"
+  },
+  "bulbul": {
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "roopa_hi_companion"
+  },
+  "sarvam": {
+    "language_code": "hi-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

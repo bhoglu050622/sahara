@@ -11,10 +11,10 @@ function event(kind: ProviderEventKind, provider: string, request: WireRequest, 
 describe("event log tabs", () => {
   const elder = buildSeedData().elders[0];
 
-  it("telephony: one Twilio tab (primary, first) and one Exotel tab", () => {
+  it("telephony: Twilio primary tab plus Exotel and Vobiz wire variants", () => {
     const variants = telephonyWireVariants(elder);
     const tabs = eventTabs(event("telephony", "twilio", variants[0]!.request, variants));
-    expect(tabs.map((t) => t.label)).toEqual(["Twilio", "Exotel"]);
+    expect(tabs.map((t) => t.label)).toEqual(["Twilio", "Exotel", "Vobiz"]);
     expect(tabs[0]!.primary).toBe(true);
     expect(tabs.filter((t) => t.primary)).toHaveLength(1);
   });

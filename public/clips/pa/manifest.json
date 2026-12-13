@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "locale": "pa",
+  "provider": "bulbul",
+  "voice": "harpreet_pa_narration",
+  "rate": "-5%",
+  "entries": {
+    "alert.stop_now": {
+      "promptId": "alert.stop_now",
+      "spoken": "ਰੁਕ ਜਾਓ, ਬਹਿ ਜਾਓ। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸ ਰਹੀ ਹਾਂ।",
+      "hash": "jpdkmw3y4114",
+      "mp3": "alert.stop_now.mp3",
+      "ulaw": "alert.stop_now.ulaw"
+    },
+    "alert.stop_rest": {
+      "promptId": "alert.stop_rest",
+      "spoken": "ਆਰਾਮ ਨਾਲ ਬੈਠੇ ਰਹੋ। ਅੱਜ ਦੀ ਕਸਰਤ ਇੱਥੇ ਹੀ ਬੰਦ। ਤਕਲੀਫ਼ ਵਧੇ ਤਾਂ ਤੁਰੰਤ 112 ਤੇ ਕਾਲ ਕਰੋ।",
+      "hash": "g3anes1pi6jp",
+      "mp3": "alert.stop_rest.mp3",
+      "ulaw": "alert.stop_rest.ulaw"
+    },
+    "consent.ledger.intro": {
+      "promptId": "consent.ledger.intro",
+      "spoken": "ਰੋਹਿਤ ਜੀ ਨੇ ਇਹ ਸੈੱਟਅੱਪ ਕੀਤਾ। ਮੈਂ ਰੋਜ਼ ਕਸਰਤ ਕਰਵਾਉਂਗੀ, ਪਰਿਵਾਰ ਨੂੰ ਛੋਟਾ ਅੱਪਡੇਟ ਭੇਜੂੰਗੀ, ਤੇ ਜ਼ਰੂਰੀ ਸੇਫ਼ਟੀ ਅਲਰਟ। 'ਮਤ ਬਤਾਨਾ' ਬੋਲਣ ਤੇ ਸਿਰਫ਼ ਰੁਟੀਨ ਅੱਪਡੇਟ ਬੰਦ; ਸੇਫ਼ਟੀ ਅਲਰਟ ਰਹਿੰਦੀ ਹੈ। ਹਾਂ ਲਈ 1, ਨਹੀਂ ਲਈ 2।",
+      "hash": "5zq9rd1ns9n2",
+      "mp3": "consent.ledger.intro.mp3",
+      "ulaw": "consent.ledger.intro.ulaw"
+    },
+    "count.tick": {
+      "promptId": "count.tick",
+      "spoken": "एक...",
+      "hash": "m640s1j08k3d",
+      "mp3": "count.tick.mp3",
+      "ulaw": "count.tick.ulaw"
+    },
+    "disclosure.short": {
+      "promptId": "disclosure.short",
+      "spoken": "ਮੈਂ ਸਹਾਰਾ ਹਾਂ — ਕੰਪਿਊਟਰ ਆਵਾਜ਼, ਡਾਕਟਰ ਨਹੀਂ। ਗੱਲ ਲਿਖੀ ਜਾਂਦੀ ਹੈ; ਆਵਾਜ਼ ਸੇਵ ਨਹੀਂ ਹੁੰਦੀ।",
+      "hash": "13vqkbq1knhu",
+      "mp3": "disclosure.short.mp3",
+      "ulaw": "disclosure.short.ulaw"
+    },
+    "exercise.count_reps": {
+      "promptId": "exercise.count_reps",
+      "spoken": "ਮੈਂ ਗਿਣਤੀ ਕਰਦੀ ਹਾਂ। ਸ਼ੁਰੂ ਕਰੋ।",
+      "hash": "1gloxw91stjc",
+      "mp3": "exercise.count_reps.mp3",
+      "ulaw": "exercise.count_reps.ulaw"
+    },
+    "exercise.count_seconds": {
+      "promptId": "exercise.count_seconds",
+      "spoken": "ਮੈਂ दस ਤੱਕ ਗਿਣਤੀ ਕਰਦੀ ਹਾਂ। ਸ਼ੁਰੂ ਕਰੋ।",
+      "hash": "1g1x78fr6ux5",
+      "mp3": "exercise.count_seconds.mp3",
+      "ulaw": "exercise.count_seconds.ulaw"
+    },
+    "exercise.intro": {
+      "promptId": "exercise.intro",
+      "spoken": "पहली ਕਸਰਤ: कुर्सी पर पैर उछालना।",
+      "hash": "r07lhesajkje",
+      "mp3": "exercise.intro.mp3",
+      "ulaw": "exercise.intro.ulaw"
+    },
+    "gentle.user_stop": {
+      "promptId": "gentle.user_stop",
+      "spoken": "ਕੋਈ ਗੱਲ ਨਹੀਂ, ਪਾਪਾ ਜੀ। ਅੱਜ ਇੱਥੇ ਹੀ ਰੋਕ ਦਿੰਦੇ ਹਾਂ। ਆਰਾਮ ਕਰੋ ਅਤੇ ਪਾਣੀ ਪੀ ਲਓ। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸ ਦਿਆਂਗੀ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।",
+      "hash": "119zokzai0ri",
+      "mp3": "gentle.user_stop.mp3",
+      "ulaw": "gentle.user_stop.ulaw"
+    },
+    "greeting.open": {
+      "promptId": "greeting.open",
+      "spoken": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਪਾਪਾ ਜੀ, ਮੈਂ ਸਹਾਰਾ ਬੋਲ ਰਹੀ ਹਾਂ।",
+      "hash": "11namwn10c3x",
+      "mp3": "greeting.open.mp3",
+      "ulaw": "greeting.open.ulaw"
+    },
+    "keypad.feedback": {
+      "promptId": "keypad.feedback",
+      "spoken": "ਠੀਕ ਹੈ ਤਾਂ 1 ਦਬਾਓ। ਦਰਦ ਹੋਵੇ ਤਾਂ 2 ਦਬਾਓ।",
+      "hash": "yu22gi1vfgxu",
+      "mp3": "keypad.feedback.mp3",
+      "ulaw": "keypad.feedback.ulaw"
+    },
+    "keypad.pain": {
+      "promptId": "keypad.pain",
+      "spoken": "ਘੱਟ ਲਈ 1, ਥੋੜ੍ਹਾ ਲਈ 2, ਬਹੁਤ ਲਈ 3 ਦਬਾਓ।",
+      "hash": "643xnm18q6ny",
+      "mp3": "keypad.pain.mp3",
+      "ulaw": "keypad.pain.ulaw"
+    },
+    "keypad.probe": {
+      "promptId": "keypad.probe",
+      "spoken": "ਥੋੜ੍ਹਾ ਦਰਦ ਹੋਵੇ ਤਾਂ 1, ਬਹੁਤ ਹੋਵੇ ਤਾਂ 2 ਦਬਾਓ।",
+      "hash": "15unjslzm2oc",
+      "mp3": "keypad.probe.mp3",
+      "ulaw": "keypad.probe.ulaw"
+    },
+    "keypad.yesno": {
+      "promptId": "keypad.yesno",
+      "spoken": "ਹਾਂ ਲਈ 1 ਦਬਾਓ। ਨਾ ਲਈ 2 ਦਬਾਓ।",
+      "hash": "j1br0p1ja4ns",
+      "mp3": "keypad.yesno.mp3",
+      "ulaw": "keypad.yesno.ulaw"
+    },
+    "praise.shabash": {
+      "promptId": "praise.shabash",
+      "spoken": "ਸ਼ਾਬਾਸ਼!",
+      "hash": "2yl3d81c07zs",
+      "mp3": "praise.shabash.mp3",
+      "ulaw": "praise.shabash.ulaw"
+    },
+    "question.confirm_tomorrow": {
+      "promptId": "question.confirm_tomorrow",
+      "spoken": "{timeDevaSuffix}",
+      "hash": "i6j59z8itykf",
+      "mp3": "question.confirm_tomorrow.mp3",
+      "ulaw": "question.confirm_tomorrow.ulaw"
+    },
+    "question.consent": {
+      "promptId": "question.consent",
+      "spoken": "ਅੱਜ ਦੇ 10 ਮਿੰਟ ਦੀ ਕਸਰਤ ਕਰੀਏ?",
+      "hash": "14js5gt17r63",
+      "mp3": "question.consent.mp3",
+      "ulaw": "question.consent.ulaw"
+    },
+    "question.consent.ledger": {
+      "promptId": "question.consent.ledger",
+      "spoken": "ਕੀ ਮੈਂ ਤੁਹਾਨੂੰ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ? ਹਾਂ ਲਈ 1, ਨਹੀਂ ਲਈ 2।",
+      "hash": "1syy11veu4wl",
+      "mp3": "question.consent.ledger.mp3",
+      "ulaw": "question.consent.ledger.ulaw"
+    },
+    "question.consent.ledger.short": {
+      "promptId": "question.consent.ledger.short",
+      "spoken": "ਹਾਂ ਲਈ 1, ਨਹੀਂ ਲਈ 2।",
+      "hash": "1r2k1m81e5rg",
+      "mp3": "question.consent.ledger.short.mp3",
+      "ulaw": "question.consent.ledger.short.ulaw"
+    },
+    "question.consent.short": {
+      "promptId": "question.consent.short",
+      "spoken": "ਅੱਜ ਦੀ ਕਸਰਤ ਕਰੀਏ? ਹਾਂ ਜਾਂ ਨਾ?",
+      "hash": "1xc0j771rmbw",
+      "mp3": "question.consent.short.mp3",
+      "ulaw": "question.consent.short.ulaw"
+    },
+    "question.feedback": {
+      "promptId": "question.feedback",
+      "spoken": "ਠੀਕ ਲੱਗਿਆ? ਕੋਈ ਦਰਦ?",
+      "hash": "98io9zkmp4yr",
+      "mp3": "question.feedback.mp3",
+      "ulaw": "question.feedback.ulaw"
+    },
+    "question.gate_fall": {
+      "promptId": "question.gate_fall",
+      "spoken": "ਪਿਛਲੇ ਹਫ਼ਤੇ ਕੋਈ ਡਿੱਗਿਆ ਜਾਂ ਡਿੱਗਣ ਵਾਂਗੂ ਲੱਗਿਆ?",
+      "hash": "2kxyct1trol9",
+      "mp3": "question.gate_fall.mp3",
+      "ulaw": "question.gate_fall.ulaw"
+    },
+    "question.gate_fall.short": {
+      "promptId": "question.gate_fall.short",
+      "spoken": "ਕੋਈ ਡਿੱਗਿਆ ਜਾਂ ਡਿੱਗਣ ਵਾਂਗੂ ਲੱਗਿਆ? ਹਾਂ ਜਾਂ ਨਾ?",
+      "hash": "1m4e2en132ot",
+      "mp3": "question.gate_fall.short.mp3",
+      "ulaw": "question.gate_fall.short.ulaw"
+    },
+    "question.gate_q1": {
+      "promptId": "question.gate_q1",
+      "spoken": "ਅੱਜ ਛਾਤੀ ਵਿੱਚ ਦਰਦ, ਸਾਹ ਦੀ ਤਕਲੀਫ਼ ਜਾਂ ਚੱਕਰ ਤਾਂ ਨਹੀਂ?",
+      "hash": "11xybqqizkza",
+      "mp3": "question.gate_q1.mp3",
+      "ulaw": "question.gate_q1.ulaw"
+    },
+    "question.gate_q1.short": {
+      "promptId": "question.gate_q1.short",
+      "spoken": "ਛਾਤੀ, ਸਾਹ ਜਾਂ ਚੱਕਰ? ਹਾਂ ਜਾਂ ਨਾ?",
+      "hash": "km9pnyiyrd6a",
+      "mp3": "question.gate_q1.short.mp3",
+      "ulaw": "question.gate_q1.short.ulaw"
+    },
+    "question.gate_q2": {
+      "promptId": "question.gate_q2",
+      "spoken": "ਅੱਜ ਬੁਖ਼ਾਰ, ਨਵੀਂ ਸੂਜਨ ਜਾਂ ਚੋਟ ਤਾਂ ਨਹੀਂ?",
+      "hash": "1cg940bj5i5n",
+      "mp3": "question.gate_q2.mp3",
+      "ulaw": "question.gate_q2.ulaw"
+    },
+    "question.gate_q2.short": {
+      "promptId": "question.gate_q2.short",
+      "spoken": "ਬੁਖ਼ਾਰ, ਸੂਜਨ ਜਾਂ ਚੋਟ? ਹਾਂ ਜਾਂ ਨਾ?",
+      "hash": "f8irufbkyrvv",
+      "mp3": "question.gate_q2.short.mp3",
+      "ulaw": "question.gate_q2.short.ulaw"
+    },
+    "question.pain_after": {
+      "promptId": "question.pain_after",
+      "spoken": "ਹੁਣ {bodyPartDeva} ਦਰਦ ਕੈਸਾ ਹੈ? ਘੱਟ, ਥੋੜ੍ਹਾ, ਜਾਂ ਬਹੁਤ?",
+      "hash": "an8k791e8k8s",
+      "mp3": "question.pain_after.mp3",
+      "ulaw": "question.pain_after.ulaw"
+    },
+    "question.pain_before": {
+      "promptId": "question.pain_before",
+      "spoken": "ਅੱਜ {bodyPartDeva} ਦਰਦ ਕਿੰਨਾ ਹੈ? ਘੱਟ, ਥੋੜ੍ਹਾ, ਜਾਂ ਬਹੁਤ?",
+      "hash": "1sfx6v5u9767",
+      "mp3": "question.pain_before.mp3",
+      "ulaw": "question.pain_before.ulaw"
+    },
+    "question.pain_probe": {
+      "promptId": "question.pain_probe",
+      "spoken": "ਦਰਦ ਥੋੜ੍ਹਾ ਹੈ ਜਾਂ ਬਹੁਤ?",
+      "hash": "prbdz3t2l2jv",
+      "mp3": "question.pain_probe.mp3",
+      "ulaw": "question.pain_probe.ulaw"
+    },
+    "question.reschedule": {
+      "promptId": "question.reschedule",
+      "spoken": "ਆਧੇ ਘੰਟੇ ਬਾਅਦ ਕਾਲ ਕਰਾਂ?",
+      "hash": "ui8z9x33lat",
+      "mp3": "question.reschedule.mp3",
+      "ulaw": "question.reschedule.ulaw"
+    },
+    "response.consent.ledger.no": {
+      "promptId": "response.consent.ledger.no",
+      "spoken": "ਠੀਕ ਹੈ। ਅੱਜ ਇੱਥੇ ਹੀ ਰੁਕਦੇ ਹਾਂ। ਪਰਿਵਾਰ ਨੂੰ ਦੱਸਾਂਗੇ — ਅਜੇ ਸਹਿਮਤੀ ਨਹੀਂ ਮਿਲੀ।",
+      "hash": "1y0zo1p1xdcx",
+      "mp3": "response.consent.ledger.no.mp3",
+      "ulaw": "response.consent.ledger.no.ulaw"
+    },
+    "response.consent.ledger.yes": {
+      "promptId": "response.consent.ledger.yes",
+      "spoken": "ਧੰਨਵਾਦ। ਹੁਣ ਅੱਜ ਦੀ ਕਸਰਤ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ।",
+      "hash": "16acw2x1sopy",
+      "mp3": "response.consent.ledger.yes.mp3",
+      "ulaw": "response.consent.ledger.yes.ulaw"
+    },
+    "response.consent.privacy": {
+      "promptId": "response.consent.privacy",
+      "spoken": "ਸਮਝ ਗਈ — ਰੋਜ਼ ਦੇ ਅੱਪਡੇਟ ਬੰਦ। ਜ਼ਰੂਰੀ ਸੁਰੱਖਿਆ ਅਲਰਟ ਫਿਰ ਵੀ ਜਾਣਗੇ।",
+      "hash": "181tjtryuijb",
+      "mp3": "response.consent.privacy.mp3",
+      "ulaw": "response.consent.privacy.ulaw"
+    },
+    "response.consent.revoked": {
+      "promptId": "response.consent.revoked",
+      "spoken": "ਠੀਕ ਹੈ। ਹੁਣ ਅੱਗੇ ਤੋਂ ਸਹਾਰਾ ਕਾਲ ਨਹੀਂ ਕਰੇਗੀ। ਪਰਿਵਾਰ ਨੂੰ ਦੱਸ ਦਿਆਂਗੇ।",
+      "hash": "18mz4o7rlx7h",
+      "mp3": "response.consent.revoked.mp3",
+      "ulaw": "response.consent.revoked.ulaw"
+    },
+    "response.four_moves": {
+      "promptId": "response.four_moves",
+      "spoken": "ਅੱਜ ਚਾਰ ਸੌਖੀਆਂ ਕਸਰਤਾਂ ਹਨ।",
+      "hash": "7kytvn1vzeqs",
+      "mp3": "response.four_moves.mp3",
+      "ulaw": "response.four_moves.ulaw"
+    },
+    "response.gate_skip_rest": {
+      "promptId": "response.gate_skip_rest",
+      "spoken": "ਅੱਜ ਕਸਰਤ ਨਹੀਂ। ਆਰਾਮ ਕਰੋ, ਪਾਪਾ ਜੀ। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸ ਦਿਆਂਗੀ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।",
+      "hash": "a15stgs8kwzg",
+      "mp3": "response.gate_skip_rest.mp3",
+      "ulaw": "response.gate_skip_rest.ulaw"
+    },
+    "response.gate_unsure_retry": {
+      "promptId": "response.gate_unsure_retry",
+      "spoken": "ਸਮਝ ਗਈ। ਇੱਕ ਵਾਰ ਫਿਰ ਸੋਚ ਕੇ ਬੋਲੋ। ਹਾਂ ਜਾਂ ਨਾ?",
+      "hash": "13marwk1l9zg",
+      "mp3": "response.gate_unsure_retry.mp3",
+      "ulaw": "response.gate_unsure_retry.ulaw"
+    },
+    "response.gentle_routine": {
+      "promptId": "response.gentle_routine",
+      "spoken": "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਅਸੀਂ ਸਿਰਫ਼ ਹਲਕਾ ਸਾਹ ਅਤੇ ਸਟ੍ਰੈਚਿੰਗ ਕਰਾਂਗੇ।",
+      "hash": "1pd9klv1wwh6",
+      "mp3": "response.gentle_routine.mp3",
+      "ulaw": "response.gentle_routine.ulaw"
+    },
+    "response.great": {
+      "promptId": "response.great",
+      "spoken": "ਬਹੁਤ ਚੰਗਾ!",
+      "hash": "1kzf7kboj8jn",
+      "mp3": "response.great.mp3",
+      "ulaw": "response.great.ulaw"
+    },
+    "response.limit_omitted": {
+      "promptId": "response.limit_omitted",
+      "spoken": "ਡਾਕਟਰ ਦੀਆਂ ਹੱਦਾਂ ਕਰਕੇ ਅੱਜ {moveDeva} ਨਹੀਂ। ਬਾਕੀ ਨਾਲ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ।",
+      "hash": "1eopggoma15k",
+      "mp3": "response.limit_omitted.mp3",
+      "ulaw": "response.limit_omitted.ulaw"
+    },
+    "response.ok": {
+      "promptId": "response.ok",
+      "spoken": "ਕੋਈ ਗੱਲ ਨਹੀਂ।",
+      "hash": "o62ozo7cd62w",
+      "mp3": "response.ok.mp3",
+      "ulaw": "response.ok.ulaw"
+    },
+    "response.pain_after_good": {
+      "promptId": "response.pain_after_good",
+      "spoken": "ਇਹ ਸੁਣ ਕੇ ਬਹੁਤ ਚੰਗਾ ਲੱਗਿਆ।",
+      "hash": "eibuulxecp69",
+      "mp3": "response.pain_after_good.mp3",
+      "ulaw": "response.pain_after_good.ulaw"
+    },
+    "response.pain_after_ok": {
+      "promptId": "response.pain_after_ok",
+      "spoken": "ਠੀਕ ਹੈ। ਥੋੜ੍ਹਾ ਆਰਾਮ ਕਰੋ।",
+      "hash": "bfjsax1kymdi",
+      "mp3": "response.pain_after_ok.mp3",
+      "ulaw": "response.pain_after_ok.ulaw"
+    },
+    "response.pain_after_rest": {
+      "promptId": "response.pain_after_rest",
+      "spoken": "ਆਰਾਮ ਕਰੋ। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸ ਦਿਆਂਗੀ।",
+      "hash": "uukzhs1l58ml",
+      "mp3": "response.pain_after_rest.mp3",
+      "ulaw": "response.pain_after_rest.ulaw"
+    },
+    "response.pain_low_good": {
+      "promptId": "response.pain_low_good",
+      "spoken": "ਇਹ ਸੁਣ ਕੇ ਚੰਗਾ ਲੱਗਿਆ!",
+      "hash": "lds2z81dvwlx",
+      "mp3": "response.pain_low_good.mp3",
+      "ulaw": "response.pain_low_good.ulaw"
+    },
+    "response.reschedule_half": {
+      "promptId": "response.reschedule_half",
+      "spoken": "ਠੀਕ ਹੈ ਪਾਪਾ ਜੀ, ਮੈਂ ਆਧੇ ਘੰਟੇ ਬਾਅਦ ਕਾਲ ਕਰਾਂਗੀ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।",
+      "hash": "1352uxv1yidc",
+      "mp3": "response.reschedule_half.mp3",
+      "ulaw": "response.reschedule_half.ulaw"
+    },
+    "response.reschedule_skip": {
+      "promptId": "response.reschedule_skip",
+      "spoken": "ਠੀਕ ਹੈ, ਮੈਂ {timePhraseDeva} ਫਿਰ ਕਾਲ ਕਰਾਂਗੀ। ਆਪਣਾ ਧਿਆਨ ਰੱਖੋ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।",
+      "hash": "tp9nyf1y07ko",
+      "mp3": "response.reschedule_skip.mp3",
+      "ulaw": "response.reschedule_skip.ulaw"
+    },
+    "response.slow_pace": {
+      "promptId": "response.slow_pace",
+      "spoken": "ਠੀਕ ਹੈ, ਅੱਜ ਹੌਲੀ-ਹੌਲੀ ਕਰਾਂਗੇ।",
+      "hash": "gezy6t464rm5",
+      "mp3": "response.slow_pace.mp3",
+      "ulaw": "response.slow_pace.ulaw"
+    },
+    "response.slower_next": {
+      "promptId": "response.slower_next",
+      "spoken": "ਠੀਕ ਹੈ, ਅਗਲੀ ਕਸਰਤ ਹੋਰ ਹੌਲੀ ਕਰਾਂਗੇ।",
+      "hash": "19yzwfs1mtyq",
+      "mp3": "response.slower_next.mp3",
+      "ulaw": "response.slower_next.ulaw"
+    },
+    "response.tomorrow_change": {
+      "promptId": "response.tomorrow_change",
+      "spoken": "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਸਮੇਂ ਬਦਲਣ ਲਈ ਦੱਸ ਦਿਆਂਗੀ। ਆਪਣਾ ਧਿਆਨ ਰੱਖੋ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ!",
+      "hash": "bl7tkj12d1kv",
+      "mp3": "response.tomorrow_change.mp3",
+      "ulaw": "response.tomorrow_change.ulaw"
+    },
+    "response.tomorrow_yes": {
+      "promptId": "response.tomorrow_yes",
+      "spoken": "ਬਹੁਤ ਚੰਗਾ। {timeDevaClause} ਗੱਲ ਕਰਦੇ ਹਾਂ। ਆਪਣਾ ਧਿਆਨ ਰੱਖੋ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ!",
+      "hash": "e7pey75hbuw7",
+      "mp3": "response.tomorrow_yes.mp3",
+      "ulaw": "response.tomorrow_yes.ulaw"
+    },
+    "retry.feedback": {
+      "promptId": "retry.feedback",
+      "spoken": "ਮਾਫ਼ ਕਰੋ, ਫਿਰ ਤੋਂ ਬੋਲੋ। ਠੀਕ ਹੈ, ਜਾਂ ਦਰਦ ਹੈ?",
+      "hash": "14dqkk1xd276",
+      "mp3": "retry.feedback.mp3",
+      "ulaw": "retry.feedback.ulaw"
+    },
+    "retry.pain": {
+      "promptId": "retry.pain",
+      "spoken": "ਮਾਫ਼ ਕਰੋ, ਫਿਰ ਤੋਂ ਬੋਲੋ। ਘੱਟ, ਥੋੜ੍ਹਾ, ਜਾਂ ਬਹੁਤ?",
+      "hash": "96nxmm1m1e86",
+      "mp3": "retry.pain.mp3",
+      "ulaw": "retry.pain.ulaw"
+    },
+    "retry.probe": {
+      "promptId": "retry.probe",
+      "spoken": "ਮਾਫ਼ ਕਰੋ, ਫਿਰ ਤੋਂ ਬੋਲੋ। ਥੋੜ੍ਹਾ ਜਾਂ ਬਹੁਤ?",
+      "hash": "vjuzn01x4dpk",
+      "mp3": "retry.probe.mp3",
+      "ulaw": "retry.probe.ulaw"
+    },
+    "retry.yesno": {
+      "promptId": "retry.yesno",
+      "spoken": "ਮਾਫ਼ ਕਰੋ, ਫਿਰ ਤੋਂ ਬੋਲੋ। ਹਾਂ ਜਾਂ ਨਾ?",
+      "hash": "ldjbczaafgsn",
+      "mp3": "retry.yesno.mp3",
+      "ulaw": "retry.yesno.ulaw"
+    },
+    "session.complete": {
+      "promptId": "session.complete",
+      "spoken": "ਸ਼ਾਬਾਸ਼ ਪਾਪਾ ਜੀ, ਅੱਜ ਦਾ ਕੰਮ ਹੋ ਗਿਆ!",
+      "hash": "11sh5vb1xodj",
+      "mp3": "session.complete.mp3",
+      "ulaw": "session.complete.ulaw"
+    },
+    "silence.are_you_there": {
+      "promptId": "silence.are_you_there",
+      "spoken": "ਪਾਪਾ ਜੀ, ਤੁਸੀਂ ਉੱਥੇ ਓ?",
+      "hash": "1bo005seqyjr",
+      "mp3": "silence.are_you_there.mp3",
+      "ulaw": "silence.are_you_there.ulaw"
+    },
+    "silence.goodbye": {
+      "promptId": "silence.goodbye",
+      "spoken": "ਲਗਦਾ ਹੈ ਅਜੇ ਗੱਲ ਨਹੀਂ ਹੋ ਪਾ ਰਹੀ। ਮੈਂ ਬਾਅਦ ਵਿੱਚ ਕੋਸ਼ਿਸ਼ ਕਰਾਂਗੀ। ਧਿਆਨ ਰੱਖੋ, ਪਾਪਾ ਜੀ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।",
+      "hash": "1mrg9gwgaowh",
+      "mp3": "silence.goodbye.mp3",
+      "ulaw": "silence.goodbye.ulaw"
+    },
+    "transition.next": {
+      "promptId": "transition.next",
+      "spoken": "ਬਹੁਤ ਵਧੀਆ। ਹੁਣ ਅਗਲੀ ਕਸਰਤ।",
+      "hash": "wotebuquiuj",
+      "mp3": "transition.next.mp3",
+      "ulaw": "transition.next.ulaw"
+    },
+    "ui.stop.call_112": {
+      "promptId": "ui.stop.call_112",
+      "spoken": "112 'ਤੇ ਕਾਲ ਕਰੋ",
+      "hash": "7504c010lob6",
+      "mp3": "ui.stop.call_112.mp3",
+      "ulaw": "ui.stop.call_112.ulaw"
+    },
+    "ui.stop.call_family": {
+      "promptId": "ui.stop.call_family",
+      "spoken": "{name} ਨੂੰ ਫੋਨ ਕਰੋ",
+      "hash": "zlmpc41stxyu",
+      "mp3": "ui.stop.call_family.mp3",
+      "ulaw": "ui.stop.call_family.ulaw"
+    },
+    "ui.stop.end_call": {
+      "promptId": "ui.stop.end_call",
+      "spoken": "ਕਾਲ ਖਤਮ ਕਰੋ",
+      "hash": "1sdw0ku1475t",
+      "mp3": "ui.stop.end_call.mp3",
+      "ulaw": "ui.stop.end_call.ulaw"
+    },
+    "ui.stop.you_said": {
+      "promptId": "ui.stop.you_said",
+      "spoken": "ਤੁਸੀਂ ਕਿਹਾ:",
+      "hash": "o8h9891qmcwg",
+      "mp3": "ui.stop.you_said.mp3",
+      "ulaw": "ui.stop.you_said.ulaw"
+    }
+  }
+}

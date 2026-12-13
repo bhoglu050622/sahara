@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<defs><linearGradient id="tb-g" x1="0" x2="1"><stop offset="0" stop-color="#B8860B"/><stop offset=".45" stop-color="#F6C343"/><stop offset="1" stop-color="#9A6A0A"/></linearGradient></defs>
+<path d="M32 2v8" stroke="#7A4E21" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="12" r="4" fill="url(#tb-g)"/>
+<style>.tb-swing{transform-box:view-box;transform-origin:32px 12px;animation:tb-s 3s ease-in-out infinite}@keyframes tb-s{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(9deg)}25%{transform:rotate(-7deg)}40%{transform:rotate(4deg)}50%{transform:rotate(-1deg)}}</style><g class="tb-swing">
+<path d="M20 44c0-14 2-28 12-28s12 14 12 28z" fill="url(#tb-g)"/><path d="M14 44h36a3 3 0 010 6H14a3 3 0 010-6z" fill="#B8860B"/><circle cx="32" cy="54" r="4" fill="#7A4E21"/><path d="M26 22c-2 6-2 14-2 20" stroke="#FFF3C4" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+</svg>

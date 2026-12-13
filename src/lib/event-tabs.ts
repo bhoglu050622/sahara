@@ -11,6 +11,7 @@ export interface EventTab {
 const PROVIDER_LABELS: Record<string, string> = {
   twilio: "Twilio",
   exotel: "Exotel",
+  vobiz: "Vobiz",
   meta: "Meta Cloud API",
   openai: "OpenAI",
 };

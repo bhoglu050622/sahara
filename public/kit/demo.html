@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sahara motion + illustration kit — internal demo</title><meta name="description" content="Internal demo of Sahara's motion and illustration kit: waveforms, WhatsApp bubbles, keypad phone and day/night skies."><meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('sahara-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="/fonts/fonts.css"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<script>fetch('/shared/base.css',{method:'HEAD'}).then(function(r){if(r.ok){var l=document.createElement('link');l.rel='stylesheet';l.href='/shared/base.css';document.head.insertBefore(l,document.querySelector('link[href="/kit/kit.css"]'));}}).catch(function(){});</script>
+<link rel="stylesheet" href="/kit/kit.css">
+<script src="/kit/kit.js" defer></script>
+<style>
+  *{box-sizing:border-box} body{margin:0;background:var(--bg,#FFFDF8);color:var(--ink,#14213D);font:400 18px/1.55 var(--font-body,'Mukta',sans-serif);transition:background-color .9s ease,color .9s ease}
+  h1,h2,h3{font-family:var(--font-head,'Baloo 2',sans-serif);line-height:1.05;margin:0}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+  .bar{position:sticky;top:0;z-index:20;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 28px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .bar b{font:800 22px/1 var(--font-head)} .bar .r{display:flex;gap:12px;align-items:center}
+  .pill{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font:600 15px/1 var(--font-body);cursor:pointer;min-height:44px}
+  .hero{position:relative;min-height:92vh;overflow:hidden;display:grid;align-items:center}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:40px;padding-bottom:140px}
+  .hero h1{font-size:clamp(46px,6.4vw,88px);font-weight:800;letter-spacing:-.02em}
+  .hero p{font-size:21px;max-width:34ch;color:var(--muted)}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:var(--haldi);color:var(--neel);border:0;border-radius:999px;padding:16px 26px;font:700 18px/1 var(--font-body);box-shadow:0 4px 0 #14213D;cursor:pointer;min-height:52px}
+  .cta:active{transform:translateY(3px);box-shadow:0 1px 0 #14213D}
+  .phone-stage{position:relative;justify-self:center;width:min(300px,70vw)}
+  .phone-stage .float-wa{position:absolute;right:-150px;top:40px;width:270px}
+  section.s{padding:96px 0;position:relative}
+  .s h2{font-size:clamp(34px,4vw,52px);margin-bottom:14px} .s .lead{color:var(--muted);max-width:56ch;margin:0 0 40px}
+  .grid{display:grid;gap:28px} .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:1.3fr 1fr 1fr}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg,28px);padding:28px;box-shadow:var(--shadow)}
+  .panel h3{font-size:22px;margin-bottom:6px} .panel p{margin:0 0 16px;color:var(--muted);font-size:16px}
+  .code{font:500 13px/1.5 ui-monospace,Menlo,monospace;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--muted);white-space:pre-wrap;margin-top:14px}
+  .stat{font:800 clamp(44px,5vw,68px)/1 var(--font-head);color:var(--ink)} .stat-l{color:var(--muted);font-size:16px}
+  .icons{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+  .icons div{display:grid;justify-items:center;gap:6px;padding:14px 4px;border-radius:16px;background:var(--surface-2);font-size:12px;color:var(--muted)}
+  .icons svg{width:30px;height:30px;color:var(--ink)}
+  .illos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .illo-card{border-radius:28px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);padding:18px}
+  .illo-card small{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+  .stop-row{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+  .dark{background:var(--neel,#14213D);color:#FFFDF8;border-radius:40px;padding:56px;position:relative;overflow:hidden}
+  .dark p{color:#C9D3E6}
+  .eyebrow-k{color:var(--call)} html[data-theme=night] .eyebrow-k{color:var(--haldi)}
+  .g2{align-items:start}
+  @media (max-width:900px){.hero .wrap,.g2,.g3,.stop-row{grid-template-columns:1fr}.phone-stage .float-wa{position:relative;right:auto;top:auto;width:100%;margin-top:40px}.icons{grid-template-columns:repeat(4,1fr)}.illos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><b>Sahara kit</b><div class="r">
+  <button class="pill" id="lang" type="button">हिं</button>
+  <button data-kit="theme-toggle" data-standalone aria-label="Toggle day and night"></button>
+</div></div>
+
+<header class="hero">
+  <div data-kit="sky" data-ground></div>
+  <div class="wrap" data-kit-intro="110">
+    <div>
+      <p data-step class="eyebrow-k" style="font-weight:600;margin:0 0 14px" data-en="Every morning at 7:30" data-hi="हर सुबह 7:30 बजे">Every morning at 7:30</p>
+      <h1 data-split>You can't be there every morning. Sahara calls Papa at 7:30.</h1>
+      <p data-step style="margin:22px 0 30px" data-en="A gentle exercise call on any phone, even a keypad one. Press 9 and it stops." data-hi="किसी भी फ़ोन पर एक प्यारी व्यायाम कॉल, कीपैड फ़ोन पर भी। 9 दबाएँ, कॉल रुक जाती है।">A gentle exercise call on any phone, even a keypad one. Press 9 and it stops.</p>
+      <div data-step><button class="cta" data-kit="magnetic" type="button"><svg class="kit-icon"><use href="/kit/svg/icons.svg#i-call"/></svg><span data-en="Hear a sample call" data-hi="नमूना कॉल सुनें">Hear a sample call</span></button></div>
+    </div>
+    <div class="phone-stage" data-step="scale">
+      <div data-kit="ringing-phone" data-caller="सहारा Sahara" data-sub="Morning exercise call" data-hi-sub="सुबह की व्यायाम कॉल" data-initial="स"></div>
+      <div class="float-wa" data-kit="wa-bubble" data-title="Sahara updates" data-subtitle="for Priya" data-initial="स" data-gap="1300">
+        <div data-msg data-time="7:44"><b>Papa finished today's session</b><br>12 min, 8 stretches. He said he felt "achha".</div>
+        <div data-msg data-from="out" data-time="7:45">Thank you! ❤️</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="s">
+    <h2>Voice, live</h2><p class="lead">Canvas waveform with a speech-like rhythm: bursts, pauses, phrase breaks. Pauses offscreen.</p>
+    <div class="grid g3">
+      <div class="panel" data-kit="tilt" data-glare><h3>Speaking</h3><p>data-style="bars"</p><div data-kit="waveform" data-bars="40" style="color:var(--call);--wave-h:72px"></div><div class="code">&lt;div data-kit="waveform" data-bars="40"&gt;&lt;/div&gt;</div></div>
+      <div class="panel" data-kit="tilt" data-glare><h3>Listening</h3><p>data-state="listening"</p><div data-kit="waveform" data-state="listening" data-bars="28" style="color:var(--haldi-hover,#D4A424);--wave-h:72px"></div></div>
+      <div class="panel" data-kit="tilt" data-glare><h3>Line</h3><p>data-style="line"</p><div data-kit="waveform" data-style="line" data-bars="48" style="color:var(--stop);--wave-h:72px"></div></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>The family's WhatsApp</h2><p class="lead">Typing dots, a spring-in bubble, ticks that turn blue once read, and a voice note whose progress actually plays.</p>
+    <div class="grid g2">
+      <div data-kit="wa-bubble" data-title="Sahara · Papa" data-subtitle="online" data-initial="स" data-loop="6000" data-autoplay>
+        <div data-msg data-time="7:41">Good morning! Papa's session is starting now.</div>
+        <div data-msg data-voice="0:42" data-time="7:52">Papa's voice note</div>
+        <div data-msg data-time="7:53"><b>Weekly report:</b> 6 of 7 mornings ✅. Knee pain mentioned on Tuesday, so we kept it gentle.</div>
+        <div data-msg data-from="out" data-time="7:55">So happy to see this 🙏</div>
+      </div>
+      <div class="panel">
+        <h3>Counters</h3><p>Count up when scrolled into view. Indian grouping, and Devanagari digits with data-digits="deva" (or "auto" to follow the Hindi toggle).</p>
+        <div class="grid g2" style="gap:22px">
+          <div><div class="stat" data-kit="counter" data-to="1200" data-suffix="+">0</div><div class="stat-l">elders called each morning</div></div>
+          <div><div class="stat" data-kit="counter" data-to="14" data-digits="deva">0</div><div class="stat-l">day streak, in Devanagari</div></div>
+          <div><div class="stat" data-kit="counter" data-to="700000" data-prefix="₹">0</div><div class="stat-l">lakh-style grouping</div></div>
+          <div><div class="stat" data-kit="counter" data-to="98.6" data-decimals="1" data-suffix="%" data-digits="auto">0</div><div class="stat-l">follows the Hindi toggle</div></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:28px;align-items:center;font-size:72px;color:var(--ink)">
+          <span data-kit="numeral" data-n="1"></span><span data-kit="numeral" data-n="2" data-every="2600"></span><span data-kit="numeral" data-n="3" data-every="2800"></span>
+          <span style="font-size:16px;color:var(--muted);max-width:22ch">Numeral swap, the way Sahara counts out loud</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="dark">
+      <div data-kit="sky" data-density=".6" data-mode="night" style="--orb-x:4%;--orb-y:10%;--moon-w:72px"></div>
+      <div class="stop-row" style="position:relative;z-index:2">
+        <button data-kit="stop9" data-keyboard style="--sz:150px"></button>
+        <div><h2 style="color:#FFFDF8">Stops instantly. Always.</h2><p>Press 9 on any phone, mid-sentence, and the session ends at once. Click it, or press 9 on your keyboard. It fires a <code>kit:stop</code> event that pages can hook into.</p>
+        <div data-kit="waveform" data-state="idle" data-bars="44" style="color:#FFFDF8;--wave-h:40px;max-width:420px" id="stopwave"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Speaks the family's language</h2>
+    <div data-kit="marquee" data-speed="50" style="padding:18px 0">
+      <span class="kit-lang kit-lang--live">हिंदी <small>Hindi</small></span>
+      <span class="kit-lang kit-lang--live">ਪੰਜਾਬੀ <small>Punjabi</small></span>
+      <span class="kit-lang kit-lang--live">English</span>
+      <span class="kit-lang kit-lang--soon">தமிழ் <small>soon</small></span>
+      <span class="kit-lang kit-lang--soon">বাংলা <small>soon</small></span>
+      <span class="kit-lang kit-lang--soon">मराठी <small>soon</small></span>
+      <span class="kit-lang kit-lang--soon">ગુજરાતી <small>soon</small></span>
+      <span class="kit-lang kit-lang--soon">తెలుగు <small>soon</small></span>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Illustrations</h2><p class="lead">Inline SVG with paper grain, built from Sahara's own world. Each one is a single <code>data-kit-svg</code> include.</p>
+    <div class="illos">
+      <div class="illo-card" data-kit="tilt"><div data-kit-svg="elder-couple" data-title="Elderly couple stretching on a rug"></div><small>elder-couple</small></div>
+      <div class="illo-card" data-kit="tilt"><div data-kit-svg="family-whatsapp" data-title="Daughter reading Papa's WhatsApp report"></div><small>family-whatsapp</small></div>
+      <div class="illo-card" data-kit="tilt"><div data-kit-svg="morning-window" data-title="Morning light through a jaali window"></div><small>morning-window</small></div>
+      <div class="illo-card" data-kit="tilt" style="display:grid;place-items:center"><div data-kit-svg="keypad-phone" data-float style="width:62%"></div><small>keypad-phone</small></div>
+      <div class="illo-card" data-kit="tilt" style="display:grid;place-items:center"><div data-kit-svg="smartphone-call" data-float style="width:58%"></div><small>smartphone-call</small></div>
+      <div class="illo-card" style="display:grid;gap:18px;align-content:center"><div data-kit-svg="deva-numerals"></div><div style="display:flex;gap:24px;justify-content:center;align-items:center"><div data-kit-svg="temple-bell" style="width:64px"></div><div data-kit-svg="diya" style="width:64px"></div><div data-kit-svg="wa-ticks" style="width:48px"></div></div><small>deva-numerals, temple-bell, diya, wa-ticks</small></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>24 icons, one stroke</h2><p class="lead">24px grid, 1.75 stroke, round joins. <code>&lt;svg class="kit-icon"&gt;&lt;use href="/kit/svg/icons.svg#i-call"/&gt;&lt;/svg&gt;</code></p>
+    <div class="icons" id="icons"></div>
+  </section>
+</main>
+<script>
+  var names='call stop heart calm rest missed-call report language keypad shield family sparkle-ai mic wave clock calendar chat check alert sun moon leaf walk chair'.split(' ');
+  document.getElementById('icons').innerHTML=names.map(function(n){return '<div><svg class="kit-icon"><use href="/kit/svg/icons.svg#i-'+n+'"/></svg>'+n+'</div>';}).join('');
+  document.getElementById('lang').addEventListener('click',function(){
+    var hi=document.documentElement.lang!=='hi'; document.documentElement.lang=hi?'hi':'en'; this.textContent=hi?'EN':'हिं';
+    document.querySelectorAll('[data-en]').forEach(function(el){ if(!el.closest('[data-split]')) el.textContent=el.getAttribute(hi?'data-hi':'data-en'); });
+    document.dispatchEvent(new CustomEvent('sahara:lang',{detail:{lang:hi?'hi':'en'}}));
+  });
+  document.addEventListener('kit:stop',function(){ var w=document.getElementById('stopwave'); w.setAttribute('data-state','idle'); });
+</script>
+<script src="/shared/sahara-api.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+{
+  "greeting.open": {
+    "display": "{greet} {sal}, main Sahara bol rahi haan.",
+    "spoken": "{greetDeva} {salDeva}, ਮੈਂ ਸਹਾਰਾ ਬੋਲ ਰਹੀ ਹਾਂ।"
+  },
+  "disclosure.short": {
+    "display": "Main Sahara haan — computer awaaz, doctor nahi. Gall likhi jaandi hai; awaaz save nahi hondi.",
+    "spoken": "ਮੈਂ ਸਹਾਰਾ ਹਾਂ — ਕੰਪਿਊਟਰ ਆਵਾਜ਼, ਡਾਕਟਰ ਨਹੀਂ। ਗੱਲ ਲਿਖੀ ਜਾਂਦੀ ਹੈ; ਆਵਾਜ਼ ਸੇਵ ਨਹੀਂ ਹੁੰਦੀ।"
+  },
+  "consent.ledger.intro": {
+    "display": "{family} ne eh setup kita. Main roz kasrat karwaungi, parivar nu chhota update bhejungi, te zaruri safety alert. 'Mat batana' boln te sirf routine update band; safety alert rehndi hai. Haan layi 1, nahi layi 2.",
+    "spoken": "{familyDeva} ਨੇ ਇਹ ਸੈੱਟਅੱਪ ਕੀਤਾ। ਮੈਂ ਰੋਜ਼ ਕਸਰਤ ਕਰਵਾਉਂਗੀ, ਪਰਿਵਾਰ ਨੂੰ ਛੋਟਾ ਅੱਪਡੇਟ ਭੇਜੂੰਗੀ, ਤੇ ਜ਼ਰੂਰੀ ਸੇਫ਼ਟੀ ਅਲਰਟ। 'ਮਤ ਬਤਾਨਾ' ਬੋਲਣ ਤੇ ਸਿਰਫ਼ ਰੁਟੀਨ ਅੱਪਡੇਟ ਬੰਦ; ਸੇਫ਼ਟੀ ਅਲਰਟ ਰਹਿੰਦੀ ਹੈ। ਹਾਂ ਲਈ 1, ਨਹੀਂ ਲਈ 2।"
+  },
+  "question.consent.ledger": {
+    "display": "Ki main tuhanu madad kar sakdi haan? Haan layi 1, nahi layi 2.",
+    "spoken": "ਕੀ ਮੈਂ ਤੁਹਾਨੂੰ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ? ਹਾਂ ਲਈ 1, ਨਹੀਂ ਲਈ 2।"
+  },
+  "question.consent.ledger.short": {
+    "display": "Haan layi 1, nahi layi 2.",
+    "spoken": "ਹਾਂ ਲਈ 1, ਨਹੀਂ ਲਈ 2।"
+  },
+  "response.consent.ledger.yes": {
+    "display": "Dhanbaad. Hun aj di kasrat shuru karde haan.",
+    "spoken": "ਧੰਨਵਾਦ। ਹੁਣ ਅੱਜ ਦੀ ਕਸਰਤ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ।"
+  },
+  "response.consent.ledger.no": {
+    "display": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili.",
+    "spoken": "ਠੀਕ ਹੈ। ਅੱਜ ਇੱਥੇ ਹੀ ਰੁਕਦੇ ਹਾਂ। ਪਰਿਵਾਰ ਨੂੰ ਦੱਸਾਂਗੇ — ਅਜੇ ਸਹਿਮਤੀ ਨਹੀਂ ਮਿਲੀ।"
+  },
+  "response.consent.privacy": {
+    "display": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi.",
+    "spoken": "ਸਮਝ ਗਈ — ਰੋਜ਼ ਦੇ ਅੱਪਡੇਟ ਬੰਦ। ਜ਼ਰੂਰੀ ਸੁਰੱਖਿਆ ਅਲਰਟ ਫਿਰ ਵੀ ਜਾਣਗੇ।"
+  },
+  "response.consent.revoked": {
+    "display": "Theek hai. Hun agge ton Sahara call nahi karegi. Parivar nu dass dange.",
+    "spoken": "ਠੀਕ ਹੈ। ਹੁਣ ਅੱਗੇ ਤੋਂ ਸਹਾਰਾ ਕਾਲ ਨਹੀਂ ਕਰੇਗੀ। ਪਰਿਵਾਰ ਨੂੰ ਦੱਸ ਦਿਆਂਗੇ।"
+  },
+  "alert.stop_now": {
+    "display": "Ruk jao, beh jao. Main ghar walan nu dass rahi haan.",
+    "spoken": "ਰੁਕ ਜਾਓ, ਬਹਿ ਜਾਓ। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸ ਰਹੀ ਹਾਂ।"
+  },
+  "alert.stop_rest": {
+    "display": "Aaram naal bethe raho. Aj di kasrat ethe hi band. Takleef vadhe taan turant 112 te call karo.",
+    "spoken": "ਆਰਾਮ ਨਾਲ ਬੈਠੇ ਰਹੋ। ਅੱਜ ਦੀ ਕਸਰਤ ਇੱਥੇ ਹੀ ਬੰਦ। ਤਕਲੀਫ਼ ਵਧੇ ਤਾਂ ਤੁਰੰਤ 112 ਤੇ ਕਾਲ ਕਰੋ।"
+  },
+  "count.tick": {
+    "display": "{word}...",
+    "spoken": "{wordDeva}..."
+  },
+  "exercise.count_reps": {
+    "display": "Main ginti kardi haan. Shuru karo.",
+    "spoken": "ਮੈਂ ਗਿਣਤੀ ਕਰਦੀ ਹਾਂ। ਸ਼ੁਰੂ ਕਰੋ।"
+  },
+  "exercise.count_seconds": {
+    "display": "Main {countLabel} tak ginti kardi haan. Shuru karo.",
+    "spoken": "ਮੈਂ {countLabelDeva} ਤੱਕ ਗਿਣਤੀ ਕਰਦੀ ਹਾਂ। ਸ਼ੁਰੂ ਕਰੋ।"
+  },
+  "exercise.intro": {
+    "display": "{ordinal} kasrat: {exName}.",
+    "spoken": "{ordinalDeva} ਕਸਰਤ: {exNameDeva}।"
+  },
+  "gentle.user_stop": {
+    "display": "Koi gal nahi, {sal}. Aj ethe hi rok dinde haan. Aaram karo ate paani pee lao. Main ghar walan nu dass dangi. Sat Sri Akal.",
+    "spoken": "ਕੋਈ ਗੱਲ ਨਹੀਂ, {salDeva}। ਅੱਜ ਇੱਥੇ ਹੀ ਰੋਕ ਦਿੰਦੇ ਹਾਂ। ਆਰਾਮ ਕਰੋ ਅਤੇ ਪਾਣੀ ਪੀ ਲਓ। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸ ਦਿਆਂਗੀ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।"
+  },
+  "keypad.feedback": {
+    "display": "Theek hai taan 1 dabao. Dard hove taan 2 dabao.",
+    "spoken": "ਠੀਕ ਹੈ ਤਾਂ 1 ਦਬਾਓ। ਦਰਦ ਹੋਵੇ ਤਾਂ 2 ਦਬਾਓ।"
+  },
+  "keypad.pain": {
+    "display": "Ghat layi 1, thoda layi 2, bahut layi 3 dabao.",
+    "spoken": "ਘੱਟ ਲਈ 1, ਥੋੜ੍ਹਾ ਲਈ 2, ਬਹੁਤ ਲਈ 3 ਦਬਾਓ।"
+  },
+  "keypad.probe": {
+    "display": "Thoda dard hove taan 1, bahut hove taan 2 dabao.",
+    "spoken": "ਥੋੜ੍ਹਾ ਦਰਦ ਹੋਵੇ ਤਾਂ 1, ਬਹੁਤ ਹੋਵੇ ਤਾਂ 2 ਦਬਾਓ।"
+  },
+  "keypad.yesno": {
+    "display": "Haan layi 1 dabao. Na layi 2 dabao.",
+    "spoken": "ਹਾਂ ਲਈ 1 ਦਬਾਓ। ਨਾ ਲਈ 2 ਦਬਾਓ।"
+  },
+  "praise.shabash": {
+    "display": "Shabash!",
+    "spoken": "ਸ਼ਾਬਾਸ਼!"
+  },
+  "question.confirm_tomorrow": {
+    "display": "{timeCap} fer call karaan?",
+    "spoken": "{timeDevaSuffix}"
+  },
+  "question.consent": {
+    "display": "Aj de 10 minute di kasrat kariye?",
+    "spoken": "ਅੱਜ ਦੇ 10 ਮਿੰਟ ਦੀ ਕਸਰਤ ਕਰੀਏ?"
+  },
+  "question.consent.short": {
+    "display": "Aj di kasrat kariye? Haan ya na?",
+    "spoken": "ਅੱਜ ਦੀ ਕਸਰਤ ਕਰੀਏ? ਹਾਂ ਜਾਂ ਨਾ?"
+  },
+  "question.feedback": {
+    "display": "Theek lagya? Koi dard?",
+    "spoken": "ਠੀਕ ਲੱਗਿਆ? ਕੋਈ ਦਰਦ?"
+  },
+  "question.gate_fall": {
+    "display": "Pichhle hafte koi digga ya diggn wangu lagya?",
+    "spoken": "ਪਿਛਲੇ ਹਫ਼ਤੇ ਕੋਈ ਡਿੱਗਿਆ ਜਾਂ ਡਿੱਗਣ ਵਾਂਗੂ ਲੱਗਿਆ?"
+  },
+  "question.gate_fall.short": {
+    "display": "Koi digga ya diggn wangu lagya? Haan ya na?",
+    "spoken": "ਕੋਈ ਡਿੱਗਿਆ ਜਾਂ ਡਿੱਗਣ ਵਾਂਗੂ ਲੱਗਿਆ? ਹਾਂ ਜਾਂ ਨਾ?"
+  },
+  "question.gate_q1": {
+    "display": "Aj chhaati vich dard, saah di takleef ya chakkar taan nahi?",
+    "spoken": "ਅੱਜ ਛਾਤੀ ਵਿੱਚ ਦਰਦ, ਸਾਹ ਦੀ ਤਕਲੀਫ਼ ਜਾਂ ਚੱਕਰ ਤਾਂ ਨਹੀਂ?"
+  },
+  "question.gate_q1.short": {
+    "display": "Chhaati, saah ya chakkar? Haan ya na?",
+    "spoken": "ਛਾਤੀ, ਸਾਹ ਜਾਂ ਚੱਕਰ? ਹਾਂ ਜਾਂ ਨਾ?"
+  },
+  "question.gate_q2": {
+    "display": "Aj bukhar, nawi sujan ya chot taan nahi?",
+    "spoken": "ਅੱਜ ਬੁਖ਼ਾਰ, ਨਵੀਂ ਸੂਜਨ ਜਾਂ ਚੋਟ ਤਾਂ ਨਹੀਂ?"
+  },
+  "question.gate_q2.short": {
+    "display": "Bukhar, sujan ya chot? Haan ya na?",
+    "spoken": "ਬੁਖ਼ਾਰ, ਸੂਜਨ ਜਾਂ ਚੋਟ? ਹਾਂ ਜਾਂ ਨਾ?"
+  },
+  "question.pain_after": {
+    "display": "Hun {bodyPart} dard kaisa hai? Ghat, thoda, ya bahut?",
+    "spoken": "ਹੁਣ {bodyPartDeva} ਦਰਦ ਕੈਸਾ ਹੈ? ਘੱਟ, ਥੋੜ੍ਹਾ, ਜਾਂ ਬਹੁਤ?"
+  },
+  "question.pain_before": {
+    "display": "Aj {bodyPart} dard kinna hai? Ghat, thoda, ya bahut?",
+    "spoken": "ਅੱਜ {bodyPartDeva} ਦਰਦ ਕਿੰਨਾ ਹੈ? ਘੱਟ, ਥੋੜ੍ਹਾ, ਜਾਂ ਬਹੁਤ?"
+  },
+  "question.pain_probe": {
+    "display": "Dard thoda hai ya bahut?",
+    "spoken": "ਦਰਦ ਥੋੜ੍ਹਾ ਹੈ ਜਾਂ ਬਹੁਤ?"
+  },
+  "question.reschedule": {
+    "display": "Aadhe ghante baad call karaan?",
+    "spoken": "ਆਧੇ ਘੰਟੇ ਬਾਅਦ ਕਾਲ ਕਰਾਂ?"
+  },
+  "response.four_moves": {
+    "display": "Aj chaar saukhiyan kasrataan han.",
+    "spoken": "ਅੱਜ ਚਾਰ ਸੌਖੀਆਂ ਕਸਰਤਾਂ ਹਨ।"
+  },
+  "response.gate_skip_rest": {
+    "display": "Aj kasrat nahi. Aaram karo, {sal}. Main ghar walan nu dass dangi. Sat Sri Akal.",
+    "spoken": "ਅੱਜ ਕਸਰਤ ਨਹੀਂ। ਆਰਾਮ ਕਰੋ, {salDeva}। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸ ਦਿਆਂਗੀ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।"
+  },
+  "response.gate_unsure_retry": {
+    "display": "Samajh gayi. Ek vaar fer soch ke bolo. Haan ya na?",
+    "spoken": "ਸਮਝ ਗਈ। ਇੱਕ ਵਾਰ ਫਿਰ ਸੋਚ ਕੇ ਬੋਲੋ। ਹਾਂ ਜਾਂ ਨਾ?"
+  },
+  "response.gentle_routine": {
+    "display": "Koi gal nahi. Aj asin sirf halka saah ate stretching karenge.",
+    "spoken": "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਅਸੀਂ ਸਿਰਫ਼ ਹਲਕਾ ਸਾਹ ਅਤੇ ਸਟ੍ਰੈਚਿੰਗ ਕਰਾਂਗੇ।"
+  },
+  "response.great": {
+    "display": "Bahut changa!",
+    "spoken": "ਬਹੁਤ ਚੰਗਾ!"
+  },
+  "response.limit_omitted": {
+    "display": "Doctor ke limit ke kaaran aaj {move} nahi. Baaki se shuru karte hain.",
+    "spoken": "ਡਾਕਟਰ ਦੀਆਂ ਹੱਦਾਂ ਕਰਕੇ ਅੱਜ {moveDeva} ਨਹੀਂ। ਬਾਕੀ ਨਾਲ ਸ਼ੁਰੂ ਕਰਦੇ ਹਾਂ।"
+  },
+  "response.ok": {
+    "display": "Koi gal nahi.",
+    "spoken": "ਕੋਈ ਗੱਲ ਨਹੀਂ।"
+  },
+  "response.pain_after_good": {
+    "display": "Eh sun ke bahut changa lagya.",
+    "spoken": "ਇਹ ਸੁਣ ਕੇ ਬਹੁਤ ਚੰਗਾ ਲੱਗਿਆ।"
+  },
+  "response.pain_after_ok": {
+    "display": "Theek hai. Thoda aaram karo.",
+    "spoken": "ਠੀਕ ਹੈ। ਥੋੜ੍ਹਾ ਆਰਾਮ ਕਰੋ।"
+  },
+  "response.pain_after_rest": {
+    "display": "Aaram karo. Main ghar walan nu dass dangi.",
+    "spoken": "ਆਰਾਮ ਕਰੋ। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸ ਦਿਆਂਗੀ।"
+  },
+  "response.pain_low_good": {
+    "display": "Eh sun ke changa lagya!",
+    "spoken": "ਇਹ ਸੁਣ ਕੇ ਚੰਗਾ ਲੱਗਿਆ!"
+  },
+  "response.reschedule_half": {
+    "display": "Theek hai {sal}, main aadhe ghante baad fer call karangi. Sat Sri Akal.",
+    "spoken": "ਠੀਕ ਹੈ {salDeva}, ਮੈਂ ਆਧੇ ਘੰਟੇ ਬਾਅਦ ਕਾਲ ਕਰਾਂਗੀ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।"
+  },
+  "response.reschedule_skip": {
+    "display": "Theek hai, main {timePhrase} fer call karangi. Apna dhyaan rakho. Sat Sri Akal.",
+    "spoken": "ਠੀਕ ਹੈ, ਮੈਂ {timePhraseDeva} ਫਿਰ ਕਾਲ ਕਰਾਂਗੀ। ਆਪਣਾ ਧਿਆਨ ਰੱਖੋ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।"
+  },
+  "response.slow_pace": {
+    "display": "Theek hai, aj hauli-hauli karenge.",
+    "spoken": "ਠੀਕ ਹੈ, ਅੱਜ ਹੌਲੀ-ਹੌਲੀ ਕਰਾਂਗੇ।"
+  },
+  "response.slower_next": {
+    "display": "Theek hai, agli kasrat aur dheere karenge.",
+    "spoken": "ਠੀਕ ਹੈ, ਅਗਲੀ ਕਸਰਤ ਹੋਰ ਹੌਲੀ ਕਰਾਂਗੇ।"
+  },
+  "response.tomorrow_change": {
+    "display": "Koi gal nahi. Main ghar walan nu samay badlan layi dass dangi. Apna dhyaan rakho. Sat Sri Akal!",
+    "spoken": "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਸਮੇਂ ਬਦਲਣ ਲਈ ਦੱਸ ਦਿਆਂਗੀ। ਆਪਣਾ ਧਿਆਨ ਰੱਖੋ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ!"
+  },
+  "response.tomorrow_yes": {
+    "display": "Bahut changa. {timeCap} gall karde haan. Apna dhyaan rakho. Sat Sri Akal!",
+    "spoken": "ਬਹੁਤ ਚੰਗਾ। {timeDevaClause} ਗੱਲ ਕਰਦੇ ਹਾਂ। ਆਪਣਾ ਧਿਆਨ ਰੱਖੋ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ!"
+  },
+  "retry.feedback": {
+    "display": "Maaf karo, fer ton bolo. Theek hai, ya dard hai?",
+    "spoken": "ਮਾਫ਼ ਕਰੋ, ਫਿਰ ਤੋਂ ਬੋਲੋ। ਠੀਕ ਹੈ, ਜਾਂ ਦਰਦ ਹੈ?"
+  },
+  "retry.pain": {
+    "display": "Maaf karo, fer ton bolo. Ghat, thoda, ya bahut?",
+    "spoken": "ਮਾਫ਼ ਕਰੋ, ਫਿਰ ਤੋਂ ਬੋਲੋ। ਘੱਟ, ਥੋੜ੍ਹਾ, ਜਾਂ ਬਹੁਤ?"
+  },
+  "retry.probe": {
+    "display": "Maaf karo, fer ton bolo. Thoda ya bahut?",
+    "spoken": "ਮਾਫ਼ ਕਰੋ, ਫਿਰ ਤੋਂ ਬੋਲੋ। ਥੋੜ੍ਹਾ ਜਾਂ ਬਹੁਤ?"
+  },
+  "retry.yesno": {
+    "display": "Maaf karo, fer ton bolo. Haan ya na?",
+    "spoken": "ਮਾਫ਼ ਕਰੋ, ਫਿਰ ਤੋਂ ਬੋਲੋ। ਹਾਂ ਜਾਂ ਨਾ?"
+  },
+  "session.complete": {
+    "display": "{praise} {sal}, aj da kamm ho gaya!",
+    "spoken": "{praiseDeva} {salDeva}, ਅੱਜ ਦਾ ਕੰਮ ਹੋ ਗਿਆ!"
+  },
+  "silence.are_you_there": {
+    "display": "{sal}, tusi othe o?",
+    "spoken": "{salDeva}, ਤੁਸੀਂ ਉੱਥੇ ਓ?"
+  },
+  "silence.goodbye": {
+    "display": "Lagda hai aje gall nahi ho pa rahi. Main baad vich fer koshish karangi. Apna dhyaan rakho, {sal}. Sat Sri Akal.",
+    "spoken": "ਲਗਦਾ ਹੈ ਅਜੇ ਗੱਲ ਨਹੀਂ ਹੋ ਪਾ ਰਹੀ। ਮੈਂ ਬਾਅਦ ਵਿੱਚ ਕੋਸ਼ਿਸ਼ ਕਰਾਂਗੀ। ਧਿਆਨ ਰੱਖੋ, {salDeva}। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।"
+  },
+  "transition.next": {
+    "display": "Bahut vadiya. Hun agli kasrat.",
+    "spoken": "ਬਹੁਤ ਵਧੀਆ। ਹੁਣ ਅਗਲੀ ਕਸਰਤ।"
+  },
+  "ui.stop.you_said": {
+    "display": "You said:",
+    "spoken": "ਤੁਸੀਂ ਕਿਹਾ:"
+  },
+  "ui.stop.call_112": {
+    "display": "Call 112",
+    "spoken": "112 'ਤੇ ਕਾਲ ਕਰੋ"
+  },
+  "ui.stop.call_family": {
+    "display": "Call {name}",
+    "spoken": "{name} ਨੂੰ ਫੋਨ ਕਰੋ"
+  },
+  "ui.stop.end_call": {
+    "display": "End call",
+    "spoken": "ਕਾਲ ਖਤਮ ਕਰੋ"
+  }
+}

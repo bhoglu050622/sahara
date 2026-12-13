@@ -1,0 +1,17 @@
+{
+  "locale": "bn",
+  "azure": {
+    "voice": "bn-IN-TanishaaNeural",
+    "rate": "-5%"
+  },
+  "bulbul": {
+    "model": "bulbul:v4-flash",
+    "language_code": "bn-IN",
+    "speaker": "roopa_hi_companion"
+  },
+  "sarvam": {
+    "language_code": "bn-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" fill="none">
+<defs>
+<radialGradient id="ec-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7A8"/><stop offset=".7" stop-color="#FFEFD3"/><stop offset="1" stop-color="#FFEFD3" stop-opacity="0"/></radialGradient>
+<linearGradient id="ec-saree" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#138A5A"/><stop offset="1" stop-color="#0B5E3D"/></linearGradient>
+<linearGradient id="ec-kurta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#EDE3CF"/></linearGradient>
+<linearGradient id="ec-vest" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3B63"/><stop offset="1" stop-color="#14213D"/></linearGradient>
+<pattern id="ec-rug" width="28" height="14" patternUnits="userSpaceOnUse"><rect width="28" height="14" fill="#E9B949"/><path d="M0 7l7-5 7 5-7 5zM14 7l7-5 7 5-7 5z" fill="#C62828" opacity=".55"/><circle cx="7" cy="7" r="1.6" fill="#FFFDF8"/><circle cx="21" cy="7" r="1.6" fill="#14213D"/></pattern>
+<pattern id="ec-border" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#F6C343"/><path d="M0 8l6-6 6 6" stroke="#B8860B" stroke-width="1.2" fill="none"/></pattern>
+<pattern id="ec-grain" width="80" height="80" patternUnits="userSpaceOnUse"><image href="/kit/grain.png" width="80" height="80" opacity="0.60"/></pattern>
+<style>.ec-arc{animation:ec-arc 1.6s linear infinite}@keyframes ec-arc{to{stroke-dashoffset:-26}}.ec-w{transform-box:view-box;transform-origin:208px 392px;animation:ec-sway 5s ease-in-out infinite}.ec-m{transform-box:view-box;transform-origin:379px 392px;animation:ec-sway 5s ease-in-out infinite reverse}@keyframes ec-sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.4deg)}}</style>
+</defs>
+<circle cx="280" cy="200" r="190" fill="url(#ec-sun)"/>
+<g stroke="#F6C343" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M280 18v22M150 70l14 16M410 70l-14 16M96 196h22M442 196h22"/></g>
+<path d="M60 404c60-14 380-14 440 0l-14 30H74z" fill="#14213D" opacity=".08"/>
+<path d="M90 392h380l20 32H70z" fill="url(#ec-rug)"/><path d="M90 392h380l3 6H87z M70 418h420l4 6H66z" fill="#C62828"/>
+<g id="ec-woman" class="ec-w">
+<!-- arms raised overhead (namaste stretch) -->
+<path d="M178 212c-14-40-20-82-6-120" stroke="#A9683F" stroke-width="17" stroke-linecap="round"/>
+<path d="M238 212c14-40 18-84 0-120" stroke="#B97A56" stroke-width="17" stroke-linecap="round"/>
+<path d="M170 96c6-14 20-22 34-20 14-2 26 4 36 18-10 0-20-2-30-8-12 6-26 10-40 10z" fill="#B97A56"/>
+<path d="M196 88l12-14 10 14-10 6z" fill="#A9683F"/>
+<g stroke="#F6C343" stroke-width="3"><path d="M175 120l14 3M231 120l-14 3"/></g>
+<!-- body / saree -->
+<path d="M176 214c6-20 18-30 32-30s26 10 32 30l18 178H160z" fill="url(#ec-saree)"/>
+<path d="M240 214c-30 22-52 60-58 100l-22 78h22c10-40 30-96 72-130z" fill="#0B5E3D" opacity=".5"/>
+<path d="M232 196c-22 30-46 70-52 110-4 28-12 60-20 86" stroke="url(#ec-border)" stroke-width="10"/>
+<path d="M160 386h98" stroke="url(#ec-border)" stroke-width="10"/>
+<path d="M186 200c8 8 36 8 44 0" stroke="#C62828" stroke-width="4" stroke-linecap="round"/>
+<!-- head -->
+<rect x="200" y="166" width="16" height="22" rx="6" fill="#A9683F"/>
+<ellipse cx="208" cy="150" rx="25" ry="28" fill="#B97A56"/>
+<path d="M183 146c0-20 12-30 25-30s25 10 25 30c-4-10-12-16-25-16s-20 6-25 16z" fill="#D9D4CC"/>
+<circle cx="208" cy="112" r="11" fill="#C9C3BA"/><path d="M200 108c5-3 11-3 16 0" stroke="#A9A39A" stroke-width="2"/>
+<circle cx="208" cy="141" r="2.6" fill="#C62828"/>
+<path d="M197 154q4 3 8 0M211 154q4 3 8 0" stroke="#3A2418" stroke-width="2" stroke-linecap="round"/>
+<path d="M201 166q7 5 14 0" stroke="#7A3A28" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="184" cy="156" r="3" fill="#F6C343"/><circle cx="232" cy="156" r="3" fill="#F6C343"/>
+<path d="M186 160c-2 6 0 12 6 14" stroke="#A9683F" stroke-width="2" opacity=".5"/>
+<!-- feet -->
+<path d="M176 392h22l4 8h-30zM218 392h22l6 8h-30z" fill="#A9683F"/>
+</g>
+<g id="ec-man" class="ec-m">
+<!-- side stretch: left arm overhead, right hand on hip -->
+<path d="M350 214c-20-30-36-64-44-104" stroke="#9E6444" stroke-width="18" stroke-linecap="round"/>
+<path d="M300 112c-4-10 0-20 8-22 8 0 12 8 10 16z" fill="#9E6444"/>
+<path d="M404 218c22 14 30 36 16 56-8 10-22 10-30 4" stroke="#9E6444" stroke-width="17" stroke-linecap="round"/>
+<!-- legs: pyjama -->
+<path d="M346 300h30l-2 92h-22zM378 300h30l4 92h-22z" fill="#FFFDF8"/><path d="M346 300h62l-2 14h-58z" fill="#E7DCC6"/>
+<!-- kurta -->
+<path d="M346 216c4-18 18-28 32-28s30 10 34 28l8 104h-82z" fill="url(#ec-kurta)"/>
+<path d="M352 216c4-14 14-24 26-26s26 8 30 26l-6 50c-16 6-32 6-46 0z" fill="url(#ec-vest)"/>
+<path d="M379 192v80" stroke="#F6C343" stroke-width="2"/><g fill="#F6C343"><circle cx="379" cy="214" r="2.2"/><circle cx="379" cy="232" r="2.2"/><circle cx="379" cy="250" r="2.2"/></g>
+<path d="M360 224h10M388 224h10" stroke="#3A4C7A" stroke-width="3" stroke-linecap="round"/>
+<!-- head -->
+<rect x="371" y="168" width="16" height="22" rx="6" fill="#8E5A3C"/>
+<ellipse cx="379" cy="148" rx="25" ry="28" fill="#9E6444"/>
+<path d="M354 144c0-16 10-28 25-28 16 0 25 12 25 28-4-6-8-10-12-12-6 4-18 6-30 4-4 2-6 4-8 8z" fill="#E8E4DD"/>
+<ellipse cx="353" cy="150" rx="4" ry="7" fill="#8E5A3C"/><ellipse cx="405" cy="150" rx="4" ry="7" fill="#8E5A3C"/>
+<g stroke="#14213D" stroke-width="2.2"><circle cx="369" cy="150" r="8" fill="#FFFDF8" fill-opacity=".25"/><circle cx="390" cy="150" r="8" fill="#FFFDF8" fill-opacity=".25"/><path d="M377 150h5M361 148l-7-2M398 148l7-2"/></g>
+<path d="M366 151q3 2 6 0M387 151q3 2 6 0" stroke="#2A160E" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M366 164c4-4 9-4 13-1 4-3 9-3 13 1-4 3-9 4-13 2-4 2-9 1-13-2z" fill="#E8E4DD"/>
+<path d="M372 170q7 4 14 0" stroke="#5A2C1E" stroke-width="2" stroke-linecap="round"/>
+<!-- feet -->
+<path d="M350 392h24l4 8h-32zM388 392h24l6 8h-32z" fill="#8E5A3C"/><path d="M346 396h32M384 396h34" stroke="#7A1A1A" stroke-width="3"/>
+</g>
+<!-- motion arcs (draw-on) -->
+<g stroke="#0F7B4F" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 9" opacity=".7">
+<path class="ec-arc" d="M148 92c-12-26-2-50 22-62"/><path class="ec-arc" d="M282 98c-6-30 8-52 34-58"/>
+</g>
+<!-- counted numerals -->
+<g font-family="Baloo 2,Mukta,sans-serif" font-weight="800" fill="#14213D">
+<g transform="translate(470 120)"><circle r="26" fill="#F6C343"/><text y="11" font-size="30" text-anchor="middle">३</text></g>
+<g transform="translate(90 250)" opacity=".85"><circle r="20" fill="#FFFDF8" stroke="#EBDDC2" stroke-width="2"/><text y="8" font-size="22" text-anchor="middle" fill="#0F7B4F">२</text></g>
+</g>
+<rect x="0" y="0" width="560" height="460" fill="url(#ec-grain)" opacity=".55"/>
+</svg>

@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
-import { DEMO_ELDER, DEMO_FAMILY, DEMO_OTP } from "@/lib/auth/constants";
-import { DemoEntryButtons } from "@/components/demo-entry-buttons";
+import { DEMO_OTP } from "@/lib/auth/constants";
 import { useI18n } from "@/components/i18n-provider";
 
 type Mode = "login" | "signup";
@@ -26,7 +25,6 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [role, setRole] = useState<"elder" | "family">("elder");
-  const [demoCode, setDemoCode] = useState(DEMO_OTP);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,7 +39,6 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? pick("Could not send OTP", "OTP नहीं भेजा जा सका"));
-      setDemoCode(data.demoCode ?? DEMO_OTP);
       setStep(mode === "signup" ? "role" : "otp");
     } catch (e) {
       setError((e as Error).message);
@@ -50,17 +47,15 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
     }
   };
 
-  const submit = async (useDemoPhone?: "elder" | "family") => {
+  const submit = async () => {
     setError(null);
     setBusy(true);
-    const p = useDemoPhone === "elder" ? DEMO_ELDER.phone : useDemoPhone === "family" ? DEMO_FAMILY.phone : phone;
-    const o = otp || DEMO_OTP;
     try {
       const url = mode === "login" ? "/api/auth/login" : "/api/auth/signup";
       const body =
         mode === "login"
-          ? { phone: p, otp: o, demo: !!useDemoPhone, uiLocale: locale }
-          : { name, phone: p, otp: o, role, uiLocale: locale };
+          ? { phone, otp: otp || DEMO_OTP, demo: false, uiLocale: locale }
+          : { name, phone, otp: otp || DEMO_OTP, role, uiLocale: locale };
       const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? pick("Something went wrong. Try again.", "कुछ गड़बड़ हुई। फिर कोशिश करें।"));
@@ -74,20 +69,13 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
 
   return (
     <div className="mx-auto w-full max-w-md space-y-6">
-      {mode === "login" && (
-        <>
-          <DemoEntryButtons />
-          <p className="text-center text-sm text-[#6B5C4E]">{t("auth.demoOrPhone")}</p>
-        </>
-      )}
-
       {step === "phone" && (
-        <div className="space-y-4 rounded-2xl border border-[#2A2118]/10 bg-white p-6">
+        <div className="space-y-4 rounded-2xl border border-[#2A2118]/10 bg-white p-6 shadow-sm shadow-[#2A2118]/5">
           {mode === "signup" && (
             <label className="block">
               <span className="text-sm font-medium text-[#5C4A3A]">{t("auth.nameLabel")}</span>
               <input
-                className="mt-1 w-full rounded-xl border border-[#E8D8C4] px-4 py-3 text-lg"
+                className="mt-1 w-full rounded-xl border border-[#E8D8C4] bg-[#FFFDFA] px-4 py-3 text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#0D7C66]"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ramesh Sharma"
@@ -97,7 +85,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
           <label className="block">
             <span className="text-sm font-medium text-[#5C4A3A]">{t("auth.phoneLabel")}</span>
             <input
-              className="mt-1 w-full rounded-xl border border-[#E8D8C4] px-4 py-3 text-lg tracking-wide"
+              className="mt-1 w-full rounded-xl border border-[#E8D8C4] bg-[#FFFDFA] px-4 py-3 text-lg tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#0D7C66]"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="98XXX XXXXX"
@@ -109,7 +97,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
             type="button"
             disabled={busy || (mode === "signup" && name.length < 2) || phone.length < 8}
             onClick={() => void sendOtp()}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D7C66] py-3.5 text-base font-medium text-white transition-colors hover:bg-[#0a6b58] disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D7C66] py-3.5 text-base font-medium text-white transition-colors hover:bg-[#0a6b58] disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D7C66]"
           >
             {busy ? <Loader2 className="size-5 animate-spin" /> : null}
             {t("auth.continue")}
@@ -118,7 +106,7 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
       )}
 
       {step === "role" && mode === "signup" && (
-        <div className="space-y-3 rounded-2xl border border-[#2A2118]/10 bg-white p-6">
+        <div className="space-y-3 rounded-2xl border border-[#2A2118]/10 bg-white p-6 shadow-sm shadow-[#2A2118]/5">
           <p className="font-[family-name:var(--font-mukta)] text-lg font-semibold">{t("auth.whoTitle")}</p>
           <button
             type="button"
@@ -145,12 +133,16 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
       )}
 
       {step === "otp" && (
-        <div className="space-y-4 rounded-2xl border border-[#2A2118]/10 bg-white p-6">
+        <div className="space-y-4 rounded-2xl border border-[#2A2118]/10 bg-white p-6 shadow-sm shadow-[#2A2118]/5">
           <p className="rounded-lg bg-[#F3EEE6] px-3 py-2 text-sm text-[#5C4A3A]">
-            {t("auth.demoOtpHint")} <strong className="text-lg font-medium tracking-[0.2em] tabular-nums">{demoCode}</strong>
+            {pick(
+              "Enter the 6-digit code we sent on WhatsApp.",
+              "WhatsApp पर भेजा 6 अंकों का कोड डालिए।",
+            )}
           </p>
           <input
-            className="w-full rounded-xl border border-[#E8D8C4] px-4 py-3 text-center text-2xl tracking-[0.35em]"
+            className="w-full rounded-xl border border-[#E8D8C4] bg-[#FFFDFA] px-4 py-3 text-center text-2xl tracking-[0.35em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#0D7C66]"
+            aria-label={pick("One-time password", "एक बार का पासवर्ड")}
             value={otp}
             onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
             placeholder="······"
@@ -166,16 +158,6 @@ export function PhoneAuthForm({ mode }: { mode: Mode }) {
             {busy ? <Loader2 className="size-5 animate-spin" /> : null}
             {mode === "login" ? t("auth.logIn") : t("auth.createAccount")}
           </button>
-          {mode === "login" && (
-            <div className="flex gap-2">
-              <button type="button" className="flex-1 rounded-lg border border-[#E8D8C4] py-2 text-sm" onClick={() => void submit("elder")}>
-                {pick("Demo elder", "डेमो बुज़ुर्ग")}
-              </button>
-              <button type="button" className="flex-1 rounded-lg border border-[#E8D8C4] py-2 text-sm" onClick={() => void submit("family")}>
-                {pick("Demo family", "डेमो परिवार")}
-              </button>
-            </div>
-          )}
         </div>
       )}
 

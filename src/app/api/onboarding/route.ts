@@ -1,25 +1,34 @@
-import { withStore } from "@/lib/server/store";
+import { withAuth, type AuthContext } from "@/lib/server/with-auth";
 import { randomUUID } from "node:crypto";
-import { currentUser } from "@/lib/auth/server-user";
 import { findInviteInAccounts, hydrateSnapshot, inviteCodeFor } from "@/lib/auth/account-snapshot";
 import { issueSession, rememberedAccounts } from "@/lib/auth/issue-session";
 import { ensureFamilyLink } from "@/lib/server/elders";
 import { readStore, updateStore } from "@/lib/server/store";
 import type { Condition, Language } from "@/lib/types";
 import { normalizePhone } from "@/lib/auth/otp";
+import { onboardingFamilySchema, parseElderBody } from "@/lib/validation";
 
 export const dynamic = "force-dynamic";
 
 const PLACEHOLDER_FAMILY_NAME = "Family";
 const PLACEHOLDER_FAMILY_WHATSAPP = "+919000000000";
 
-async function handlePOST(req: Request) {
-  const user = await currentUser();
-  if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
-
+async function handlePOST(req: Request, auth: AuthContext) {
+  const user = auth.user;
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
 
   if (user.role === "elder") {
+    const elderFields = parseElderBody({ ...body, phone: body.phone || user.phone, familyWhatsapp: body.familyWhatsapp || body.familyPhone });
+    if (elderFields.value) {
+      body.name = elderFields.value.name;
+      body.salutation = elderFields.value.salutation;
+      body.phone = elderFields.value.phone;
+      body.language = elderFields.value.language;
+      body.callTime = elderFields.value.callTime;
+      body.condition = elderFields.value.condition;
+      body.familyWhatsapp = elderFields.value.familyWhatsapp;
+      body.familyName = elderFields.value.familyName;
+    }
     const updated = updateStore((data) => {
       const u = data.users.find((x) => x.id === user.id);
       if (!u) throw new Error("User missing");
@@ -88,8 +97,9 @@ async function handlePOST(req: Request) {
   }
 
   // Family onboarding: link by invite code
-  const code = String(body.inviteCode ?? "").trim();
-  if (!code) return Response.json({ error: "Invite code required" }, { status: 400 });
+  const inviteParsed = onboardingFamilySchema.safeParse(body);
+  if (!inviteParsed.success) return Response.json({ error: "Invite code required" }, { status: 400 });
+  const code = inviteParsed.data.inviteCode;
 
   let invite = readStore().invites.find((i) => i.code === code);
   if (!invite) {
@@ -130,4 +140,4 @@ async function handlePOST(req: Request) {
   return Response.json({ ...updated, redirect: "/family" });
 }
 
-export const POST = withStore(handlePOST);
+export const POST = withAuth(handlePOST, { rateLimit: "none" });

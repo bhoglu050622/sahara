@@ -1,64 +1,59 @@
 "use client";
+import { isLatinMarketingUi } from "@/lib/i18n";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
+import { MotionConfig } from "motion/react";
 import Link from "next/link";
-import { Loader2, MessageCircle, RotateCcw, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { AlertTimeline } from "@/components/dashboard/alert-timeline";
+import { FiguresRow } from "@/components/dashboard/figures-row";
 import { Transcript } from "@/components/transcript";
-import { CONDITION_LABELS } from "@/lib/conversation/exercises";
-import { formatClock } from "@/lib/conversation/language";
+import { displaySalutation } from "@/lib/i18n/persona-display";
 import { formatDateTimeIST, formatDayLabel, formatTimeIST } from "@/lib/dates";
 import { STATUS_META } from "@/lib/labels";
 import { useAppState } from "@/lib/client/use-app-state";
-import { PAIN_LABEL, redFlagReason } from "@/lib/summary";
+import { buildAlertListTitle } from "@/lib/alert-display";
+import { PAIN_LABEL, redFlagLabelFor } from "@/lib/summary";
 import { cn } from "@/lib/utils";
 import type { SessionRecord } from "@/lib/types";
+import { displayElderQuote } from "@/lib/elder-spoken";
 import { computeStats } from "@/lib/stats";
 import { useI18n } from "@/components/i18n-provider";
-import { DEMO_IDS } from "@/lib/auth/constants";
 import { PainChart } from "./pain-chart";
 import { SessionCalendar } from "./session-calendar";
+import { FamilyOverviewHero } from "./family-overview-hero";
+import { WhatsAppPreviewCard } from "./whatsapp-preview-card";
+import { FamilyQuickActions } from "./family-quick-actions";
+import { AskPapaCard } from "./ask-papa-card";
+import { DataScreenShell, DataScreenSkeleton } from "@/components/data-screen-shell";
+import { resolveDataScreenPhase } from "@/lib/data-screen-state";
+import { useForcedDataState } from "@/lib/client/use-forced-data-state";
 
-/** A dashboard figure: label, the number, and what the number is measured against. */
-function Stat({ label, value, sub, urgent = false }: { label: string; value: string; sub: string; urgent?: boolean }) {
-  return (
-    <Card size="sm">
-      <CardContent>
-        <p className="text-sm text-muted-foreground">{label}</p>
-        <p className={cn("mt-2 text-3xl leading-none font-medium tabular-nums", urgent && "text-[#B42318]")}>{value}</p>
-        <p className="mt-2 text-sm text-muted-foreground">{sub}</p>
-      </CardContent>
-    </Card>
-  );
-}
-
-function SessionDetail({ session, elderLabel }: { session: SessionRecord; elderLabel: string }) {
+function SessionDetail({
+  session,
+  elderLabel,
+  callLocale,
+}: {
+  session: SessionRecord;
+  elderLabel: string;
+  callLocale: string;
+}) {
   const meta = STATUS_META[session.status];
   const { locale, pick } = useI18n();
-  const pain = (p: SessionRecord["painBefore"]) => (p ? (locale === "en" ? PAIN_LABEL[p].en : PAIN_LABEL[p].hi) : "—");
+  const pain = (p: SessionRecord["painBefore"]) => (p ? (isLatinMarketingUi(locale) ? PAIN_LABEL[p].en : PAIN_LABEL[p].hi) : "—");
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className={cn("rounded-md px-2 py-0.5 text-sm font-medium ring-1", meta.chip)}>
-          {locale === "en" ? meta.en : meta.hi}
+          {isLatinMarketingUi(locale) ? meta.en : meta.hi}
         </span>
         <span className="text-muted-foreground">
-          {formatDayLabel(session.date)}, {formatTimeIST(session.startedAt)}
+          {formatDayLabel(session.date, locale)}, {formatTimeIST(session.startedAt, locale)}
         </span>
         {session.routine === "gentle" && <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-900">{pick("Gentle routine", "हल्की कसरत")}</span>}
         {session.keypadUsed && <span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-900">{pick("Keypad used", "कीपैड से जवाब")}</span>}
-        {session.source === "seed" && <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">{pick("Demo data", "डेमो डेटा")}</span>}
       </div>
       <dl className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded-xl bg-muted p-2">
@@ -79,7 +74,8 @@ function SessionDetail({ session, elderLabel }: { session: SessionRecord; elderL
       {session.redFlag && (
         <p className="flex items-start gap-2 rounded-xl bg-red-50 p-3 text-red-900 ring-1 ring-red-200">
           <TriangleAlert className="mt-0.5 size-5 shrink-0" aria-hidden />
-          {pick("Stopped for", "रोका गया:")} {redFlagReason(session.redFlag)}: &ldquo;{session.redFlag.quote}&rdquo;
+          {pick("Stopped for", "रोका गया:")} {redFlagLabelFor(session.redFlag.category, locale)}: &ldquo;
+          {displayElderQuote(locale, callLocale, session.redFlag.quote)}&rdquo;
         </p>
       )}
       {session.concerns.length > 0 && (
@@ -90,129 +86,93 @@ function SessionDetail({ session, elderLabel }: { session: SessionRecord; elderL
         </ul>
       )}
       <div className="max-h-[460px] overflow-y-auto rounded-xl bg-background p-3 ring-1 ring-border">
-        <Transcript lines={session.transcript} elderLabel={elderLabel} autoScroll={false} />
+        <Transcript
+          lines={session.transcript}
+          elderLabel={elderLabel}
+          callLocale={callLocale}
+          latinToggle
+          autoScroll={false}
+        />
       </div>
     </div>
   );
 }
 
 export function Dashboard() {
+  return (
+    <Suspense fallback={<DataScreenSkeleton variant="dashboard" />}>
+      <DashboardBody />
+    </Suspense>
+  );
+}
+
+function DashboardBody() {
+  const forced = useForcedDataState();
   const { data, loading, error, refresh } = useAppState({ pollMs: 5000 });
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [resetting, setResetting] = useState(false);
-  const [resetOpen, setResetOpen] = useState(false);
   const { locale, pick } = useI18n();
 
   const stats = useMemo(() => (data ? computeStats(data.sessions, data.alerts) : null), [data]);
 
-  if (loading) {
+  const phase = resolveDataScreenPhase(forced, {
+    loading,
+    error: error ?? (!loading && !data ? "missing" : null),
+    isEmpty: Boolean(data && data.sessions.length === 0 && data.alerts.length === 0),
+  });
+
+  if (phase !== "ready" || !data || !stats) {
     return (
-      <div className="grid min-h-[40vh] place-items-center">
-        <Loader2 className="size-8 animate-spin text-muted-foreground" aria-label={pick("Loading", "लोड हो रहा है")} />
-      </div>
-    );
-  }
-  if (error || !data || !stats) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle>{pick("Could not load the dashboard", "डैशबोर्ड नहीं खुला")}</CardTitle>
-          <CardDescription>{error}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button className="h-11 px-4 text-base" onClick={() => refresh()}>
-            {pick("Try again", "फिर कोशिश करें")}
-          </Button>
-        </CardContent>
-      </Card>
+      <DataScreenShell
+        phase={phase === "ready" ? "loading" : phase}
+        variant="dashboard"
+        onRetry={() => void refresh()}
+        emptyAction={
+          <Link href="/family/schedule" className={cn(buttonVariants(), "min-h-11 px-4 text-base")}>
+            {pick("Set call time", "कॉल का समय")}
+          </Link>
+        }
+      >
+        {null}
+      </DataScreenShell>
     );
   }
 
-  const { elder, sessions, alerts } = data;
+  const { elder, sessions, alerts, consent } = data;
   const dayList = selectedDate ? sessions.filter((s) => s.date === selectedDate) : [];
   const selected =
     sessions.find((s) => s.id === selectedId) ?? (dayList.length ? dayList[0] : undefined) ?? sessions[0];
   const isLatest = selected?.id === sessions[0]?.id;
 
   const acknowledge = async (id: string) => {
-    await fetch(`/api/alerts/${id}`, { method: "PATCH" });
+    const ackRes = await fetch(`/api/alerts/${id}/ack`, { method: "POST" });
+    if (!ackRes.ok) await fetch(`/api/alerts/${id}`, { method: "PATCH" });
     refresh();
   };
 
-  const reset = async () => {
-    setResetting(true);
-    try {
-      await fetch("/api/reset", { method: "POST" });
-      setSelectedDate(null);
-      setSelectedId(null);
-      await refresh();
-      setResetOpen(false);
-    } finally {
-      setResetting(false);
-    }
-  };
-
   return (
+    <DataScreenShell phase="ready" variant="dashboard" onRetry={() => void refresh()}>
+    <MotionConfig reducedMotion="user">
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">
-            {pick(`${elder.salutation}'s progress`, `${elder.salutation} की प्रगति`)}
-          </h1>
-          <p className="text-muted-foreground">
-            {elder.name} · {locale === "en" ? CONDITION_LABELS[elder.condition].en : CONDITION_LABELS[elder.condition].hi} · {elder.city || "—"} ·{" "}
-            {pick(`daily call at ${formatClock(elder.callTime)}`, `रोज़ ${formatClock(elder.callTime)} पर कॉल`)}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {/* The call itself runs on the elder's phone (role-protected), so family gets the WhatsApp thread here. */}
-          <Link href="/family/whatsapp" className={cn(buttonVariants(), "h-12 px-4 text-base")}>
-            <MessageCircle aria-hidden /> {pick("WhatsApp updates", "WhatsApp अपडेट")}
-          </Link>
-          {/* Reset only restores Taya ji's demo data, so it is only offered on the demo profile. */}
-          {elder.id === DEMO_IDS.elder && (
-            <Dialog open={resetOpen} onOpenChange={setResetOpen}>
-              <DialogTrigger render={<Button variant="outline" className="h-12 px-4 text-base" />}>
-                <RotateCcw aria-hidden /> {pick("Reset demo", "डेमो रीसेट")}
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle className="text-lg">{pick("Reset demo data?", "डेमो डेटा रीसेट करें?")}</DialogTitle>
-                  <DialogDescription className="text-base">
-                    {pick(
-                      "This restores Taya ji's profile and two weeks of demo sessions, messages and alerts. Accounts you created stay.",
-                      "इससे ताया जी की प्रोफ़ाइल और दो हफ़्ते की डेमो कॉल, संदेश और अलर्ट वापस आ जाते हैं। आपके बनाए खाते बने रहते हैं।",
-                    )}
-                  </DialogDescription>
-                </DialogHeader>
-                <DialogFooter>
-                  <DialogClose render={<Button variant="outline" className="h-11 px-4" />}>{pick("Cancel", "रद्द करें")}</DialogClose>
-                  <Button className="h-11 px-4" onClick={reset} disabled={resetting}>
-                    {resetting && <Loader2 className="animate-spin" aria-hidden />} {pick("Reset", "रीसेट")}
-                  </Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-          )}
-        </div>
+      <FamilyOverviewHero
+        elder={elder}
+        weekDone={stats.weekDone}
+        safeStreak={stats.safeStreak}
+        latestSession={sessions[0]}
+      />
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <WhatsAppPreviewCard messages={data.messages} />
+        <FamilyQuickActions />
+        <AskPapaCard elderId={elder.id} salutation={elder.salutation} />
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label={pick("Done this week", "इस हफ़्ते पूरी")} value={String(stats.weekDone)} sub={pick("of 7 mornings", "7 में से सुबह")} />
-        <Stat label={pick("Streak", "लगातार")} value={String(stats.streak)} sub={pick(stats.streak === 1 ? "day in a row" : "days in a row", "दिन लगातार")} />
-        <Stat
-          label={pick("Pain change", "दर्द में बदलाव")}
-          value={stats.avgDrop === null ? "—" : `${stats.avgDrop >= 0 ? "−" : "+"}${Math.abs(stats.avgDrop).toFixed(1)}`}
-          sub={pick("levels, after vs before a call", "स्तर, कॉल के बाद बनाम पहले")}
-        />
-        <Stat
-          label={pick("Open alerts", "खुली सूचनाएँ")}
-          value={String(stats.openAlerts)}
-          sub={stats.openAlerts ? pick(`call ${elder.salutation} now`, `${elder.salutation} को अभी कॉल करें`) : pick("nothing waiting", "कुछ बाकी नहीं")}
-          urgent={stats.openAlerts > 0}
-        />
-      </div>
+      <FiguresRow
+        weekDone={stats.weekDone}
+        safeStreak={stats.safeStreak}
+        lastPain={stats.lastPain}
+        consent={consent ?? null}
+      />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="space-y-6">
@@ -265,10 +225,15 @@ export function Dashboard() {
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
                           <p className={cn("font-semibold", a.severity === "urgent" ? "text-red-800" : "text-amber-900")}>
-                            {a.severity === "urgent" ? pick("Urgent", "ज़रूरी") : pick("Note", "ध्यान दें")}: {a.reason}
+                            {buildAlertListTitle(a, locale, a.severity === "urgent" ? "urgent" : "note", {
+                              urgent: pick("Urgent", "ज़रूरी"),
+                              note: pick("Note", "ध्यान दें"),
+                            })}
                           </p>
-                          {a.quote && <p className="text-sm">&ldquo;{a.quote}&rdquo;</p>}
-                          <p className="text-xs text-muted-foreground">{formatDateTimeIST(a.createdAt)}</p>
+                          {a.severity !== "urgent" && a.quote && <p className="text-sm">&ldquo;{a.quote}&rdquo;</p>}
+                          {a.severity !== "urgent" ? (
+                            <p className="text-xs text-muted-foreground">{formatDateTimeIST(a.createdAt, locale)}</p>
+                          ) : null}
                         </div>
                         {a.acknowledged ? (
                           <span className="text-sm text-muted-foreground">{pick("Checked", "देख लिया")}</span>
@@ -278,6 +243,9 @@ export function Dashboard() {
                           </Button>
                         )}
                       </div>
+                      {a.severity === "urgent" && (
+                        <AlertTimeline alert={a} callLocale={elder.callLocale ?? "hi"} />
+                      )}
                       {a.sessionId && (
                         <button
                           type="button"
@@ -313,7 +281,7 @@ export function Dashboard() {
                       selected?.id === s.id ? "bg-primary text-primary-foreground ring-primary" : "ring-border hover:bg-muted",
                     )}
                   >
-                    {formatTimeIST(s.startedAt)} · {locale === "en" ? STATUS_META[s.status].en : STATUS_META[s.status].hi}
+                    {formatTimeIST(s.startedAt, locale)} · {isLatinMarketingUi(locale) ? STATUS_META[s.status].en : STATUS_META[s.status].hi}
                   </button>
                 ))}
               </div>
@@ -321,7 +289,11 @@ export function Dashboard() {
           </CardHeader>
           <CardContent>
             {selected ? (
-              <SessionDetail session={selected} elderLabel={elder.salutation} />
+              <SessionDetail
+                session={selected}
+                elderLabel={displaySalutation(locale, elder.salutation)}
+                callLocale={elder.callLocale ?? "hi"}
+              />
             ) : (
               <p className="py-10 text-center text-muted-foreground">
                 {pick("No calls yet. The first morning call will show here.", "अभी कोई कॉल नहीं। पहली सुबह की कॉल यहाँ दिखेगी।")}
@@ -331,5 +303,7 @@ export function Dashboard() {
         </Card>
       </div>
     </div>
+    </MotionConfig>
+    </DataScreenShell>
   );
 }

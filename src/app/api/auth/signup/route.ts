@@ -1,7 +1,7 @@
 import { withStore } from "@/lib/server/store";
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
-import { normalizePhone, verifyMockOtp } from "@/lib/auth/otp";
+import { normalizePhone, verifyOtp } from "@/lib/auth/otp";
 import { issueSession } from "@/lib/auth/issue-session";
 import { readStore, updateStore } from "@/lib/server/store";
 import { UI_LOCALE_COOKIE, parseUiLocale } from "@/lib/i18n";
@@ -23,8 +23,9 @@ async function handlePOST(req: Request) {
   if (body.role !== "elder" && body.role !== "family") {
     return Response.json({ error: "Invalid role" }, { status: 400 });
   }
-  if (!verifyMockOtp(body.phone, body.otp ?? "")) {
-    return Response.json({ error: "Invalid OTP" }, { status: 401 });
+  const verified = await verifyOtp(body.phone, body.otp ?? "");
+  if (!verified.ok) {
+    return Response.json({ error: verified.error }, { status: verified.status });
   }
 
   const phone = normalizePhone(body.phone);

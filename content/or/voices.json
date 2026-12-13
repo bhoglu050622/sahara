@@ -1,0 +1,17 @@
+{
+  "locale": "or",
+  "azure": {
+    "voice": "or-IN-SubhasiniNeural",
+    "rate": "-5%"
+  },
+  "bulbul": {
+    "model": "bulbul:v4-flash",
+    "language_code": "od-IN",
+    "speaker": "roopa_hi_companion"
+  },
+  "sarvam": {
+    "language_code": "od-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

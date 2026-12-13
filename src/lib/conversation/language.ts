@@ -10,7 +10,7 @@ export const LANGUAGE_LABELS: Record<Language, { hi: string; en: string }> = {
 };
 
 export const SALUTATIONS: Bilingual[] = [
-  { roman: "Taya ji", deva: "ताया जी" },
+  { roman: "Papa ji", deva: "पापा जी" },
   { roman: "Mama ji", deva: "मामा जी" },
   { roman: "Papa", deva: "पापा" },
   { roman: "Mummy", deva: "मम्मी" },

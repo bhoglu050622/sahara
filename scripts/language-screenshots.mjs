@@ -13,7 +13,7 @@ async function setLocale(page, locale) {
   const origin = new URL(BASE).origin;
   await page.context().addCookies([{ name: "sahara_ui_locale", value: locale, url: origin + "/" }]);
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-  const btn = page.getByRole("button", { name: locale === "en" ? /English/i : /हिंदी/ });
+  const btn = page.getByRole("button", { name: locale === "en-IN" ? /English/i : /हिंदी|हिन्दी/ });
   if (await btn.isVisible().catch(() => false)) await btn.click();
   await page.waitForTimeout(400);
 }
@@ -31,7 +31,7 @@ async function main() {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 
-  for (const locale of ["hi", "en"]) {
+  for (const locale of ["hi", "en-IN", "pa", "ur"]) {
     await setLocale(page, locale);
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
     await page.waitForTimeout(500);

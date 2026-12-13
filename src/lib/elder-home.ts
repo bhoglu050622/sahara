@@ -1,21 +1,13 @@
-import { dateKey, shiftDateKey } from "@/lib/dates";
+import { dateKey } from "@/lib/dates";
+import { completedStreakDays, safeStreakDays } from "@/lib/stats";
 import type { SessionRecord, WhatsAppMessage } from "@/lib/types";
 
-/**
- * Consecutive days with a completed session. Today only counts once it is done, so a
- * streak earned up to yesterday still shows in the morning before the call (same rule
- * as the family dashboard).
- */
+/** @deprecated Prefer `safeStreakDays` / `completedStreakDays` from `@/lib/stats`. */
 export function streakDays(sessions: SessionRecord[], today = dateKey(new Date())): number {
-  const completed = new Set(sessions.filter((s) => s.status === "completed").map((s) => s.date));
-  let streak = 0;
-  let d = completed.has(today) ? today : shiftDateKey(today, -1);
-  while (completed.has(d)) {
-    streak += 1;
-    d = shiftDateKey(d, -1);
-  }
-  return streak;
+  return completedStreakDays(sessions, today);
 }
+
+export { safeStreakDays, completedStreakDays };
 
 /** Today's most recent session (sessions are stored newest first, but don't rely on it). */
 export function todaySession(sessions: SessionRecord[], today = dateKey(new Date())) {

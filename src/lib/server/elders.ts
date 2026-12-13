@@ -8,7 +8,7 @@ export function listElders(data: StoreData): Elder[] {
 export function getElder(data: StoreData, elderId?: string): Elder | undefined {
   const elders = listElders(data);
   if (!elders.length) return undefined;
-  if (elderId) return elders.find((e) => e.id === elderId) ?? elders[0];
+  if (elderId) return elders.find((e) => e.id === elderId);
   return elders[0];
 }
 
@@ -18,7 +18,23 @@ export function elderForUser(data: StoreData, user: User): Elder | undefined {
     const link = data.familyLinks?.find((l) => l.familyUserId === user.id);
     if (link) return getElder(data, link.elderId);
   }
-  return getElder(data);
+  return undefined;
+}
+
+/** First family member linked to an elder (demo “primary” contact). */
+export function primaryFamilyUserId(data: StoreData, elderId: string): string | undefined {
+  const links = (data.familyLinks ?? []).filter((l) => l.elderId === elderId);
+  if (!links.length) return undefined;
+  return [...links].sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0]?.familyUserId;
+}
+
+export function canChangeElderPhone(data: StoreData, user: User, elderId: string): boolean {
+  if (user.role === "elder" && user.elderId === elderId) return true;
+  if (user.role === "family") {
+    const primary = primaryFamilyUserId(data, elderId);
+    return primary === user.id;
+  }
+  return false;
 }
 
 export function linkedEldersForFamily(data: StoreData, userId: string): Elder[] {

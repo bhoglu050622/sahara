@@ -1,4 +1,5 @@
 "use client";
+import { isLatinMarketingUi } from "@/lib/i18n";
 
 import { PAIN_LABEL } from "@/lib/summary";
 import { useI18n } from "@/components/i18n-provider";
@@ -54,7 +55,7 @@ export function PainChart({ sessions }: { sessions: SessionRecord[] }) {
             <g key={v}>
               <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} stroke="#2A2118" strokeOpacity="0.08" />
               <text x={PAD.left - 10} y={y(v) + 5} textAnchor="end" fontSize="14" fill="var(--muted-foreground)">
-                {locale === "en" ? PAIN_LABEL[level].en : PAIN_LABEL[level].hi}
+                {isLatinMarketingUi(locale) ? PAIN_LABEL[level].en : PAIN_LABEL[level].hi}
               </text>
             </g>
           );

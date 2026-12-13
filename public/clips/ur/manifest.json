@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "locale": "ur",
+  "provider": "edge-fallback",
+  "voice": "ur-IN-GulNeural",
+  "rate": "-5%",
+  "entries": {
+    "alert.stop_now": {
+      "promptId": "alert.stop_now",
+      "spoken": "رک جائیے، بیٹھے رہیے۔ میں گھر والوں کو بتا رہی ہوں۔",
+      "hash": "7ydaq21ldc0x",
+      "mp3": "alert.stop_now.mp3",
+      "ulaw": "alert.stop_now.ulaw"
+    },
+    "alert.stop_rest": {
+      "promptId": "alert.stop_rest",
+      "spoken": "आराम से बैठे रहिए। आज की कसरत यहीं बंद। तकलीफ़ बढ़े तो तुरंत 112 पर कॉल कीजिए।",
+      "hash": "1jlhvrk14wua",
+      "mp3": "alert.stop_rest.mp3",
+      "ulaw": "alert.stop_rest.ulaw"
+    },
+    "consent.ledger.intro": {
+      "promptId": "consent.ledger.intro",
+      "spoken": "रोहित जी ने यह सेटअप किया। मैं रोज़ कसरत गाइड करूँगी, परिवार को छोटा अपडेट और ज़रूरी सुरक्षा अलर्ट। 'मत बताना' पर सिर्फ़ रोज़ का अपडेट बंद; सुरक्षा अलर्ट रहती है। हाँ के लिए 1, नहीं के लिए 2।",
+      "hash": "1mg50xc5wsvp",
+      "mp3": "consent.ledger.intro.mp3",
+      "ulaw": "consent.ledger.intro.ulaw"
+    },
+    "count.tick": {
+      "promptId": "count.tick",
+      "spoken": "एक...",
+      "hash": "1m2658v8iiq6",
+      "mp3": "count.tick.mp3",
+      "ulaw": "count.tick.ulaw"
+    },
+    "disclosure.short": {
+      "promptId": "disclosure.short",
+      "spoken": "मैं सहारा हूँ — कंप्यूटर आवाज़, डॉक्टर नहीं। बात लिखी जाती है; आवाज़ सेव नहीं होती।",
+      "hash": "27mgos1ml392",
+      "mp3": "disclosure.short.mp3",
+      "ulaw": "disclosure.short.ulaw"
+    },
+    "exercise.count_reps": {
+      "promptId": "exercise.count_reps",
+      "spoken": "मैं गिनती करती हूँ। शुरू कीजिए।",
+      "hash": "1tgwqng1u1ju",
+      "mp3": "exercise.count_reps.mp3",
+      "ulaw": "exercise.count_reps.ulaw"
+    },
+    "exercise.count_seconds": {
+      "promptId": "exercise.count_seconds",
+      "spoken": "मैं दस तक गिनती करती हूँ। शुरू कीजिए।",
+      "hash": "poib93yco0tn",
+      "mp3": "exercise.count_seconds.mp3",
+      "ulaw": "exercise.count_seconds.ulaw"
+    },
+    "exercise.intro": {
+      "promptId": "exercise.intro",
+      "spoken": "पहली कसरत: कुर्सी पर पैर उछालना।",
+      "hash": "1wpz41g6m5zt",
+      "mp3": "exercise.intro.mp3",
+      "ulaw": "exercise.intro.ulaw"
+    },
+    "gentle.user_stop": {
+      "promptId": "gentle.user_stop",
+      "spoken": "कोई बात नहीं, पापा जी। आज यहीं रोक देते हैं। आराम कीजिए और पानी पी लीजिए। मैं घर वालों को बता दूँगी। नमस्ते।",
+      "hash": "1mmpt8vf8yt2",
+      "mp3": "gentle.user_stop.mp3",
+      "ulaw": "gentle.user_stop.ulaw"
+    },
+    "greeting.open": {
+      "promptId": "greeting.open",
+      "spoken": "नमस्ते पापा जी, मैं सहारा बोल रही हूँ।",
+      "hash": "1ywrdpb2il1v",
+      "mp3": "greeting.open.mp3",
+      "ulaw": "greeting.open.ulaw"
+    },
+    "keypad.feedback": {
+      "promptId": "keypad.feedback",
+      "spoken": "ठीक है तो 1 दबाइए। दर्द हो तो 2 दबाइए।",
+      "hash": "10k4nortnuyu",
+      "mp3": "keypad.feedback.mp3",
+      "ulaw": "keypad.feedback.ulaw"
+    },
+    "keypad.pain": {
+      "promptId": "keypad.pain",
+      "spoken": "कम के लिए 1, थोड़ा के लिए 2, बहुत के लिए 3 दबाइए।",
+      "hash": "1n7f711wzzbs",
+      "mp3": "keypad.pain.mp3",
+      "ulaw": "keypad.pain.ulaw"
+    },
+    "keypad.probe": {
+      "promptId": "keypad.probe",
+      "spoken": "थोड़ा दर्द हो तो 1, बहुत हो तो 2 दबाइए।",
+      "hash": "5rnmx0ltbz6s",
+      "mp3": "keypad.probe.mp3",
+      "ulaw": "keypad.probe.ulaw"
+    },
+    "keypad.yesno": {
+      "promptId": "keypad.yesno",
+      "spoken": "हाँ के लिए 1 दबाइए। ना के लिए 2 दबाइए।",
+      "hash": "7kxbr81195qu",
+      "mp3": "keypad.yesno.mp3",
+      "ulaw": "keypad.yesno.ulaw"
+    },
+    "praise.shabash": {
+      "promptId": "praise.shabash",
+      "spoken": "شاباش!",
+      "hash": "7t6ktqs7sssq",
+      "mp3": "praise.shabash.mp3",
+      "ulaw": "praise.shabash.ulaw"
+    },
+    "question.confirm_tomorrow": {
+      "promptId": "question.confirm_tomorrow",
+      "spoken": "{timeDevaSuffix}",
+      "hash": "w4xw7l3nf6e9",
+      "mp3": "question.confirm_tomorrow.mp3",
+      "ulaw": "question.confirm_tomorrow.ulaw"
+    },
+    "question.consent": {
+      "promptId": "question.consent",
+      "spoken": "آج کی کسرت کریں؟",
+      "hash": "ckbt4g1fmzif",
+      "mp3": "question.consent.mp3",
+      "ulaw": "question.consent.ulaw"
+    },
+    "question.consent.ledger": {
+      "promptId": "question.consent.ledger",
+      "spoken": "क्या मैं आपकी मदद कर सकती हूँ? हाँ के लिए 1, नहीं के लिए 2।",
+      "hash": "58lqbm6a69xq",
+      "mp3": "question.consent.ledger.mp3",
+      "ulaw": "question.consent.ledger.ulaw"
+    },
+    "question.consent.ledger.short": {
+      "promptId": "question.consent.ledger.short",
+      "spoken": "हाँ के लिए 1, नहीं के लिए 2।",
+      "hash": "1hhnwy51w6os",
+      "mp3": "question.consent.ledger.short.mp3",
+      "ulaw": "question.consent.ledger.short.ulaw"
+    },
+    "question.consent.short": {
+      "promptId": "question.consent.short",
+      "spoken": "आज की कसरत करें? हाँ या ना?",
+      "hash": "23gvdc1e4cxx",
+      "mp3": "question.consent.short.mp3",
+      "ulaw": "question.consent.short.ulaw"
+    },
+    "question.feedback": {
+      "promptId": "question.feedback",
+      "spoken": "ठीक लगा? कोई दर्द?",
+      "hash": "15b47bu1ygb7",
+      "mp3": "question.feedback.mp3",
+      "ulaw": "question.feedback.ulaw"
+    },
+    "question.gate_fall": {
+      "promptId": "question.gate_fall",
+      "spoken": "पिछले हफ़्ते कोई गिरना या गिरने जैसा लगा?",
+      "hash": "3gzhmo1vpf8q",
+      "mp3": "question.gate_fall.mp3",
+      "ulaw": "question.gate_fall.ulaw"
+    },
+    "question.gate_fall.short": {
+      "promptId": "question.gate_fall.short",
+      "spoken": "कोई गिरना या गिरने जैसा लगा? हाँ या ना?",
+      "hash": "1o0em7p15r58",
+      "mp3": "question.gate_fall.short.mp3",
+      "ulaw": "question.gate_fall.short.ulaw"
+    },
+    "question.gate_q1": {
+      "promptId": "question.gate_q1",
+      "spoken": "आज सीने में दर्द, साँस की तकलीफ या चक्कर तो नहीं?",
+      "hash": "182e0rv1lp73",
+      "mp3": "question.gate_q1.mp3",
+      "ulaw": "question.gate_q1.ulaw"
+    },
+    "question.gate_q1.short": {
+      "promptId": "question.gate_q1.short",
+      "spoken": "सीने, साँस या चक्कर? हाँ या ना?",
+      "hash": "1njl3wo1vlu8",
+      "mp3": "question.gate_q1.short.mp3",
+      "ulaw": "question.gate_q1.short.ulaw"
+    },
+    "question.gate_q2": {
+      "promptId": "question.gate_q2",
+      "spoken": "आज बुखार, नई सूजन या चोट तो नहीं?",
+      "hash": "10fg4p61fqel",
+      "mp3": "question.gate_q2.mp3",
+      "ulaw": "question.gate_q2.ulaw"
+    },
+    "question.gate_q2.short": {
+      "promptId": "question.gate_q2.short",
+      "spoken": "बुखार, सूजन या चोट? हाँ या ना?",
+      "hash": "4x8jcm1we3lw",
+      "mp3": "question.gate_q2.short.mp3",
+      "ulaw": "question.gate_q2.short.ulaw"
+    },
+    "question.pain_after": {
+      "promptId": "question.pain_after",
+      "spoken": "अब {bodyPartDeva} दर्द कैसा है? कम, थोड़ा, या बहुत?",
+      "hash": "5i7i6117sl4x",
+      "mp3": "question.pain_after.mp3",
+      "ulaw": "question.pain_after.ulaw"
+    },
+    "question.pain_before": {
+      "promptId": "question.pain_before",
+      "spoken": "आज {bodyPartDeva} दर्द कितना है? कम, थोड़ा, या बहुत?",
+      "hash": "xh3v192c41x9",
+      "mp3": "question.pain_before.mp3",
+      "ulaw": "question.pain_before.ulaw"
+    },
+    "question.pain_probe": {
+      "promptId": "question.pain_probe",
+      "spoken": "दर्द थोड़ा है या बहुत?",
+      "hash": "120klnkzho7p",
+      "mp3": "question.pain_probe.mp3",
+      "ulaw": "question.pain_probe.ulaw"
+    },
+    "question.reschedule": {
+      "promptId": "question.reschedule",
+      "spoken": "आधे घंटे बाद कॉल करूँ?",
+      "hash": "1pyh29so4stj",
+      "mp3": "question.reschedule.mp3",
+      "ulaw": "question.reschedule.ulaw"
+    },
+    "response.consent.ledger.no": {
+      "promptId": "response.consent.ledger.no",
+      "spoken": "ठीक है। आज यहीं रुकते हैं। परिवार को बता देंगे — अभी सहमति नहीं मिली।",
+      "hash": "1g9v6iki4nnp",
+      "mp3": "response.consent.ledger.no.mp3",
+      "ulaw": "response.consent.ledger.no.ulaw"
+    },
+    "response.consent.ledger.yes": {
+      "promptId": "response.consent.ledger.yes",
+      "spoken": "धन्यवाद। अब आज की कसरत शुरू करते हैं।",
+      "hash": "wb75tk71a6uk",
+      "mp3": "response.consent.ledger.yes.mp3",
+      "ulaw": "response.consent.ledger.yes.ulaw"
+    },
+    "response.consent.privacy": {
+      "promptId": "response.consent.privacy",
+      "spoken": "समझ गई — रोज़ के अपडेट बंद। ज़रूरी सुरक्षा अलर्ट फिर भी जाएँगी।",
+      "hash": "1mkcj5hoau0p",
+      "mp3": "response.consent.privacy.mp3",
+      "ulaw": "response.consent.privacy.ulaw"
+    },
+    "response.consent.revoked": {
+      "promptId": "response.consent.revoked",
+      "spoken": "ठीक है। अब आगे से सहारा कॉल नहीं करेगी। परिवार को बता देंगे।",
+      "hash": "859j8v13p2ta",
+      "mp3": "response.consent.revoked.mp3",
+      "ulaw": "response.consent.revoked.ulaw"
+    },
+    "response.four_moves": {
+      "promptId": "response.four_moves",
+      "spoken": "आज चार आसान कसरतें हैं।",
+      "hash": "f5zx9esbs1ny",
+      "mp3": "response.four_moves.mp3",
+      "ulaw": "response.four_moves.ulaw"
+    },
+    "response.gate_skip_rest": {
+      "promptId": "response.gate_skip_rest",
+      "spoken": "आज कसरत नहीं। आराम कीजिए, पापा जी। मैं घर वालों को बता दूँगी। नमस्ते।",
+      "hash": "1syimvda3xpw",
+      "mp3": "response.gate_skip_rest.mp3",
+      "ulaw": "response.gate_skip_rest.ulaw"
+    },
+    "response.gate_unsure_retry": {
+      "promptId": "response.gate_unsure_retry",
+      "spoken": "समझ गई। एक बार फिर सोच कर बोलिए। हाँ या ना?",
+      "hash": "175pr7ocl54s",
+      "mp3": "response.gate_unsure_retry.mp3",
+      "ulaw": "response.gate_unsure_retry.ulaw"
+    },
+    "response.gentle_routine": {
+      "promptId": "response.gentle_routine",
+      "spoken": "कोई बात नहीं। आज हम सिर्फ़ हल्की साँस और स्ट्रेचिंग करेंगे।",
+      "hash": "1j96li84jahf",
+      "mp3": "response.gentle_routine.mp3",
+      "ulaw": "response.gentle_routine.ulaw"
+    },
+    "response.great": {
+      "promptId": "response.great",
+      "spoken": "बहुत अच्छा!",
+      "hash": "1phvsed1wzcf",
+      "mp3": "response.great.mp3",
+      "ulaw": "response.great.ulaw"
+    },
+    "response.limit_omitted": {
+      "promptId": "response.limit_omitted",
+      "spoken": "डॉक्टर के लिमिट के कारण आज {moveDeva} नहीं। बाकी से शुरू करते हैं।",
+      "hash": "1bqtcdndcui6",
+      "mp3": "response.limit_omitted.mp3",
+      "ulaw": "response.limit_omitted.ulaw"
+    },
+    "response.ok": {
+      "promptId": "response.ok",
+      "spoken": "कोई बात नहीं।",
+      "hash": "jabrw4yfnbic",
+      "mp3": "response.ok.mp3",
+      "ulaw": "response.ok.ulaw"
+    },
+    "response.pain_after_good": {
+      "promptId": "response.pain_after_good",
+      "spoken": "यह सुनकर बहुत अच्छा लगा।",
+      "hash": "d8jsr5a75z55",
+      "mp3": "response.pain_after_good.mp3",
+      "ulaw": "response.pain_after_good.ulaw"
+    },
+    "response.pain_after_ok": {
+      "promptId": "response.pain_after_ok",
+      "spoken": "ठीक है। थोड़ा आराम कीजिए।",
+      "hash": "1b500w58qy5t",
+      "mp3": "response.pain_after_ok.mp3",
+      "ulaw": "response.pain_after_ok.ulaw"
+    },
+    "response.pain_after_rest": {
+      "promptId": "response.pain_after_rest",
+      "spoken": "आराम कीजिए। मैं घर वालों को बता दूँगी।",
+      "hash": "oc9hhq1fyiye",
+      "mp3": "response.pain_after_rest.mp3",
+      "ulaw": "response.pain_after_rest.ulaw"
+    },
+    "response.pain_low_good": {
+      "promptId": "response.pain_low_good",
+      "spoken": "यह सुनकर अच्छा लगा!",
+      "hash": "1pye53swm63s",
+      "mp3": "response.pain_low_good.mp3",
+      "ulaw": "response.pain_low_good.ulaw"
+    },
+    "response.reschedule_half": {
+      "promptId": "response.reschedule_half",
+      "spoken": "ठीक है पापा जी, मैं आधे घंटे बाद फिर कॉल करूँगी। नमस्ते।",
+      "hash": "fi2sbb9bh96r",
+      "mp3": "response.reschedule_half.mp3",
+      "ulaw": "response.reschedule_half.ulaw"
+    },
+    "response.reschedule_skip": {
+      "promptId": "response.reschedule_skip",
+      "spoken": "ठीक है, मैं {timePhraseDeva} फिर कॉल करूँगी। अपना ध्यान रखिए। नमस्ते।",
+      "hash": "xar7641xlftb",
+      "mp3": "response.reschedule_skip.mp3",
+      "ulaw": "response.reschedule_skip.ulaw"
+    },
+    "response.slow_pace": {
+      "promptId": "response.slow_pace",
+      "spoken": "ठीक है, आज धीरे-धीरे करेंगे।",
+      "hash": "fh2i7s1yqww8",
+      "mp3": "response.slow_pace.mp3",
+      "ulaw": "response.slow_pace.ulaw"
+    },
+    "response.slower_next": {
+      "promptId": "response.slower_next",
+      "spoken": "ठीक है, अगली कसरत और धीरे करेंगे।",
+      "hash": "1dodjvm1hcc5",
+      "mp3": "response.slower_next.mp3",
+      "ulaw": "response.slower_next.ulaw"
+    },
+    "response.tomorrow_change": {
+      "promptId": "response.tomorrow_change",
+      "spoken": "कोई बात नहीं। मैं घर वालों को समय बदलने के लिए बता दूँगी। अपना ध्यान रखिए। नमस्ते!",
+      "hash": "1ow9jxx1jkae",
+      "mp3": "response.tomorrow_change.mp3",
+      "ulaw": "response.tomorrow_change.ulaw"
+    },
+    "response.tomorrow_yes": {
+      "promptId": "response.tomorrow_yes",
+      "spoken": "बहुत अच्छा। {timeDevaClause} अपना ध्यान रखिए। नमस्ते!",
+      "hash": "1n2oamp1u3y6",
+      "mp3": "response.tomorrow_yes.mp3",
+      "ulaw": "response.tomorrow_yes.ulaw"
+    },
+    "retry.feedback": {
+      "promptId": "retry.feedback",
+      "spoken": "माफ़ कीजिए, फिर से बोलिए। ठीक है, या दर्द है?",
+      "hash": "mzx53p19k3rl",
+      "mp3": "retry.feedback.mp3",
+      "ulaw": "retry.feedback.ulaw"
+    },
+    "retry.pain": {
+      "promptId": "retry.pain",
+      "spoken": "माफ़ कीजिए, फिर से बोलिए। कम, थोड़ा, या बहुत?",
+      "hash": "dco3efbglmar",
+      "mp3": "retry.pain.mp3",
+      "ulaw": "retry.pain.ulaw"
+    },
+    "retry.probe": {
+      "promptId": "retry.probe",
+      "spoken": "माफ़ कीजिए, फिर से बोलिए। थोड़ा या बहुत?",
+      "hash": "wgeyo8f6o04o",
+      "mp3": "retry.probe.mp3",
+      "ulaw": "retry.probe.ulaw"
+    },
+    "retry.yesno": {
+      "promptId": "retry.yesno",
+      "spoken": "माफ़ कीजिए, फिर से बोलिए। हाँ या ना?",
+      "hash": "h4gtsd54hflx",
+      "mp3": "retry.yesno.mp3",
+      "ulaw": "retry.yesno.ulaw"
+    },
+    "session.complete": {
+      "promptId": "session.complete",
+      "spoken": "{praiseDeva} पापा जी, आज का काम हो गया!",
+      "hash": "uys0b1f2gvxh",
+      "mp3": "session.complete.mp3",
+      "ulaw": "session.complete.ulaw"
+    },
+    "silence.are_you_there": {
+      "promptId": "silence.are_you_there",
+      "spoken": "पापा जी, आप वहाँ हैं?",
+      "hash": "a70porg0vpq3",
+      "mp3": "silence.are_you_there.mp3",
+      "ulaw": "silence.are_you_there.ulaw"
+    },
+    "silence.goodbye": {
+      "promptId": "silence.goodbye",
+      "spoken": "लगता है अभी बात नहीं हो पा रही। मैं बाद में फिर कोशिश करूँगी। अपना ध्यान रखिए, पापा जी। नमस्ते।",
+      "hash": "16gb7p71oug4",
+      "mp3": "silence.goodbye.mp3",
+      "ulaw": "silence.goodbye.ulaw"
+    },
+    "transition.next": {
+      "promptId": "transition.next",
+      "spoken": "बहुत अच्छा। अब अगली कसरत।",
+      "hash": "jjcacz6vk1w",
+      "mp3": "transition.next.mp3",
+      "ulaw": "transition.next.ulaw"
+    },
+    "ui.stop.you_said": {
+      "promptId": "ui.stop.you_said",
+      "spoken": "آپ نے کہا:",
+      "hash": "thtmuw",
+      "mp3": "ui_stop_you_said.mp3",
+      "ulaw": "ui_stop_you_said.ulaw"
+    },
+    "ui.stop.call_112": {
+      "promptId": "ui.stop.call_112",
+      "spoken": "112 پر کال کریں",
+      "hash": "10udxgy",
+      "mp3": "ui_stop_call_112.mp3",
+      "ulaw": "ui_stop_call_112.ulaw"
+    },
+    "ui.stop.call_family": {
+      "promptId": "ui.stop.call_family",
+      "spoken": "{name} کو فون کریں",
+      "hash": "9o0oh8",
+      "mp3": "ui_stop_call_family.mp3",
+      "ulaw": "ui_stop_call_family.ulaw"
+    },
+    "ui.stop.end_call": {
+      "promptId": "ui.stop.end_call",
+      "spoken": "کال ختم کریں",
+      "hash": "1ohjz0k",
+      "mp3": "ui_stop_end_call.mp3",
+      "ulaw": "ui_stop_end_call.ulaw"
+    }
+  }
+}

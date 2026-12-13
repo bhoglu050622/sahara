@@ -1,0 +1,17 @@
+{
+  "locale": "en-IN",
+  "azure": {
+    "voice": "en-IN-NeerjaNeural",
+    "rate": "-5%"
+  },
+  "bulbul": {
+    "model": "bulbul:v4-flash",
+    "language_code": "en-IN",
+    "speaker": "ishita_en_customer"
+  },
+  "sarvam": {
+    "language_code": "en-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

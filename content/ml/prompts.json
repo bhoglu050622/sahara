@@ -1,0 +1,258 @@
+{
+  "greeting.open": {
+    "display": "{greet} {sal}, njan Sahara aanu samsarikkunnathu.",
+    "spoken": "{greetDeva} {salDeva}, ഞാൻ സഹാറ ആണ് സംസാരിക്കുന്നത്।"
+  },
+  "disclosure.short": {
+    "display": "Main Sahara hoon — computer awaaz, doctor nahi. Baat likhi jaati hai; awaaz save nahi hoti.",
+    "spoken": "मैं सहारा हूँ — कंप्यूटर आवाज़, डॉक्टर नहीं। बात लिखी जाती है; आवाज़ सेव नहीं होती।"
+  },
+  "consent.ledger.intro": {
+    "display": "{family} ne yeh setup kiya. Main roz kasrat guide karungi, family ko chhota update bhejungi, aur zaruri safety alert. 'Mat batana' bolne par sirf routine update band; safety alert rehti hai. Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "{familyDeva} ने यह सेटअप किया। मैं रोज़ कसरत गाइड करूँगी, परिवार को छोटा अपडेट और ज़रूरी सुरक्षा अलर्ट। 'मत बताना' पर सिर्फ़ रोज़ का अपडेट बंद; सुरक्षा अलर्ट रहती है। हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "question.consent.ledger": {
+    "display": "Kya main aapki madad kar sakti hoon? Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "क्या मैं आपकी मदद कर सकती हूँ? हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "question.consent.ledger.short": {
+    "display": "Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "response.consent.ledger.yes": {
+    "display": "Dhanyavaad. Ab aaj ki kasrat shuru karte hain.",
+    "spoken": "धन्यवाद। अब आज की कसरत शुरू करते हैं।"
+  },
+  "response.consent.ledger.no": {
+    "display": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili.",
+    "spoken": "ठीक है। आज यहीं रुकते हैं। परिवार को बता देंगे — अभी सहमति नहीं मिली।"
+  },
+  "response.consent.privacy": {
+    "display": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi.",
+    "spoken": "समझ गई — रोज़ के अपडेट बंद। ज़रूरी सुरक्षा अलर्ट फिर भी जाएँगी।"
+  },
+  "response.consent.revoked": {
+    "display": "Theek hai. Ab aage se Sahara call nahi karegi. Parivar ko bata denge.",
+    "spoken": "ठीक है। अब आगे से सहारा कॉल नहीं करेगी। परिवार को बता देंगे।"
+  },
+  "alert.stop_now": {
+    "display": "Nirthoo, irikkuka. Njan veettukare vivaram ariyikkam.",
+    "spoken": "നിർത്തൂ, ഇരിക്കുക. ഞാൻ വീട്ടുകാരെ വിവരം അറിയിക്കാം."
+  },
+  "alert.stop_rest": {
+    "display": "Sookshichu irikkuka. Innathe vyayamam ivide niruthunnu. Vedana koodukayanel udane 112-il vilikkuka.",
+    "spoken": "സൂക്ഷിച്ചു ഇരിക്കുക. ഇന്നത്തെ വ്യായാമം ഇവിടെ നിർത്തുന്നു. വേദന കൂടുകയാണെങ്കിൽ ഉടനെ 112-ൽ വിളിക്കുക."
+  },
+  "count.tick": {
+    "display": "{word}...",
+    "spoken": "{wordDeva}..."
+  },
+  "exercise.count_reps": {
+    "display": "Njan ennam. Thudangikkolu.",
+    "spoken": "ഞാൻ എണ്ണാം. തുടങ്ങിക്കോളൂ."
+  },
+  "exercise.count_seconds": {
+    "display": "Njan {countLabel} vare ennunnu. Thudangikkoo.",
+    "spoken": "ഞാൻ {countLabelDeva} വരെ എന്നുന്നു. തുടങ്ങിക്കൂ."
+  },
+  "exercise.intro": {
+    "display": "{ordinal} vyayamam: {exName}.",
+    "spoken": "{ordinalDeva} വ്യായാമം: {exNameDeva}।"
+  },
+  "gentle.user_stop": {
+    "display": "Saramilla, {sal}. Nammal innu ivide niruthunnu. Vishramikkuka, vellam kudikkuka. Njan veettukare ariyikkam. Namaskaram.",
+    "spoken": "സാരമില്ല, {salDeva}. നമ്മൾ ഇന്ന് ഇവിടെ നിർത്തുന്നു. വിശ്രമിക്കുക, വെള്ളം കുടിക്കുക. ഞാൻ വീട്ടുകാരെ അറിയിക്കാം. നമസ്കാരം."
+  },
+  "keypad.feedback": {
+    "display": "Sugamanenkil 1 amarthuka. Vedana undenkil 2 amarthuka.",
+    "spoken": "സുഖമാണെങ്കിൽ 1 അമർത്തുക. വേദന ഉണ്ടെങ്കിൽ 2 അമർത്തുക."
+  },
+  "keypad.pain": {
+    "display": "Kuranja vedanakku 1, cherithu 2, kooduthal enkil 3 amarthuka.",
+    "spoken": "കുറഞ്ഞ വേദനയ്ക്ക് 1, ചെറുതു 2, കൂടുതൽ എങ്കിൽ 3 അമർത്തുക."
+  },
+  "keypad.probe": {
+    "display": "Cheriya vedana enkil 1, kooduthal enkil 2 amarthuka.",
+    "spoken": "ചെറിയ വേദന എങ്കിൽ 1, കൂടുതൽ എങ്കിൽ 2 അമർത്തുക."
+  },
+  "keypad.yesno": {
+    "display": "Undu ennariyikkan 1 amarthuka. Illa ennariyikkan 2 amarthuka.",
+    "spoken": "ഉണ്ട് എന്നറിയിക്കാൻ 1 അമർത്തുക. ഇല്ല എന്നറിയിക്കാൻ 2 അമർത്തുക."
+  },
+  "praise.shabash": {
+    "display": "Shabash!",
+    "spoken": "ശബാഷ്!"
+  },
+  "question.confirm_tomorrow": {
+    "display": "{timeCap} njan veendum vilikkatte?",
+    "spoken": "{timeDevaSuffix}"
+  },
+  "question.consent": {
+    "display": "Innu patthu nimishathe vyaayam cheyyaamo?",
+    "spoken": "ഇന്ന് പത്തു മിനിറ്റത്തെ വ്യായാമം ചെയ്യാമോ?"
+  },
+  "question.consent.short": {
+    "display": "Innathe vyaayam cheyyaamo? Undenkil undu, allenkililla.",
+    "spoken": "ഇന്നത്തെ വ്യായാമം ചെയ്യാമോ? ഉണ്ടെങ്കിൽ ഉണ്ട്, അല്ലെങ്കിലില്ല."
+  },
+  "question.feedback": {
+    "display": "Sugamano? Vallatha vedana undoo?",
+    "spoken": "സുഖമാണോ? വല്ലാത്ത വേദന ഉണ്ടോ?"
+  },
+  "question.gate_fall": {
+    "display": "Pichhle hafte koi girna ya girne jaisa laga?",
+    "spoken": "पिछले हफ़्ते कोई गिरना या गिरने जैसा लगा?"
+  },
+  "question.gate_fall.short": {
+    "display": "Koi girna ya girne jaisa laga? Haan ya na?",
+    "spoken": "कोई गिरना या गिरने जैसा लगा? हाँ या ना?"
+  },
+  "question.gate_q1": {
+    "display": "Aaj seene mein dard, saans ki takleef ya chakkar to nahi?",
+    "spoken": "आज सीने में दर्द, साँस की तकलीफ या चक्कर तो नहीं?"
+  },
+  "question.gate_q1.short": {
+    "display": "Seene, saans ya chakkar? Haan ya na?",
+    "spoken": "सीने, साँस या चक्कर? हाँ या ना?"
+  },
+  "question.gate_q2": {
+    "display": "Aaj bukhar, nayi sujan ya chot to nahi?",
+    "spoken": "आज बुखार, नई सूजन या चोट तो नहीं?"
+  },
+  "question.gate_q2.short": {
+    "display": "Bukhar, sujan ya chot? Haan ya na?",
+    "spoken": "बुखार, सूजन या चोट? हाँ या ना?"
+  },
+  "question.pain_after": {
+    "display": "Ippo {bodyPart} vedana engane undu? Kurachu, cheruthayi, atho valiya vedanayo?",
+    "spoken": "ഇപ്പോൾ {bodyPartDeva} വേദന എങ്ങനെ ഉണ്ട്? കുറച്ചു, ചെറുതായി, അതോ വലിയ വേദനയോ?"
+  },
+  "question.pain_before": {
+    "display": "Innu {bodyPart} vedana ethra undu? Kurachu, cheruthayi, atho valiya vedanayo?",
+    "spoken": "ഇന്ന് {bodyPartDeva} വേദന എത്ര ഉണ്ട്? കുറച്ചു, ചെറുതായി, അതോ വലിയ വേദനയോ?"
+  },
+  "question.pain_probe": {
+    "display": "Vedana cherithano atho kooduthal undo?",
+    "spoken": "വേദന ചെറുതാണോ അതോ കൂടുതൽ ഉണ്ടോ?"
+  },
+  "question.reschedule": {
+    "display": "Ara mnikkoor kazhinju vilikkatte?",
+    "spoken": "അര മണിക്കൂർ കഴിഞ്ഞ് വിളിക്കട്ടെ?"
+  },
+  "response.four_moves": {
+    "display": "Innu naalu eluppamulla vyaayam undu.",
+    "spoken": "ഇന്ന് നാലു എളുപ്പമുള്ള വ്യായാമം ഉണ്ട്."
+  },
+  "response.gate_skip_rest": {
+    "display": "Aaj kasrat nahi. Aaram kijiye, {sal}. Main ghar walon ko bata dungi. Namaste.",
+    "spoken": "आज कसरत नहीं। आराम कीजिए, {salDeva}। मैं घर वालों को बता दूँगी। नमस्ते।"
+  },
+  "response.gate_unsure_retry": {
+    "display": "Samajh gayi. Ek baar phir soch kar boliye. Haan ya na?",
+    "spoken": "समझ गई। एक बार फिर सोच कर बोलिए। हाँ या ना?"
+  },
+  "response.gentle_routine": {
+    "display": "Kuzhappamilla. Innu namukku lghuvaaya shwaasayum stretchingum mathram cheyyaam.",
+    "spoken": "കുഴപ്പമില്ല. ഇന്ന് നമുക്ക് ലഘുവായ ശ്വാസവും സ്ട്രെച്ചിങ്ങും മാത്രം ചെയ്യാം."
+  },
+  "response.great": {
+    "display": "Valare nannayi!",
+    "spoken": "വളരെ നന്നായി!"
+  },
+  "response.limit_omitted": {
+    "display": "Doctor ke limit ke kaaran aaj {move} nahi. Baaki se shuru karte hain.",
+    "spoken": "डॉक्टर के लिमिट के कारण आज {moveDeva} नहीं। बाकी से शुरू करते हैं।"
+  },
+  "response.ok": {
+    "display": "Kuzhappamilla.",
+    "spoken": "കുഴപ്പമില്ല."
+  },
+  "response.pain_after_good": {
+    "display": "Ithu kettathil valare santhoshamayi.",
+    "spoken": "ഇത് കേട്ടതിൽ വളരെ സന്തോഷമായി."
+  },
+  "response.pain_after_ok": {
+    "display": "Shari. Kurachude vishramikkuka.",
+    "spoken": "ശരി. കുറച്ചുകൂടി വിശ്രമിക്കുക."
+  },
+  "response.pain_after_rest": {
+    "display": "Vishramikkuka. Njan veettukare ariyikkam.",
+    "spoken": "വിശ്രമിക്കുക. ഞാൻ വീട്ടുകാരെ അറിയിക്കാം."
+  },
+  "response.pain_low_good": {
+    "display": "Ithu kettathil santhosham!",
+    "spoken": "ഇത് കേട്ടതിൽ സന്തോഷം!"
+  },
+  "response.reschedule_half": {
+    "display": "Shari {sal}, njan ara manikkoorku sesham veendum vilikkam. Namaskaram.",
+    "spoken": "ശരി {salDeva}, ഞാൻ അര മണിക്കൂറിനു ശേഷം വീണ്ടും വിളിക്കാം. നമസ്കാരം."
+  },
+  "response.reschedule_skip": {
+    "display": "Shari, njan {timePhrase} veendum vilikkam. Sookshikkuka. Namaskaram.",
+    "spoken": "ശരി, ഞാൻ {timePhraseDeva} വീണ്ടും വിളിക്കാം. സൂക്ഷിക്കുക. നമസ്കാരം."
+  },
+  "response.slow_pace": {
+    "display": "Shari, njanu nanamayi cheyyam.",
+    "spoken": "ശരി, നമുക്ക് നനമായി ചെയ്യാം."
+  },
+  "response.slower_next": {
+    "display": "Shari, adutha vyayamam kooduthal slow aayi cheyyam.",
+    "spoken": "ശരി, അടുത്ത വ്യായാമം കൂടുതൽ സ്ലോ ആയി ചെയ്യാം."
+  },
+  "response.tomorrow_change": {
+    "display": "Kuzhappamilla. Njan veettukarodu samayam maataranu parayam. Sookshikkuka. Namaskaram!",
+    "spoken": "കുഴപ്പമില്ല. ഞാൻ വീട്ടുകാരോട് സമയം മാറ്റാണു പറയാം. സൂക്ഷിക്കുക. നമസ്‌കാരം!"
+  },
+  "response.tomorrow_yes": {
+    "display": "Valare nallathu. {timeCap} samsarikkam. Sookshikkuka. Namaskaram!",
+    "spoken": "വളരെ നല്ലത്. {timeDevaClause} സൂക്ഷിക്കുക. നമസ്കാരം!"
+  },
+  "retry.feedback": {
+    "display": "Kshamikkanam, onnoodi parayumo? Sugamano, atho vedana undo?",
+    "spoken": "ക്ഷമിക്കണം, ഒന്നുകൂടി പറയുമോ? സുഖമാണോ, അതോ വേദന ഉണ്ടോ?"
+  },
+  "retry.pain": {
+    "display": "Kshamikkanam, onnoodi parayumo? Kurachilla, cherithu, atho kooduthal?",
+    "spoken": "ക്ഷമിക്കണം, ഒന്നുകൂടി പറയുമോ? കുറച്ചില്ല, ചെറുതു, അതോ കൂടുതൽ?"
+  },
+  "retry.probe": {
+    "display": "Kshamikkanam, onnoodi parayumo? Cherithano kooduthalo?",
+    "spoken": "ക്ഷമിക്കണം, ഒന്നുകൂടി പറയുമോ? ചെറുതാണോ കൂടുതലോ?"
+  },
+  "retry.yesno": {
+    "display": "Kshamikkanam, onnoodi parayumo? Undu ennengil illa.",
+    "spoken": "ക്ഷമിക്കണം, ഒന്നുകൂടി പറയുമോ? ഉണ്ടെന്നെങ്കിൽ ഇല്ല."
+  },
+  "session.complete": {
+    "display": "{praise} {sal}, innathe joli kazhinju!",
+    "spoken": "{praiseDeva} {salDeva}, ഇന്നത്തെ ജോലി കഴിഞ്ഞു!"
+  },
+  "silence.are_you_there": {
+    "display": "{sal}, ningal avide undo?",
+    "spoken": "{salDeva}, നിങ്ങൾ അവിടെ ഉണ്ടോ?"
+  },
+  "silence.goodbye": {
+    "display": "Ippo samsarikkan pattunnilla ennu thonunnu. Njan pinneeduthe sramikkam. Sookshikkuka, {sal}. Namaskaram.",
+    "spoken": "ഇപ്പോൾ സംസാരിക്കാൻ പറ്റുന്നില്ല എന്ന് തോന്നുന്നു. ഞാൻ പിന്നെടുത്തേ ശ്രമിക്കാം. സൂക്ഷിക്കുക, {salDeva}. നമസ്കാരം."
+  },
+  "transition.next": {
+    "display": "Romba nannayirikkuvunnu. Ini adutha vyaayam.",
+    "spoken": "വളരെ നന്നായിരിക്കുന്നു. ഇനി അടുത്ത വ്യായാമം."
+  },
+  "ui.stop.you_said": {
+    "display": "You said:",
+    "spoken": "നിങ്ങൾ പറഞ്ഞത്:"
+  },
+  "ui.stop.call_112": {
+    "display": "Call 112",
+    "spoken": "112-ലേക്ക് കോൾ ചെയ്യുക"
+  },
+  "ui.stop.call_family": {
+    "display": "Call {name}",
+    "spoken": "{name}-നെ ഫോൺ ചെയ്യുക"
+  },
+  "ui.stop.end_call": {
+    "display": "End call",
+    "spoken": "കോൾ അവസാനിപ്പിക്കുക"
+  }
+}

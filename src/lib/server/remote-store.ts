@@ -1,5 +1,6 @@
 import { Redis } from "@upstash/redis";
 import type { StoreData } from "@/lib/types";
+import { getStorePrefix } from "./store-context";
 
 /**
  * Optional shared store for serverless hosting (Vercel), where instances don't share /tmp.
@@ -17,10 +18,9 @@ interface Wrapped {
   r: Rec;
 }
 
-const PREFIX = process.env.SAHARA_REDIS_PREFIX || "sahara:v1";
-const key = (c: string) => `${PREFIX}:${c}`;
-const META = `${PREFIX}:meta`;
-const SEED_LOCK = `${PREFIX}:seedlock`;
+const key = (c: string) => `${getStorePrefix()}:${c}`;
+const metaKey = () => `${getStorePrefix()}:meta`;
+const seedLockKey = () => `${getStorePrefix()}:seedlock`;
 
 let client: Redis | null | undefined;
 export function redis(): Redis | null {
@@ -66,7 +66,7 @@ function parse(v: unknown): Wrapped | null {
 export async function loadRemote(): Promise<{ data: StoreData; base: Baseline } | null> {
   const r = redis()!;
   const p = r.pipeline();
-  p.hgetall(META);
+  p.hgetall(metaKey());
   for (const c of COLLECTIONS) p.hgetall(key(c));
   const [meta, ...cols] = ((await p.exec()) as unknown[]).map(asObject);
   if (!meta || !meta.seededAt) return null;
@@ -123,7 +123,7 @@ export async function pushChanges(data: StoreData, base: Baseline, { seed = fals
     }
   }
   if (data.seededAt !== base.seededAt) {
-    p.hset(META, { seededAt: data.seededAt });
+    p.hset(metaKey(), { seededAt: data.seededAt });
     base.seededAt = data.seededAt;
     n++;
   }
@@ -133,7 +133,7 @@ export async function pushChanges(data: StoreData, base: Baseline, { seed = fals
 
 /** Only one instance seeds an empty Redis; the rest wait for it. */
 export async function trySeedLock(): Promise<boolean> {
-  const ok = await redis()!.set(SEED_LOCK, "1", { nx: true, ex: 30 });
+  const ok = await redis()!.set(seedLockKey(), "1", { nx: true, ex: 30 });
   return ok === "OK";
 }
 

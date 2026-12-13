@@ -1,0 +1,258 @@
+{
+  "greeting.open": {
+    "display": "{greet} {sal}, hu sahara bolu chhu.",
+    "spoken": "{greetDeva} {salDeva}, હું સહારા બોલું છું."
+  },
+  "disclosure.short": {
+    "display": "Main Sahara hoon — computer awaaz, doctor nahi. Baat likhi jaati hai; awaaz save nahi hoti.",
+    "spoken": "मैं सहारा हूँ — कंप्यूटर आवाज़, डॉक्टर नहीं। बात लिखी जाती है; आवाज़ सेव नहीं होती।"
+  },
+  "consent.ledger.intro": {
+    "display": "{family} ne yeh setup kiya. Main roz kasrat guide karungi, family ko chhota update bhejungi, aur zaruri safety alert. 'Mat batana' bolne par sirf routine update band; safety alert rehti hai. Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "{familyDeva} ने यह सेटअप किया। मैं रोज़ कसरत गाइड करूँगी, परिवार को छोटा अपडेट और ज़रूरी सुरक्षा अलर्ट। 'मत बताना' पर सिर्फ़ रोज़ का अपडेट बंद; सुरक्षा अलर्ट रहती है। हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "question.consent.ledger": {
+    "display": "Kya main aapki madad kar sakti hoon? Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "क्या मैं आपकी मदद कर सकती हूँ? हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "question.consent.ledger.short": {
+    "display": "Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "response.consent.ledger.yes": {
+    "display": "Dhanyavaad. Ab aaj ki kasrat shuru karte hain.",
+    "spoken": "धन्यवाद। अब आज की कसरत शुरू करते हैं।"
+  },
+  "response.consent.ledger.no": {
+    "display": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili.",
+    "spoken": "ठीक है। आज यहीं रुकते हैं। परिवार को बता देंगे — अभी सहमति नहीं मिली।"
+  },
+  "response.consent.privacy": {
+    "display": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi.",
+    "spoken": "समझ गई — रोज़ के अपडेट बंद। ज़रूरी सुरक्षा अलर्ट फिर भी जाएँगी।"
+  },
+  "response.consent.revoked": {
+    "display": "Theek hai. Ab aage se Sahara call nahi karegi. Parivar ko bata denge.",
+    "spoken": "ठीक है। अब आगे से सहारा कॉल नहीं करेगी। परिवार को बता देंगे।"
+  },
+  "alert.stop_now": {
+    "display": "Roki jao, besi jao. Hu ghar valo ne kahu chhu.",
+    "spoken": "રોકી જાઓ, બેસી જાઓ. હું ઘર વાળાને કહું છું."
+  },
+  "alert.stop_rest": {
+    "display": "Aaram thi besine raho. Aaj ni kasrat tyaaj bandh. Taklif vadhe to turant 112 par call karo.",
+    "spoken": "આરામથી બેસીને રહો. આજની કસરત ત્યાજ બંધ. તકલીફ વધે તો તુરંત 112 પર કોલ કરો."
+  },
+  "count.tick": {
+    "display": "{word}...",
+    "spoken": "{wordDeva}..."
+  },
+  "exercise.count_reps": {
+    "display": "Hu ginti karu chhu. Shuru karo.",
+    "spoken": "હું ગણતરી કરું છું. શરુ કરો."
+  },
+  "exercise.count_seconds": {
+    "display": "Hu {countLabel} sudhi ginti karu chhu. Shuru karo.",
+    "spoken": "હું {countLabelDeva} સુધી ગણતરી કરું છું. શરુ કરો."
+  },
+  "exercise.intro": {
+    "display": "{ordinal} kasrat: {exName}.",
+    "spoken": "{ordinalDeva} कसरत: {exNameDeva}।"
+  },
+  "gentle.user_stop": {
+    "display": "Koi vat nathi, {sal}. Aaj tyaaj roki deiye chhiye. Aaram karo ane pani pi lo. Hu ghar valo ne kais. Namaste.",
+    "spoken": "કોઈ વાત નથી, {salDeva}. આજ ત્યાજ રોકી દઈએ છીએ. આરામ કરો અને પાણી પી લો. હું ઘર વાળાને કઈશ. નમસ્તે."
+  },
+  "keypad.feedback": {
+    "display": "Saru hoy to 1 dabao. Dard hoy to 2 dabao.",
+    "spoken": "સારું હોય તો 1 દબાવો. દર્દ હોય તો 2 દબાવો."
+  },
+  "keypad.pain": {
+    "display": "Ocha mate 1, thoda mate 2, bahu mate 3 dabao.",
+    "spoken": "ઓછા માટે 1, થોડા માટે 2, બહુ માટે 3 દબાવો."
+  },
+  "keypad.probe": {
+    "display": "Thodu dard hoy to 1, bahu hoy to 2 dabao.",
+    "spoken": "થોડું દર્દ હોય તો 1, બહુ હોય તો 2 દબાવો."
+  },
+  "keypad.yesno": {
+    "display": "Haan mate 1 dabao. Na mate 2 dabao.",
+    "spoken": "હા માટે 1 દબાવો. ના માટે 2 દબાવો."
+  },
+  "praise.shabash": {
+    "display": "Shabash!",
+    "spoken": "શાબાશ!"
+  },
+  "question.confirm_tomorrow": {
+    "display": "{timeCap} fare call karu?",
+    "spoken": "{timeDevaSuffix}"
+  },
+  "question.consent": {
+    "display": "Aaj na das minut ni kasrat kariye?",
+    "spoken": "આજના દસ મિનિટની કસરત કરીએ?"
+  },
+  "question.consent.short": {
+    "display": "Aaj ni kasrat kariye? Haan ke na?",
+    "spoken": "આજની કસરત કરીએ? હા કે ના?"
+  },
+  "question.feedback": {
+    "display": "Saru lagyu? Koi dard?",
+    "spoken": "સારું લાગ્યું? કોઈ દર્દ?"
+  },
+  "question.gate_fall": {
+    "display": "Gya havtare koi padva jevu lagyu hatu?",
+    "spoken": "ગયા હફ્તે કોઈ પડવા જેવું લાગ્યું હતું?"
+  },
+  "question.gate_fall.short": {
+    "display": "Koi padva jevu lagyu? Haan ke na?",
+    "spoken": "કોઈ પડવા જેવું લાગ્યું? હા કે ના?"
+  },
+  "question.gate_q1": {
+    "display": "Aaj chhati ma dard, shvas ni taklif ke chakkar to nathi na?",
+    "spoken": "આજ છાતીમાં દર્દ, શ્વાસની તકલીફ કે ચક્કર તો નથી ના?"
+  },
+  "question.gate_q1.short": {
+    "display": "Chhati, shvas ke chakkar? Haan ke na?",
+    "spoken": "છાતી, શ્વાસ કે ચક્કર? હા કે ના?"
+  },
+  "question.gate_q2": {
+    "display": "Aaj tav, navi sujan ke ijajaat to nathi na?",
+    "spoken": "આજ તાવ, નવી સૂજન કે ઇજા તો નથી ના?"
+  },
+  "question.gate_q2.short": {
+    "display": "Tav, sujan ke ijajaat? Haan ke na?",
+    "spoken": "તાવ, સૂજન કે ઇજા? હા કે ના?"
+  },
+  "question.pain_after": {
+    "display": "Have {bodyPart} ma dard kem chhe? Ochu, thodu, ke bahu?",
+    "spoken": "હવે {bodyPartDeva} માં દર્દ કેમ છે? ઓછું, થોડું, કે બહુ?"
+  },
+  "question.pain_before": {
+    "display": "Aaj {bodyPart} ma dard ketlu chhe? Ochu, thodu, ke bahu?",
+    "spoken": "આજ {bodyPartDeva} માં દર્દ કેટલું છે? ઓછું, થોડું, કે બહુ?"
+  },
+  "question.pain_probe": {
+    "display": "Dard thodu chhe ke bahu?",
+    "spoken": "દર્દ થોડું છે કે બહુ?"
+  },
+  "question.reschedule": {
+    "display": "Adha ghanta pachi call karu?",
+    "spoken": "અડધા કલાક પછી કોલ કરું?"
+  },
+  "response.four_moves": {
+    "display": "Aaj char aasan kasrato chhe.",
+    "spoken": "આજ ચાર આસન કસરતો છે."
+  },
+  "response.gate_skip_rest": {
+    "display": "Aaj kasrat nathi. Aaram karo, {sal}. Hu ghar valo ne kais. Namaste.",
+    "spoken": "આજ કસરત નથી. આરામ કરો, {salDeva}. હું ઘર વાળાને કઈશ. નમસ્તે."
+  },
+  "response.gate_unsure_retry": {
+    "display": "Samaj gai. Ek var fari vichi ne bolo. Haan ke na?",
+    "spoken": "સમજ ગઈ. એક વાર ફરી વીચી ને બોલો. હા કે ના?"
+  },
+  "response.gentle_routine": {
+    "display": "Koi vat nathi. Aaj ame faltu halki shvas ane stretching karisu.",
+    "spoken": "કોઈ વાત નથી. આજ અમે ફાલતુ હલકી શ્વાસ અને સ્ટ્રેચિંગ કરિશુ."
+  },
+  "response.great": {
+    "display": "Bahu saru!",
+    "spoken": "બહુ સારું!"
+  },
+  "response.limit_omitted": {
+    "display": "Doctor ni limit na karne aaj {move} nathi. Baki thi shuru kariye chhiye.",
+    "spoken": "ડોક્ટર ની લિમિટ ના કરને આજ {moveDeva} નથી. બાકી થી શરુ કરીએ છીએ."
+  },
+  "response.ok": {
+    "display": "Koi vat nathi.",
+    "spoken": "કોઈ વાત નથી."
+  },
+  "response.pain_after_good": {
+    "display": "Aa sambhli ne bahu saru lagyu.",
+    "spoken": "આ સંભળી ને બહુ સારું લાગ્યું."
+  },
+  "response.pain_after_ok": {
+    "display": "Saru chhe. Thodo aaram karo.",
+    "spoken": "સારું છે. થોડો આરામ કરો."
+  },
+  "response.pain_after_rest": {
+    "display": "Aaram karo. Hu ghar valo ne kais.",
+    "spoken": "આરામ કરો. હું ઘર વાળાને કઈશ."
+  },
+  "response.pain_low_good": {
+    "display": "Aa sambhli ne saru lagyu!",
+    "spoken": "આ સંભળી ને સારું લાગ્યું!"
+  },
+  "response.reschedule_half": {
+    "display": "Saru chhe {sal}, hu adha ghanta pachi fari call karis. Namaste.",
+    "spoken": "સારું છે {salDeva}, હું અડધા કલાક પછી ફરી કોલ કરીશ. નમસ્તે."
+  },
+  "response.reschedule_skip": {
+    "display": "Saru chhe, hu {timePhrase} fari call karis. Apna dhyan rakhjo. Namaste.",
+    "spoken": "સારું છે, હું {timePhraseDeva} ફરી કોલ કરીશ. અપના ધ્યાન રાખજો. નમસ્તે."
+  },
+  "response.slow_pace": {
+    "display": "Saru chhe, aaj dheere dheere karisu.",
+    "spoken": "સારું છે, આજ ધીરે ધીરે કરિશુ."
+  },
+  "response.slower_next": {
+    "display": "Theek hai, agli kasrat aur dheere karenge.",
+    "spoken": "ठीक है, अगली कसरत और धीरे करेंगे।"
+  },
+  "response.tomorrow_change": {
+    "display": "Koi vat nathi. Hu ghar valo ne samay badalva mate kais. Apna dhyan rakhjo. Namaste!",
+    "spoken": "કોઈ વાત નથી. હું ઘર વાળાને સમય બદલવા માટે કઈશ. અપના ધ્યાન રાખજો. નમસ્તે!"
+  },
+  "response.tomorrow_yes": {
+    "display": "Bahu saru. {timeCap} vat kariye chhiye. Apna dhyan rakhjo. Namaste!",
+    "spoken": "બહુ સારું. {timeDevaClause} વાત કરીએ છીએ. અપના ધ્યાન રાખજો. નમસ્તે!"
+  },
+  "retry.feedback": {
+    "display": "Kshama karjo, fari thi bolo. Saru chhe, ke dard chhe?",
+    "spoken": "ક્ષમા કરજો, ફરીથી બોલો. સારું છે, કે દર્દ છે?"
+  },
+  "retry.pain": {
+    "display": "Kshama karjo, fari thi bolo. Ochu, thodu, ke bahu?",
+    "spoken": "ક્ષમા કરજો, ફરીથી બોલો. ઓછું, થોડું, કે બહુ?"
+  },
+  "retry.probe": {
+    "display": "Kshama karjo, fari thi bolo. Thodu ke bahu?",
+    "spoken": "ક્ષમા કરજો, ફરીથી બોલો. થોડું કે બહુ?"
+  },
+  "retry.yesno": {
+    "display": "Kshama karjo, fari thi bolo. Haan ke na?",
+    "spoken": "ક્ષમા કરજો, ફરીથી બોલો. હા કે ના?"
+  },
+  "session.complete": {
+    "display": "{praise} {sal}, aaj nu kaam thai gayu!",
+    "spoken": "{praiseDeva} {salDeva}, આજનું કામ થઈ ગયું!"
+  },
+  "silence.are_you_there": {
+    "display": "{sal}, tame tya chho?",
+    "spoken": "{salDeva}, તમે ત્યા છો?"
+  },
+  "silence.goodbye": {
+    "display": "Lagte chhe have vat nathi thai shakti. Hu pachhi fari koshish karis. Apna dhyan rakhjo, {sal}. Namaste.",
+    "spoken": "લગતે છે હવે વાત નથી થઈ શક્તિ. હું પછી ફરી કોશિશ કરીશ. અપના ધ્યાન રાખજો, {salDeva}. નમસ્તે."
+  },
+  "transition.next": {
+    "display": "Bahut accha. Ab agli kasrat.",
+    "spoken": "बहुत अच्छा। अब अगली कसरत।"
+  },
+  "ui.stop.you_said": {
+    "display": "You said:",
+    "spoken": "તમે કહ્યું:"
+  },
+  "ui.stop.call_112": {
+    "display": "Call 112",
+    "spoken": "112 પર કૉલ કરો"
+  },
+  "ui.stop.call_family": {
+    "display": "Call {name}",
+    "spoken": "{name} ને ફોન કરો"
+  },
+  "ui.stop.end_call": {
+    "display": "End call",
+    "spoken": "કૉલ પૂર્ણ કરો"
+  }
+}

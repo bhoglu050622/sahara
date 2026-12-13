@@ -1,0 +1,17 @@
+{
+  "locale": "ml",
+  "azure": {
+    "voice": "ml-IN-SobhanaNeural",
+    "rate": "-5%"
+  },
+  "bulbul": {
+    "model": "bulbul:v4-flash",
+    "language_code": "ml-IN",
+    "speaker": "roopa_hi_companion"
+  },
+  "sarvam": {
+    "language_code": "ml-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

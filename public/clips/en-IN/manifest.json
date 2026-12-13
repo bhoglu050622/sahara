@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "locale": "en-IN",
+  "provider": "edge-fallback",
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-5%",
+  "entries": {
+    "alert.stop_now": {
+      "promptId": "alert.stop_now",
+      "spoken": "Please stop and sit. I am telling your family.",
+      "hash": "lac2vkpcfzzk",
+      "mp3": "alert.stop_now.mp3",
+      "ulaw": "alert.stop_now.ulaw"
+    },
+    "alert.stop_rest": {
+      "promptId": "alert.stop_rest",
+      "spoken": "Rest seated. We stop here. If worse, call one one two now.",
+      "hash": "5ayq717zty3v",
+      "mp3": "alert.stop_rest.mp3",
+      "ulaw": "alert.stop_rest.ulaw"
+    },
+    "consent.ledger.intro": {
+      "promptId": "consent.ledger.intro",
+      "spoken": "Rohit ji set this up. I'll guide daily exercises, send short family updates, and urgent safety alerts. Say 'mat batana' to turn off routine updates only. Press 1 for yes, 2 for no.",
+      "hash": "pdgrmk1rgwq0",
+      "mp3": "consent.ledger.intro.mp3",
+      "ulaw": "consent.ledger.intro.ulaw"
+    },
+    "count.tick": {
+      "promptId": "count.tick",
+      "spoken": "ek...",
+      "hash": "mp1qb016vr1j",
+      "mp3": "count.tick.mp3",
+      "ulaw": "count.tick.ulaw"
+    },
+    "disclosure.short": {
+      "promptId": "disclosure.short",
+      "spoken": "I'm Sahara — a computer voice, not a doctor. Calls are transcribed; voice is not saved.",
+      "hash": "9drwrvjkm3p3",
+      "mp3": "disclosure.short.mp3",
+      "ulaw": "disclosure.short.ulaw"
+    },
+    "exercise.count_reps": {
+      "promptId": "exercise.count_reps",
+      "spoken": "I will count. Begin when ready.",
+      "hash": "qy57g0sn71o",
+      "mp3": "exercise.count_reps.mp3",
+      "ulaw": "exercise.count_reps.ulaw"
+    },
+    "exercise.count_seconds": {
+      "promptId": "exercise.count_seconds",
+      "spoken": "I will count to das. Begin when ready.",
+      "hash": "nj71u1dk146p",
+      "mp3": "exercise.count_seconds.mp3",
+      "ulaw": "exercise.count_seconds.ulaw"
+    },
+    "exercise.intro": {
+      "promptId": "exercise.intro",
+      "spoken": "Pehli move: kursi par pair uchhalna.",
+      "hash": "bhjj4aozvk9i",
+      "mp3": "exercise.intro.mp3",
+      "ulaw": "exercise.intro.ulaw"
+    },
+    "gentle.user_stop": {
+      "promptId": "gentle.user_stop",
+      "spoken": "No worry, Papa ji. We stop here. Rest and drink water. I will tell family. Goodbye.",
+      "hash": "10o49xl1hl9z",
+      "mp3": "gentle.user_stop.mp3",
+      "ulaw": "gentle.user_stop.ulaw"
+    },
+    "greeting.open": {
+      "promptId": "greeting.open",
+      "spoken": "Namaste Papa ji, I am Sahara.",
+      "hash": "a8nqf8168ykl",
+      "mp3": "greeting.open.mp3",
+      "ulaw": "greeting.open.ulaw"
+    },
+    "keypad.feedback": {
+      "promptId": "keypad.feedback",
+      "spoken": "Press 1 if fine. Press 2 if pain.",
+      "hash": "1wly39d6n99d",
+      "mp3": "keypad.feedback.mp3",
+      "ulaw": "keypad.feedback.ulaw"
+    },
+    "keypad.pain": {
+      "promptId": "keypad.pain",
+      "spoken": "Press 1 low, 2 some, 3 a lot.",
+      "hash": "1eulp6j1nfho",
+      "mp3": "keypad.pain.mp3",
+      "ulaw": "keypad.pain.ulaw"
+    },
+    "keypad.probe": {
+      "promptId": "keypad.probe",
+      "spoken": "Press 1 for a little. Press 2 for a lot.",
+      "hash": "y3t85g1hqnup",
+      "mp3": "keypad.probe.mp3",
+      "ulaw": "keypad.probe.ulaw"
+    },
+    "keypad.yesno": {
+      "promptId": "keypad.yesno",
+      "spoken": "Press 1 for yes. Press 2 for no.",
+      "hash": "tztixd14gdkf",
+      "mp3": "keypad.yesno.mp3",
+      "ulaw": "keypad.yesno.ulaw"
+    },
+    "praise.shabash": {
+      "promptId": "praise.shabash",
+      "spoken": "Well done!",
+      "hash": "1ijunzf5fc7c",
+      "mp3": "praise.shabash.mp3",
+      "ulaw": "praise.shabash.ulaw"
+    },
+    "question.confirm_tomorrow": {
+      "promptId": "question.confirm_tomorrow",
+      "spoken": "{timeDevaSuffix}",
+      "hash": "1hxjid6sm5qh",
+      "mp3": "question.confirm_tomorrow.mp3",
+      "ulaw": "question.confirm_tomorrow.ulaw"
+    },
+    "question.consent": {
+      "promptId": "question.consent",
+      "spoken": "Shall we do ten minutes of exercise today?",
+      "hash": "ke2kd2gmgz86",
+      "mp3": "question.consent.mp3",
+      "ulaw": "question.consent.ulaw"
+    },
+    "question.consent.ledger": {
+      "promptId": "question.consent.ledger",
+      "spoken": "Kya main aapki madad kar sakti hoon? Haan ke liye 1, nahi ke liye 2.",
+      "hash": "1g3102r1b67w",
+      "mp3": "question.consent.ledger.mp3",
+      "ulaw": "question.consent.ledger.ulaw"
+    },
+    "question.consent.ledger.short": {
+      "promptId": "question.consent.ledger.short",
+      "spoken": "Haan ke liye 1, nahi ke liye 2.",
+      "hash": "jn7fmd1fotpr",
+      "mp3": "question.consent.ledger.short.mp3",
+      "ulaw": "question.consent.ledger.short.ulaw"
+    },
+    "question.consent.short": {
+      "promptId": "question.consent.short",
+      "spoken": "Exercise today? Yes or no?",
+      "hash": "1h65ro61rzo3",
+      "mp3": "question.consent.short.mp3",
+      "ulaw": "question.consent.short.ulaw"
+    },
+    "question.feedback": {
+      "promptId": "question.feedback",
+      "spoken": "Was that okay? Any pain?",
+      "hash": "pa7sxs11pspj",
+      "mp3": "question.feedback.mp3",
+      "ulaw": "question.feedback.ulaw"
+    },
+    "question.gate_fall": {
+      "promptId": "question.gate_fall",
+      "spoken": "Any fall or near-fall last week?",
+      "hash": "1tmloe3yscav",
+      "mp3": "question.gate_fall.mp3",
+      "ulaw": "question.gate_fall.ulaw"
+    },
+    "question.gate_fall.short": {
+      "promptId": "question.gate_fall.short",
+      "spoken": "Fall last week? Yes or no?",
+      "hash": "6nnuxe3sfw9e",
+      "mp3": "question.gate_fall.short.mp3",
+      "ulaw": "question.gate_fall.short.ulaw"
+    },
+    "question.gate_q1": {
+      "promptId": "question.gate_q1",
+      "spoken": "Today any chest pain, breath trouble or dizziness?",
+      "hash": "1u9epaspmnbo",
+      "mp3": "question.gate_q1.mp3",
+      "ulaw": "question.gate_q1.ulaw"
+    },
+    "question.gate_q1.short": {
+      "promptId": "question.gate_q1.short",
+      "spoken": "Chest, breath or dizziness? Yes or no?",
+      "hash": "18p3hgwrbvol",
+      "mp3": "question.gate_q1.short.mp3",
+      "ulaw": "question.gate_q1.short.ulaw"
+    },
+    "question.gate_q2": {
+      "promptId": "question.gate_q2",
+      "spoken": "Today fever, new swelling or injury?",
+      "hash": "8mn3nd1a1l41",
+      "mp3": "question.gate_q2.mp3",
+      "ulaw": "question.gate_q2.ulaw"
+    },
+    "question.gate_q2.short": {
+      "promptId": "question.gate_q2.short",
+      "spoken": "Fever, swelling or injury? Yes or no?",
+      "hash": "rybcleo0qzmq",
+      "mp3": "question.gate_q2.short.mp3",
+      "ulaw": "question.gate_q2.short.ulaw"
+    },
+    "question.pain_after": {
+      "promptId": "question.pain_after",
+      "spoken": "Now how is {bodyPart} pain? Low, some, or a lot?",
+      "hash": "1gn1e0w187f6",
+      "mp3": "question.pain_after.mp3",
+      "ulaw": "question.pain_after.ulaw"
+    },
+    "question.pain_before": {
+      "promptId": "question.pain_before",
+      "spoken": "How much {bodyPart} pain today? Low, some, or a lot?",
+      "hash": "1mdvhrk1k5gk",
+      "mp3": "question.pain_before.mp3",
+      "ulaw": "question.pain_before.ulaw"
+    },
+    "question.pain_probe": {
+      "promptId": "question.pain_probe",
+      "spoken": "A little pain or a lot?",
+      "hash": "eyt26zow0e3z",
+      "mp3": "question.pain_probe.mp3",
+      "ulaw": "question.pain_probe.ulaw"
+    },
+    "question.reschedule": {
+      "promptId": "question.reschedule",
+      "spoken": "Shall I call back in half an hour?",
+      "hash": "16p2kxqstaik",
+      "mp3": "question.reschedule.mp3",
+      "ulaw": "question.reschedule.ulaw"
+    },
+    "response.consent.ledger.no": {
+      "promptId": "response.consent.ledger.no",
+      "spoken": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili.",
+      "hash": "1bqh0et1k2tf",
+      "mp3": "response.consent.ledger.no.mp3",
+      "ulaw": "response.consent.ledger.no.ulaw"
+    },
+    "response.consent.ledger.yes": {
+      "promptId": "response.consent.ledger.yes",
+      "spoken": "Dhanyavaad. Ab aaj ki kasrat shuru karte hain.",
+      "hash": "kf7f2e19kk5k",
+      "mp3": "response.consent.ledger.yes.mp3",
+      "ulaw": "response.consent.ledger.yes.ulaw"
+    },
+    "response.consent.privacy": {
+      "promptId": "response.consent.privacy",
+      "spoken": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi.",
+      "hash": "1vykh7y5y7bd",
+      "mp3": "response.consent.privacy.mp3",
+      "ulaw": "response.consent.privacy.ulaw"
+    },
+    "response.consent.revoked": {
+      "promptId": "response.consent.revoked",
+      "spoken": "Theek hai. Ab aage se Sahara call nahi karegi. Parivar ko bata denge.",
+      "hash": "1f460lp1elv4",
+      "mp3": "response.consent.revoked.mp3",
+      "ulaw": "response.consent.revoked.ulaw"
+    },
+    "response.four_moves": {
+      "promptId": "response.four_moves",
+      "spoken": "Today there are four easy moves.",
+      "hash": "s8ydzr20sr3n",
+      "mp3": "response.four_moves.mp3",
+      "ulaw": "response.four_moves.ulaw"
+    },
+    "response.gate_skip_rest": {
+      "promptId": "response.gate_skip_rest",
+      "spoken": "No exercise today. Rest, Papa ji. I will tell your family. Bye.",
+      "hash": "1qwqgkpym1z8",
+      "mp3": "response.gate_skip_rest.mp3",
+      "ulaw": "response.gate_skip_rest.ulaw"
+    },
+    "response.gate_unsure_retry": {
+      "promptId": "response.gate_unsure_retry",
+      "spoken": "Okay. Think once more. Yes or no?",
+      "hash": "h9d2sydw5tqa",
+      "mp3": "response.gate_unsure_retry.mp3",
+      "ulaw": "response.gate_unsure_retry.ulaw"
+    },
+    "response.gentle_routine": {
+      "promptId": "response.gentle_routine",
+      "spoken": "No worry. Today only light breathing and stretching.",
+      "hash": "u8c3n5ujviep",
+      "mp3": "response.gentle_routine.mp3",
+      "ulaw": "response.gentle_routine.ulaw"
+    },
+    "response.great": {
+      "promptId": "response.great",
+      "spoken": "Very good!",
+      "hash": "bbbtdq10wjz8",
+      "mp3": "response.great.mp3",
+      "ulaw": "response.great.ulaw"
+    },
+    "response.limit_omitted": {
+      "promptId": "response.limit_omitted",
+      "spoken": "With the doctor limit, skipping {move} today. We start the rest.",
+      "hash": "1q0bl1lafcbx",
+      "mp3": "response.limit_omitted.mp3",
+      "ulaw": "response.limit_omitted.ulaw"
+    },
+    "response.ok": {
+      "promptId": "response.ok",
+      "spoken": "No worry.",
+      "hash": "1er6g8auj394",
+      "mp3": "response.ok.mp3",
+      "ulaw": "response.ok.ulaw"
+    },
+    "response.pain_after_good": {
+      "promptId": "response.pain_after_good",
+      "spoken": "That is good to hear.",
+      "hash": "1jewwor4c17w",
+      "mp3": "response.pain_after_good.mp3",
+      "ulaw": "response.pain_after_good.ulaw"
+    },
+    "response.pain_after_ok": {
+      "promptId": "response.pain_after_ok",
+      "spoken": "Fine. Rest a little.",
+      "hash": "19ibygh6dple",
+      "mp3": "response.pain_after_ok.mp3",
+      "ulaw": "response.pain_after_ok.ulaw"
+    },
+    "response.pain_after_rest": {
+      "promptId": "response.pain_after_rest",
+      "spoken": "Please rest. I will tell your family.",
+      "hash": "1njt3djfw03n",
+      "mp3": "response.pain_after_rest.mp3",
+      "ulaw": "response.pain_after_rest.ulaw"
+    },
+    "response.pain_low_good": {
+      "promptId": "response.pain_low_good",
+      "spoken": "Glad to hear that.",
+      "hash": "1hgh9o41fpme",
+      "mp3": "response.pain_low_good.mp3",
+      "ulaw": "response.pain_low_good.ulaw"
+    },
+    "response.reschedule_half": {
+      "promptId": "response.reschedule_half",
+      "spoken": "Fine Papa ji, I will call in half an hour. Goodbye.",
+      "hash": "jqhmlt12lfzg",
+      "mp3": "response.reschedule_half.mp3",
+      "ulaw": "response.reschedule_half.ulaw"
+    },
+    "response.reschedule_skip": {
+      "promptId": "response.reschedule_skip",
+      "spoken": "Fine, I will call {timePhrase}. Take care. Goodbye.",
+      "hash": "1bwk32iujg6y",
+      "mp3": "response.reschedule_skip.mp3",
+      "ulaw": "response.reschedule_skip.ulaw"
+    },
+    "response.slow_pace": {
+      "promptId": "response.slow_pace",
+      "spoken": "Fine, we will go slowly today.",
+      "hash": "268iwbegc8hj",
+      "mp3": "response.slow_pace.mp3",
+      "ulaw": "response.slow_pace.ulaw"
+    },
+    "response.slower_next": {
+      "promptId": "response.slower_next",
+      "spoken": "Fine, next move even slower.",
+      "hash": "1k4tiukzpo4v",
+      "mp3": "response.slower_next.mp3",
+      "ulaw": "response.slower_next.ulaw"
+    },
+    "response.tomorrow_change": {
+      "promptId": "response.tomorrow_change",
+      "spoken": "No worry. I will ask family to change the time. Take care. Goodbye!",
+      "hash": "1stkllx1penc",
+      "mp3": "response.tomorrow_change.mp3",
+      "ulaw": "response.tomorrow_change.ulaw"
+    },
+    "response.tomorrow_yes": {
+      "promptId": "response.tomorrow_yes",
+      "spoken": "Good. {timeDevaClause} Take care. Goodbye!",
+      "hash": "921hqp1m0djm",
+      "mp3": "response.tomorrow_yes.mp3",
+      "ulaw": "response.tomorrow_yes.ulaw"
+    },
+    "retry.feedback": {
+      "promptId": "retry.feedback",
+      "spoken": "Sorry, again. Fine or pain?",
+      "hash": "1s89i9j4qfpb",
+      "mp3": "retry.feedback.mp3",
+      "ulaw": "retry.feedback.ulaw"
+    },
+    "retry.pain": {
+      "promptId": "retry.pain",
+      "spoken": "Sorry, again please. Low, some, or a lot?",
+      "hash": "sjdjqd1deftn",
+      "mp3": "retry.pain.mp3",
+      "ulaw": "retry.pain.ulaw"
+    },
+    "retry.probe": {
+      "promptId": "retry.probe",
+      "spoken": "Sorry, again. A little or a lot?",
+      "hash": "6q9mb2n40fn2",
+      "mp3": "retry.probe.mp3",
+      "ulaw": "retry.probe.ulaw"
+    },
+    "retry.yesno": {
+      "promptId": "retry.yesno",
+      "spoken": "Sorry, please say again. Yes or no?",
+      "hash": "1uag3w6vn89z",
+      "mp3": "retry.yesno.mp3",
+      "ulaw": "retry.yesno.ulaw"
+    },
+    "session.complete": {
+      "promptId": "session.complete",
+      "spoken": "{praise} Papa ji, you finished today!",
+      "hash": "1olnfdzaovtp",
+      "mp3": "session.complete.mp3",
+      "ulaw": "session.complete.ulaw"
+    },
+    "silence.are_you_there": {
+      "promptId": "silence.are_you_there",
+      "spoken": "Papa ji, are you there?",
+      "hash": "tmc3vi1b0e5a",
+      "mp3": "silence.are_you_there.mp3",
+      "ulaw": "silence.are_you_there.ulaw"
+    },
+    "silence.goodbye": {
+      "promptId": "silence.goodbye",
+      "spoken": "I cannot reach you now. I will try later. Take care, Papa ji. Goodbye.",
+      "hash": "11oqlgf1vk4f",
+      "mp3": "silence.goodbye.mp3",
+      "ulaw": "silence.goodbye.ulaw"
+    },
+    "transition.next": {
+      "promptId": "transition.next",
+      "spoken": "Good. Next move.",
+      "hash": "1bhg10pswkkd",
+      "mp3": "transition.next.mp3",
+      "ulaw": "transition.next.ulaw"
+    },
+    "ui.stop.you_said": {
+      "promptId": "ui.stop.you_said",
+      "spoken": "You said:",
+      "hash": "o1elcv",
+      "mp3": "ui_stop_you_said.mp3",
+      "ulaw": "ui_stop_you_said.ulaw"
+    },
+    "ui.stop.call_112": {
+      "promptId": "ui.stop.call_112",
+      "spoken": "Call one one two",
+      "hash": "1bofx6v",
+      "mp3": "ui_stop_call_112.mp3",
+      "ulaw": "ui_stop_call_112.ulaw"
+    },
+    "ui.stop.call_family": {
+      "promptId": "ui.stop.call_family",
+      "spoken": "Call {name}",
+      "hash": "1fn77u0",
+      "mp3": "ui_stop_call_family.mp3",
+      "ulaw": "ui_stop_call_family.ulaw"
+    },
+    "ui.stop.end_call": {
+      "promptId": "ui.stop.end_call",
+      "spoken": "End call",
+      "hash": "1n6wbw4",
+      "mp3": "ui_stop_end_call.mp3",
+      "ulaw": "ui_stop_end_call.ulaw"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stage · Sahara live call</title>
+<meta name="description" content="Hackathon stage view: live call simulator, WhatsApp feed and event log.">
+<meta name="theme-color" content="#FFFDF8">
+<script>try{var t=localStorage.getItem('sahara-theme');if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem('sahara-lang');if(l)document.documentElement.lang=l;if(/\bstage=1\b/.test(location.search))localStorage.setItem('sahara-stage','1')}catch(e){}</script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/shared/ai-badge.css">
+<link rel="stylesheet" href="/shared/audio-player.css">
+<link rel="stylesheet" href="/calls/calls.css">
+<script src="/shared/site.js" defer></script>
+<script src="/shared/audio-player.js" defer></script>
+<script src="/shared/voice-input.js" defer></script>
+<script src="/calls/calls.js" defer></script>
+</head>
+<body data-page="live">
+<div data-site-header data-variant="compact" data-active="app"></div>
+<main id="main">
+<div class="a-wrap">
+<div class="d-head"><div>
+<p class="a-label"><span data-en="Stage · live demo" data-hi="स्टेज · लाइव डेमो">Stage · live demo</span></p>
+<h1 class="a-h a-h1"><span data-en="Papa ji&#x27;s morning call" data-hi="पापा जी की सुबह की कॉल">Papa ji&#x27;s morning call</span></h1>
+</div>
+<div class="a-row" style="flex-wrap:wrap;gap:10px">
+<span class="a-pill a-pill--call" data-bind="live.rung" data-en="Simulated" data-hi="सिम्युलेटेड">Simulated</span>
+<button type="button" class="a-btn a-btn--call a-btn--sm" data-bind="live.call"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span data-en="Call Papa ji" data-hi="पापा जी को कॉल करें">Call Papa ji</span></button>
+<button type="button" class="a-btn a-btn--ghost a-btn--sm" data-bind="live.reset"><span data-en="Reset demo" data-hi="डेमो रीसेट">Reset demo</span></button>
+<a class="a-btn a-btn--ghost a-btn--sm" href="/app/dashboard.html?stage=1"><span data-en="Family dashboard" data-hi="फ़ैमिली डैशबोर्ड">Family dashboard</span></a>
+</div></div>
+
+<div class="c-sim" data-sim data-live-stage="1" data-scene="ring" style="margin-top:20px">
+<div class="c-stagewrap paper"><div class="c-stage-tools"><div class="c-seg" role="group" aria-label="Phone type">
+<button type="button" data-skin-btn="keypad" aria-pressed="true"><span data-en="Keypad" data-hi="कीपैड">Keypad</span></button>
+<button type="button" data-skin-btn="smart" aria-pressed="false"><span data-en="Smartphone" data-hi="स्मार्टफ़ोन">Smartphone</span></button>
+</div></div><div data-phone data-skin="keypad"></div></div>
+<aside class="c-side">
+<div class="c-fam">
+<div class="c-fam__bar"><span class="c-fam__av" aria-hidden="true">S</span><div><b><span data-en="Sahara · Rohit" data-hi="सहारा · रोहित">Sahara · Rohit</span></b><small><span data-en="Family WhatsApp (simulated)" data-hi="परिवार WhatsApp (सिम्युलेटेड)">Family WhatsApp (simulated)</span></small></div></div>
+<div class="c-feed" data-feed aria-live="polite" data-bind="live.wa-feed"></div>
+</div>
+<div class="c-log"><h3><span data-en="Event log" data-hi="इवेंट लॉग">Event log</span></h3><ol data-log aria-live="off" data-bind="live.event-log"></ol></div>
+</aside>
+</div>
+<p class="disclaimer" style="margin-top:24px"><span data-en="Sahara is an exercise coach, not a doctor. Key 9 always stops instantly." data-hi="सहारा कसरत का साथी है, डॉक्टर नहीं। 9 हमेशा तुरंत रोकता है।">Sahara is an exercise coach, not a doctor. Key 9 always stops instantly.</span></p>
+</div>
+</main>
+<div data-site-footer></div>
+<script src="/shared/v4-dashboard-sse.js" defer></script>
+<script src="/shared/sahara-api.js" defer></script>
+</body>
+</html>

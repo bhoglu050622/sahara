@@ -1,10 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Globe } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { REGIONAL_LANGUAGES } from "@/lib/i18n";
+import { UI_LOCALE_OPTIONS, uiStatusTagKey, type UiLocale } from "@/lib/i18n";
 import { useI18n } from "./i18n-provider";
+
+export const LANGUAGE_SWITCHER_TEST_ID = "language-switcher";
+
+function localeInitial(locale: UiLocale): string {
+  const opt = UI_LOCALE_OPTIONS.find((o) => o.id === locale);
+  if (!opt) return "अ";
+  return opt.native.trim().charAt(0) || opt.english.charAt(0);
+}
 
 export function LanguageSwitcher({ className }: { className?: string }) {
   const { locale, setLocale, t } = useI18n();
@@ -19,105 +27,72 @@ export function LanguageSwitcher({ className }: { className?: string }) {
     return () => document.removeEventListener("mousedown", onDoc);
   }, []);
 
-  return (
-    <div ref={rootRef} className={cn("relative z-50", className)}>
-      <div className="hidden items-center rounded-xl border border-[#E8D8C4] bg-white p-0.5 sm:flex" role="group" aria-label={t("lang.menuAria")}>
-        <button
-          type="button"
-          onClick={() => setLocale("hi")}
-          className={cn(
-            "rounded-lg px-3 py-1.5 text-sm font-semibold transition",
-            locale === "hi" ? "bg-[#0D7C66] text-white" : "text-[#5C4A3A] hover:bg-[#F0FAF7]",
-          )}
-        >
-          {t("lang.hindi")}
-        </button>
-        <span className="px-1 text-[#C4B5A5]">|</span>
-        <button
-          type="button"
-          onClick={() => setLocale("en")}
-          className={cn(
-            "rounded-lg px-3 py-1.5 text-sm font-semibold transition",
-            locale === "en" ? "bg-[#0D7C66] text-white" : "text-[#5C4A3A] hover:bg-[#F0FAF7]",
-          )}
-        >
-          {t("lang.english")}
-        </button>
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          className="ml-1 rounded-lg p-1.5 text-[#5C4A3A] hover:bg-[#F0FAF7]"
-          aria-expanded={open}
-          aria-label={t("lang.menuAria")}
-        >
-          <Globe className="size-4" aria-hidden />
-        </button>
-      </div>
+  const select = (id: UiLocale) => {
+    setLocale(id);
+    setOpen(false);
+  };
 
+  const current = UI_LOCALE_OPTIONS.find((o) => o.id === locale);
+  const statusKey = uiStatusTagKey(locale);
+  const listId = "language-switcher-list";
+
+  return (
+    <div ref={rootRef} className={cn("relative z-50", className)} data-testid={LANGUAGE_SWITCHER_TEST_ID}>
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
-        className="flex size-10 items-center justify-center rounded-xl border border-[#E8D8C4] bg-white text-sm font-semibold text-[#0D7C66] sm:hidden"
+        role="combobox"
         aria-expanded={open}
+        aria-controls={listId}
+        aria-haspopup="listbox"
         aria-label={t("lang.menuAria")}
+        onClick={() => setOpen((o) => !o)}
+        className={cn(
+          "flex min-h-11 w-[8.25rem] max-w-[calc(100vw-11rem)] items-center justify-between gap-1 rounded-xl border border-field bg-sheet px-2 py-2 text-small font-semibold text-ink sm:min-w-[9rem] sm:max-w-[11rem] sm:gap-2 sm:px-3",
+          "hover:bg-paper-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pen",
+        )}
       >
-        {locale === "hi" ? "अ" : "A"}
+        <span className="flex min-w-0 flex-col items-start leading-tight">
+          <span className="truncate">{current?.native ?? localeInitial(locale)}</span>
+          <span className="text-caption font-medium text-ink-3">{t(statusKey)}</span>
+        </span>
+        <ChevronDown className="no-rtl-mirror size-4 shrink-0 text-ink-3" aria-hidden />
       </button>
 
       {open && (
-        <div
-          className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-[#E8D8C4] bg-white p-2 shadow-lg"
-          role="menu"
+        <ul
+          id={listId}
+          className="absolute end-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-field bg-sheet p-2 shadow-overlay"
+          role="listbox"
+          aria-label={t("lang.choose")}
         >
-          <div className="mb-2 flex gap-1 border-b border-[#F0E6D8] pb-2 sm:hidden">
-            <button
-              type="button"
-              onClick={() => {
-                setLocale("hi");
-              }}
-              className={cn(
-                "flex-1 rounded-lg py-2 text-sm font-semibold",
-                locale === "hi" ? "bg-[#0D7C66] text-white" : "bg-[#F0FAF7] text-[#5C4A3A]",
-              )}
-            >
-              {t("lang.hindi")}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setLocale("en");
-              }}
-              className={cn(
-                "flex-1 rounded-lg py-2 text-sm font-semibold",
-                locale === "en" ? "bg-[#0D7C66] text-white" : "bg-[#F0FAF7] text-[#5C4A3A]",
-              )}
-            >
-              {t("lang.english")}
-            </button>
-          </div>
-          <p className="px-2 py-1 text-xs text-[#8A7968]">
-            {locale === "hi" ? "क्षेत्रीय भाषाएँ" : "Regional languages"}
-          </p>
-          <ul className="max-h-48 overflow-y-auto">
-            {REGIONAL_LANGUAGES.map((lang) => (
-              <li key={lang.id}>
+          {UI_LOCALE_OPTIONS.map((opt) => {
+            const active = locale === opt.id;
+            const tagKey = uiStatusTagKey(opt.id);
+            return (
+              <li key={opt.id}>
                 <button
                   type="button"
-                  disabled
-                  className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-sm text-[#8A7968] opacity-70"
+                  role="option"
+                  aria-selected={active}
+                  onClick={() => select(opt.id)}
+                  className={cn(
+                    "flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2.5 text-start text-small transition",
+                    active ? "bg-paper-2 text-neem-800" : "text-ink hover:bg-paper-2/80",
+                  )}
                 >
-                  <span>
-                    <span className="font-[family-name:var(--font-mukta)]">{lang.hi}</span>
-                    <span className="ml-2 text-xs text-[#A89888]">{lang.en}</span>
+                  <span className="min-w-0">
+                    <span className="font-semibold">{opt.native}</span>
+                    <span className="ms-2 text-caption text-ink-3">{opt.english}</span>
                   </span>
-                  <span className="shrink-0 text-xs text-[#8A7968]">
-                    {t("lang.comingSoon")}
+                  <span className="flex shrink-0 items-center gap-1">
+                    <span className="text-caption text-ink-3">{t(tagKey)}</span>
+                    {active ? <Check className="size-4 text-neem-700" aria-hidden /> : null}
                   </span>
                 </button>
               </li>
-            ))}
-          </ul>
-        </div>
+            );
+          })}
+        </ul>
       )}
     </div>
   );

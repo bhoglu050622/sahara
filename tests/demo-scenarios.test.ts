@@ -2,7 +2,15 @@ import { describe, expect, it } from "vitest";
 import { DEMO_SCENARIOS } from "@/lib/conversation/demo-scenarios";
 import { createEngine, runScript, step, type EngineConfig } from "@/lib/conversation/engine";
 
-const knee: EngineConfig = { salutation: "Taya ji", condition: "knee_pain", language: "hindi", callTime: "07:30", quick: true };
+const knee: EngineConfig = {
+  salutation: "Papa ji",
+  condition: "knee_pain",
+  language: "hindi",
+  callTime: "07:30",
+  quick: true,
+  sessionDate: "2026-12-11",
+  ledgerConsentGranted: true,
+};
 
 function playTurns(script: string[]) {
   return runScript(knee, script);

@@ -14,6 +14,8 @@ vi.mock("next/headers", () => ({
   }),
 }));
 
+const { resetOtpStateForTests } = await import("@/lib/auth/otp");
+
 let mock: Awaited<ReturnType<typeof startMockUpstash>>;
 const dirs: string[] = [];
 function instance() {
@@ -25,6 +27,12 @@ function instance() {
   delete (globalThis as { __saharaDirty?: unknown }).__saharaDirty;
 }
 const json = (b: object) => ({ method: "POST", body: JSON.stringify(b), headers: { "Content-Type": "application/json" } });
+
+async function otpFor(phone: string): Promise<string> {
+  const { POST: sendOtp } = await import("@/app/api/auth/otp/send/route");
+  const res = await sendOtp(new Request("http://x/api/auth/otp/send", json({ phone })));
+  return ((await res.json()) as { demoCode: string }).demoCode;
+}
 
 describe("shared Redis store across serverless instances", () => {
   beforeAll(async () => {
@@ -41,6 +49,8 @@ describe("shared Redis store across serverless instances", () => {
   });
 
   it("seeds an empty Redis once, then new users, links and alerts are visible from any instance", async () => {
+    resetOtpStateForTests();
+    mock.strings.clear();
     const { POST: signup } = await import("@/app/api/auth/signup/route");
     const { POST: onboarding } = await import("@/app/api/onboarding/route");
     const { GET: state } = await import("@/app/api/state/route");
@@ -50,14 +60,24 @@ describe("shared Redis store across serverless instances", () => {
 
     instance();
     jars.current = elderJar;
-    await signup(new Request("http://x/api/auth/signup", json({ name: "Kamla Devi", phone: "9822233344", otp: "123456", role: "elder" })));
-    expect(mock.hashes.get("sahara:v1:users")?.size).toBeGreaterThan(2); // demo seed + Kamla
+    await signup(
+      new Request(
+        "http://x/api/auth/signup",
+        json({ name: "Kamla Devi", phone: "9822233344", otp: await otpFor("9822233344"), role: "elder" }),
+      ),
+    );
+    expect(mock.hashes.get("sahara:demo:users")?.size).toBeGreaterThan(2); // demo seed + Kamla
     const onb = await (await onboarding(new Request("http://x/api/onboarding", json({ salutation: "Amma ji" })))).json();
 
     // Family, in another browser, on another instance: the code resolves from Redis.
     instance();
     jars.current = famJar;
-    await signup(new Request("http://x/api/auth/signup", json({ name: "Neha", phone: "9822233355", otp: "123456", role: "family" })));
+    await signup(
+      new Request(
+        "http://x/api/auth/signup",
+        json({ name: "Neha", phone: "9822233355", otp: await otpFor("9822233355"), role: "family" }),
+      ),
+    );
     const link = await onboarding(new Request("http://x/api/onboarding", json({ inviteCode: onb.inviteCode })));
     expect(link.status).toBe(200);
 
@@ -73,14 +93,16 @@ describe("shared Redis store across serverless instances", () => {
 
     instance();
     jars.current = famJar;
-    const s = await (await state()).json();
+    const s = await (await state(new Request("http://x/api/state", { method: "GET" }))).json();
     expect(s.elder.id).toBe(onb.elder.id);
     expect(s.alerts.some((a: { id: string }) => a.id === "a-test")).toBe(true);
 
     // A brand-new browser on a brand-new instance can log the elder back in.
     instance();
     jars.current = new Map();
-    const res = await login(new Request("http://x/api/auth/login", json({ phone: "9822233344", otp: "123456" })));
+    const res = await login(
+      new Request("http://x/api/auth/login", json({ phone: "9822233344", otp: await otpFor("9822233344") })),
+    );
     expect(res.status).toBe(200);
   });
 
@@ -91,7 +113,7 @@ describe("shared Redis store across serverless instances", () => {
     const a = structuredClone(readStore());
     updateStore((d) => d.messages.push({ id: "m-A", elderId: "x", text: "A", createdAt: "" } as never));
     // Another instance writes in between (simulated straight into Redis).
-    const other = mock.hashes.get("sahara:v1:messages")!;
+    const other = mock.hashes.get("sahara:demo:messages")!;
     other.set("m-B", JSON.stringify({ t: Date.now(), r: { id: "m-B", elderId: "x", text: "B", createdAt: "" } }));
     await flushStore();
     instance();

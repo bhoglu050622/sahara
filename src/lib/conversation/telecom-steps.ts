@@ -11,7 +11,7 @@ export interface TelecomStep {
 const STEPS: { id: IvrStage; label: string }[] = [
   { id: "ringing", label: "RINGING" },
   { id: "answered", label: "ANSWERED" },
-  { id: "gather", label: "GATHER (hi-IN)" },
+  { id: "gather", label: "GATHER" },
   { id: "safety_halt", label: "SAFETY HALT" },
   { id: "hangup", label: "HANGUP" },
   { id: "wa_dispatch", label: "WA DISPATCH" },
@@ -21,7 +21,10 @@ const STEPS: { id: IvrStage; label: string }[] = [
  * SAFETY HALT is a branch, not a step every call passes through: it only lights
  * up when a red flag actually stopped the call, otherwise it reads as skipped.
  */
-export function telecomSteps(stage: IvrStage, opts: { dispatching?: boolean; halted?: boolean } = {}): TelecomStep[] {
+export function telecomSteps(
+  stage: IvrStage,
+  opts: { dispatching?: boolean; halted?: boolean; gatherTag?: string } = {},
+): TelecomStep[] {
   const halted = opts.halted || stage === "safety_halt";
   const active: IvrStage = opts.dispatching ? "wa_dispatch" : stage;
   const order = STEPS.map((s) => s.id);
@@ -34,6 +37,7 @@ export function telecomSteps(stage: IvrStage, opts: { dispatching?: boolean; hal
     else if (si < idx) state = "done";
     else if (si === idx) state = "active";
     else state = "pending";
-    return { ...s, state };
+    const label = s.id === "gather" && opts.gatherTag ? `${s.label} (${opts.gatherTag})` : s.label;
+    return { ...s, label, state };
   });
 }

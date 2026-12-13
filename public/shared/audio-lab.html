@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sahara audio lab (U2)</title>
+  <link rel="stylesheet" href="/shared/tokens.css" />
+  <link rel="stylesheet" href="/shared/audio-player.css" />
+  <style>
+    body { font-family: var(--font-body); background: var(--bg); color: var(--ink); margin: 0; padding: 24px; }
+  h1 { font-family: var(--font-head); }
+    .lab-grid { display: grid; gap: 12px; max-width: 720px; }
+    .lab-row { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .lab-row.fail { border-color: var(--stop); background: var(--stop-tint); }
+    .lab-row button { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--call); color: #fff; cursor: pointer; }
+    #lab-status { font-weight: 700; font-size: 18px; margin: 16px 0; }
+    #lab-status.pass { color: var(--call); }
+    #lab-status.fail { color: var(--stop); }
+    pre#lab-log { background: var(--surface-2); padding: 12px; border-radius: 12px; overflow: auto; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Sahara P3 audio lab</h1>
+  <p>Validates <code>manifest-p3.json</code> clips (≥ 4 KB), <code>SaharaAudio</code>, and mic (<code>SaharaVoice</code>).</p>
+  <p id="lab-status">Running checks…</p>
+  <section class="lab-grid" id="clip-list" aria-label="Showcase clips"></section>
+  <h2>Mic test</h2>
+  <div id="mic-box"></div>
+  <h2>Widget demo</h2>
+  <div data-sahara-audio="hi:greeting.open"></div>
+  <div data-sahara-playlist="hi:greeting.open,exercise.intro,count.tick,praise.shabash,session.complete" style="margin-top:12px"></div>
+  <pre id="lab-log" aria-live="polite"></pre>
+  <script src="/shared/audio-player.js"></script>
+  <script src="/shared/voice-input.js"></script>
+  <script>
+    (function () {
+      const logEl = document.getElementById('lab-log');
+      const statusEl = document.getElementById('lab-status');
+      const listEl = document.getElementById('clip-list');
+      const lines = [];
+      const log = (m) => {
+        lines.push(m);
+        console.log(m);
+        logEl.textContent = lines.join('\n');
+      };
+      const MIN = 4096;
+
+      async function headBytes(url) {
+        const r = await fetch(url, { method: 'HEAD' });
+        const n = Number(r.headers.get('content-length') || 0);
+        if (n) return { ok: r.ok, bytes: n };
+        const g = await fetch(url);
+        const b = await g.arrayBuffer();
+        return { ok: g.ok, bytes: b.byteLength };
+      }
+
+      async function run() {
+        let failures = 0;
+        if (!window.SaharaAudio || !window.SaharaVoice || !window.SaharaFeatures) {
+          log('FAIL missing globals');
+          failures++;
+        } else {
+          log('PASS globals SaharaAudio, SaharaVoice, SaharaFeatures');
+        }
+
+        let manifest;
+        try {
+          manifest = await (await fetch('/audio/manifest-p3.json')).json();
+          log('PASS loaded manifest-p3.json');
+        } catch (e) {
+          log('FAIL manifest-p3.json ' + e.message);
+          failures++;
+          finish(failures);
+          return;
+        }
+
+        for (const lang of ['hi', 'pa']) {
+          const items = manifest.showcase?.[lang] || {};
+          for (const [key, meta] of Object.entries(items)) {
+            const row = document.createElement('div');
+            row.className = 'lab-row';
+            const label = document.createElement('div');
+            label.innerHTML = '<b>' + lang + ':' + key + '</b><br><small>' + (meta.promptId || '') + '</small>';
+            const dur = document.createElement('span');
+            dur.className = 'lab-dur';
+            dur.textContent = '…';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = 'Play';
+            row.append(label, dur, btn);
+            listEl.appendChild(row);
+
+            const probe = await headBytes(meta.url);
+            const ok = probe.ok && probe.bytes >= MIN;
+            if (!ok || meta.ok === false) {
+              row.classList.add('fail');
+              log('FAIL clip ' + meta.url + ' bytes=' + probe.bytes);
+              failures++;
+            } else {
+              log('PASS clip ' + meta.url + ' bytes=' + probe.bytes);
+            }
+            dur.textContent = (probe.bytes / 1024).toFixed(1) + ' KB';
+
+            btn.addEventListener('click', () => {
+              window.SaharaAudio.play(lang + ':' + meta.promptId, {
+                onended: () => btn.textContent = 'Play',
+              });
+              btn.textContent = 'Stop';
+            });
+          }
+        }
+
+        const stub = await headBytes('/clips/en-IN/greeting.open.mp3');
+        if (stub.bytes >= MIN) {
+          log('FAIL stub en-IN should stay small, got ' + stub.bytes);
+          failures++;
+        } else {
+          log('PASS silent stub en-IN blocked (' + stub.bytes + ' B)');
+        }
+
+        const resolved = await window.SaharaAudio.play({ lang: 'en-IN', promptId: 'greeting.open', text: 'stub test' }, {
+          onhide: () => log('PASS en-IN hides or TTS'),
+        });
+
+        window.SaharaVoice.mount(document.getElementById('mic-box'), { lang: 'hi' });
+
+        const feats = await window.SaharaFeatures.get();
+        log('PASS features mode=' + (feats.mode || '?') + ' count=' + (feats.features?.length || 0));
+
+        finish(failures);
+      }
+
+      function finish(failures) {
+        const pass = failures === 0;
+        statusEl.textContent = pass ? 'PASS — all checks green' : 'FAIL — ' + failures + ' issue(s)';
+        statusEl.className = pass ? 'pass' : 'fail';
+        log(pass ? '=== PASS ===' : '=== FAIL ===');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', run);
+      } else run();
+    })();
+  </script>
+</body>
+</html>

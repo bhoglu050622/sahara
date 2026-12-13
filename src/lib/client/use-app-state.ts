@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { Alert, Elder, ProviderStatus, SessionRecord, WhatsAppMessage } from "@/lib/types";
+import type { Alert, ConsentRecord, Elder, ProviderStatus, SessionRecord, User, WhatsAppMessage } from "@/lib/types";
 
 export interface AppState {
+  user?: User;
   elder: Elder;
+  consent?: ConsentRecord | null;
   seededAt: string;
   sessions: SessionRecord[];
   messages: WhatsAppMessage[];

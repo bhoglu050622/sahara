@@ -1,0 +1,47 @@
+/**
+ * Sahara P3 — honest AI feature badges + mode pills (U3 owns this file).
+ * Link on every surface that shows AI capabilities. U2/U4/U5 link only; do not fork.
+ *
+ * Markup:
+ *   <span class="ai-badge" data-ai="sarvam|wispr|ask|guardrail|pacing|rehab">AI · Label</span>
+ *   <span class="mode-pill" data-mode="live|demo|needs_key">Live</span>
+ *
+ * Hydration: window.SaharaFeatures.badge(id) from /api/v3/features (audio-player.js or marketing-p3.js).
+ * data-feature-id on a container swaps inner HTML for badge + pill when features load.
+ * Day + night: uses --surface, --line, --ink from tokens.css.
+ */
+.ai-badge,
+.mode-pill{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--font-head);font-weight:700;font-size:13px;line-height:1;
+  padding:6px 12px 6px 10px;border-radius:var(--r-pill);border:1.5px solid var(--line-strong);white-space:nowrap;vertical-align:middle
+}
+.ai-badge::before{
+  content:"";flex-shrink:0;width:14px;height:14px;border-radius:4px;
+  background:var(--neel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23F6C343' d='M8 1.5l1.1 3.4h3.5l-2.8 2.1 1.1 3.4L8 10.2l-2.9 2.2 1.1-3.4-2.8-2.1h3.5z'/%3E%3C/svg%3E") center/12px no-repeat;
+  box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 12%,transparent)
+}
+.ai-badge[data-ai="sarvam"]{background:color-mix(in srgb,var(--call) 14%,var(--surface));border-color:color-mix(in srgb,var(--call) 40%,var(--line))}
+.ai-badge[data-ai="wispr"]{background:color-mix(in srgb,#6B4EFF 12%,var(--surface));border-color:color-mix(in srgb,#6B4EFF 35%,var(--line))}
+.ai-badge[data-ai="ask"]{background:color-mix(in srgb,var(--haldi) 22%,var(--surface));border-color:color-mix(in srgb,var(--haldi) 55%,var(--line))}
+.ai-badge[data-ai="guardrail"]{background:color-mix(in srgb,var(--stop) 12%,var(--surface));border-color:color-mix(in srgb,var(--stop) 38%,var(--line))}
+.ai-badge[data-ai="pacing"]{background:color-mix(in srgb,#0D7FAB 12%,var(--surface));border-color:color-mix(in srgb,#0D7FAB 35%,var(--line))}
+.ai-badge[data-ai="rehab"]{background:color-mix(in srgb,#5E35B1 12%,var(--surface));border-color:color-mix(in srgb,#5E35B1 35%,var(--line))}
+.ai-badge[data-ai="muse"]{background:color-mix(in srgb,var(--neel) 10%,var(--surface));border-color:color-mix(in srgb,var(--neel) 35%,var(--line))}
+.key.stop-flash{animation:key-stop-flash .18s ease-out}
+@keyframes key-stop-flash{0%{transform:scale(1)}40%{transform:scale(.94);background:var(--stop-tint)}100%{transform:scale(1)}}
+.stop-latency--ok{color:var(--call);font-weight:700}
+.stop-latency--warn{color:var(--stop);font-weight:700}
+html[data-theme="night"] .ai-badge::before{background-color:#E8EDF7}
+.mode-pill{font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:5px 10px 5px 8px;gap:7px}
+.mode-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 3px color-mix(in srgb,var(--muted) 25%,transparent)}
+.mode-pill[data-mode="live"]{background:color-mix(in srgb,var(--call) 16%,var(--surface));border-color:color-mix(in srgb,var(--call) 45%,var(--line));color:var(--ink)}
+.mode-pill[data-mode="live"]::before{background:var(--call);box-shadow:0 0 0 3px color-mix(in srgb,var(--call) 30%,transparent);animation:pulse-dot 2s ease-in-out infinite}
+.mode-pill[data-mode="demo"]{background:color-mix(in srgb,var(--haldi) 28%,var(--surface));border-color:color-mix(in srgb,var(--haldi) 60%,var(--line))}
+.mode-pill[data-mode="demo"]::before{background:#E29A00}
+.mode-pill[data-mode="needs_key"]{background:var(--surface-2);border-color:var(--line);color:var(--muted)}
+.mode-pill[data-mode="needs_key"]::before{background:#9AA3B5}
+.feature-badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.ai-mode-chip{display:inline-flex;font-size:12px;font-weight:700;padding:4px 10px;border-radius:var(--r-pill);background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.ai-mode-chip[data-mode="gemini"]{border-color:color-mix(in srgb,var(--haldi) 50%,var(--line));color:var(--ink)}
+.ai-mode-chip[data-mode="rules"]{border-color:color-mix(in srgb,var(--call) 40%,var(--line))}
+.ai-mode-chip.refused{border-color:color-mix(in srgb,var(--stop) 45%,var(--line));color:var(--stop)}

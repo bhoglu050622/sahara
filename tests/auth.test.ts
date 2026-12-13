@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { verifyMockOtp, normalizePhone, sendMockOtp } from "@/lib/auth/otp";
+import { verifyOtp, normalizePhone, issueOtp, resetOtpStateForTests } from "@/lib/auth/otp";
 import { createSessionToken, parseSessionToken } from "@/lib/auth/session";
 import { buildSeedData } from "@/lib/server/seed";
-import { DEMO_ELDER_PHONE, DEMO_FAMILY_PHONE } from "@/lib/auth/constants";
+import { DEMO_ELDER_PHONE, DEMO_FAMILY_PHONE, DEMO_OTP } from "@/lib/auth/constants";
 
 describe("mock auth", () => {
   it("normalizes Indian phones", () => {
@@ -15,10 +15,21 @@ describe("mock auth", () => {
     expect(normalizePhone("+91-98111-22233")).toBe("+919811122233");
   });
 
-  it("accepts sandbox OTP", () => {
-    sendMockOtp(DEMO_ELDER_PHONE);
-    expect(verifyMockOtp(DEMO_ELDER_PHONE, "123456")).toBe(true);
-    expect(verifyMockOtp(DEMO_ELDER_PHONE, "999999")).toBe(true);
+  it("accepts demo OTP for demo phones only after issue or fixed demo bypass", async () => {
+    resetOtpStateForTests();
+    await issueOtp(DEMO_ELDER_PHONE);
+    expect((await verifyOtp(DEMO_ELDER_PHONE, DEMO_OTP)).ok).toBe(true);
+    expect((await verifyOtp(DEMO_ELDER_PHONE, "999999")).ok).toBe(false);
+  });
+
+  it("rejects wrong codes for non-demo numbers", async () => {
+    resetOtpStateForTests();
+    const phone = "+919811199988";
+    const issued = await issueOtp(phone);
+    expect(issued.demoCode).toBeDefined();
+    expect((await verifyOtp(phone, issued.demoCode!)).ok).toBe(true);
+    await issueOtp(phone);
+    expect((await verifyOtp(phone, "999999")).ok).toBe(false);
   });
 
   it("round-trips session token", () => {

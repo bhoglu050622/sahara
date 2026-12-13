@@ -1,0 +1,434 @@
+{
+  "greeting": {
+    "display": "Good morning",
+    "spoken": "Good morning"
+  },
+  "praise": {
+    "display": "Well done",
+    "spoken": "Well done"
+  },
+  "salutations": {
+    "Mama ji": {
+      "display": "Mama ji",
+      "spoken": "मामा जी"
+    },
+    "Papa": {
+      "display": "Papa",
+      "spoken": "पापा"
+    },
+    "Mummy": {
+      "display": "Mummy",
+      "spoken": "मम्मी"
+    },
+    "Dadi ji": {
+      "display": "Dadi ji",
+      "spoken": "दादी जी"
+    },
+    "Dada ji": {
+      "display": "Dada ji",
+      "spoken": "दादा जी"
+    },
+    "Nana ji": {
+      "display": "Nana ji",
+      "spoken": "नाना जी"
+    },
+    "Nani ji": {
+      "display": "Nani ji",
+      "spoken": "नानी जी"
+    },
+    "Chacha ji": {
+      "display": "Chacha ji",
+      "spoken": "चाचा जी"
+    },
+    "Bua ji": {
+      "display": "Bua ji",
+      "spoken": "बुआ जी"
+    },
+    "Amma": {
+      "display": "Amma",
+      "spoken": "अम्मा"
+    },
+    "Baba": {
+      "display": "Baba",
+      "spoken": "बाबा"
+    },
+    "Papa ji": {
+      "display": "Papa ji",
+      "spoken": "पापा जी"
+    }
+  },
+  "bodyParts": {
+    "knee_pain": {
+      "display": "ghutne mein",
+      "spoken": "घुटने में"
+    },
+    "hip_fracture": {
+      "display": "koolhe mein",
+      "spoken": "कूल्हे में"
+    },
+    "back_pain": {
+      "display": "kamar mein",
+      "spoken": "कमर में"
+    },
+    "hand_fracture": {
+      "display": "haath mein",
+      "spoken": "हाथ में"
+    },
+    "general_strength": {
+      "display": "sharir mein",
+      "spoken": "शरीर में"
+    },
+    "general_mobility": {
+      "display": "sharir mein",
+      "spoken": "शरीर में"
+    }
+  },
+  "exercises": {
+    "sit_to_stand": {
+      "display": "kursi se uthna-baithna",
+      "spoken": "kursi se uthna-baithna",
+      "instruction": {
+        "display": "Kursi ke kinare baithiye. Haath ghutno par rakhiye. Dheere se uthiye, phir dheere se baithiye.",
+        "spoken": "Kursi ke kinare baithiye. Haath ghutno par rakhiye. Dheere se uthiye, phir dheere se baithiye."
+      }
+    },
+    "leg_raise": {
+      "display": "baithe-baithe pair uthana",
+      "spoken": "baithe-baithe pair uthana",
+      "instruction": {
+        "display": "Kursi par seedhe baithiye. Ek pair seedha aage uthaiye, do second rokiye, phir neeche. Phir doosra pair.",
+        "spoken": "Kursi par seedhe baithiye. Ek pair seedha aage uthaiye, do second rokiye, phir neeche. Phir doosra pair."
+      }
+    },
+    "ankle_circles": {
+      "display": "takhne ghumana",
+      "spoken": "takhne ghumana",
+      "instruction": {
+        "display": "Pair thoda uthaiye aur panje ko gol-gol ghumaiye. Aaram se, jaldi nahi.",
+        "spoken": "Pair thoda uthaiye aur panje ko gol-gol ghumaiye. Aaram se, jaldi nahi."
+      }
+    },
+    "chair_balance": {
+      "display": "kursi pakad kar santulan",
+      "spoken": "kursi pakad kar santulan",
+      "instruction": {
+        "display": "Kursi ki peeth pakad kar khade ho jaiye. Ek pair thoda uthaiye aur santulan banaiye. Kursi chhodiye mat.",
+        "spoken": "Kursi ki peeth pakad kar khade ho jaiye. Ek pair thoda uthaiye aur santulan banaiye. Kursi chhodiye mat."
+      }
+    },
+    "finger_bends": {
+      "display": "ungliyan modna",
+      "spoken": "ungliyan modna",
+      "instruction": {
+        "display": "Haath mez par rakhiye. Ek-ek ungli dheere se modiye, phir seedhi kijiye.",
+        "spoken": "Haath mez par rakhiye. Ek-ek ungli dheere se modiye, phir seedhi kijiye."
+      }
+    },
+    "fist_open_close": {
+      "display": "mutthi kholna-band karna",
+      "spoken": "mutthi kholna-band karna",
+      "instruction": {
+        "display": "Dheere se mutthi band kijiye, phir poori tarah kholiye. Zor mat lagaiye.",
+        "spoken": "Dheere se mutthi band kijiye, phir poori tarah kholiye. Zor mat lagaiye."
+      }
+    },
+    "wrist_rotation": {
+      "display": "kalai ghumana",
+      "spoken": "kalai ghumana",
+      "instruction": {
+        "display": "Kohni mez par tikaiye. Kalai ko dheere se gol ghumaiye, jitna aaram se ho sake.",
+        "spoken": "Kohni mez par tikaiye. Kalai ko dheere se gol ghumaiye, jitna aaram se ho sake."
+      }
+    },
+    "ball_squeeze": {
+      "display": "naram gend dabana",
+      "spoken": "naram gend dabana",
+      "instruction": {
+        "display": "Naram gend ya mude hue rumaal ko haath mein lijiye. Halka sa dabaiye, phir chhodiye.",
+        "spoken": "Naram gend ya mude hue rumaal ko haath mein lijiye. Halka sa dabaiye, phir chhodiye."
+      }
+    },
+    "pelvic_tilt": {
+      "display": "baithe-baithe kamar jhulana",
+      "spoken": "baithe-baithe kamar jhulana",
+      "instruction": {
+        "display": "Kursi par seedhe baithiye. Kamar ko halka sa aage le jaiye, phir peeche. Dheere-dheere.",
+        "spoken": "Kursi par seedhe baithiye. Kamar ko halka sa aage le jaiye, phir peeche. Dheere-dheere."
+      }
+    },
+    "seated_cat_camel": {
+      "display": "peeth gol aur seedhi karna",
+      "spoken": "peeth gol aur seedhi karna",
+      "instruction": {
+        "display": "Haath ghutno par rakhiye. Peeth ko gol kijiye, phir seena aage karke seedha kijiye.",
+        "spoken": "Haath ghutno par rakhiye. Peeth ko gol kijiye, phir seena aage karke seedha kijiye."
+      }
+    },
+    "side_bend": {
+      "display": "bagal mein jhukna",
+      "spoken": "bagal mein jhukna",
+      "instruction": {
+        "display": "Ek haath upar uthaiye aur halka sa doosri taraf jhukiye. Phir doosri taraf.",
+        "spoken": "Ek haath upar uthaiye aur halka sa doosri taraf jhukiye. Phir doosri taraf."
+      }
+    },
+    "wall_stand": {
+      "display": "deewar se peeth lagakar khade hona",
+      "spoken": "deewar se peeth lagakar khade hona",
+      "instruction": {
+        "display": "Deewar se peeth aur sir lagakar seedhe khade hoiye. Kandhe dheele rakhiye aur saans lete rahiye.",
+        "spoken": "Deewar se peeth aur sir lagakar seedhe khade hoiye. Kandhe dheele rakhiye aur saans lete rahiye."
+      }
+    },
+    "march_in_place": {
+      "display": "kursi pakad kar kadamtaal",
+      "spoken": "kursi pakad kar kadamtaal",
+      "instruction": {
+        "display": "Kursi pakad kar khade hoiye. Ek-ek karke ghutne upar uthaiye, jaise dheere chal rahe hon.",
+        "spoken": "Kursi pakad kar khade hoiye. Ek-ek karke ghutne upar uthaiye, jaise dheere chal rahe hon."
+      }
+    },
+    "wall_pushup": {
+      "display": "deewar par push-up",
+      "spoken": "deewar par push-up",
+      "instruction": {
+        "display": "Deewar se ek haath door khade hoiye. Hatheliyan deewar par rakhiye. Dheere se aage jhukiye, phir peeche.",
+        "spoken": "Deewar se ek haath door khade hoiye. Hatheliyan deewar par rakhiye. Dheere se aage jhukiye, phir peeche."
+      }
+    },
+    "heel_raise": {
+      "display": "panjon par uthna",
+      "spoken": "panjon par uthna",
+      "instruction": {
+        "display": "Kursi pakad kar khade hoiye. Edhiyan upar uthaiye, panjon par aaiye, phir dheere neeche.",
+        "spoken": "Kursi pakad kar khade hoiye. Edhiyan upar uthaiye, panjon par aaiye, phir dheere neeche."
+      }
+    },
+    "arm_raise": {
+      "display": "haath upar uthana",
+      "spoken": "haath upar uthana",
+      "instruction": {
+        "display": "Baithe-baithe dono haath saamne se upar uthaiye, phir dheere neeche laiye. Chahein to paani ki botal pakdiye.",
+        "spoken": "Baithe-baithe dono haath saamne se upar uthaiye, phir dheere neeche laiye. Chahein to paani ki botal pakdiye."
+      }
+    },
+    "deep_breathing": {
+      "display": "lambi saans",
+      "spoken": "lambi saans",
+      "instruction": {
+        "display": "Aaram se baithiye. Naak se lambi saans lijiye, phir munh se dheere chhodiye.",
+        "spoken": "Aaram se baithiye. Naak se lambi saans lijiye, phir munh se dheere chhodiye."
+      }
+    },
+    "shoulder_rolls": {
+      "display": "kandhe ghumana",
+      "spoken": "kandhe ghumana",
+      "instruction": {
+        "display": "Kandhon ko dheere se peeche ki taraf gol ghumaiye. Gardan dheeli rakhiye.",
+        "spoken": "Kandhon ko dheere se peeche ki taraf gol ghumaiye. Gardan dheeli rakhiye."
+      }
+    },
+    "neck_turns": {
+      "display": "gardan dheere ghumana",
+      "spoken": "gardan dheere ghumana",
+      "instruction": {
+        "display": "Sir ko dheere se daayein dekhiye, phir baayein. Jhatka mat dijiye.",
+        "spoken": "Sir ko dheere se daayein dekhiye, phir baayein. Jhatka mat dijiye."
+      }
+    },
+    "ankle_pumps": {
+      "display": "panja upar-neeche",
+      "spoken": "panja upar-neeche",
+      "instruction": {
+        "display": "Baithe-baithe panje ko upar kheenchiye, phir neeche. Ghutna bilkul mat hilaiye.",
+        "spoken": "Baithe-baithe panje ko upar kheenchiye, phir neeche. Ghutna bilkul mat hilaiye."
+      }
+    },
+    "finger_spread": {
+      "display": "ungliyan halke se phailana",
+      "spoken": "ungliyan halke se phailana",
+      "instruction": {
+        "display": "Haath ko mez par seedha rakhiye. Ungliyan halke se phailaiye, phir paas laiye.",
+        "spoken": "Haath ko mez par seedha rakhiye. Ungliyan halke se phailaiye, phir paas laiye."
+      }
+    }
+  },
+  "ordinals": [
+    {
+      "display": "First",
+      "spoken": "First"
+    },
+    {
+      "display": "Second",
+      "spoken": "Second"
+    },
+    {
+      "display": "Third",
+      "spoken": "Third"
+    },
+    {
+      "display": "Last",
+      "spoken": "Last"
+    }
+  ],
+  "countWords": [
+    {
+      "display": "One",
+      "spoken": "One"
+    },
+    {
+      "display": "Two",
+      "spoken": "Two"
+    },
+    {
+      "display": "Three",
+      "spoken": "Three"
+    },
+    {
+      "display": "Four",
+      "spoken": "Four"
+    },
+    {
+      "display": "Five",
+      "spoken": "Five"
+    },
+    {
+      "display": "Six",
+      "spoken": "Six"
+    },
+    {
+      "display": "Seven",
+      "spoken": "Seven"
+    },
+    {
+      "display": "Eight",
+      "spoken": "Eight"
+    },
+    {
+      "display": "Nine",
+      "spoken": "Nine"
+    },
+    {
+      "display": "Ten",
+      "spoken": "Ten"
+    },
+    {
+      "display": "Eleven",
+      "spoken": "Eleven"
+    },
+    {
+      "display": "Twelve",
+      "spoken": "Twelve"
+    }
+  ],
+  "time": {
+    "tomorrowMorning": {
+      "display": "tomorrow morning at half past seven",
+      "spoken": "tomorrow morning at half past seven"
+    },
+    "tomorrow": {
+      "display": "tomorrow at noon",
+      "spoken": "tomorrow at noon"
+    },
+    "tomorrowConfirmSuffix": {
+      "display": "Shall I call again tomorrow at 7:30?",
+      "spoken": "Shall I call again tomorrow at 7:30?"
+    },
+    "tomorrowYesClause": {
+      "display": "We will speak tomorrow at half past seven.",
+      "spoken": "We will speak tomorrow at half past seven."
+    }
+  },
+  "intents": {
+    "yes": [
+      "yes",
+      "yeah",
+      "yep",
+      "ok",
+      "okay",
+      "sure",
+      "ready",
+      "fine",
+      "good",
+      "haan",
+      "ji"
+    ],
+    "noStrong": [
+      "no",
+      "nope",
+      "not",
+      "nah",
+      "nahi",
+      "nahin"
+    ],
+    "noWeak": [
+      "na"
+    ],
+    "later": [
+      "later",
+      "not now",
+      "busy",
+      "kal",
+      "baad mein"
+    ],
+    "painLow": [
+      "low",
+      "less",
+      "little",
+      "none",
+      "no pain",
+      "kam",
+      "halka",
+      "theek"
+    ],
+    "painMedium": [
+      "some",
+      "medium",
+      "thoda",
+      "little bit",
+      "kuch"
+    ],
+    "painHigh": [
+      "high",
+      "much",
+      "severe",
+      "bahut",
+      "zyada",
+      "tez"
+    ],
+    "feedbackDiscomfort": [
+      "not ok",
+      "not good",
+      "uncomfortable",
+      "problem",
+      "takleef"
+    ],
+    "feedbackStop": [
+      "stop",
+      "bas",
+      "enough",
+      "ruko",
+      "band"
+    ],
+    "feedbackFine": [
+      "fine",
+      "good",
+      "ok",
+      "no pain",
+      "theek",
+      "accha laga"
+    ],
+    "painWords": [
+      "pain",
+      "dard",
+      "hurt",
+      "takleef"
+    ],
+    "mildQualifiers": [
+      "thoda",
+      "little",
+      "halka",
+      "kam"
+    ]
+  }
+}

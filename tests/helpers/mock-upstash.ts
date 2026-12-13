@@ -25,6 +25,7 @@ export async function startMockUpstash() {
       for (const f of rest) if (h?.delete(f)) n++;
       return n;
     }
+    if (name === "GET") return strings.has(k) ? strings.get(k)! : null;
     if (name === "SET") {
       const nx = rest.slice(1).some((x) => String(x).toUpperCase() === "NX");
       if (nx && strings.has(k)) return null;
@@ -53,5 +54,10 @@ export async function startMockUpstash() {
   });
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
   const { port } = server.address() as AddressInfo;
-  return { url: `http://127.0.0.1:${port}`, hashes, close: () => new Promise<void>((r) => server.close(() => r())) };
+  return {
+    url: `http://127.0.0.1:${port}`,
+    hashes,
+    strings,
+    close: () => new Promise<void>((r) => server.close(() => r())),
+  };
 }

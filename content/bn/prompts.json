@@ -1,0 +1,258 @@
+{
+  "greeting.open": {
+    "display": "{greet} {sal}, ami Sahara bolchi.",
+    "spoken": "{greetDeva} {salDeva}, আমি সাহারা বলছি।"
+  },
+  "disclosure.short": {
+    "display": "Main Sahara hoon — computer awaaz, doctor nahi. Baat likhi jaati hai; awaaz save nahi hoti.",
+    "spoken": "আমি সাহারা — কম্পিউটার কণ্ঠ, ডাক্তার নই। কথা লিখে রাখা হয়; আওয়াজ সেভ হয় না।"
+  },
+  "consent.ledger.intro": {
+    "display": "{family} eta setup korechen. Ami roj exercise guide korbo, family-ke chhoto update pathabo, ebong proyojoniyo safety alert. 'Bolben na' bolle shudhu routine update bondho; safety alert thakbe. Hyar-er jonno 1, na-r jonno 2.",
+    "spoken": "{familyDeva} এটা সেটআপ করেছেন। আমি রোজ ব্যায়াম গাইড করব, পরিবারকে ছোট আপডেট পাঠাবো, আর জরুরি সতর্কতা। 'বলবেন না' বললে শুধু রুটিন আপডেট বন্ধ; সতর্কতা থাকবে। হ্যাঁ 1, না 2।"
+  },
+  "question.consent.ledger": {
+    "display": "Ki ami apnake sahajjo korte pari? Haa-r jonno 1, na-r jonno 2.",
+    "spoken": "কি আমি আপনাকে সাহায্য করতে পারি? হ্যাঁ-র জন্য ১, না-র জন্য ২।"
+  },
+  "question.consent.ledger.short": {
+    "display": "Haa-r jonno 1, na-r jonno 2.",
+    "spoken": "হ্যাঁ-র জন্য ১, না-র জন্য ২।"
+  },
+  "response.consent.ledger.yes": {
+    "display": "Dhonnobad. Ekhon ajker exercise shuru korchi.",
+    "spoken": "ধন্যবাদ। এখন আজকের এক্সারসাইজ শুরু করছি।"
+  },
+  "response.consent.ledger.no": {
+    "display": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili.",
+    "spoken": "ठीक है। आज यहीं रुकते हैं। परिवार को बता देंगे — अभी सहमति नहीं मिली।"
+  },
+  "response.consent.privacy": {
+    "display": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi.",
+    "spoken": "समझ गई — रोज़ के अपडेट बंद। ज़रूरी सुरक्षा अलर्ट फिर भी जाएँगी।"
+  },
+  "response.consent.revoked": {
+    "display": "Thik ache. Ebar theke Sahara call korbe na. Poribar ke জানিয়ে debo.",
+    "spoken": "ঠিক আছে। এবার থেকে সাহারা কল করবে না। পরিবারকে জানিয়ে দেব।"
+  },
+  "alert.stop_now": {
+    "display": "Theme jan, bose porun. Ami ghorer lokke bolchi.",
+    "spoken": "থেমে যান, বসে পড়ুন। আমি ঘরের লোককে বলছি।"
+  },
+  "alert.stop_rest": {
+    "display": "Bhalo kore boshe thakun. Ajker exercise ekhane bondho. Kosto barle turonto 112-te call korun.",
+    "spoken": "ভালো করে বসে থাকুন। আজকের এক্সারসাইজ এখানে বন্ধ। কষ্ট বাড়লে তুরন্ত 112-তে কল করুন।"
+  },
+  "count.tick": {
+    "display": "{word}...",
+    "spoken": "{wordDeva}..."
+  },
+  "exercise.count_reps": {
+    "display": "Ami gonti korchi. Shuru korun.",
+    "spoken": "আমি গন্তি করছি। শুরু করুন।"
+  },
+  "exercise.count_seconds": {
+    "display": "Ami {countLabel} obdhi gonti korchi. Shuru korun.",
+    "spoken": "আমি {countLabelDeva} অবধি গন্তি করছি। শুরু করুন।"
+  },
+  "exercise.intro": {
+    "display": "{ordinal} exercise: {exName}.",
+    "spoken": "{ordinalDeva} এক্সারসাইজ: {exNameDeva}।"
+  },
+  "gentle.user_stop": {
+    "display": "Kono byapar nei, {sal}. Aj ekhane thamiye di. Aaram korun ar jol kheye nin. Ami ghorer lokke জানিয়ে debo. Nomoskar.",
+    "spoken": "কোনো ব্যাপার নেই, {salDeva}। আজ এখানেই থামিয়ে দি। আরাম করুন আর জল খেয়ে নিন। আমি ঘরের লোককে জানিয়ে দেব। নমস্কার।"
+  },
+  "keypad.feedback": {
+    "display": "Thik thakle 1 chapun. Dukkho hole 2 chapun.",
+    "spoken": "ঠিক থাকলে ১ চাপুন। দুঃখ হলে ২ চাপুন।"
+  },
+  "keypad.pain": {
+    "display": "Kom-er jonno 1, ektu-r jonno 2, onek-er jonno 3 chapun.",
+    "spoken": "কম-এর জন্য ১, একটুর জন্য ২, অনেক-এর জন্য ৩ চাপুন।"
+  },
+  "keypad.probe": {
+    "display": "Ektu dukkho hole 1, onek hole 2 chapun.",
+    "spoken": "একটু দুঃখ হলে ১, অনেক হলে ২ চাপুন।"
+  },
+  "keypad.yesno": {
+    "display": "Haa-r jonno 1 chapun. Na-r jonno 2 chapun.",
+    "spoken": "হ্যাঁ-র জন্য ১ চাপুন। না-র জন্য ২ চাপুন।"
+  },
+  "praise.shabash": {
+    "display": "Shabash!",
+    "spoken": "শাবাশ!"
+  },
+  "question.confirm_tomorrow": {
+    "display": "{timeCap} abar call korbo?",
+    "spoken": "{timeDevaSuffix}"
+  },
+  "question.consent": {
+    "display": "Ajker dosh minute-er exercise korben?",
+    "spoken": "আজকের দশ মিনিটের এক্সারসাইজ করবেন?"
+  },
+  "question.consent.short": {
+    "display": "Ajker exercise korben? Hyar na ki na?",
+    "spoken": "আজকের এক্সারসাইজ করবেন? হ্যাঁ নাকি না?"
+  },
+  "question.feedback": {
+    "display": "Thik legeche? Kono dukkho?",
+    "spoken": "ঠিক লেগেছে? কোনো দুঃখ?"
+  },
+  "question.gate_fall": {
+    "display": "Pochhlo hafte ki keu pore gechen ba porar moto legeche?",
+    "spoken": "পোচ্ছ্লো হফ্তে কি কেউ পড়ে গেছেন বা পড়ার মতো লেগেছে?"
+  },
+  "question.gate_fall.short": {
+    "display": "Kew pore gechen ba porar moto legeche? Haa naki na?",
+    "spoken": "কেউ পড়ে গেছেন বা পড়ার মতো লেগেছে? হ্যাঁ নাকি না?"
+  },
+  "question.gate_q1": {
+    "display": "Aj buke byatha, shash-er dukkho ba chokkor toh nei?",
+    "spoken": "আজ বুকে ব্যথা, শাশ-এর দুঃখ বা চক্কর তো নেই?"
+  },
+  "question.gate_q1.short": {
+    "display": "Buke, shash ba chokkor? Haa naki na?",
+    "spoken": "বুকে, শাশ বা চক্কর? হ্যাঁ নাকি না?"
+  },
+  "question.gate_q2": {
+    "display": "Aj jhor, notun fulko ba chhot toh nei?",
+    "spoken": "আজ ঝর, নতুন ফুলকো বা ছোট তো নেই?"
+  },
+  "question.gate_q2.short": {
+    "display": "Jhor, fulko ba chhot? Haa naki na?",
+    "spoken": "ঝর, ফুলকো বা ছোট? হ্যাঁ নাকি না?"
+  },
+  "question.pain_after": {
+    "display": "Ekhon {bodyPart} byatha kemon ache? Kom, ektu, naki onek?",
+    "spoken": "এখন {bodyPartDeva} ব্যথা কেমন আছে? কম, একটু, নাকি অনেক?"
+  },
+  "question.pain_before": {
+    "display": "Aj {bodyPart} byatha koto ache? Kom, ektu, naki onek?",
+    "spoken": "আজ {bodyPartDeva} ব্যথা কত আছে? কম, একটু, নাকি অনেক?"
+  },
+  "question.pain_probe": {
+    "display": "Byatha ektu naki onek?",
+    "spoken": "ব্যথা একটু নাকি অনেক?"
+  },
+  "question.reschedule": {
+    "display": "Adha ghonta pore call korbo?",
+    "spoken": "আধা ঘণ্টা পরে কল করব?"
+  },
+  "response.four_moves": {
+    "display": "Aj charte sohoj exercise ache.",
+    "spoken": "আজ চারটে সহজ এক্সারসাইজ আছে।"
+  },
+  "response.gate_skip_rest": {
+    "display": "Aj exercise nei. Aram korun, {sal}। Ami barir lokder janiye debo. Nomoskar.",
+    "spoken": "আজ এক্সারসাইজ নেই। আরাম করুন, {salDeva}। আমি বাড়ির লোকদের জানিয়ে দেবো। নমস্কার।"
+  },
+  "response.gate_unsure_retry": {
+    "display": "Bujhe gechi. Ekbar abar bhebe bolun. Haa naki na?",
+    "spoken": "বুঝে গেছি। একবার আবার ভেবে বলুন। হ্যাঁ নাকি না?"
+  },
+  "response.gentle_routine": {
+    "display": "Kono byapar nei. Aj amra shudhu halka shash ar stretching korbo.",
+    "spoken": "কোনো ব্যাপার নেই। আজ আমরা শুধু হালকা শাশ আর স্ট্রেচিং করব।"
+  },
+  "response.great": {
+    "display": "Khub bhalo!",
+    "spoken": "খুব ভালো!"
+  },
+  "response.limit_omitted": {
+    "display": "Doctor-er limit-er karon aj {move} nei. Baki theke shuru kori.",
+    "spoken": "ডাক্তার-এর লিমিট-এর কারণ আজ {moveDeva} নেই। বাকি থেকে শুরু করি।"
+  },
+  "response.ok": {
+    "display": "Kono byapar nei.",
+    "spoken": "কোনো ব্যাপার নেই।"
+  },
+  "response.pain_after_good": {
+    "display": "Eta sune khub bhalo laglo.",
+    "spoken": "এটা শুনে খুব ভালো লাগলো।"
+  },
+  "response.pain_after_ok": {
+    "display": "Thik ache. Ektu aaram korun.",
+    "spoken": "ঠিক আছে। একটু আরাম করুন।"
+  },
+  "response.pain_after_rest": {
+    "display": "Aaram korun. Ami ghorer lokke জানিয়ে debo.",
+    "spoken": "আরাম করুন। আমি ঘরের লোককে জানিয়ে দেব।"
+  },
+  "response.pain_low_good": {
+    "display": "Eta sune bhalo laglo!",
+    "spoken": "এটা শুনে ভালো লাগলো!"
+  },
+  "response.reschedule_half": {
+    "display": "Thik ache {sal}, ami adha ghonta pore abar call korbo. Nomoskar.",
+    "spoken": "ঠিক আছে {salDeva}, আমি আধা ঘণ্টা পরে আবার কল করব। নমস্কার।"
+  },
+  "response.reschedule_skip": {
+    "display": "Thik ache, ami {timePhrase} abar call korbo. Nijer jotno nish. Nomoskar.",
+    "spoken": "ঠিক আছে, আমি {timePhraseDeva} আবার কল করব। নিজের যত্ন নিশ। নমস্কার।"
+  },
+  "response.slow_pace": {
+    "display": "Thik ache, aj dhire-dhire korbo.",
+    "spoken": "ঠিক আছে, আজ ধীরে-ধীরে করব।"
+  },
+  "response.slower_next": {
+    "display": "Thik ache, porer exercise aro dhire korbo.",
+    "spoken": "ঠিক আছে, পরের এক্সারসাইজ আরো ধীরে করব।"
+  },
+  "response.tomorrow_change": {
+    "display": "Kono byapar nei. Ami ghorer lokke somoy bodlanor jonno জানিয়ে debo. Nijer jotno nish. Nomoskar!",
+    "spoken": "কোনো ব্যাপার নেই। আমি ঘরের লোককে সময় বদলানোর জন্য জানিয়ে দেব। নিজের যত্ন নিশ। নমস্কার!"
+  },
+  "response.tomorrow_yes": {
+    "display": "Khub bhalo. {timeCap} kotha boli. Nijer jotno nish. Nomoskar!",
+    "spoken": "খুব ভালো। {timeDevaClause} কথা বলি। নিজের যত্ন নিশ। নমস্কার!"
+  },
+  "retry.feedback": {
+    "display": "Khoma korun, abar bolun. Thik ache, naki byatha?",
+    "spoken": "ক্ষমা করুন, আবার বলুন। ঠিক আছে, নাকি ব্যথা?"
+  },
+  "retry.pain": {
+    "display": "Khoma korun, abar bolun. Kom, ektu, naki onek?",
+    "spoken": "ক্ষমা করুন, আবার বলুন। কম, একটু, নাকি অনেক?"
+  },
+  "retry.probe": {
+    "display": "Khoma korun, abar bolun. Ektu naki onek?",
+    "spoken": "ক্ষমা করুন, আবার বলুন। একটু নাকি অনেক?"
+  },
+  "retry.yesno": {
+    "display": "Khoma korun, abar bolun. Haa naki na?",
+    "spoken": "ক্ষমা করুন, আবার বলুন। হ্যাঁ নাকি না?"
+  },
+  "session.complete": {
+    "display": "{praise} {sal}, ajker kaj hoye geche!",
+    "spoken": "{praiseDeva} {salDeva}, আজকের কাজ হয়ে গেছে!"
+  },
+  "silence.are_you_there": {
+    "display": "{sal}, apni ekhane achen?",
+    "spoken": "{salDeva}, আপনি এখানে আছেন?"
+  },
+  "silence.goodbye": {
+    "display": "Lagche ekhon kotha hote parche na. Ami pore abar koshish korbo. Nijer jotno nish, {sal}. Nomoskar.",
+    "spoken": "লাগছে এখন কথা হতে পারছে না। আমি পরে আবার কোশিশ করব। নিজের যত্ন নিশ, {salDeva}। নমস্কার।"
+  },
+  "transition.next": {
+    "display": "Khub bhalo. Ebar porer exercise.",
+    "spoken": "খুব ভালো। এবার পরের এক্সারসাইজ।"
+  },
+  "ui.stop.you_said": {
+    "display": "You said:",
+    "spoken": "আপনি বললেন:"
+  },
+  "ui.stop.call_112": {
+    "display": "Call 112",
+    "spoken": "112-এ কল করুন"
+  },
+  "ui.stop.call_family": {
+    "display": "Call {name}",
+    "spoken": "{name}-কে ফোন করুন"
+  },
+  "ui.stop.end_call": {
+    "display": "End call",
+    "spoken": "কল শেষ করুন"
+  }
+}

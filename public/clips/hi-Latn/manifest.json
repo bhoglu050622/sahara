@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "locale": "hi-Latn",
+  "provider": "edge-fallback",
+  "voice": "hi-IN-SwaraNeural",
+  "rate": "-5%",
+  "entries": {
+    "alert.stop_now": {
+      "promptId": "alert.stop_now",
+      "spoken": "Ruk jaiye, baith jaiye. Main ghar walon ko bata rahi hoon.",
+      "hash": "75ccop1gmx4l",
+      "mp3": "alert.stop_now.mp3",
+      "ulaw": "alert.stop_now.ulaw"
+    },
+    "alert.stop_rest": {
+      "promptId": "alert.stop_rest",
+      "spoken": "Aaram se baithe rahiye. Aaj ki kasrat yahin band. Takleef badhe to turant 112 par call kijiye.",
+      "hash": "9i9op51grl94",
+      "mp3": "alert.stop_rest.mp3",
+      "ulaw": "alert.stop_rest.ulaw"
+    },
+    "consent.ledger.intro": {
+      "promptId": "consent.ledger.intro",
+      "spoken": "Rohit ji ne yeh setup kiya. Main roz kasrat guide karungi, family ko chhota update bhejungi, aur zaruri safety alert. 'Mat batana' bolne par sirf routine update band; safety alert rehti hai. Haan ke liye 1, nahi ke liye 2.",
+      "hash": "edhww0t5x61k",
+      "mp3": "consent.ledger.intro.mp3",
+      "ulaw": "consent.ledger.intro.ulaw"
+    },
+    "count.tick": {
+      "promptId": "count.tick",
+      "spoken": "ek...",
+      "hash": "1rchuzt11ty9",
+      "mp3": "count.tick.mp3",
+      "ulaw": "count.tick.ulaw"
+    },
+    "disclosure.short": {
+      "promptId": "disclosure.short",
+      "spoken": "Main Sahara hoon — computer awaaz, doctor nahi. Baat likhi jaati hai; awaaz save nahi hoti.",
+      "hash": "1mzdi2gr54nd",
+      "mp3": "disclosure.short.mp3",
+      "ulaw": "disclosure.short.ulaw"
+    },
+    "exercise.count_reps": {
+      "promptId": "exercise.count_reps",
+      "spoken": "Main ginti karti hoon. Shuru kijiye.",
+      "hash": "fu2yjo1muna8",
+      "mp3": "exercise.count_reps.mp3",
+      "ulaw": "exercise.count_reps.ulaw"
+    },
+    "exercise.count_seconds": {
+      "promptId": "exercise.count_seconds",
+      "spoken": "Main das tak ginti karti hoon. Shuru kijiye.",
+      "hash": "1jd99ws1n7nv",
+      "mp3": "exercise.count_seconds.mp3",
+      "ulaw": "exercise.count_seconds.ulaw"
+    },
+    "exercise.intro": {
+      "promptId": "exercise.intro",
+      "spoken": "Pehli kasrat: kursi par pair uchhalna.",
+      "hash": "1vh2i2ozejj3",
+      "mp3": "exercise.intro.mp3",
+      "ulaw": "exercise.intro.ulaw"
+    },
+    "gentle.user_stop": {
+      "promptId": "gentle.user_stop",
+      "spoken": "Koi baat nahi, Papa ji. Aaj yahin rok dete hain. Aaram kijiye aur paani pee lijiye. Main ghar walon ko bata dungi. Namaste.",
+      "hash": "kv2r9r7dt6iz",
+      "mp3": "gentle.user_stop.mp3",
+      "ulaw": "gentle.user_stop.ulaw"
+    },
+    "greeting.open": {
+      "promptId": "greeting.open",
+      "spoken": "Namaste Papa ji, main Sahara bol rahi hoon.",
+      "hash": "u150carq7gca",
+      "mp3": "greeting.open.mp3",
+      "ulaw": "greeting.open.ulaw"
+    },
+    "keypad.feedback": {
+      "promptId": "keypad.feedback",
+      "spoken": "Theek hai to 1 dabaiye. Dard ho to 2 dabaiye.",
+      "hash": "1o5bkmlldous",
+      "mp3": "keypad.feedback.mp3",
+      "ulaw": "keypad.feedback.ulaw"
+    },
+    "keypad.pain": {
+      "promptId": "keypad.pain",
+      "spoken": "Kam ke liye 1, thoda ke liye 2, bahut ke liye 3 dabaiye.",
+      "hash": "qkh70sfceno0",
+      "mp3": "keypad.pain.mp3",
+      "ulaw": "keypad.pain.ulaw"
+    },
+    "keypad.probe": {
+      "promptId": "keypad.probe",
+      "spoken": "Thoda dard ho to 1, bahut ho to 2 dabaiye.",
+      "hash": "ruzk40edqci4",
+      "mp3": "keypad.probe.mp3",
+      "ulaw": "keypad.probe.ulaw"
+    },
+    "keypad.yesno": {
+      "promptId": "keypad.yesno",
+      "spoken": "Haan ke liye 1 dabaiye. Na ke liye 2 dabaiye.",
+      "hash": "1a1pq231qt4i",
+      "mp3": "keypad.yesno.mp3",
+      "ulaw": "keypad.yesno.ulaw"
+    },
+    "praise.shabash": {
+      "promptId": "praise.shabash",
+      "spoken": "Shabash!",
+      "hash": "fktxoqrlmi76",
+      "mp3": "praise.shabash.mp3",
+      "ulaw": "praise.shabash.ulaw"
+    },
+    "question.confirm_tomorrow": {
+      "promptId": "question.confirm_tomorrow",
+      "spoken": "{timeCap} phir call karoon?",
+      "hash": "1xhxwxw1bsrq",
+      "mp3": "question.confirm_tomorrow.mp3",
+      "ulaw": "question.confirm_tomorrow.ulaw"
+    },
+    "question.consent": {
+      "promptId": "question.consent",
+      "spoken": "Aaj ke 10 minute ki kasrat karein?",
+      "hash": "1j8i2in1d8x3",
+      "mp3": "question.consent.mp3",
+      "ulaw": "question.consent.ulaw"
+    },
+    "question.consent.ledger": {
+      "promptId": "question.consent.ledger",
+      "spoken": "Kya main aapki madad kar sakti hoon? Haan ke liye 1, nahi ke liye 2.",
+      "hash": "15fdu5u1qct2",
+      "mp3": "question.consent.ledger.mp3",
+      "ulaw": "question.consent.ledger.ulaw"
+    },
+    "question.consent.ledger.short": {
+      "promptId": "question.consent.ledger.short",
+      "spoken": "Haan ke liye 1, nahi ke liye 2.",
+      "hash": "ssd3aw1sw8k1",
+      "mp3": "question.consent.ledger.short.mp3",
+      "ulaw": "question.consent.ledger.short.ulaw"
+    },
+    "question.consent.short": {
+      "promptId": "question.consent.short",
+      "spoken": "Aaj ki kasrat karein? Haan ya na?",
+      "hash": "ejneck18r1hb",
+      "mp3": "question.consent.short.mp3",
+      "ulaw": "question.consent.short.ulaw"
+    },
+    "question.feedback": {
+      "promptId": "question.feedback",
+      "spoken": "Theek laga? Koi dard?",
+      "hash": "1jfosmrm2dqs",
+      "mp3": "question.feedback.mp3",
+      "ulaw": "question.feedback.ulaw"
+    },
+    "question.gate_fall": {
+      "promptId": "question.gate_fall",
+      "spoken": "Pichhle hafte koi girna ya girne jaisa laga?",
+      "hash": "1l8n7511dg6w",
+      "mp3": "question.gate_fall.mp3",
+      "ulaw": "question.gate_fall.ulaw"
+    },
+    "question.gate_fall.short": {
+      "promptId": "question.gate_fall.short",
+      "spoken": "Koi girna ya girne jaisa laga? Haan ya na?",
+      "hash": "8l2v8im4nb96",
+      "mp3": "question.gate_fall.short.mp3",
+      "ulaw": "question.gate_fall.short.ulaw"
+    },
+    "question.gate_q1": {
+      "promptId": "question.gate_q1",
+      "spoken": "Aaj seene mein dard, saans ki takleef ya chakkar to nahi?",
+      "hash": "1ub9pjg1eq9d",
+      "mp3": "question.gate_q1.mp3",
+      "ulaw": "question.gate_q1.ulaw"
+    },
+    "question.gate_q1.short": {
+      "promptId": "question.gate_q1.short",
+      "spoken": "Seene, saans ya chakkar? Haan ya na?",
+      "hash": "16v1t8n1veqj",
+      "mp3": "question.gate_q1.short.mp3",
+      "ulaw": "question.gate_q1.short.ulaw"
+    },
+    "question.gate_q2": {
+      "promptId": "question.gate_q2",
+      "spoken": "Aaj bukhar, nayi sujan ya chot to nahi?",
+      "hash": "18mbbee1dq76",
+      "mp3": "question.gate_q2.mp3",
+      "ulaw": "question.gate_q2.ulaw"
+    },
+    "question.gate_q2.short": {
+      "promptId": "question.gate_q2.short",
+      "spoken": "Bukhar, sujan ya chot? Haan ya na?",
+      "hash": "idlzhc69sntc",
+      "mp3": "question.gate_q2.short.mp3",
+      "ulaw": "question.gate_q2.short.ulaw"
+    },
+    "question.pain_after": {
+      "promptId": "question.pain_after",
+      "spoken": "Ab {bodyPart} dard kaisa hai? Kam, thoda, ya bahut?",
+      "hash": "mjk3gum9dtxu",
+      "mp3": "question.pain_after.mp3",
+      "ulaw": "question.pain_after.ulaw"
+    },
+    "question.pain_before": {
+      "promptId": "question.pain_before",
+      "spoken": "Aaj {bodyPart} dard kitna hai? Kam, thoda, ya bahut?",
+      "hash": "5mb3zrtlh2r",
+      "mp3": "question.pain_before.mp3",
+      "ulaw": "question.pain_before.ulaw"
+    },
+    "question.pain_probe": {
+      "promptId": "question.pain_probe",
+      "spoken": "Dard thoda hai ya bahut?",
+      "hash": "lb5sx1knlzex",
+      "mp3": "question.pain_probe.mp3",
+      "ulaw": "question.pain_probe.ulaw"
+    },
+    "question.reschedule": {
+      "promptId": "question.reschedule",
+      "spoken": "Aadhe ghante baad call karoon?",
+      "hash": "1deiuyotqv44",
+      "mp3": "question.reschedule.mp3",
+      "ulaw": "question.reschedule.ulaw"
+    },
+    "response.consent.ledger.no": {
+      "promptId": "response.consent.ledger.no",
+      "spoken": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili.",
+      "hash": "19q29skktn8b",
+      "mp3": "response.consent.ledger.no.mp3",
+      "ulaw": "response.consent.ledger.no.ulaw"
+    },
+    "response.consent.ledger.yes": {
+      "promptId": "response.consent.ledger.yes",
+      "spoken": "Dhanyavaad. Ab aaj ki kasrat shuru karte hain.",
+      "hash": "1wn9s4n9c40k",
+      "mp3": "response.consent.ledger.yes.mp3",
+      "ulaw": "response.consent.ledger.yes.ulaw"
+    },
+    "response.consent.privacy": {
+      "promptId": "response.consent.privacy",
+      "spoken": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi.",
+      "hash": "6njcnjdkw02z",
+      "mp3": "response.consent.privacy.mp3",
+      "ulaw": "response.consent.privacy.ulaw"
+    },
+    "response.consent.revoked": {
+      "promptId": "response.consent.revoked",
+      "spoken": "Theek hai. Ab aage se Sahara call nahi karegi. Parivar ko bata denge.",
+      "hash": "1o6wmpccj0fm",
+      "mp3": "response.consent.revoked.mp3",
+      "ulaw": "response.consent.revoked.ulaw"
+    },
+    "response.four_moves": {
+      "promptId": "response.four_moves",
+      "spoken": "Aaj chaar aasaan kasratein hain.",
+      "hash": "dh1eani77y8z",
+      "mp3": "response.four_moves.mp3",
+      "ulaw": "response.four_moves.ulaw"
+    },
+    "response.gate_skip_rest": {
+      "promptId": "response.gate_skip_rest",
+      "spoken": "Aaj kasrat nahi. Aaram kijiye, Papa ji. Main ghar walon ko bata dungi. Namaste.",
+      "hash": "5w70zc655n6s",
+      "mp3": "response.gate_skip_rest.mp3",
+      "ulaw": "response.gate_skip_rest.ulaw"
+    },
+    "response.gate_unsure_retry": {
+      "promptId": "response.gate_unsure_retry",
+      "spoken": "Samajh gayi. Ek baar phir soch kar boliye. Haan ya na?",
+      "hash": "1e8z6uf1kozh",
+      "mp3": "response.gate_unsure_retry.mp3",
+      "ulaw": "response.gate_unsure_retry.ulaw"
+    },
+    "response.gentle_routine": {
+      "promptId": "response.gentle_routine",
+      "spoken": "Koi baat nahi. Aaj hum sirf halki saans aur stretching karenge.",
+      "hash": "12tr9f5c4hnp",
+      "mp3": "response.gentle_routine.mp3",
+      "ulaw": "response.gentle_routine.ulaw"
+    },
+    "response.great": {
+      "promptId": "response.great",
+      "spoken": "Bahut accha!",
+      "hash": "1kx2xdu1k0tn",
+      "mp3": "response.great.mp3",
+      "ulaw": "response.great.ulaw"
+    },
+    "response.limit_omitted": {
+      "promptId": "response.limit_omitted",
+      "spoken": "Doctor ke limit ke kaaran aaj {move} nahi. Baaki se shuru karte hain.",
+      "hash": "jaf9q01cd0lf",
+      "mp3": "response.limit_omitted.mp3",
+      "ulaw": "response.limit_omitted.ulaw"
+    },
+    "response.ok": {
+      "promptId": "response.ok",
+      "spoken": "Koi baat nahi.",
+      "hash": "6r8ofepkutay",
+      "mp3": "response.ok.mp3",
+      "ulaw": "response.ok.ulaw"
+    },
+    "response.pain_after_good": {
+      "promptId": "response.pain_after_good",
+      "spoken": "Yeh sunkar bahut accha laga.",
+      "hash": "1sn3jz21onk5",
+      "mp3": "response.pain_after_good.mp3",
+      "ulaw": "response.pain_after_good.ulaw"
+    },
+    "response.pain_after_ok": {
+      "promptId": "response.pain_after_ok",
+      "spoken": "Theek hai. Thoda aaram kijiye.",
+      "hash": "1efo4rfxwvic",
+      "mp3": "response.pain_after_ok.mp3",
+      "ulaw": "response.pain_after_ok.ulaw"
+    },
+    "response.pain_after_rest": {
+      "promptId": "response.pain_after_rest",
+      "spoken": "Aaram kijiye. Main ghar walon ko bata dungi.",
+      "hash": "1kf2uft1rrxb",
+      "mp3": "response.pain_after_rest.mp3",
+      "ulaw": "response.pain_after_rest.ulaw"
+    },
+    "response.pain_low_good": {
+      "promptId": "response.pain_low_good",
+      "spoken": "Yeh sunkar accha laga!",
+      "hash": "wkguefyrr2kn",
+      "mp3": "response.pain_low_good.mp3",
+      "ulaw": "response.pain_low_good.ulaw"
+    },
+    "response.reschedule_half": {
+      "promptId": "response.reschedule_half",
+      "spoken": "Theek hai Papa ji, main aadhe ghante baad phir call karungi. Namaste.",
+      "hash": "1a6wfro1ktpq",
+      "mp3": "response.reschedule_half.mp3",
+      "ulaw": "response.reschedule_half.ulaw"
+    },
+    "response.reschedule_skip": {
+      "promptId": "response.reschedule_skip",
+      "spoken": "Theek hai, main {timePhrase} phir call karungi. Apna dhyan rakhiye. Namaste.",
+      "hash": "ebpnsdzi6wzh",
+      "mp3": "response.reschedule_skip.mp3",
+      "ulaw": "response.reschedule_skip.ulaw"
+    },
+    "response.slow_pace": {
+      "promptId": "response.slow_pace",
+      "spoken": "Theek hai, aaj dheere-dheere karenge.",
+      "hash": "siaxrqk2g7bm",
+      "mp3": "response.slow_pace.mp3",
+      "ulaw": "response.slow_pace.ulaw"
+    },
+    "response.slower_next": {
+      "promptId": "response.slower_next",
+      "spoken": "Theek hai, agli kasrat aur dheere karenge.",
+      "hash": "1r8j8ztqmtt5",
+      "mp3": "response.slower_next.mp3",
+      "ulaw": "response.slower_next.ulaw"
+    },
+    "response.tomorrow_change": {
+      "promptId": "response.tomorrow_change",
+      "spoken": "Koi baat nahi. Main ghar walon ko samay badalne ke liye bata dungi. Apna dhyan rakhiye. Namaste!",
+      "hash": "1b8m08h1vbre",
+      "mp3": "response.tomorrow_change.mp3",
+      "ulaw": "response.tomorrow_change.ulaw"
+    },
+    "response.tomorrow_yes": {
+      "promptId": "response.tomorrow_yes",
+      "spoken": "Bahut accha. {timeCap} baat karte hain. Apna dhyan rakhiye. Namaste!",
+      "hash": "5bw4007t9v58",
+      "mp3": "response.tomorrow_yes.mp3",
+      "ulaw": "response.tomorrow_yes.ulaw"
+    },
+    "retry.feedback": {
+      "promptId": "retry.feedback",
+      "spoken": "Maaf kijiye, phir se boliye. Theek hai, ya dard hai?",
+      "hash": "u9wtnn1afkwb",
+      "mp3": "retry.feedback.mp3",
+      "ulaw": "retry.feedback.ulaw"
+    },
+    "retry.pain": {
+      "promptId": "retry.pain",
+      "spoken": "Maaf kijiye, phir se boliye. Kam, thoda, ya bahut?",
+      "hash": "1t0dxfcl1o0z",
+      "mp3": "retry.pain.mp3",
+      "ulaw": "retry.pain.ulaw"
+    },
+    "retry.probe": {
+      "promptId": "retry.probe",
+      "spoken": "Maaf kijiye, phir se boliye. Thoda ya bahut?",
+      "hash": "1je1lz1yxw1b",
+      "mp3": "retry.probe.mp3",
+      "ulaw": "retry.probe.ulaw"
+    },
+    "retry.yesno": {
+      "promptId": "retry.yesno",
+      "spoken": "Maaf kijiye, phir se boliye. Haan ya na?",
+      "hash": "1ux6yeuvrch3",
+      "mp3": "retry.yesno.mp3",
+      "ulaw": "retry.yesno.ulaw"
+    },
+    "session.complete": {
+      "promptId": "session.complete",
+      "spoken": "{praise} Papa ji, aaj ka kaam ho gaya!",
+      "hash": "1f4c5dfz15u0",
+      "mp3": "session.complete.mp3",
+      "ulaw": "session.complete.ulaw"
+    },
+    "silence.are_you_there": {
+      "promptId": "silence.are_you_there",
+      "spoken": "Papa ji, aap wahan hain?",
+      "hash": "1qlze1voso3c",
+      "mp3": "silence.are_you_there.mp3",
+      "ulaw": "silence.are_you_there.ulaw"
+    },
+    "silence.goodbye": {
+      "promptId": "silence.goodbye",
+      "spoken": "Lagta hai abhi baat nahi ho pa rahi. Main baad mein phir koshish karungi. Apna dhyan rakhiye, Papa ji. Namaste.",
+      "hash": "1566hxfgwfca",
+      "mp3": "silence.goodbye.mp3",
+      "ulaw": "silence.goodbye.ulaw"
+    },
+    "transition.next": {
+      "promptId": "transition.next",
+      "spoken": "Bahut accha. Ab agli kasrat.",
+      "hash": "1w9ze292kr7h",
+      "mp3": "transition.next.mp3",
+      "ulaw": "transition.next.ulaw"
+    },
+    "ui.stop.you_said": {
+      "promptId": "ui.stop.you_said",
+      "spoken": "Aapne kaha:",
+      "hash": "1tcbcoj",
+      "mp3": "ui_stop_you_said.mp3",
+      "ulaw": "ui_stop_you_said.ulaw"
+    },
+    "ui.stop.call_112": {
+      "promptId": "ui.stop.call_112",
+      "spoken": "112 par call karein",
+      "hash": "1tv5gxw",
+      "mp3": "ui_stop_call_112.mp3",
+      "ulaw": "ui_stop_call_112.ulaw"
+    },
+    "ui.stop.call_family": {
+      "promptId": "ui.stop.call_family",
+      "spoken": "{name} ko phone karein",
+      "hash": "1rmnd9u",
+      "mp3": "ui_stop_call_family.mp3",
+      "ulaw": "ui_stop_call_family.ulaw"
+    },
+    "ui.stop.end_call": {
+      "promptId": "ui.stop.end_call",
+      "spoken": "Call khatam karein",
+      "hash": "6phzfz",
+      "mp3": "ui_stop_end_call.mp3",
+      "ulaw": "ui_stop_end_call.ulaw"
+    }
+  }
+}

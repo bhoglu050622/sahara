@@ -8,14 +8,21 @@ export function migrateStore(raw: unknown): StoreData | null {
   const d = raw as LegacyStore;
   if (!d || typeof d !== "object") return null;
 
+  if (d.version === 3 && Array.isArray(d.elders) && Array.isArray(d.users)) {
+    return normalizeV3(d);
+  }
+
   if (d.version === 2 && Array.isArray(d.elders) && Array.isArray(d.users)) {
-    return {
+    const v2 = {
       ...d,
-      version: 2,
+      version: 2 as const,
       familyLinks: d.familyLinks ?? [],
       invites: d.invites ?? [],
       events: d.events ?? [],
+      consents: d.consents ?? [],
+      whatsappWebhookSeen: d.whatsappWebhookSeen ?? [],
     };
+    return migrateV2ToV3(v2);
   }
 
   const version = (d as { version?: number }).version;
@@ -67,8 +74,94 @@ export function migrateStore(raw: unknown): StoreData | null {
       messages: d.messages,
       alerts: d.alerts,
       events: d.events ?? [],
+      consents: [],
     };
   }
 
   return null;
+}
+
+function emptyV3Fields(): Pick<
+  StoreData,
+  | "elderExt"
+  | "clinicians"
+  | "programs"
+  | "callPlans"
+  | "calls"
+  | "callEvents"
+  | "painScores"
+  | "medicineAcks"
+  | "voiceNotes"
+  | "contextSnapshots"
+  | "moodSignals"
+  | "memoryChecks"
+  | "weeklySummaries"
+  | "physioReports"
+  | "clinicianNotes"
+  | "missedCallRequests"
+  | "jobs"
+  | "v3Telephony"
+> {
+  return {
+    elderExt: {},
+    clinicians: [],
+    programs: [],
+    callPlans: [],
+    calls: [],
+    callEvents: [],
+    painScores: [],
+    medicineAcks: [],
+    voiceNotes: [],
+    contextSnapshots: [],
+    moodSignals: [],
+    memoryChecks: [],
+    weeklySummaries: [],
+    physioReports: [],
+    clinicianNotes: [],
+    missedCallRequests: [],
+    jobs: [],
+    v3Telephony: {
+      flowByCallId: {},
+      callSidToCallId: {},
+      pendingGather: {},
+      schedules: [],
+      missedCallsToday: {},
+    },
+  };
+}
+
+function normalizeV3(d: StoreData): StoreData {
+  return {
+    ...d,
+    version: 3,
+    ...emptyV3Fields(),
+    elderExt: d.elderExt ?? {},
+    clinicians: d.clinicians ?? [],
+    programs: d.programs ?? [],
+    callPlans: d.callPlans ?? [],
+    calls: d.calls ?? [],
+    callEvents: d.callEvents ?? [],
+    painScores: d.painScores ?? [],
+    medicineAcks: d.medicineAcks ?? [],
+    voiceNotes: d.voiceNotes ?? [],
+    contextSnapshots: d.contextSnapshots ?? [],
+    moodSignals: d.moodSignals ?? [],
+    memoryChecks: d.memoryChecks ?? [],
+    weeklySummaries: d.weeklySummaries ?? [],
+    physioReports: d.physioReports ?? [],
+    clinicianNotes: d.clinicianNotes ?? [],
+    missedCallRequests: d.missedCallRequests ?? [],
+    jobs: d.jobs ?? [],
+    v3Telephony: d.v3Telephony ?? {
+      flowByCallId: {},
+      callSidToCallId: {},
+      pendingGather: {},
+      schedules: [],
+      missedCallsToday: {},
+    },
+  };
+}
+
+function migrateV2ToV3(d: StoreData): StoreData {
+  return { ...d, version: 3, ...emptyV3Fields() };
 }

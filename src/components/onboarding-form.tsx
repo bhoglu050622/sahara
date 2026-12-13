@@ -1,4 +1,5 @@
 "use client";
+import { isEnglishUi } from "@/lib/i18n";
 
 import { useState } from "react";
 import { CONDITIONS, LANGUAGES } from "@/lib/validation";
@@ -102,7 +103,7 @@ export function OnboardingForm({ user }: { user: User }) {
       </label>
       <label className="block text-sm">
         {pick("How should Sahara address you?", "सहारा आपको क्या कहकर बुलाए?")}
-        <input className="mt-1 w-full rounded-lg border border-[#E8D8C4] px-3 py-2" value={form.salutation} onChange={(e) => setForm({ ...form, salutation: e.target.value })} placeholder={pick("e.g. Taya ji, Mummy, Dadi ji", "जैसे ताया जी, मम्मी, दादी जी")} />
+        <input className="mt-1 w-full rounded-lg border border-[#E8D8C4] px-3 py-2" value={form.salutation} onChange={(e) => setForm({ ...form, salutation: e.target.value })} placeholder={pick("e.g. Papa ji, Mummy, Dadi ji", "जैसे पापा जी, मम्मी, दादी जी")} />
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="block text-sm">
@@ -119,7 +120,7 @@ export function OnboardingForm({ user }: { user: User }) {
         <select className="mt-1 w-full rounded-lg border border-[#E8D8C4] px-3 py-2" value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value })}>
           {LANGUAGES.map((l) => (
             <option key={l} value={l}>
-              {locale === "en" ? LANGUAGE_LABELS[l].en : LANGUAGE_LABELS[l].hi}
+              {isEnglishUi(locale) ? LANGUAGE_LABELS[l].en : LANGUAGE_LABELS[l].hi}
             </option>
           ))}
         </select>
@@ -129,7 +130,7 @@ export function OnboardingForm({ user }: { user: User }) {
         <select className="mt-1 w-full rounded-lg border border-[#E8D8C4] px-3 py-2" value={form.condition} onChange={(e) => setForm({ ...form, condition: e.target.value })}>
           {CONDITIONS.map((c) => (
             <option key={c} value={c}>
-              {locale === "en" ? CONDITION_LABELS[c].en : CONDITION_LABELS[c].hi}
+              {isEnglishUi(locale) ? CONDITION_LABELS[c].en : CONDITION_LABELS[c].hi}
             </option>
           ))}
         </select>

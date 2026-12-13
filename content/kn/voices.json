@@ -1,0 +1,17 @@
+{
+  "locale": "kn",
+  "azure": {
+    "voice": "kn-IN-SapnaNeural",
+    "rate": "-5%"
+  },
+  "bulbul": {
+    "model": "bulbul:v4-flash",
+    "language_code": "kn-IN",
+    "speaker": "roopa_hi_companion"
+  },
+  "sarvam": {
+    "language_code": "kn-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

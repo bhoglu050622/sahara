@@ -1,5 +1,7 @@
-import { ElderHome } from "@/components/elder/elder-home";
+import { ElderHomePage } from "@/components/pages/elder/elder-home-page";
 
-export default function ElderHomePage() {
-  return <ElderHome />;
+export const metadata = { title: "होम" };
+
+export default function ElderRoutePage() {
+  return <ElderHomePage />;
 }
