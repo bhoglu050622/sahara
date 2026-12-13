@@ -17,6 +17,8 @@ import type { SttScriptLine } from "./stt/types";
 import { isLocale, type Locale } from "@/lib/content";
 import { personaSttScript } from "../../../tools/call-sim/personas";
 import { probeSarvamApi } from "@/lib/demo/sarvam-probe";
+import { VoiceProviderController } from "./live/voice-controller";
+import { geminiLiveConfigured, geminiLiveForced, livePhoneModels } from "./live/gemini-live-phone";
 
 const PORT = Number(process.env.GATEWAY_PORT ?? process.env.PORT ?? 8080);
 
@@ -49,6 +51,14 @@ export function createGatewayServer() {
             stt: process.env.STT?.trim() || "stub",
             mode: process.env.SAHARA_MODE?.trim() || "demo",
             sarvam: { ok: sarvam.ok, detail: sarvam.detail },
+            // Presence only, never the key. Auto-fallback needs GEMINI_API_KEY; the handshake itself is checked per call.
+            geminiLiveFallback: geminiLiveConfigured(),
+            geminiLive: {
+              configured: geminiLiveConfigured(),
+              forced: geminiLiveForced(),
+              provider: geminiLiveForced() ? "gemini-live" : "sarvam",
+              models: livePhoneModels(),
+            },
           }),
         );
       })().catch(() => {
@@ -145,17 +155,22 @@ async function handleVobizCall(
     },
     (data) => ws.send(data),
   );
-  const runner = gatewayUsesV3Flow() ? new V3CallRunner() : new CallRunner();
+  // Late-bound so the runner's TTS-failure hook can reach the controller that wraps it.
+  let controller: VoiceProviderController | null = null;
+  const runner = gatewayUsesV3Flow()
+    ? new V3CallRunner({ onTtsFailure: (err, line) => controller?.onPrimaryTtsFailure(err, line) })
+    : new CallRunner();
+  controller = new VoiceProviderController({ carrier, runner, stt, scripted: script.length > 0 });
   let started = false;
 
   carrier.attach({
     onStart: (meta) => {
       started = true;
-      void runner.begin(meta, carrier, stt);
+      controller.start(meta);
     },
-    onMedia: (frame) => runner.onMedia(frame.payload),
-    onDtmf: (digit) => runner.onDtmf(digit),
-    onHangup: () => void runner.onHangup(true),
+    onMedia: (frame) => controller.onMedia(frame.payload),
+    onDtmf: (digit) => controller.onDtmf(digit),
+    onHangup: () => void controller.onHangup(),
   });
 
   ws.on("message", (raw) => {

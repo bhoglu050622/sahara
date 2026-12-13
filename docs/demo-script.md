@@ -5,7 +5,7 @@
 - Chrome, full screen, 1280×720 or 1920×1080. Allow the microphone (check at `/mic-test`).
 - Live site https://sahara-woad-eight.vercel.app, or `docker compose up --build` and http://localhost:3000.
 - Log in as family (`+919800011002`, OTP `123456`) and tap **Reset demo**.
-- Keep two tabs open: elder (`+919800011001`) and the family dashboard.
+- Keep two tabs open: elder (`+917892578216`) and the family dashboard.
 
 ## 0:00–0:20 · Landing
 

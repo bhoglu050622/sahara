@@ -50,6 +50,8 @@ export type V3RunnerDeps = {
   brain?: Pick<GeminiBrain, "respond" | "configured"> | null;
   brainMode?: PhoneBrainMode;
   synth?: typeof synthesizeDynamicLine;
+  /** Sarvam Bulbul (or Azure) synthesis threw: the call can switch to the Gemini Live fallback. */
+  onTtsFailure?: (err: unknown, line: string) => void;
 };
 
 export class V3CallRunner {
@@ -60,6 +62,8 @@ export class V3CallRunner {
   private callId = "";
   private expect: ExpectKind = "none";
   private ended = false;
+  /** True once the Gemini Live fallback owns the call audio: this runner stays alive only to report the hangup to the flow. */
+  private suspended = false;
   private bargeInStopped = false;
   private localStopPlayed = false;
   private calmTimer: ReturnType<typeof setTimeout> | null = null;
@@ -114,7 +118,58 @@ export class V3CallRunner {
     }
   }
 
+  /** Hand the call audio to the Gemini Live fallback. Idempotent; the flow still gets the hangup. */
+  suspendForFallback(): void {
+    if (this.suspended) return;
+    this.suspended = true;
+    this.brainGen += 1; // drop any Gemini sentences still synthesising
+    this.clearTimers();
+    this.stt?.close();
+    this.stt = null;
+  }
+
+  get isSuspended(): boolean {
+    return this.suspended;
+  }
+
+  /**
+   * Gemini Live owns the call audio from the first second (SAHARA_VOICE_PROVIDER=gemini-live or no STT at all).
+   * The deterministic flow is still registered with the web app (call record, events, family update on hangup),
+   * but nothing it says is played.
+   */
+  async beginSuspended(meta: CallStartMeta, carrier: CarrierPort): Promise<void> {
+    this.meta = meta;
+    this.carrier = carrier;
+    this.callId = meta.callId;
+    this.locale = isLocale(meta.persona ?? "") ? (meta.persona as Locale) : "hi";
+    this.suspended = true;
+    const start = this.deps.startFlow ?? postGatewayFlowStart;
+    try {
+      const { output } = await start({ elderId: meta.elderId, carrier: "vobiz_stream", callId: meta.callId });
+      this.expect = output.expect;
+      console.log("[sahara-gateway] v3 flow registered for Gemini Live call phase=" + output.next.phase);
+    } catch (err) {
+      console.error("[sahara-gateway] v3 flow start failed (live call continues):", err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  /** Report an input to the flow (STOP key, hangup) without playing whatever it answers. */
+  async forwardToFlow(input: FlowInput): Promise<void> {
+    const send = this.deps.deliverInput ?? postGatewayFlowInput;
+    try {
+      await send(this.callId, input, "vobiz_stream");
+    } catch (err) {
+      console.error("[sahara-gateway] v3 flow forward failed:", err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  /** Post a call event (pain.reported, rep.voice_confirm, session.end_requested) on behalf of the live bridge. */
+  async forwardEvent(kind: string, data: Record<string, unknown>): Promise<void> {
+    await (this.deps.postEvent ?? postGatewayCallEvent)({ callId: this.callId, carrier: "vobiz_stream", kind, data });
+  }
+
   onMedia(frame: Uint8Array): void {
+    if (this.suspended) return;
     if (this.utteranceStartedAt === 0) this.utteranceStartedAt = this.now();
     this.utteranceFrames.push(frame);
     this.stt?.pushAudio(frame);
@@ -152,7 +207,7 @@ export class V3CallRunner {
     alternatives?: string[];
     language?: string;
   }): Promise<void> {
-    if (!this.meta || this.ended) return;
+    if (!this.meta || this.ended || this.suspended) return;
     this.resetSilenceTimer();
 
     if (!h.isFinal) {
@@ -243,7 +298,7 @@ export class V3CallRunner {
     const synth = this.deps.synth ?? synthesizeDynamicLine;
     let chain: Promise<void> = Promise.resolve();
     let played = 0;
-    const live = () => gen === this.brainGen && !this.localStopPlayed && !this.ended;
+    const live = () => gen === this.brainGen && !this.localStopPlayed && !this.ended && !this.suspended;
     const res = await brain.respond(
       {
         utterance: text,
@@ -263,8 +318,10 @@ export class V3CallRunner {
             const audio = await pending;
             if (!live()) return;
             this.carrier?.play({ kind: "pcm", encoding: "mulaw8k", payload: audio.ulaw });
-          } catch {
+          } catch (err) {
             if (!live()) return;
+            this.deps.onTtsFailure?.(err, sentence);
+            if (this.suspended) return;
             this.carrier?.play({ kind: "clip", clipId: "dynamic", text: sentence });
           }
           played += 1;
@@ -280,7 +337,7 @@ export class V3CallRunner {
       "[sahara-gateway] brain " + (res.ok ? "ok" : "fallback:" + (res.reason ?? "none")) +
         " locale=" + res.locale + " first=" + (res.firstSentenceMs ?? "-") + "ms sentences=" + res.sentences.length,
     );
-    if (gen !== this.brainGen || this.localStopPlayed) return;
+    if (gen !== this.brainGen || this.localStopPlayed || this.suspended) return;
     // Never silent: if Gemini timed out / failed before any audio, play the flow's own clips.
     await this.applyOutput(res.ok && played > 0 ? { ...out, say: [] } : out);
     if (res.toolCalls.length) await this.handleBrainTools(res.toolCalls);
@@ -325,6 +382,7 @@ export class V3CallRunner {
   }
 
   private scheduleCalm(ms: number): void {
+    if (this.suspended) return;
     if (this.calmTimer) clearTimeout(this.calmTimer);
     this.calmTimer = setTimeout(() => {
       void this.deliver({ type: "timer", name: "calm_check" });
@@ -333,7 +391,7 @@ export class V3CallRunner {
 
   private resetSilenceTimer(): void {
     if (this.silenceTimer) clearTimeout(this.silenceTimer);
-    if (this.expect === "none" || this.ended) return;
+    if (this.expect === "none" || this.ended || this.suspended) return;
     this.silenceTimer = setTimeout(() => {
       void this.deliver({ type: "timeout" });
     }, SILENCE_TIMEOUT_MS);
@@ -382,8 +440,9 @@ export class V3CallRunner {
   }
 
   private async playSay(items: SayItem[]): Promise<void> {
-    if (!this.carrier) return;
+    if (!this.carrier || this.suspended) return;
     for (const item of items) {
+      if (this.suspended) return;
       const clip = readClipBytes(this.locale, item.promptId, "ulaw");
       console.log("[sahara-gateway] say " + item.promptId + " locale=" + this.locale + " clipBytes=" + (clip?.length ?? 0));
       if (clip?.length) {
@@ -400,6 +459,8 @@ export class V3CallRunner {
         this.carrier.play({ kind: "pcm", encoding: "mulaw8k", payload: synth.ulaw });
       } catch (err) {
         console.error("[sahara-gateway] dynamic TTS failed:", err instanceof Error ? err.message : String(err));
+        this.deps.onTtsFailure?.(err, item.text);
+        if (this.suspended) return;
         this.carrier.play({ kind: "clip", clipId: "dynamic", text: item.text });
       }
     }

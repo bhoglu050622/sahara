@@ -19,7 +19,7 @@ test.describe("signup, OTP, onboarding", () => {
 
   test("demo elder login via OTP", async ({ page }) => {
     await page.goto("/login");
-    await page.getByPlaceholder(/98XXX|मोबाइल/i).fill("9800011001");
+    await page.getByPlaceholder(/98XXX|मोबाइल/i).fill("7892578216");
     await page.getByRole("button", { name: /Continue|आगे/i }).click();
     await page.locator('input[inputmode="numeric"]').first().fill(DEMO_OTP);
     await page.getByRole("button", { name: /Log in|लॉग इन/i }).click();

@@ -6,6 +6,7 @@ import type { Elder, StoreData, User } from "@/lib/types";
 import { DEFAULT_PAIN_RULES, type Clinician, type ElderExt, type Program } from "@/v3/contracts";
 import { V3_IDS } from "@/v3/core/demo-ids";
 import { CAST } from "@/v4/contracts";
+import { DEMO_IDS } from "@/lib/auth/constants";
 
 /** Real pilot family line (Rohit) and Papa ji elder line — same handset for OTP smoke tests. */
 const PILOT_PHONE_PLACEHOLDER = "+919876543210";
@@ -26,11 +27,11 @@ export type ProvisionResult = {
 };
 
 function findFamilyUser(data: StoreData): User | undefined {
-  return data.users.find((u) => u.role === "family" && u.phone === REAL_FAMILY_PHONE);
+  return data.users.find((u) => u.role === "family" && u.phone === REAL_FAMILY_PHONE && u.id !== DEMO_IDS.familyUser);
 }
 
 function findElderByPhone(data: StoreData): Elder | undefined {
-  return data.elders.find((e) => e.phone === REAL_ELDER_PHONE);
+  return data.elders.find((e) => e.phone === REAL_ELDER_PHONE && e.id !== DEMO_IDS.elder);
 }
 
 /**

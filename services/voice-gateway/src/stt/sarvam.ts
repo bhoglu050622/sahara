@@ -8,6 +8,8 @@ import type { SttAdapter, SttHypothesis } from "./types.js";
 const SARVAM_WS_BASE = "wss://api.sarvam.ai/speech-to-text-realtime/ws";
 const FRAME_MS = 20;
 const BYTES_PER_FRAME = 160; // 8 kHz μ-law mono
+const SARVAM_CONNECT_TIMEOUT_MS = 6_000;
+const SARVAM_FATAL_ERROR_RE = /(unauthori[sz]ed|forbidden|invalid.{0,12}(key|subscription)|api.?key|quota|insufficient|credit|balance|payment|rate.?limit|too many|\b(401|402|403|429)\b)/i;
 
 export type SarvamWsLike = {
   readyState: number;
@@ -63,6 +65,9 @@ export class SarvamStt implements SttAdapter {
   /** Wall-clock ms when the first audio byte went to Sarvam; audio arrives in real time after that. */
   private streamStartWall: number | null = null;
   private opened = false;
+  private failureHandler: ((reason: string) => void) | null = null;
+  private failed = false;
+  private connectTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly apiKey: string;
   private readonly locale: Locale;
   private readonly model: string;
@@ -78,8 +83,31 @@ export class SarvamStt implements SttAdapter {
     this.connectWs = opts.connectWs ?? ((url, headers) => new WebSocket(url, { headers }) as unknown as SarvamWsLike);
   }
 
+  onFailure(handler: (reason: string) => void): void {
+    this.failureHandler = handler;
+  }
+
+  /** Fire the failure handler once per adapter (the call then moves to the Gemini Live fallback). */
+  private fail(reason: string): void {
+    if (this.failed) return;
+    this.failed = true;
+    console.warn(`[sahara-gateway] sarvam stt failure (${this.locale}): ${reason}`);
+    this.clearConnectTimer();
+    try {
+      this.failureHandler?.(reason);
+    } catch {
+      /* never let fallback wiring take the call down */
+    }
+  }
+
+  private clearConnectTimer(): void {
+    if (this.connectTimer) clearTimeout(this.connectTimer);
+    this.connectTimer = null;
+  }
+
   reset(): void {
     this.closeSocket();
+    this.failed = false;
     this.bytesIn = 0;
     this.streamStartWall = null;
     this.openSocket();
@@ -90,18 +118,28 @@ export class SarvamStt implements SttAdapter {
     const url = buildWsUrl(this.locale, this.model);
     const ws = this.connectWs(url, { "Api-Subscription-Key": this.apiKey });
     this.ws = ws;
+    this.clearConnectTimer();
+    this.connectTimer = setTimeout(() => {
+      if (this.ws === ws && !this.opened) this.fail("connect_timeout");
+    }, SARVAM_CONNECT_TIMEOUT_MS);
+    (this.connectTimer as { unref?: () => void }).unref?.();
     if (process.env.SAHARA_STT_DEBUG) console.info(`[sahara-gateway] sarvam ws opening (${this.locale})`);
     ws.on("open", () => {
       this.opened = true;
+      this.clearConnectTimer();
       if (process.env.SAHARA_STT_DEBUG) console.info(`[sahara-gateway] sarvam ws open (${this.locale})`);
     });
     ws.on("message", (buf) => this.onMessage(buf.toString()));
     ws.on("close", (code?: number) => {
+      const unexpected = this.ws === ws; // closeSocket() clears this.ws first on a deliberate close
       this.opened = false;
+      if (unexpected) this.fail("closed_" + (code ?? "unknown"));
       if (process.env.SAHARA_STT_DEBUG) console.info(`[sahara-gateway] sarvam ws closed (${this.locale}) code=${code}`);
     });
     ws.on("error", () => {
+      const unexpected = this.ws === ws;
       this.opened = false;
+      if (unexpected) this.fail("socket_error");
     });
   }
 
@@ -123,7 +161,10 @@ export class SarvamStt implements SttAdapter {
     if (!evt) return;
     const t = evt.type.toLowerCase();
     if (t === "error") {
-      console.warn(`[sahara-gateway] sarvam stt error (${this.locale}):`, JSON.stringify(evt.payload).slice(0, 200));
+      const detail = JSON.stringify(evt.payload).slice(0, 200);
+      console.warn(`[sahara-gateway] sarvam stt error (${this.locale}):`, detail);
+      // Auth / credit / quota errors will not heal mid-call; one-off glitches stay with Sarvam.
+      if (SARVAM_FATAL_ERROR_RE.test(detail)) this.fail("fatal_error");
       return;
     }
     if (process.env.SAHARA_STT_DEBUG && t.includes("final")) {
@@ -169,6 +210,7 @@ export class SarvamStt implements SttAdapter {
   }
 
   close(): void {
+    this.clearConnectTimer();
     this.closeSocket();
     const seconds = (this.bytesIn / BYTES_PER_FRAME) * (FRAME_MS / 1000);
     if (seconds > 0) getSpendMeter().recordSttSeconds(seconds);

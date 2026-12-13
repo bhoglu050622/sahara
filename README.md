@@ -6,7 +6,7 @@ Sahara is a voice-first daily exercise check-in for elders recovering at home, w
 
 https://sahara-woad-eight.vercel.app (no login wall, demo mode, no keys)
 
-- Elder: `+919800011001`, family: `+919800011002`, OTP `123456`
+- Elder: `+917892578216`, family: `+919800011002`, OTP `123456`
 - Use desktop Chrome and allow the microphone. Tap **बोलिए / Tap to speak** and answer in Hindi. The tap buttons and keypad always work if the mic doesn't. `/mic-test` checks your mic on its own.
 - Sahara speaks with neural voices: Hindi (hi-IN Swara) and Indian English (en-IN Neerja). Common lines are pre-generated clips in `public/audio`, other lines come from `/api/tts`, and the browser's own voice is only a fallback.
 - Sign-ups on the live site are demo data and may be reset. The two demo accounts are always there.
@@ -26,7 +26,7 @@ To skip login, tap **बुज़ुर्ग के रूप में आज�
 
 | Role | Phone | After login |
 |------|-------|-------------|
-| Elder (Papa ji, Ludhiana) | `+919800011001` | `/elder` |
+| Elder (Papa ji, Ludhiana) | `+917892578216` | `/elder` |
 | Family (Rohit) | `+919800011002` | `/family` |
 
 Family link code for new sign-ups: `482916`.

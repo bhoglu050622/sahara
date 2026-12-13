@@ -5,7 +5,9 @@ export const DEMO_OTP = "123456";
 export const DEFAULT_SESSION_SECRET = "sahara-demo-session-secret-do-not-use-in-production";
 
 /** Demo phones accept fixed OTP 123456 only in SAHARA_MODE=demo. */
-export const DEMO_ELDER_PHONE = "+919800011001";
+export const DEMO_ELDER_PHONE = "+917892578216";
+/** Previous seeded Papa ji number. Old store rows are migrated to DEMO_ELDER_PHONE; never dial this. */
+export const LEGACY_DEMO_ELDER_PHONE = "+919800011001";
 export const DEMO_FAMILY_PHONE = "+919800011002";
 
 export const DEMO_ELDER = {

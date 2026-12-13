@@ -18,6 +18,8 @@ export interface SttAdapter {
   /** Deterministic stub: advance scripted transcripts by simulated clock (ms). */
   tick?(simMs: number): void;
   onHypothesis(handler: (h: SttHypothesis) => void): void;
+  /** Provider connection failed, errored fatally or closed unexpectedly: the call can switch to the Gemini Live fallback. */
+  onFailure?(handler: (reason: string) => void): void;
   close(): void;
 }
 

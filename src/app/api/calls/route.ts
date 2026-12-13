@@ -5,6 +5,7 @@ import { placeCall, telephonyProvider } from "@/lib/server/providers";
 import { getSaharaEnv } from "@/lib/env";
 import { isAllowedPhone } from "@/lib/server/allowed-phones";
 import { toE164 } from "@/lib/phone";
+import { DEMO_ELDER_PHONE, LEGACY_DEMO_ELDER_PHONE } from "@/lib/auth/constants";
 import { readStore } from "@/lib/server/store";
 import { rateLimitRequest } from "@/lib/server/ratelimit";
 import { UI_LOCALE_COOKIE, parseUiLocale } from "@/lib/i18n";
@@ -33,10 +34,11 @@ async function handlePOST(request: Request, auth: AuthContext) {
   const mode = getSaharaEnv().mode;
   const tel = telephonyProvider();
   const pilotPhone = process.env.SAHARA_PILOT_PHONE?.trim();
+  // A legacy seeded number can still sit in an old store row; it always maps to the current demo number.
+  const elderE164 = toE164(elder.phone);
+  const canonicalPhone = elderE164 === LEGACY_DEMO_ELDER_PHONE ? DEMO_ELDER_PHONE : elderE164;
   const resolvedPhone =
-    pilotPhone && toE164(elder.phone) === "+919800011001"
-      ? toE164(pilotPhone)
-      : toE164(elder.phone);
+    pilotPhone && canonicalPhone === DEMO_ELDER_PHONE ? toE164(pilotPhone) : canonicalPhone;
   const targetElder = resolvedPhone !== elder.phone ? { ...elder, phone: resolvedPhone } : elder;
   if (mode === "live" && (tel === "vobiz" || tel === "exotel_ivr") && !isAllowedPhone(resolvedPhone)) {
     return Response.json(

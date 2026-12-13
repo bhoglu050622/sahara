@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { StoreData } from "@/lib/types";
+import { DEMO_ELDER_PHONE, LEGACY_DEMO_ELDER_PHONE } from "@/lib/auth/constants";
 import { buildSeedData, DEMO_IDS } from "./seed";
 import { migrateStore } from "./migrate";
 import { emptyBaseline, loadRemote, pushChanges, remoteEnabled, trySeedLock, type Baseline } from "./remote-store";
@@ -75,6 +76,30 @@ function persist(data: StoreData) {
   }
 }
 
+/**
+ * Old stores (disk, Redis) still hold the previous seeded Papa ji number. Rewrite it in place for the
+ * demo elder + demo elder user only, and skip the user if another account already owns the new number.
+ */
+export function migrateLegacyDemoPhone(data: StoreData): boolean {
+  let changed = false;
+  for (const e of data.elders ?? []) {
+    if (e.id === DEMO_IDS.elder && e.phone === LEGACY_DEMO_ELDER_PHONE) {
+      e.phone = DEMO_ELDER_PHONE;
+      changed = true;
+    }
+  }
+  for (const u of data.users ?? []) {
+    if (u.id === DEMO_IDS.elderUser && u.phone === LEGACY_DEMO_ELDER_PHONE) {
+      const taken = data.users.some((x) => x.id !== u.id && x.phone === DEMO_ELDER_PHONE);
+      if (!taken) {
+        u.phone = DEMO_ELDER_PHONE;
+        changed = true;
+      }
+    }
+  }
+  return changed;
+}
+
 export function readStore(): StoreData {
   const s = slot();
   if (s.store) return s.store;
@@ -97,6 +122,7 @@ export function readStore(): StoreData {
     persist(data);
   }
   if (!data.events) data.events = [];
+  if (migrateLegacyDemoPhone(data)) persist(data);
   s.store = data;
   return data;
 }
@@ -207,7 +233,7 @@ export async function syncStore(): Promise<void> {
     }
     s.store = loaded.data;
     s.base = loaded.base;
-    s.dirty = false;
+    s.dirty = migrateLegacyDemoPhone(loaded.data);
   } catch (err) {
     console.warn("[sahara] shared store read failed:", (err as Error).message);
   }
