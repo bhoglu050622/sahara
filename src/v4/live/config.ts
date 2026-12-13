@@ -9,9 +9,11 @@ export const LIVE_SESSION_CAP_MS = 10 * 60_000;
 export const LIVE_FIRST_AUDIO_TIMEOUT_MS = 2_000;
 export const LIVE_MAX_RESUMES = 3;
 export const LIVE_RESUME_WINDOW_MS = 5_000;
-export const LIVE_FRAME_INTERVAL_MS = 1_000;
-export const LIVE_FRAME_W = 640;
-export const LIVE_FRAME_H = 360;
+/** Posture coaching needs ~0.5 fps: fewer, smaller frames keep context, quota and uplink small (venue Wi-Fi). */
+export const LIVE_FRAME_INTERVAL_MS = 2_000;
+export const LIVE_FRAME_W = 448;
+export const LIVE_FRAME_H = 252;
+export const LIVE_FRAME_QUALITY = 0.55;
 export const LIVE_INPUT_RATE = 16_000;
 export const LIVE_OUTPUT_RATE = 24_000;
 /** Text fallback brain. Measured 13 Dec 2026: gemini-3.5-flash-lite (minimal thinking) ~0.5 s vs gemini-3.8-flash 26-33 s. */
@@ -26,12 +28,15 @@ export function isLiveModel(v: unknown): v is LiveModel {
 }
 
 /** Fields locked into the ephemeral token server-side (model, voice, persona, tools). */
-export function lockedLiveSetup(model: LiveModel) {
+export function lockedLiveSetup(model: LiveModel, opts: { lean?: boolean } = {}) {
+  const lean = opts.lean !== false;
   return {
     model: "models/" + model,
     generationConfig: {
       responseModalities: ["AUDIO"],
       temperature: 0.6,
+      // No pre-speech thinking: measured 60-90 thought tokens per spoken turn before first audio.
+      ...(lean ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
       speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: LIVE_VOICE } } },
     },
     systemInstruction: { parts: [{ text: SAHARA_LIVE_SYSTEM_PROMPT }] },

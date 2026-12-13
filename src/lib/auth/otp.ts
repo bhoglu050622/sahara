@@ -243,6 +243,8 @@ async function deliverOtpLiveWhatsApp(phone: string, code: string): Promise<void
     const { sendTwilioWhatsApp } = await import("@/lib/server/whatsapp/twilio");
     const sent = await sendTwilioWhatsApp(phone, body);
     if (!sent.ok) {
+      // Sanitized: status + Twilio error code only (no phone, body or secrets).
+      console.error("[otp] twilio whatsapp_send_failed", { httpStatus: sent.httpStatus ?? null, twilioCode: sent.twilioCode ?? null });
       const deliveryErr = classifyWhatsAppOtpFailure(sent.error ?? "");
       await logOtpDelivery(phone, "whatsapp", "failed", {
         errorCode: deliveryErr.code,

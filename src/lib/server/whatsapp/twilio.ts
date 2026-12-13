@@ -11,8 +11,8 @@ import { getSaharaEnv } from "@/lib/env";
  * Secrets are never logged or returned from here except to the Twilio request itself.
  */
 
-/** Twilio WhatsApp sends must fail fast so the on-screen preview takes over (stage demo budget <= 3s). */
-export const TWILIO_WHATSAPP_TIMEOUT_MS = 2_500;
+/** Twilio WhatsApp sends from Vercel regularly take >2.5 s; 8 s avoids false whatsapp_send_failed on OTP. */
+export const TWILIO_WHATSAPP_TIMEOUT_MS = 8_000;
 export const TWILIO_API_BASE = "https://api.twilio.com/2010-04-01";
 export const TWILIO_SANDBOX_FROM = "whatsapp:+14155238886";
 
@@ -90,6 +90,9 @@ export type TwilioSendResult = {
   providerMessageId?: string;
   status?: string;
   error?: string;
+  /** Twilio HTTP status (0 = timeout / network) and numeric Twilio error code, safe to log. */
+  httpStatus?: number;
+  twilioCode?: number;
   /** What was posted, secrets excluded. */
   request: { url: string; form: Record<string, string> };
 };
@@ -118,12 +121,19 @@ export async function sendTwilioWhatsApp(
     });
     const text = await res.text();
     if (!res.ok) {
-      return { ok: false, error: "Twilio HTTP " + res.status + " " + text.slice(0, 160), request: { url, form } };
+      let twilioCode: number | undefined;
+      try {
+        const c = (JSON.parse(text) as { code?: unknown }).code;
+        if (typeof c === "number") twilioCode = c;
+      } catch {
+        /* non-JSON body */
+      }
+      return { ok: false, httpStatus: res.status, twilioCode, error: "Twilio HTTP " + res.status + " " + text.slice(0, 160), request: { url, form } };
     }
     const json = JSON.parse(text || "{}") as { sid?: string; status?: string };
     return { ok: true, providerMessageId: json.sid, status: json.status, request: { url, form } };
   } catch {
-    return { ok: false, error: "Twilio WhatsApp send timed out or failed", request: { url, form } };
+    return { ok: false, httpStatus: 0, error: "Twilio WhatsApp send timed out or failed", request: { url, form } };
   }
 }
 

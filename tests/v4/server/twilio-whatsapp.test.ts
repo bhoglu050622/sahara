@@ -56,8 +56,8 @@ describe("sendTwilioWhatsApp (mocked fetch)", () => {
     expect(init.signal).toBeInstanceOf(AbortSignal);
   });
 
-  it("keeps the send budget at or under 3 seconds", () => {
-    expect(TWILIO_WHATSAPP_TIMEOUT_MS).toBeLessThanOrEqual(3000);
+  it("gives Twilio up to 8 seconds so OTP sends do not falsely time out", () => {
+    expect(TWILIO_WHATSAPP_TIMEOUT_MS).toBe(8_000);
   });
 
   it("returns ok:false with a trimmed error on HTTP failure and never leaks the token", async () => {

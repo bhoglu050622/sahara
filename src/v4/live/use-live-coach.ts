@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   LIVE_FIRST_AUDIO_TIMEOUT_MS,
   LIVE_FRAME_H,
+  LIVE_FRAME_QUALITY,
   LIVE_FRAME_INTERVAL_MS,
   LIVE_FRAME_W,
   LIVE_MAX_RESUMES,
@@ -25,7 +26,7 @@ export type CoachStatus = "idle" | "connecting" | "live" | "fallback" | "ended";
 export type CoachMode = LiveModel | "sarvam-fallback" | "offline-clips" | null;
 
 type TokenResponse =
-  | { available: true; token: string; model: LiveModel; wsUrl: string }
+  | { available: true; token: string; model: LiveModel; wsUrl: string; lean?: boolean }
   | { available: false; reason: string; message: string };
 
 export type LiveCoachOptions = {
@@ -100,6 +101,8 @@ export function useLiveCoach(opts: LiveCoachOptions) {
   const fallbackLocaleRef = useRef<string>("hi");
   const historyRef = useRef<string[]>([]);
   const connectGenRef = useRef(0);
+  /** Set once a lean (thinkingBudget 0) session is rejected; later tokens use the default setup. */
+  const leanRejectedRef = useRef(false);
   const transcriptRef = useRef<{ who: "papa" | "sahara"; text: string }[]>([]);
   const captionAccRef = useRef("");
   const langTrackRef = useRef<LanguageTrack>(INITIAL_LANGUAGE_TRACK);
@@ -134,7 +137,7 @@ export function useLiveCoach(opts: LiveCoachOptions) {
     const sw = LIVE_FRAME_W / scale;
     const sh = LIVE_FRAME_H / scale;
     ctx.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, LIVE_FRAME_W, LIVE_FRAME_H);
-    return canvas.toDataURL("image/jpeg", 0.6).split(",")[1] ?? null;
+    return canvas.toDataURL("image/jpeg", LIVE_FRAME_QUALITY).split(",")[1] ?? null;
   }, []);
 
   const stopFrames = () => {
@@ -264,7 +267,7 @@ export function useLiveCoach(opts: LiveCoachOptions) {
         tok = (await fetch("/api/v4/live/token", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ model }),
+          body: JSON.stringify({ model, lean: !leanRejectedRef.current }),
           cache: "no-store",
         }).then((r) => r.json())) as TokenResponse;
       } catch {
@@ -341,8 +344,13 @@ export function useLiveCoach(opts: LiveCoachOptions) {
 
       try {
         await client.connect(tok.token, handle, tok.wsUrl);
-      } catch {
+      } catch (err) {
         if (gen !== connectGenRef.current) return;
+        // A lean setup Gemini refuses closes before setupComplete: retry the same model once with the default setup.
+        if (tok.lean && !leanRejectedRef.current && String((err as Error)?.message ?? "").startsWith("live_closed_")) {
+          leanRejectedRef.current = true;
+          return connectModel(idx, handle, openingText);
+        }
         return connectModel(idx + 1, null, openingText ?? (handle ? RECONNECT_TEXT : kickoff()));
       }
       if (gen !== connectGenRef.current || endedRef.current || fallbackRef.current) {

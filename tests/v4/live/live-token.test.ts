@@ -24,6 +24,27 @@ describe("POST /api/v4/live/token (mintLiveToken)", () => {
     expect(r).toMatchObject({ available: true, token: "auth_tokens/xyz", model: "gemini-4-live" });
     expect(JSON.stringify(r)).not.toContain("test-key-123456");
   });
+  it("locks thinkingBudget 0 and falls back to the default setup if the API rejects it", async () => {
+    const seen: unknown[] = [];
+    const fetchImpl = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body));
+      seen.push(body.bidiGenerateContentSetup.generationConfig.thinkingConfig);
+      return seen.length === 1
+        ? new Response("bad", { status: 400 })
+        : new Response(JSON.stringify({ name: "auth_tokens/plain" }), { status: 200 });
+    });
+    const r = await mintLiveToken(undefined, fetchImpl as unknown as typeof fetch);
+    expect(seen).toEqual([{ thinkingBudget: 0 }, undefined]);
+    expect(r).toMatchObject({ available: true, token: "auth_tokens/plain", lean: false });
+  });
+  it("skips the lean setup when the client asks", async () => {
+    const fetchImpl = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      expect(JSON.parse(String(init?.body)).bidiGenerateContentSetup.generationConfig.thinkingConfig).toBeUndefined();
+      return new Response(JSON.stringify({ name: "auth_tokens/p" }), { status: 200 });
+    });
+    const r = await mintLiveToken(undefined, fetchImpl as unknown as typeof fetch, { lean: false });
+    expect(r).toMatchObject({ available: true, lean: false });
+  });
   it("honours the backup model", async () => {
     const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ name: "auth_tokens/b" }), { status: 200 }));
     const r = await mintLiveToken("gemini-3.8-live", fetchImpl as unknown as typeof fetch);
