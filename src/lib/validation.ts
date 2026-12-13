@@ -1,4 +1,6 @@
-import type { Condition, ElderInput, Language } from "@/lib/types";
+import { z } from "zod";
+import { isLocale } from "@/lib/content/locales";
+import type { Condition, ElderInput, ElderLimits, Language } from "@/lib/types";
 
 export const LANGUAGES: Language[] = ["hindi", "hinglish", "english", "bengali_hindi", "punjabi_hindi"];
 export const CONDITIONS: Condition[] = [
@@ -49,6 +51,9 @@ export function validateElder(input: Partial<Record<keyof ElderInput, unknown>>)
   if (!familyWhatsapp) errors.familyWhatsapp = "WhatsApp number sahi likhiye · Enter a valid WhatsApp number";
   const familyName = str("familyName") || "Parivar";
 
+  const callLocaleRaw = str("callLocale");
+  const callLocale = callLocaleRaw && isLocale(callLocaleRaw) ? callLocaleRaw : undefined;
+
   if (Object.keys(errors).length) return { errors };
   return {
     errors,
@@ -63,6 +68,117 @@ export function validateElder(input: Partial<Record<keyof ElderInput, unknown>>)
       familyName,
       familyRelation: str("familyRelation"),
       familyWhatsapp: familyWhatsapp!,
+      ...(callLocale ? { callLocale } : {}),
     },
   };
 }
+
+const timeRe = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export const elderBodySchema = z
+  .object({
+    name: z.string().trim().min(2),
+    salutation: z.string().trim().min(1),
+    phone: z.string().trim().min(1),
+    language: z.enum(LANGUAGES as [Language, ...Language[]]),
+    callTime: z.string().regex(timeRe),
+    condition: z.enum(CONDITIONS as [Condition, ...Condition[]]),
+    city: z.string().optional(),
+    familyName: z.string().optional(),
+    familyRelation: z.string().optional(),
+    familyWhatsapp: z.string().trim().min(1),
+    age: z.coerce.number().int().min(40).max(110).optional(),
+    doctorLimits: z.string().optional(),
+    limits: z
+      .object({
+        seatedOnly: z.boolean().optional(),
+        noOverhead: z.boolean().optional(),
+        recentSurgery: z.boolean().optional(),
+        kneeReplacement: z.boolean().optional(),
+        maxReps: z.coerce.number().int().min(1).max(20).optional(),
+      })
+      .optional(),
+    whatsappOptIn: z.boolean().optional(),
+    familyPhone: z.string().optional(),
+    inviteCode: z.string().optional(),
+  })
+  .passthrough();
+
+function mergeElderExtras(
+  base: ElderInput,
+  data: z.infer<typeof elderBodySchema>,
+): ElderInput & { doctorLimits?: string; limits?: ElderLimits; whatsappOptIn?: boolean; age?: number } {
+  return {
+    ...base,
+    ...(data.doctorLimits !== undefined ? { doctorLimits: data.doctorLimits } : {}),
+    ...(data.limits ? { limits: data.limits as ElderLimits } : {}),
+    ...(data.whatsappOptIn !== undefined ? { whatsappOptIn: data.whatsappOptIn } : {}),
+    ...(data.age !== undefined ? { age: data.age } : {}),
+  };
+}
+
+export function parseElderBody(input: unknown) {
+  const parsed = elderBodySchema.safeParse(input);
+  if (!parsed.success) {
+    return { errors: { name: "Invalid form data" } as FieldErrors, value: undefined };
+  }
+  const validated = validateElder(parsed.data as Partial<Record<keyof ElderInput, unknown>>);
+  if (!validated.value) return validated;
+  return { errors: validated.errors, value: mergeElderExtras(validated.value, parsed.data) };
+}
+
+const sessionStatus = z.enum(["completed", "skipped", "rescheduled", "stopped", "no_response", "incomplete"]);
+const painLevel = z.enum(["low", "medium", "high"]).nullable().optional();
+const redFlagCategory = z.enum(["chest", "breath", "dizzy", "fall", "sharp_pain", "bleeding", "keypad_pain"]);
+
+export const sessionPostSchema = z
+  .object({
+    status: sessionStatus,
+    routine: z.enum(["gentle", "standard"]).optional(),
+    painBefore: painLevel,
+    painAfter: painLevel,
+    exercisesDone: z.coerce.number().int().min(0).max(12).optional(),
+    exercisesTotal: z.coerce.number().int().min(0).max(12).optional(),
+    exercises: z.array(z.string().max(60)).max(12).optional(),
+    concerns: z.array(z.string().max(300)).max(10).optional(),
+    tomorrowConfirmed: z.boolean().nullable().optional(),
+    keypadUsed: z.boolean().optional(),
+    startedAt: z.string().optional(),
+    endedAt: z.string().optional(),
+    redFlag: z
+      .object({
+        category: redFlagCategory,
+        term: z.string().max(80).optional(),
+        quote: z.string().max(300).optional(),
+      })
+      .nullable()
+      .optional(),
+    transcript: z
+      .array(
+        z.object({
+          speaker: z.enum(["elder", "system", "sahara"]).optional(),
+          text: z.string().max(500),
+          alt: z.string().max(500).optional(),
+          at: z.coerce.number().optional(),
+          via: z.enum(["voice", "typed", "tap", "keypad"]).optional(),
+          confidence: z.number().min(0).max(1).optional(),
+        }),
+      )
+      .max(600)
+      .optional(),
+    ledger: z
+      .object({
+        outcome: z.enum(["granted", "declined", "revoked"]),
+        method: z.enum(["voice", "keypad"]).optional(),
+        locale: z.string().max(16).optional(),
+        evidence: z.array(z.string().max(120)).max(20).optional(),
+        routineSummaries: z.boolean().optional(),
+      })
+      .optional(),
+  })
+  .strict();
+
+export const onboardingFamilySchema = z.object({
+  inviteCode: z.string().trim().min(4).max(32),
+  name: z.string().trim().min(1).optional(),
+});

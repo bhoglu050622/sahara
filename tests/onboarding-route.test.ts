@@ -4,12 +4,20 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildSeedData } from "@/lib/server/seed";
 import { readStore, updateStore } from "@/lib/server/store";
+import { createSessionToken } from "@/lib/auth/session";
+import { SESSION_COOKIE } from "@/lib/auth/constants";
 
-const signedIn = vi.hoisted(() => ({ id: "" }));
+const signedIn = vi.hoisted(() => ({ id: "", role: "elder" as "elder" | "family" }));
+const jar = vi.hoisted(() => new Map<string, string>());
 
-vi.mock("next/headers", () => ({ cookies: async () => ({ set: () => {}, get: () => undefined }) }));
-vi.mock("@/lib/auth/server-user", () => ({
-  currentUser: async () => readStore().users.find((u) => u.id === signedIn.id) ?? null,
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    set: (a: string | { name: string; value: string }, b?: string) => {
+      if (typeof a === "string") jar.set(a, b ?? "");
+      else jar.set(a.name, a.value);
+    },
+    get: (name: string) => (jar.has(name) ? { name, value: jar.get(name)! } : undefined),
+  }),
 }));
 
 const { POST } = await import("@/app/api/onboarding/route");
@@ -21,6 +29,7 @@ describe("onboarding route", () => {
   const prev = process.env.DATA_DIR;
 
   beforeEach(() => {
+    jar.clear();
     process.env.DATA_DIR = tmp;
     fs.mkdirSync(tmp, { recursive: true });
     fs.writeFileSync(path.join(tmp, "sahara.json"), JSON.stringify(buildSeedData()));
@@ -42,6 +51,8 @@ describe("onboarding route", () => {
 
   it("keeps the sign-up phone when the form leaves phone empty", async () => {
     signedIn.id = "u-kamla";
+    signedIn.role = "elder";
+    jar.set(SESSION_COOKIE, createSessionToken("u-kamla", "elder", false));
     const res = await post({ name: "Kamla Devi", salutation: "Amma", phone: "", callTime: "07:30" });
     expect(res.status).toBe(200);
     const elder = readStore().elders.find((e) => e.id === readStore().users.find((u) => u.id === "u-kamla")?.elderId);
@@ -51,6 +62,7 @@ describe("onboarding route", () => {
 
   it("fills the placeholder family contact when a family member links", async () => {
     signedIn.id = "u-kamla";
+    jar.set(SESSION_COOKIE, createSessionToken("u-kamla", "elder", false));
     await post({ name: "Kamla Devi", phone: "" });
     const data = readStore();
     const elderId = data.users.find((u) => u.id === "u-kamla")?.elderId;
@@ -58,6 +70,7 @@ describe("onboarding route", () => {
     expect(code).toMatch(/^\d{6}$/);
 
     signedIn.id = "u-neha";
+    jar.set(SESSION_COOKIE, createSessionToken("u-neha", "family", false));
     const res = await post({ inviteCode: code });
     expect(res.status).toBe(200);
     const elder = readStore().elders.find((e) => e.id === elderId);

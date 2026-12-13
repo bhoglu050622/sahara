@@ -12,6 +12,10 @@
 
 # testing
 /coverage
+/e2e-artifacts/
+/e2e-report/
+/playwright-report/
+/test-results/
 
 # next.js
 /.next/
@@ -49,3 +53,10 @@ next-env.d.ts
 /screenshots/
 AGENTS.md
 
+
+# local planning docs
+docs/plan/
+docs/design/
+.env.local
+/audio-cache/
+.playwright-mcp/

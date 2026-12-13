@@ -1,11 +1,7 @@
 import { ScheduleEditor } from "@/components/family/schedule-editor";
-import { PageTitle } from "@/components/page-title";
+
+export const metadata = { title: "Schedule" };
 
 export default function FamilySchedulePage() {
-  return (
-    <div>
-      <PageTitle en="Call time" hi="कॉल का समय" />
-      <ScheduleEditor />
-    </div>
-  );
+  return <ScheduleEditor />;
 }

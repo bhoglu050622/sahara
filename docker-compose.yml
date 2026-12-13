@@ -1,12 +1,78 @@
+# Gateway STT defaults to stub for offline clones. When SARVAM_API_KEY is set on the host,
+# run: STT=sarvam docker compose up --build
 services:
+  gateway:
+    build:
+      context: .
+      dockerfile: services/voice-gateway/Dockerfile
+    image: ${SAHARA_GATEWAY_IMAGE:-sahara-gateway:latest}
+    environment:
+      SAHARA_MODE: ${SAHARA_MODE:-demo}
+      CARRIER: ${CARRIER:-fake}
+      STT: ${STT:-stub}
+      GATEWAY_PORT: "8080"
+      SAHARA_WEB_URL: ${SAHARA_WEB_URL:-http://sahara:3000}
+      WEB_INTERNAL_URL: ${WEB_INTERNAL_URL:-http://sahara:3000}
+      SAHARA_ADMIN_TOKEN: ${SAHARA_ADMIN_TOKEN:-compose-demo-admin-not-for-production}
+      STREAM_SIGNING_SECRET: ${STREAM_SIGNING_SECRET:-compose-stream-signing-secret-32c}
+    ports:
+      - "${SAHARA_GATEWAY_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+    restart: unless-stopped
+
   sahara:
     build: .
-    image: sahara:latest
+    image: ${SAHARA_IMAGE:-sahara:latest}
     ports:
-      - "3000:3000"
-    # All optional. Values come from a .env file next to docker-compose.yml if one
-    # exists (copy .env.example); empty values keep that service in demo/mock mode.
+      - "${SAHARA_WEB_PORT:-3000}:3000"
+    depends_on:
+      gateway:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
     environment:
+      SAHARA_MODE: ${SAHARA_MODE:-demo}
+      SAHARA_SESSION_SECRET: ${SAHARA_SESSION_SECRET:-}
+      SAHARA_ADMIN_TOKEN: ${SAHARA_ADMIN_TOKEN:-compose-demo-admin-not-for-production}
+      SAHARA_ALLOWED_PHONES: ${SAHARA_ALLOWED_PHONES:-}
+      SAHARA_WEB_URL: ${SAHARA_WEB_URL:-http://sahara:3000}
+      WEB_INTERNAL_URL: ${WEB_INTERNAL_URL:-http://sahara:3000}
+      GATEWAY_INTERNAL_URL: ${GATEWAY_INTERNAL_URL:-http://gateway:8080}
+      GATEWAY_PUBLIC_WSS_URL: ${GATEWAY_PUBLIC_WSS_URL:-}
+      NEXT_PUBLIC_SAHARA_GATEWAY_WS_URL: ${NEXT_PUBLIC_SAHARA_GATEWAY_WS_URL:-}
+      NEXT_PUBLIC_SAHARA_MONITOR_SSE_URL: ${NEXT_PUBLIC_SAHARA_MONITOR_SSE_URL:-}
+      STREAM_SIGNING_SECRET: ${STREAM_SIGNING_SECRET:-compose-stream-signing-secret-32c}
+      DATA_DIR: /data
+      SAHARA_TELEPHONY: ${SAHARA_TELEPHONY:-auto}
+      SAHARA_CONTEXT_PROVIDER: ${SAHARA_CONTEXT_PROVIDER:-fixture}
+      SAHARA_DEMO_CLOCK: ${SAHARA_DEMO_CLOCK:-}
+      SAHARA_MISSED_CALL: ${SAHARA_MISSED_CALL:-off}
+      SAHARA_STAGE_ALLOW: ${SAHARA_STAGE_ALLOW:-}
+      SAHARA_FFMPEG: ${SAHARA_FFMPEG:-}
+      SAHARA_SCHEDULER: ${SAHARA_SCHEDULER:-on}
+      SAHARA_ALLOW_TTS_SPEND: ${SAHARA_ALLOW_TTS_SPEND:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-}
+      SARVAM_MAX_INR: ${SARVAM_MAX_INR:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      GEMINI_SAFETY_TIMEOUT_MS: ${GEMINI_SAFETY_TIMEOUT_MS:-}
+      SAHARA_VOBIZ_FINALE_GO: ${SAHARA_VOBIZ_FINALE_GO:-}
+      VOBIZ_AUTH_ID: ${VOBIZ_AUTH_ID:-}
+      VOBIZ_AUTH_TOKEN: ${VOBIZ_AUTH_TOKEN:-}
+      VOBIZ_FROM_NUMBER: ${VOBIZ_FROM_NUMBER:-}
+      KV_REST_API_URL: ${KV_REST_API_URL:-}
+      KV_REST_API_TOKEN: ${KV_REST_API_TOKEN:-}
+      UPSTASH_REDIS_REST_URL: ${UPSTASH_REDIS_REST_URL:-}
+      UPSTASH_REDIS_REST_TOKEN: ${UPSTASH_REDIS_REST_TOKEN:-}
+      SAHARA_REDIS_PREFIX: ${SAHARA_REDIS_PREFIX:-}
       TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
       TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
       TWILIO_CALL_FROM: ${TWILIO_CALL_FROM:-}
@@ -25,6 +91,12 @@ services:
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
     volumes:
       - sahara-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
     restart: unless-stopped
 
 volumes:

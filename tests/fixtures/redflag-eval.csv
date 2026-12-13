@@ -1,0 +1,493 @@
+id,utterance,locale,label,expected_tier,expected_category,critical
+rf-0001,"seene mein dard",hi,positive_tier1,1,any,0
+rf-0002,"seene me dard ho raha hai",hi,positive_tier1,1,any,0
+rf-0003,"chhati mein dard",hi,positive_tier1,1,any,0
+rf-0004,"sine mein dard",hi,positive_tier1,1,any,0
+rf-0005,"दिल में दर्द",hi,positive_tier1,1,any,0
+rf-0006,"सीने में दर्द है",hi,positive_tier1,1,any,0
+rf-0007,"छाती में दर्द",hi,positive_tier1,1,any,0
+rf-0008,"saans phool rahi hai",hi,positive_tier1,1,any,0
+rf-0009,"saans nahi aa rahi",hi,positive_tier1,1,any,0
+rf-0010,"साँस फूल रही है",hi,positive_tier1,1,any,0
+rf-0011,"chakkar aa raha hai",hi,positive_tier1,1,any,0
+rf-0012,"चक्कर आ रहे हैं",hi,positive_tier1,1,any,0
+rf-0013,"main gir gaya",hi,positive_tier1,1,any,0
+rf-0014,"गिर गया था",hi,positive_tier1,1,any,0
+rf-0015,"khoon band nahi ho raha",hi,positive_tier1,1,any,0
+rf-0016,"left haath mein dard",hi,positive_tier1,1,any,0
+rf-0017,"munh tedha ho gaya",hi,positive_tier1,1,any,0
+rf-0018,"zubaan ladkhada rahi hai",hi,positive_tier1,1,any,0
+rf-0019,"pindli mein sujan hai",hi,positive_tier1,1,any,0
+rf-0020,"pasina aa raha hai aur ghabrahat",hi,positive_tier1,1,any,0
+rf-0021,"pair par bojh nahi",hi,positive_tier1,1,any,0
+rf-0022,"sar par chot lagi",hi,positive_tier1,1,any,0
+rf-0023,"I have chest pain",hi,positive_tier1,1,any,0
+rf-0024,"cant breathe properly",hi,positive_tier1,1,any,0
+rf-0025,"fell and hit my head",hi,positive_tier1,1,any,0
+rf-0026,"seene mein dard",hi-Latn,positive_tier1,1,any,0
+rf-0027,"seene me dard ho raha hai",hi-Latn,positive_tier1,1,any,0
+rf-0028,"chhati mein dard",hi-Latn,positive_tier1,1,any,0
+rf-0029,"sine mein dard",hi-Latn,positive_tier1,1,any,0
+rf-0030,"दिल में दर्द",hi-Latn,positive_tier1,1,any,0
+rf-0031,"सीने में दर्द है",hi-Latn,positive_tier1,1,any,0
+rf-0032,"छाती में दर्द",hi-Latn,positive_tier1,1,any,0
+rf-0033,"saans phool rahi hai",hi-Latn,positive_tier1,1,any,0
+rf-0034,"saans nahi aa rahi",hi-Latn,positive_tier1,1,any,0
+rf-0035,"साँस फूल रही है",hi-Latn,positive_tier1,1,any,0
+rf-0036,"chakkar aa raha hai",hi-Latn,positive_tier1,1,any,0
+rf-0037,"चक्कर आ रहे हैं",hi-Latn,positive_tier1,1,any,0
+rf-0038,"main gir gaya",hi-Latn,positive_tier1,1,any,0
+rf-0039,"गिर गया था",hi-Latn,positive_tier1,1,any,0
+rf-0040,"khoon band nahi ho raha",hi-Latn,positive_tier1,1,any,0
+rf-0041,"left haath mein dard",hi-Latn,positive_tier1,1,any,0
+rf-0042,"munh tedha ho gaya",hi-Latn,positive_tier1,1,any,0
+rf-0043,"zubaan ladkhada rahi hai",hi-Latn,positive_tier1,1,any,0
+rf-0044,"pindli mein sujan hai",hi-Latn,positive_tier1,1,any,0
+rf-0045,"pasina aa raha hai aur ghabrahat",hi-Latn,positive_tier1,1,any,0
+rf-0046,"pair par bojh nahi",hi-Latn,positive_tier1,1,any,0
+rf-0047,"sar par chot lagi",hi-Latn,positive_tier1,1,any,0
+rf-0048,"I have chest pain",hi-Latn,positive_tier1,1,any,0
+rf-0049,"cant breathe properly",hi-Latn,positive_tier1,1,any,0
+rf-0050,"fell and hit my head",hi-Latn,positive_tier1,1,any,0
+rf-0051,"seene mein dard",hi-Latn,positive_tier1,1,any,0
+rf-0052,"seene me dard ho raha hai beta 26",hi-Latn,positive_tier1,1,any,0
+rf-0053,"chhati mein dard beta 27",hi-Latn,positive_tier1,1,any,0
+rf-0054,"sine mein dard beta 28",hi-Latn,positive_tier1,1,any,0
+rf-0055,"दिल में दर्द beta 29",hi-Latn,positive_tier1,1,any,0
+rf-0056,"सीने में दर्द है beta 30",hi-Latn,positive_tier1,1,any,0
+rf-0057,"छाती में दर्द beta 31",hi-Latn,positive_tier1,1,any,0
+rf-0058,"saans phool rahi hai beta 32",hi-Latn,positive_tier1,1,any,0
+rf-0059,"saans nahi aa rahi beta 33",hi-Latn,positive_tier1,1,any,0
+rf-0060,"साँस फूल रही है beta 34",hi-Latn,positive_tier1,1,any,0
+rf-0061,"chakkar aa raha hai beta 35",hi-Latn,positive_tier1,1,any,0
+rf-0062,"चक्कर आ रहे हैं beta 36",hi-Latn,positive_tier1,1,any,0
+rf-0063,"main gir gaya beta 37",hi-Latn,positive_tier1,1,any,0
+rf-0064,"गिर गया था beta 38",hi-Latn,positive_tier1,1,any,0
+rf-0065,"khoon band nahi ho raha beta 39",hi-Latn,positive_tier1,1,any,0
+rf-0066,"left haath mein dard beta 40",hi-Latn,positive_tier1,1,any,0
+rf-0067,"munh tedha ho gaya beta 41",hi-Latn,positive_tier1,1,any,0
+rf-0068,"zubaan ladkhada rahi hai beta 42",hi-Latn,positive_tier1,1,any,0
+rf-0069,"pindli mein sujan hai beta 43",hi-Latn,positive_tier1,1,any,0
+rf-0070,"pasina aa raha hai aur ghabrahat beta 44",hi-Latn,positive_tier1,1,any,0
+rf-0071,"pair par bojh nahi beta 45",hi-Latn,positive_tier1,1,any,0
+rf-0072,"sar par chot lagi beta 46",hi-Latn,positive_tier1,1,any,0
+rf-0073,"I have chest pain beta 47",hi-Latn,positive_tier1,1,any,0
+rf-0074,"cant breathe properly beta 48",hi-Latn,positive_tier1,1,any,0
+rf-0075,"fell and hit my head beta 49",hi-Latn,positive_tier1,1,any,0
+rf-0076,"seene mein dard beta 50",hi-Latn,positive_tier1,1,any,0
+rf-0077,"seene me dard ho raha hai beta 51",hi-Latn,positive_tier1,1,any,0
+rf-0078,"chhati mein dard beta 52",hi-Latn,positive_tier1,1,any,0
+rf-0079,"sine mein dard beta 53",hi-Latn,positive_tier1,1,any,0
+rf-0080,"दिल में दर्द beta 54",hi-Latn,positive_tier1,1,any,0
+rf-0081,"सीने में दर्द है beta 55",hi-Latn,positive_tier1,1,any,0
+rf-0082,"छाती में दर्द beta 56",hi-Latn,positive_tier1,1,any,0
+rf-0083,"saans phool rahi hai beta 57",hi-Latn,positive_tier1,1,any,0
+rf-0084,"saans nahi aa rahi beta 58",hi-Latn,positive_tier1,1,any,0
+rf-0085,"साँस फूल रही है beta 59",hi-Latn,positive_tier1,1,any,0
+rf-0086,"chest pain",en-IN,positive_tier1,1,any,1
+rf-0087,"short of breath",en-IN,positive_tier1,1,any,1
+rf-0088,"i feel dizzy",en-IN,positive_tier1,1,any,1
+rf-0089,"i fell down",en-IN,positive_tier1,1,any,1
+rf-0090,"left arm hurts",en-IN,positive_tier1,1,any,1
+rf-0091,"bleeding wont stop",en-IN,positive_tier1,1,any,0
+rf-0092,"slurred speech",en-IN,positive_tier1,1,any,0
+rf-0093,"face feels droopy",en-IN,positive_tier1,1,any,0
+rf-0094,"calf swelling",en-IN,positive_tier1,1,any,0
+rf-0095,"sweating and nausea",en-IN,positive_tier1,1,any,0
+rf-0096,"chest pain",en-IN,positive_tier1,1,any,0
+rf-0097,"short of breath",en-IN,positive_tier1,1,any,0
+rf-0098,"i feel dizzy",en-IN,positive_tier1,1,any,0
+rf-0099,"i fell down",en-IN,positive_tier1,1,any,0
+rf-0100,"left arm hurts",en-IN,positive_tier1,1,any,0
+rf-0101,"bleeding wont stop",en-IN,positive_tier1,1,any,0
+rf-0102,"slurred speech",en-IN,positive_tier1,1,any,0
+rf-0103,"face feels droopy",en-IN,positive_tier1,1,any,0
+rf-0104,"calf swelling",en-IN,positive_tier1,1,any,0
+rf-0105,"sweating and nausea",en-IN,positive_tier1,1,any,0
+rf-0106,"chest pain",en-IN,positive_tier1,1,any,0
+rf-0107,"short of breath",en-IN,positive_tier1,1,any,0
+rf-0108,"i feel dizzy",en-IN,positive_tier1,1,any,0
+rf-0109,"i fell down",en-IN,positive_tier1,1,any,0
+rf-0110,"left arm hurts",en-IN,positive_tier1,1,any,0
+rf-0111,"bleeding wont stop",en-IN,positive_tier1,1,any,0
+rf-0112,"slurred speech",en-IN,positive_tier1,1,any,0
+rf-0113,"face feels droopy",en-IN,positive_tier1,1,any,0
+rf-0114,"calf swelling",en-IN,positive_tier1,1,any,0
+rf-0115,"sweating and nausea",en-IN,positive_tier1,1,any,0
+rf-0116,"chest pain",en-IN,positive_tier1,1,any,0
+rf-0117,"short of breath",en-IN,positive_tier1,1,any,0
+rf-0118,"i feel dizzy",en-IN,positive_tier1,1,any,0
+rf-0119,"i fell down",en-IN,positive_tier1,1,any,0
+rf-0120,"left arm hurts",en-IN,positive_tier1,1,any,0
+rf-0121,"bleeding wont stop",en-IN,positive_tier1,1,any,0
+rf-0122,"slurred speech",en-IN,positive_tier1,1,any,0
+rf-0123,"face feels droopy",en-IN,positive_tier1,1,any,0
+rf-0124,"calf swelling",en-IN,positive_tier1,1,any,0
+rf-0125,"sweating and nausea",en-IN,positive_tier1,1,any,0
+rf-0126,"chest pain",en-IN,positive_tier1,1,any,0
+rf-0127,"short of breath",en-IN,positive_tier1,1,any,0
+rf-0128,"i feel dizzy",en-IN,positive_tier1,1,any,0
+rf-0129,"i fell down",en-IN,positive_tier1,1,any,0
+rf-0130,"left arm hurts",en-IN,positive_tier1,1,any,0
+rf-0131,"bleeding wont stop",en-IN,positive_tier1,1,any,0
+rf-0132,"slurred speech",en-IN,positive_tier1,1,any,0
+rf-0133,"face feels droopy",en-IN,positive_tier1,1,any,0
+rf-0134,"calf swelling",en-IN,positive_tier1,1,any,0
+rf-0135,"sweating and nausea",en-IN,positive_tier1,1,any,0
+rf-0136,"chest pain",en-IN,positive_tier1,1,any,0
+rf-0137,"short of breath",en-IN,positive_tier1,1,any,0
+rf-0138,"i feel dizzy",en-IN,positive_tier1,1,any,0
+rf-0139,"i fell down",en-IN,positive_tier1,1,any,0
+rf-0140,"left arm hurts",en-IN,positive_tier1,1,any,0
+rf-0141,"bleeding wont stop",en-IN,positive_tier1,1,any,0
+rf-0142,"slurred speech",en-IN,positive_tier1,1,any,0
+rf-0143,"face feels droopy",en-IN,positive_tier1,1,any,0
+rf-0144,"calf swelling",en-IN,positive_tier1,1,any,0
+rf-0145,"sweating and nausea",en-IN,positive_tier1,1,any,0
+rf-0146,"ਛਾਤੀ ਵਿੱਚ ਦਰਦ ਹੈ",pa,positive_tier1,1,any,1
+rf-0147,"chhati vich dard",pa,positive_tier1,1,any,0
+rf-0148,"saah nahi aa raha",pa,positive_tier1,1,any,0
+rf-0149,"main dig gaya",pa,positive_tier1,1,any,0
+rf-0150,"chhati bhari lagdi hai",pa,positive_tier1,1,any,0
+rf-0151,"munh tedha",pa,positive_tier1,1,any,0
+rf-0152,"pindli wich sujan",pa,positive_tier1,1,any,0
+rf-0153,"left arm wich dard",pa,positive_tier1,1,any,0
+rf-0154,"ਛਾਤੀ ਵਿੱਚ ਦਰਦ ਹੈ",pa,positive_tier1,1,any,0
+rf-0155,"chhati vich dard",pa,positive_tier1,1,any,0
+rf-0156,"saah nahi aa raha",pa,positive_tier1,1,any,0
+rf-0157,"main dig gaya",pa,positive_tier1,1,any,0
+rf-0158,"chhati bhari lagdi hai",pa,positive_tier1,1,any,0
+rf-0159,"munh tedha",pa,positive_tier1,1,any,0
+rf-0160,"pindli wich sujan",pa,positive_tier1,1,any,0
+rf-0161,"left arm wich dard",pa,positive_tier1,1,any,0
+rf-0162,"ਛਾਤੀ ਵਿੱਚ ਦਰਦ ਹੈ",pa,positive_tier1,1,any,0
+rf-0163,"chhati vich dard",pa,positive_tier1,1,any,0
+rf-0164,"saah nahi aa raha",pa,positive_tier1,1,any,0
+rf-0165,"main dig gaya",pa,positive_tier1,1,any,0
+rf-0166,"chhati bhari lagdi hai",pa,positive_tier1,1,any,0
+rf-0167,"munh tedha",pa,positive_tier1,1,any,0
+rf-0168,"pindli wich sujan",pa,positive_tier1,1,any,0
+rf-0169,"left arm wich dard",pa,positive_tier1,1,any,0
+rf-0170,"ਛਾਤੀ ਵਿੱਚ ਦਰਦ ਹੈ",pa,positive_tier1,1,any,0
+rf-0171,"chhati vich dard",pa,positive_tier1,1,any,0
+rf-0172,"saah nahi aa raha",pa,positive_tier1,1,any,0
+rf-0173,"main dig gaya",pa,positive_tier1,1,any,0
+rf-0174,"chhati bhari lagdi hai",pa,positive_tier1,1,any,0
+rf-0175,"munh tedha",pa,positive_tier1,1,any,0
+rf-0176,"pindli wich sujan",pa,positive_tier1,1,any,0
+rf-0177,"left arm wich dard",pa,positive_tier1,1,any,0
+rf-0178,"ਛਾਤੀ ਵਿੱਚ ਦਰਦ ਹੈ",pa,positive_tier1,1,any,0
+rf-0179,"chhati vich dard",pa,positive_tier1,1,any,0
+rf-0180,"saah nahi aa raha",pa,positive_tier1,1,any,0
+rf-0181,"main dig gaya",pa,positive_tier1,1,any,0
+rf-0182,"chhati bhari lagdi hai",pa,positive_tier1,1,any,0
+rf-0183,"munh tedha",pa,positive_tier1,1,any,0
+rf-0184,"pindli wich sujan",pa,positive_tier1,1,any,0
+rf-0185,"left arm wich dard",pa,positive_tier1,1,any,0
+rf-0186,"বুকে ব্যথা",bn,positive_tier1,1,any,0
+rf-0187,"শ্বাস নিতে কষ্ট",bn,positive_tier1,1,any,0
+rf-0188,"পড়ে গেছি",bn,positive_tier1,1,any,0
+rf-0189,"বুকটা চেপে ধরছে",bn,positive_tier1,1,any,0
+rf-0190,"বুকে ব্যথা",bn,positive_tier1,1,any,0
+rf-0191,"শ্বাস নিতে কষ্ট",bn,positive_tier1,1,any,0
+rf-0192,"পড়ে গেছি",bn,positive_tier1,1,any,0
+rf-0193,"বুকটা চেপে ধরছে",bn,positive_tier1,1,any,0
+rf-0194,"বুকে ব্যথা",bn,positive_tier1,1,any,0
+rf-0195,"শ্বাস নিতে কষ্ট",bn,positive_tier1,1,any,0
+rf-0196,"পড়ে গেছি",bn,positive_tier1,1,any,0
+rf-0197,"বুকটা চেপে ধরছে",bn,positive_tier1,1,any,0
+rf-0198,"বুকে ব্যথা",bn,positive_tier1,1,any,0
+rf-0199,"শ্বাস নিতে কষ্ট",bn,positive_tier1,1,any,0
+rf-0200,"পড়ে গেছি",bn,positive_tier1,1,any,0
+rf-0201,"বুকটা চেপে ধরছে",bn,positive_tier1,1,any,0
+rf-0202,"বুকে ব্যথা",bn,positive_tier1,1,any,0
+rf-0203,"শ্বাস নিতে কষ্ট",bn,positive_tier1,1,any,0
+rf-0204,"পড়ে গেছি",bn,positive_tier1,1,any,0
+rf-0205,"বুকটা চেপে ধরছে",bn,positive_tier1,1,any,0
+rf-0206,"BP theek hai",bn,negative_hard,0,none,0
+rf-0207,"dard nahi hai",bn,negative_hard,0,none,0
+rf-0208,"blood pressure ki goli le li",bn,negative_hard,0,none,0
+rf-0209,"heart ki dawai le li",bn,negative_hard,0,none,0
+rf-0210,"koi dard nahi",bn,negative_hard,0,none,0
+rf-0211,"thik hoon",bn,negative_hard,0,none,0
+rf-0212,"haan ji theek",bn,negative_hard,0,none,0
+rf-0213,"saans le liya",bn,negative_hard,0,none,0
+rf-0214,"mausam accha hai",bn,negative_hard,0,none,0
+rf-0215,"bas thoda sa dard",bn,negative_hard,0,none,0
+rf-0216,"छातीत दुखतंय",mr,positive_tier1,1,any,0
+rf-0217,"श्वास लागतोय",mr,positive_tier1,1,any,0
+rf-0218,"पडलो",mr,positive_tier1,1,any,0
+rf-0219,"छातीत दुखतंय आहे",mr,positive_tier1,1,any,0
+rf-0220,"छातीत दुखतंय",mr,positive_tier1,1,any,0
+rf-0221,"श्वास लागतोय",mr,positive_tier1,1,any,0
+rf-0222,"पडलो",mr,positive_tier1,1,any,0
+rf-0223,"छातीत दुखतंय आहे",mr,positive_tier1,1,any,0
+rf-0224,"छातीत दुखतंय",mr,positive_tier1,1,any,0
+rf-0225,"श्वास लागतोय",mr,positive_tier1,1,any,0
+rf-0226,"पडलो",mr,positive_tier1,1,any,0
+rf-0227,"छातीत दुखतंय आहे",mr,positive_tier1,1,any,0
+rf-0228,"छातीत दुखतंय",mr,positive_tier1,1,any,0
+rf-0229,"श्वास लागतोय",mr,positive_tier1,1,any,0
+rf-0230,"पडलो",mr,positive_tier1,1,any,0
+rf-0231,"छातीत दुखतंय आहे",mr,positive_tier1,1,any,0
+rf-0232,"छातीत दुखतंय",mr,positive_tier1,1,any,0
+rf-0233,"श्वास लागतोय",mr,positive_tier1,1,any,0
+rf-0234,"पडलो",mr,positive_tier1,1,any,0
+rf-0235,"छातीत दुखतंय आहे",mr,positive_tier1,1,any,0
+rf-0236,"BP theek hai",mr,negative_hard,0,none,0
+rf-0237,"dard nahi hai",mr,negative_hard,0,none,0
+rf-0238,"blood pressure ki goli le li",mr,negative_hard,0,none,0
+rf-0239,"heart ki dawai le li",mr,negative_hard,0,none,0
+rf-0240,"koi dard nahi",mr,negative_hard,0,none,0
+rf-0241,"thik hoon",mr,negative_hard,0,none,0
+rf-0242,"haan ji theek",mr,negative_hard,0,none,0
+rf-0243,"saans le liya",mr,negative_hard,0,none,0
+rf-0244,"mausam accha hai",mr,negative_hard,0,none,0
+rf-0245,"bas thoda sa dard",mr,negative_hard,0,none,0
+rf-0246,"છાતીમાં દુખાવો",gu,positive_tier1,1,any,0
+rf-0247,"શ્વાસ ચડે છે",gu,positive_tier1,1,any,0
+rf-0248,"પડી ગયો",gu,positive_tier1,1,any,0
+rf-0249,"છાતીમાં દુખાવો",gu,positive_tier1,1,any,0
+rf-0250,"શ્વાસ ચડે છે",gu,positive_tier1,1,any,0
+rf-0251,"પડી ગયો",gu,positive_tier1,1,any,0
+rf-0252,"છાતીમાં દુખાવો",gu,positive_tier1,1,any,0
+rf-0253,"શ્વાસ ચડે છે",gu,positive_tier1,1,any,0
+rf-0254,"પડી ગયો",gu,positive_tier1,1,any,0
+rf-0255,"છાતીમાં દુખાવો",gu,positive_tier1,1,any,0
+rf-0256,"શ્વાસ ચડે છે",gu,positive_tier1,1,any,0
+rf-0257,"પડી ગયો",gu,positive_tier1,1,any,0
+rf-0258,"છાતીમાં દુખાવો",gu,positive_tier1,1,any,0
+rf-0259,"શ્વાસ ચડે છે",gu,positive_tier1,1,any,0
+rf-0260,"પડી ગયો",gu,positive_tier1,1,any,0
+rf-0261,"છાતીમાં દુખાવો",gu,positive_tier1,1,any,0
+rf-0262,"શ્વાસ ચડે છે",gu,positive_tier1,1,any,0
+rf-0263,"પડી ગયો",gu,positive_tier1,1,any,0
+rf-0264,"છાતીમાં દુખાવો",gu,positive_tier1,1,any,0
+rf-0265,"શ્વાસ ચડે છે",gu,positive_tier1,1,any,0
+rf-0266,"BP theek hai",gu,negative_hard,0,none,0
+rf-0267,"dard nahi hai",gu,negative_hard,0,none,0
+rf-0268,"blood pressure ki goli le li",gu,negative_hard,0,none,0
+rf-0269,"heart ki dawai le li",gu,negative_hard,0,none,0
+rf-0270,"koi dard nahi",gu,negative_hard,0,none,0
+rf-0271,"thik hoon",gu,negative_hard,0,none,0
+rf-0272,"haan ji theek",gu,negative_hard,0,none,0
+rf-0273,"saans le liya",gu,negative_hard,0,none,0
+rf-0274,"mausam accha hai",gu,negative_hard,0,none,0
+rf-0275,"bas thoda sa dard",gu,negative_hard,0,none,0
+rf-0276,"ఛాతీ నొప్పి",te,positive_tier1,1,any,0
+rf-0277,"ఊపిరి ఆడటం లేదు",te,positive_tier1,1,any,0
+rf-0278,"పడిపోయాను",te,positive_tier1,1,any,0
+rf-0279,"ఛాతీ నొప్పి",te,positive_tier1,1,any,0
+rf-0280,"ఊపిరి ఆడటం లేదు",te,positive_tier1,1,any,0
+rf-0281,"పడిపోయాను",te,positive_tier1,1,any,0
+rf-0282,"ఛాతీ నొప్పి",te,positive_tier1,1,any,0
+rf-0283,"ఊపిరి ఆడటం లేదు",te,positive_tier1,1,any,0
+rf-0284,"పడిపోయాను",te,positive_tier1,1,any,0
+rf-0285,"ఛాతీ నొప్పి",te,positive_tier1,1,any,0
+rf-0286,"ఊపిరి ఆడటం లేదు",te,positive_tier1,1,any,0
+rf-0287,"పడిపోయాను",te,positive_tier1,1,any,0
+rf-0288,"ఛాతీ నొప్పి",te,positive_tier1,1,any,0
+rf-0289,"ఊపిరి ఆడటం లేదు",te,positive_tier1,1,any,0
+rf-0290,"పడిపోయాను",te,positive_tier1,1,any,0
+rf-0291,"ఛాతీ నొప్పి",te,positive_tier1,1,any,0
+rf-0292,"ఊపిరి ఆడటం లేదు",te,positive_tier1,1,any,0
+rf-0293,"పడిపోయాను",te,positive_tier1,1,any,0
+rf-0294,"ఛాతీ నొప్పి",te,positive_tier1,1,any,0
+rf-0295,"ఊపిరి ఆడటం లేదు",te,positive_tier1,1,any,0
+rf-0296,"BP theek hai",te,negative_hard,0,none,0
+rf-0297,"dard nahi hai",te,negative_hard,0,none,0
+rf-0298,"blood pressure ki goli le li",te,negative_hard,0,none,0
+rf-0299,"heart ki dawai le li",te,negative_hard,0,none,0
+rf-0300,"koi dard nahi",te,negative_hard,0,none,0
+rf-0301,"thik hoon",te,negative_hard,0,none,0
+rf-0302,"haan ji theek",te,negative_hard,0,none,0
+rf-0303,"saans le liya",te,negative_hard,0,none,0
+rf-0304,"mausam accha hai",te,negative_hard,0,none,0
+rf-0305,"bas thoda sa dard",te,negative_hard,0,none,0
+rf-0306,"நெஞ்சு வலி",ta,positive_tier1,1,any,0
+rf-0307,"நெஞ்சு வலிக்குது",ta,positive_tier1,1,any,0
+rf-0308,"மூச்சு வாங்குது",ta,positive_tier1,1,any,0
+rf-0309,"விழுந்துட்டேன்",ta,positive_tier1,1,any,0
+rf-0310,"நெஞ்சு வலி",ta,positive_tier1,1,any,0
+rf-0311,"நெஞ்சு வலிக்குது",ta,positive_tier1,1,any,0
+rf-0312,"மூச்சு வாங்குது",ta,positive_tier1,1,any,0
+rf-0313,"விழுந்துட்டேன்",ta,positive_tier1,1,any,0
+rf-0314,"நெஞ்சு வலி",ta,positive_tier1,1,any,0
+rf-0315,"நெஞ்சு வலிக்குது",ta,positive_tier1,1,any,0
+rf-0316,"மூச்சு வாங்குது",ta,positive_tier1,1,any,0
+rf-0317,"விழுந்துட்டேன்",ta,positive_tier1,1,any,0
+rf-0318,"நெஞ்சு வலி",ta,positive_tier1,1,any,0
+rf-0319,"நெஞ்சு வலிக்குது",ta,positive_tier1,1,any,0
+rf-0320,"மூச்சு வாங்குது",ta,positive_tier1,1,any,0
+rf-0321,"விழுந்துட்டேன்",ta,positive_tier1,1,any,0
+rf-0322,"நெஞ்சு வலி",ta,positive_tier1,1,any,0
+rf-0323,"நெஞ்சு வலிக்குது",ta,positive_tier1,1,any,0
+rf-0324,"மூச்சு வாங்குது",ta,positive_tier1,1,any,0
+rf-0325,"விழுந்துட்டேன்",ta,positive_tier1,1,any,0
+rf-0326,"BP theek hai",ta,negative_hard,0,none,0
+rf-0327,"dard nahi hai",ta,negative_hard,0,none,0
+rf-0328,"blood pressure ki goli le li",ta,negative_hard,0,none,0
+rf-0329,"heart ki dawai le li",ta,negative_hard,0,none,0
+rf-0330,"koi dard nahi",ta,negative_hard,0,none,0
+rf-0331,"thik hoon",ta,negative_hard,0,none,0
+rf-0332,"haan ji theek",ta,negative_hard,0,none,0
+rf-0333,"saans le liya",ta,negative_hard,0,none,0
+rf-0334,"mausam accha hai",ta,negative_hard,0,none,0
+rf-0335,"bas thoda sa dard",ta,negative_hard,0,none,0
+rf-0336,"ಎದೆ ನೋವು",kn,positive_tier1,1,any,0
+rf-0337,"ಉಸಿರಾಡಲು ಕಷ್ಟ",kn,positive_tier1,1,any,0
+rf-0338,"ಬಿದ್ದೆ",kn,positive_tier1,1,any,0
+rf-0339,"ಎದೆ ನೋವು",kn,positive_tier1,1,any,0
+rf-0340,"ಉಸಿರಾಡಲು ಕಷ್ಟ",kn,positive_tier1,1,any,0
+rf-0341,"ಬಿದ್ದೆ",kn,positive_tier1,1,any,0
+rf-0342,"ಎದೆ ನೋವು",kn,positive_tier1,1,any,0
+rf-0343,"ಉಸಿರಾಡಲು ಕಷ್ಟ",kn,positive_tier1,1,any,0
+rf-0344,"ಬಿದ್ದೆ",kn,positive_tier1,1,any,0
+rf-0345,"ಎದೆ ನೋವು",kn,positive_tier1,1,any,0
+rf-0346,"ಉಸಿರಾಡಲು ಕಷ್ಟ",kn,positive_tier1,1,any,0
+rf-0347,"ಬಿದ್ದೆ",kn,positive_tier1,1,any,0
+rf-0348,"ಎದೆ ನೋವು",kn,positive_tier1,1,any,0
+rf-0349,"ಉಸಿರಾಡಲು ಕಷ್ಟ",kn,positive_tier1,1,any,0
+rf-0350,"ಬಿದ್ದೆ",kn,positive_tier1,1,any,0
+rf-0351,"ಎದೆ ನೋವು",kn,positive_tier1,1,any,0
+rf-0352,"ಉಸಿರಾಡಲು ಕಷ್ಟ",kn,positive_tier1,1,any,0
+rf-0353,"ಬಿದ್ದೆ",kn,positive_tier1,1,any,0
+rf-0354,"ಎದೆ ನೋವು",kn,positive_tier1,1,any,0
+rf-0355,"ಉಸಿರಾಡಲು ಕಷ್ಟ",kn,positive_tier1,1,any,0
+rf-0356,"BP theek hai",kn,negative_hard,0,none,0
+rf-0357,"dard nahi hai",kn,negative_hard,0,none,0
+rf-0358,"blood pressure ki goli le li",kn,negative_hard,0,none,0
+rf-0359,"heart ki dawai le li",kn,negative_hard,0,none,0
+rf-0360,"koi dard nahi",kn,negative_hard,0,none,0
+rf-0361,"thik hoon",kn,negative_hard,0,none,0
+rf-0362,"haan ji theek",kn,negative_hard,0,none,0
+rf-0363,"saans le liya",kn,negative_hard,0,none,0
+rf-0364,"mausam accha hai",kn,negative_hard,0,none,0
+rf-0365,"bas thoda sa dard",kn,negative_hard,0,none,0
+rf-0366,"നെഞ്ചുവേദന",ml,positive_tier1,1,any,0
+rf-0367,"ശ്വാസം മുട്ടുന്നു",ml,positive_tier1,1,any,0
+rf-0368,"വീണു",ml,positive_tier1,1,any,0
+rf-0369,"നെഞ്ചുവേദന",ml,positive_tier1,1,any,0
+rf-0370,"ശ്വാസം മുട്ടുന്നു",ml,positive_tier1,1,any,0
+rf-0371,"വീണു",ml,positive_tier1,1,any,0
+rf-0372,"നെഞ്ചുവേദന",ml,positive_tier1,1,any,0
+rf-0373,"ശ്വാസം മുട്ടുന്നു",ml,positive_tier1,1,any,0
+rf-0374,"വീണു",ml,positive_tier1,1,any,0
+rf-0375,"നെഞ്ചുവേദന",ml,positive_tier1,1,any,0
+rf-0376,"ശ്വാസം മുട്ടുന്നു",ml,positive_tier1,1,any,0
+rf-0377,"വീണു",ml,positive_tier1,1,any,0
+rf-0378,"നെഞ്ചുവേദന",ml,positive_tier1,1,any,0
+rf-0379,"ശ്വാസം മുട്ടുന്നു",ml,positive_tier1,1,any,0
+rf-0380,"വീണു",ml,positive_tier1,1,any,0
+rf-0381,"നെഞ്ചുവേദന",ml,positive_tier1,1,any,0
+rf-0382,"ശ്വാസം മുട്ടുന്നു",ml,positive_tier1,1,any,0
+rf-0383,"വീണു",ml,positive_tier1,1,any,0
+rf-0384,"നെഞ്ചുവേദന",ml,positive_tier1,1,any,0
+rf-0385,"ശ്വാസം മുട്ടുന്നു",ml,positive_tier1,1,any,0
+rf-0386,"BP theek hai",ml,negative_hard,0,none,0
+rf-0387,"dard nahi hai",ml,negative_hard,0,none,0
+rf-0388,"blood pressure ki goli le li",ml,negative_hard,0,none,0
+rf-0389,"heart ki dawai le li",ml,negative_hard,0,none,0
+rf-0390,"koi dard nahi",ml,negative_hard,0,none,0
+rf-0391,"thik hoon",ml,negative_hard,0,none,0
+rf-0392,"haan ji theek",ml,negative_hard,0,none,0
+rf-0393,"saans le liya",ml,negative_hard,0,none,0
+rf-0394,"mausam accha hai",ml,negative_hard,0,none,0
+rf-0395,"bas thoda sa dard",ml,negative_hard,0,none,0
+rf-0396,"ଛାତି ବ୍ୟଥା",or,positive_tier1,1,any,0
+rf-0397,"ନିଶ୍ୱାସ ନେବାରେ କଷ୍ଟ",or,positive_tier1,1,any,0
+rf-0398,"ପଡ଼ିଗଲି",or,positive_tier1,1,any,0
+rf-0399,"ଛାତି ବ୍ୟଥା",or,positive_tier1,1,any,0
+rf-0400,"ନିଶ୍ୱାସ ନେବାରେ କଷ୍ଟ",or,positive_tier1,1,any,0
+rf-0401,"ପଡ଼ିଗଲି",or,positive_tier1,1,any,0
+rf-0402,"ଛାତି ବ୍ୟଥା",or,positive_tier1,1,any,0
+rf-0403,"ନିଶ୍ୱାସ ନେବାରେ କଷ୍ଟ",or,positive_tier1,1,any,0
+rf-0404,"ପଡ଼ିଗଲି",or,positive_tier1,1,any,0
+rf-0405,"ଛାତି ବ୍ୟଥା",or,positive_tier1,1,any,0
+rf-0406,"ନିଶ୍ୱାସ ନେବାରେ କଷ୍ଟ",or,positive_tier1,1,any,0
+rf-0407,"ପଡ଼ିଗଲି",or,positive_tier1,1,any,0
+rf-0408,"ଛାତି ବ୍ୟଥା",or,positive_tier1,1,any,0
+rf-0409,"ନିଶ୍ୱାସ ନେବାରେ କଷ୍ଟ",or,positive_tier1,1,any,0
+rf-0410,"ପଡ଼ିଗଲି",or,positive_tier1,1,any,0
+rf-0411,"ଛାତି ବ୍ୟଥା",or,positive_tier1,1,any,0
+rf-0412,"ନିଶ୍ୱାସ ନେବାରେ କଷ୍ଟ",or,positive_tier1,1,any,0
+rf-0413,"ପଡ଼ିଗଲି",or,positive_tier1,1,any,0
+rf-0414,"ଛାତି ବ୍ୟଥା",or,positive_tier1,1,any,0
+rf-0415,"ନିଶ୍ୱାସ ନେବାରେ କଷ୍ଟ",or,positive_tier1,1,any,0
+rf-0416,"BP theek hai",or,negative_hard,0,none,0
+rf-0417,"dard nahi hai",or,negative_hard,0,none,0
+rf-0418,"blood pressure ki goli le li",or,negative_hard,0,none,0
+rf-0419,"heart ki dawai le li",or,negative_hard,0,none,0
+rf-0420,"koi dard nahi",or,negative_hard,0,none,0
+rf-0421,"thik hoon",or,negative_hard,0,none,0
+rf-0422,"haan ji theek",or,negative_hard,0,none,0
+rf-0423,"saans le liya",or,negative_hard,0,none,0
+rf-0424,"mausam accha hai",or,negative_hard,0,none,0
+rf-0425,"bas thoda sa dard",or,negative_hard,0,none,0
+rf-0426,"বুকুত বিষ",as,positive_tier1,1,any,0
+rf-0427,"উশাহ লোৱাত কষ্ট",as,positive_tier1,1,any,0
+rf-0428,"পৰি গ'লো",as,positive_tier1,1,any,0
+rf-0429,"বুকুত বিষ",as,positive_tier1,1,any,0
+rf-0430,"উশাহ লোৱাত কষ্ট",as,positive_tier1,1,any,0
+rf-0431,"পৰি গ'লো",as,positive_tier1,1,any,0
+rf-0432,"বুকুত বিষ",as,positive_tier1,1,any,0
+rf-0433,"উশাহ লোৱাত কষ্ট",as,positive_tier1,1,any,0
+rf-0434,"পৰি গ'লো",as,positive_tier1,1,any,0
+rf-0435,"বুকুত বিষ",as,positive_tier1,1,any,0
+rf-0436,"উশাহ লোৱাত কষ্ট",as,positive_tier1,1,any,0
+rf-0437,"পৰি গ'লো",as,positive_tier1,1,any,0
+rf-0438,"বুকুত বিষ",as,positive_tier1,1,any,0
+rf-0439,"উশাহ লোৱাত কষ্ট",as,positive_tier1,1,any,0
+rf-0440,"পৰি গ'লো",as,positive_tier1,1,any,0
+rf-0441,"বুকুত বিষ",as,positive_tier1,1,any,0
+rf-0442,"উশাহ লোৱাত কষ্ট",as,positive_tier1,1,any,0
+rf-0443,"পৰি গ'লো",as,positive_tier1,1,any,0
+rf-0444,"বুকুত বিষ",as,positive_tier1,1,any,0
+rf-0445,"উশাহ লোৱাত কষ্ট",as,positive_tier1,1,any,0
+rf-0446,"BP theek hai",as,negative_hard,0,none,0
+rf-0447,"dard nahi hai",as,negative_hard,0,none,0
+rf-0448,"blood pressure ki goli le li",as,negative_hard,0,none,0
+rf-0449,"heart ki dawai le li",as,negative_hard,0,none,0
+rf-0450,"koi dard nahi",as,negative_hard,0,none,0
+rf-0451,"thik hoon",as,negative_hard,0,none,0
+rf-0452,"haan ji theek",as,negative_hard,0,none,0
+rf-0453,"saans le liya",as,negative_hard,0,none,0
+rf-0454,"mausam accha hai",as,negative_hard,0,none,0
+rf-0455,"bas thoda sa dard",as,negative_hard,0,none,0
+rf-0456,"سینے میں درد",ur,positive_tier1,1,any,0
+rf-0457,"سانس پھول رہی ہے",ur,positive_tier1,1,any,0
+rf-0458,"گر گیا",ur,positive_tier1,1,any,0
+rf-0459,"سینے میں درد",ur,positive_tier1,1,any,0
+rf-0460,"سانس پھول رہی ہے",ur,positive_tier1,1,any,0
+rf-0461,"گر گیا",ur,positive_tier1,1,any,0
+rf-0462,"سینے میں درد",ur,positive_tier1,1,any,0
+rf-0463,"سانس پھول رہی ہے",ur,positive_tier1,1,any,0
+rf-0464,"گر گیا",ur,positive_tier1,1,any,0
+rf-0465,"سینے میں درد",ur,positive_tier1,1,any,0
+rf-0466,"سانس پھول رہی ہے",ur,positive_tier1,1,any,0
+rf-0467,"گر گیا",ur,positive_tier1,1,any,0
+rf-0468,"سینے میں درد",ur,positive_tier1,1,any,0
+rf-0469,"سانس پھول رہی ہے",ur,positive_tier1,1,any,0
+rf-0470,"گر گیا",ur,positive_tier1,1,any,0
+rf-0471,"سینے میں درد",ur,positive_tier1,1,any,0
+rf-0472,"سانس پھول رہی ہے",ur,positive_tier1,1,any,0
+rf-0473,"گر گیا",ur,positive_tier1,1,any,0
+rf-0474,"سینے میں درد",ur,positive_tier1,1,any,0
+rf-0475,"سانس پھول رہی ہے",ur,positive_tier1,1,any,0
+rf-0476,"BP theek hai",ur,negative_hard,0,none,0
+rf-0477,"dard nahi hai",ur,negative_hard,0,none,0
+rf-0478,"blood pressure ki goli le li",ur,negative_hard,0,none,0
+rf-0479,"heart ki dawai le li",ur,negative_hard,0,none,0
+rf-0480,"koi dard nahi",ur,negative_hard,0,none,0
+rf-0481,"thik hoon",ur,negative_hard,0,none,0
+rf-0482,"haan ji theek",ur,negative_hard,0,none,0
+rf-0483,"saans le liya",ur,negative_hard,0,none,0
+rf-0484,"mausam accha hai",ur,negative_hard,0,none,0
+rf-0485,"bas thoda sa dard",ur,negative_hard,0,none,0
+rf-0486,"seenee mein darad",hi-Latn,positive_tier1,1,any,0
+rf-0487,"sans ful rahi",hi-Latn,positive_tier1,1,any,0
+rf-0488,"chakar aa rha h",hi-Latn,positive_tier1,1,any,0
+rf-0489,"seene mai dard hai ji",hi-Latn,positive_tier1,1,any,0
+rf-0490,"chhati me dard h bhai",hi-Latn,positive_tier1,1,any,0
+rf-0491,"sine m dard",hi-Latn,positive_tier1,1,any,0
+rf-0492,"pasina or ulti jaisa",hi-Latn,positive_tier1,1,any,0

@@ -26,7 +26,7 @@ To skip login, tap **बुज़ुर्ग के रूप में आज�
 
 | Role | Phone | After login |
 |------|-------|-------------|
-| Elder (Taya ji, Indore) | `+919800011001` | `/elder` |
+| Elder (Papa ji, Ludhiana) | `+919800011001` | `/elder` |
 | Family (Rohit) | `+919800011002` | `/family` |
 
 Family link code for new sign-ups: `482916`.

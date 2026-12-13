@@ -1,0 +1,17 @@
+{
+  "locale": "mr",
+  "azure": {
+    "voice": "mr-IN-AarohiNeural",
+    "rate": "-5%"
+  },
+  "bulbul": {
+    "model": "bulbul:v4-flash",
+    "language_code": "mr-IN",
+    "speaker": "roopa_hi_companion"
+  },
+  "sarvam": {
+    "language_code": "mr-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "locale": "gu",
+  "azure": {
+    "voice": "gu-IN-DhwaniNeural",
+    "rate": "-5%"
+  },
+  "bulbul": {
+    "model": "bulbul:v4-flash",
+    "language_code": "gu-IN",
+    "speaker": "roopa_hi_companion"
+  },
+  "sarvam": {
+    "language_code": "gu-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

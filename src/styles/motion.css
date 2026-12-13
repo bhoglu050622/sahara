@@ -1,0 +1,83 @@
+@keyframes sahara-ken-burns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.06) translate3d(-1%, -1%, 0); }
+}
+
+@keyframes sahara-light-sweep {
+  0% { transform: translateX(-30%) rotate(8deg); opacity: 0.25; }
+  50% { transform: translateX(25%) rotate(8deg); opacity: 0.45; }
+  100% { transform: translateX(-30%) rotate(8deg); opacity: 0.25; }
+}
+
+@keyframes sahara-checkin-float {
+  0%, 100% { transform: translateY(-6px); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes sahara-call-ring {
+  0% { transform: scale(0.92); opacity: 0.75; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+@keyframes sahara-safety-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes sahara-wave-breath {
+  0%, 100% { transform: scaleY(0.24); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes sahara-slot-roll {
+  0% { transform: translateY(100%); opacity: 0; filter: blur(4px); }
+  15%, 85% { transform: translateY(0%); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(-100%); opacity: 0; filter: blur(4px); }
+}
+
+@keyframes sahara-msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.anim-ken-burns { animation: sahara-ken-burns 18s var(--ease-sahara) infinite alternate; }
+.anim-light-sweep { animation: sahara-light-sweep 14s ease-in-out infinite; }
+.anim-checkin-float { animation: sahara-checkin-float 6s ease-in-out infinite; }
+.anim-call-ring { animation: sahara-call-ring 2.2s var(--ease-sahara) infinite; }
+.anim-safety-ring { animation: sahara-safety-ring 2.4s var(--ease-sahara) infinite; }
+.anim-wave-bar {
+  transform-origin: center;
+  animation: sahara-wave-breath 1200ms ease-in-out infinite;
+}
+.anim-slot-roll { animation: sahara-slot-roll 2.6s var(--ease-sahara) both; }
+.anim-msg { animation: sahara-msg-in 0.45s var(--ease-sahara) both; }
+
+.sahara-btn {
+  transition: transform 240ms var(--ease-sahara), background-color 240ms var(--ease-sahara), box-shadow 240ms var(--ease-sahara);
+}
+.sahara-btn:hover { transform: translateY(-2px); }
+.sahara-btn:active { transform: scale(0.98); }
+.sahara-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-ken-burns,
+  .anim-light-sweep,
+  .anim-checkin-float,
+  .anim-call-ring,
+  .anim-safety-ring,
+  .anim-wave-bar,
+  .anim-slot-roll,
+  .anim-msg {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "locale": "pa",
+  "azure": {
+    "voice": "pa-IN-VaaniNeural",
+    "rate": "-5%"
+  },
+  "bulbul": {
+    "model": "bulbul:v4-flash",
+    "language_code": "pa-IN",
+    "speaker": "harpreet_pa_narration"
+  },
+  "sarvam": {
+    "language_code": "pa-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

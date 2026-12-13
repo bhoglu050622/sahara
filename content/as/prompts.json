@@ -1,0 +1,258 @@
+{
+  "greeting.open": {
+    "display": "{greet} {sal}, main Sahara boili asun.",
+    "spoken": "{greetDeva} {salDeva}, মই চাহাৰা কৈ আছোঁ।"
+  },
+  "disclosure.short": {
+    "display": "Main Sahara hoon — computer awaaz, doctor nahi. Baat likhi jaati hai; awaaz save nahi hoti.",
+    "spoken": "मैं सहारा हूँ — कंप्यूटर आवाज़, डॉक्टर नहीं। बात लिखी जाती है; आवाज़ सेव नहीं होती।"
+  },
+  "consent.ledger.intro": {
+    "display": "{family} ne yeh setup kiya. Main roz kasrat guide karungi, family ko chhota update bhejungi, aur zaruri safety alert. 'Mat batana' bolne par sirf routine update band; safety alert rehti hai. Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "{familyDeva} ने यह सेटअप किया। मैं रोज़ कसरत गाइड करूँगी, परिवार को छोटा अपडेट और ज़रूरी सुरक्षा अलर्ट। 'मत बताना' पर सिर्फ़ रोज़ का अपडेट बंद; सुरक्षा अलर्ट रहती है। हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "question.consent.ledger": {
+    "display": "Kya main aapki madad kar sakti hoon? Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "क्या मैं आपकी मदद कर सकती हूँ? हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "question.consent.ledger.short": {
+    "display": "Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "response.consent.ledger.yes": {
+    "display": "Dhanyavaad. Ab aaj ki kasrat shuru karte hain.",
+    "spoken": "धन्यवाद। अब आज की कसरत शुरू करते हैं।"
+  },
+  "response.consent.ledger.no": {
+    "display": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili.",
+    "spoken": "ठीक है। आज यहीं रुकते हैं। परिवार को बता देंगे — अभी सहमति नहीं मिली।"
+  },
+  "response.consent.privacy": {
+    "display": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi.",
+    "spoken": "समझ गई — रोज़ के अपडेट बंद। ज़रूरी सुरक्षा अलर्ट फिर भी जाएँगी।"
+  },
+  "response.consent.revoked": {
+    "display": "Theek hai. Ab aage se Sahara call nahi karegi. Parivar ko bata denge.",
+    "spoken": "ठीक है। अब आगे से सहारा कॉल नहीं करेगी। परिवार को बता देंगे।"
+  },
+  "alert.stop_now": {
+    "display": "Ruki jaok, bohi jaok. Moi ghoror manuhok zani disu.",
+    "spoken": "ৰুকি যাওক, বহি যাওক। মই ঘৰৰ মানুহক জানি দিছু।"
+  },
+  "alert.stop_rest": {
+    "display": "Bhalore bohi thakok. Aajir bosortu eyatei bondho. Bekha barhile totkhonai 112 lot kol korok.",
+    "spoken": "ভালোৰে বহি থাকোক। আজীৰ বসৰ্তু এয়াতেই বন্দহো। বেখা বঢ়িলে তত্ক্ষণাই ১১২ লত কল কৰোক।"
+  },
+  "count.tick": {
+    "display": "{word}...",
+    "spoken": "{wordDeva}..."
+  },
+  "exercise.count_reps": {
+    "display": "Moi gonona kori asu. Suru korok.",
+    "spoken": "মই গনোনা কৰি আছু। সুৰু কৰোক।"
+  },
+  "exercise.count_seconds": {
+    "display": "Moi {countLabel}loike gonona kori asu. Suru korok.",
+    "spoken": "মই {countLabelDeva}লৈকে গনোনা কৰি আছু। সুৰু কৰোক।"
+  },
+  "exercise.intro": {
+    "display": "{ordinal} bosortu: {exName}.",
+    "spoken": "{ordinalDeva} বসৰ্তু: {exNameDeva}।"
+  },
+  "gentle.user_stop": {
+    "display": "Kunu kotha nai, {sal}. Aaj eyatei ruwaikh tu. Aaram korok aru pani pi loik, moi ghoror manuhok zani dim. Nomoskar.",
+    "spoken": "কুণু কথা নাই, {salDeva}। আজ এয়াতেই ৰুৱাইখ তু। আৰাম কৰোক আৰু পানী পি লৈক, মই ঘৰৰ মানুহক জানি ডিম। নমস্কাৰ।"
+  },
+  "keypad.feedback": {
+    "display": "Bhal thakile 1 dababo. Pindhru thakile 2 dababo.",
+    "spoken": "ভাল থাকিলে ১ দাবাবো। পিন্ধ্ৰু থাকিলে ২ দাবাবো।"
+  },
+  "keypad.pain": {
+    "display": "Olopor baabe 1, alponor baabe 2, bahutor baabe 3 dababo.",
+    "spoken": "অলপৰ বাবে ১, অলপনৰ বাবে ২, বহুতৰ বাবে ৩ দাবাবো।"
+  },
+  "keypad.probe": {
+    "display": "Alpon pindhru thakile 1, bahut thakile 2 dababo.",
+    "spoken": "অলপন পিন্ধ্ৰু থাকিলে ১, বহুত থাকিলে ২ দাবাবো।"
+  },
+  "keypad.yesno": {
+    "display": "Hoior baabe 1 dababo. Naor baabe 2 dababo.",
+    "spoken": "হয়ৰ বাবে ১ দাবাবো। নাৰ বাবে ২ দাবাবো।"
+  },
+  "praise.shabash": {
+    "display": "Xabax!",
+    "spoken": "সবাস!"
+  },
+  "question.confirm_tomorrow": {
+    "display": "{timeCap} punor kol korim ne?",
+    "spoken": "{timeDevaSuffix}"
+  },
+  "question.consent": {
+    "display": "Aajir 10 minuteor bosortu korim ne?",
+    "spoken": "আজী ১০ মিনিটৰ বসৰ্তু কৰিম নে?"
+  },
+  "question.consent.short": {
+    "display": "Aajir bosortu korim ne? Hoi ba na?",
+    "spoken": "আজীৰ বসৰ্তু কৰিম নে? হয় বা না?"
+  },
+  "question.feedback": {
+    "display": "Bhal lagise ne? Kunu pindhru ase ne?",
+    "spoken": "ভাল লাগিছে নে? কুণু পিন্ধ্ৰু আচে নে?"
+  },
+  "question.gate_fall": {
+    "display": "Pichhle hafte koi girna ya girne jaisa laga?",
+    "spoken": "पिछले हफ़्ते कोई गिरना या गिरने जैसा लगा?"
+  },
+  "question.gate_fall.short": {
+    "display": "Koi girna ya girne jaisa laga? Haan ya na?",
+    "spoken": "कोई गिरना या गिरने जैसा लगा? हाँ या ना?"
+  },
+  "question.gate_q1": {
+    "display": "Aaj seene mein dard, saans ki takleef ya chakkar to nahi?",
+    "spoken": "आज सीने में दर्द, साँस की तकलीफ या चक्कर तो नहीं?"
+  },
+  "question.gate_q1.short": {
+    "display": "Seene, saans ya chakkar? Haan ya na?",
+    "spoken": "सीने, साँस या चक्कर? हाँ या ना?"
+  },
+  "question.gate_q2": {
+    "display": "Aaj bukhar, nayi sujan ya chot to nahi?",
+    "spoken": "आज बुखार, नई सूजन या चोट तो नहीं?"
+  },
+  "question.gate_q2.short": {
+    "display": "Bukhar, sujan ya chot? Haan ya na?",
+    "spoken": "बुखार, सूजन या चोट? हाँ या ना?"
+  },
+  "question.pain_after": {
+    "display": "Etiya {bodyPart} pindhru kenekua ase? Olop, alpon, ne bahut?",
+    "spoken": "এতিয়া {bodyPartDeva} পিন্ধ্ৰু কেনেকুৱা আচে? অলপ, অলপন, নে বহুত?"
+  },
+  "question.pain_before": {
+    "display": "Aaj {bodyPart} pindhru kiman ase? Olop, alpon, ne bahutu?",
+    "spoken": "আজ {bodyPartDeva} পিন্ধ্ৰু কিমান আচে? অলপ, অলপন, নে বহুুতু?"
+  },
+  "question.pain_probe": {
+    "display": "Pindhru alpon ase ne bahut?",
+    "spoken": "পিন্ধ্ৰু অলপন আচে নে বহুত?"
+  },
+  "question.reschedule": {
+    "display": "Adha ghantar pisot kol korim ne?",
+    "spoken": "আধা ঘণ্টাৰ পিছত কল কৰিম নে?"
+  },
+  "response.four_moves": {
+    "display": "Aaj sari-ta xuwola bosortu ase.",
+    "spoken": "আজ চাৰি-তা খুৱোলা বসৰ্তু আচে।"
+  },
+  "response.gate_skip_rest": {
+    "display": "Aaj kasrat nahi. Aaram kijiye, {sal}. Main ghar walon ko bata dungi. Namaste.",
+    "spoken": "आज कसरत नहीं। आराम कीजिए, {salDeva}। मैं घर वालों को बता दूँगी। नमस्ते।"
+  },
+  "response.gate_unsure_retry": {
+    "display": "Samajh gayi. Ek baar phir soch kar boliye. Haan ya na?",
+    "spoken": "समझ गई। एक बार फिर सोच कर बोलिए। हाँ या ना?"
+  },
+  "response.gentle_routine": {
+    "display": "Kunu kotha nai. Aaj hridoyr hosa aru strexing korim.",
+    "spoken": "কুণু কথা নাই। আজ হৃদোযৰ হচা আৰু স্ত্ৰেছিং কৰিম।"
+  },
+  "response.great": {
+    "display": "Bahut bhal!",
+    "spoken": "বহুত ভাল!"
+  },
+  "response.limit_omitted": {
+    "display": "Doctor ke limit ke kaaran aaj {move} nahi. Baaki se shuru karte hain.",
+    "spoken": "डॉक्टर के लिमिट के कारण आज {moveDeva} नहीं। बाकी से शुरू करते हैं।"
+  },
+  "response.ok": {
+    "display": "Kunu kotha nai.",
+    "spoken": "কুণু কথা নাই।"
+  },
+  "response.pain_after_good": {
+    "display": "Etu xuni bahut bhal lagise.",
+    "spoken": "এতু খুনি বহুত ভাল লাগিছে।"
+  },
+  "response.pain_after_ok": {
+    "display": "Thik ase. Alpon aaram korok.",
+    "spoken": "ঠিক আচে। অলপন আৰাম কৰোক।"
+  },
+  "response.pain_after_rest": {
+    "display": "Aaram korok. Moi ghoror manuhok zani dim.",
+    "spoken": "আৰাম কৰোক। মই ঘৰৰ মানুহক জানি ডিম।"
+  },
+  "response.pain_low_good": {
+    "display": "Etu xuni bhal lagise!",
+    "spoken": "এতু খুনি ভাল লাগিছে!"
+  },
+  "response.reschedule_half": {
+    "display": "Thik ase {sal}, moi adha ghantar pisot punor kol korim. Nomoskar.",
+    "spoken": "ঠিক আচে {salDeva}, মই আধা ঘণ্টাৰ পিছত পুনৰ কল কৰিম। নমস্কাৰ।"
+  },
+  "response.reschedule_skip": {
+    "display": "Thik ase, moi {timePhrase} punor kol korim. Nizu zoton lobo. Nomoskar.",
+    "spoken": "ঠিক আচে, মই {timePhraseDeva} পুনৰ কল কৰিম। নিজু জতন লবো। নমস্কাৰ।"
+  },
+  "response.slow_pace": {
+    "display": "Thik ase, aaj dhire dhire korim.",
+    "spoken": "ঠিক আচে, আজ ধীৰে ধীৰে কৰিম।"
+  },
+  "response.slower_next": {
+    "display": "Thik ase, paror bosortu aru dhire korim.",
+    "spoken": "ঠিক আচে, পৰৰ বসৰ্তু আৰু ধীৰে কৰিম।"
+  },
+  "response.tomorrow_change": {
+    "display": "Kunu kotha nai. Moi ghoror manuhok homoi xoloni koribor baabe zani dim. Nizu zoton lobo. Nomoskar!",
+    "spoken": "কুণু কথা নাই। মই ঘৰৰ মানুহক হোমোই খলোনি কৰিবোৰ বাবে জানি ডিম। নিজু জতন লবো। নমস্কাৰ!"
+  },
+  "response.tomorrow_yes": {
+    "display": "Bahut bhal. {timeCap} kothabarta patu. Nizu zoton lobo. Nomoskar!",
+    "spoken": "বহুত ভাল। {timeDevaClause} কথাবাৰ্তা পাতু। নিজু জতন লবো। নমস্কাৰ!"
+  },
+  "retry.feedback": {
+    "display": "Map koribo, punor kobolee ghurai kowok. Bhal ase, ne pindhru ase?",
+    "spoken": "মাপ কৰিবো, পুনৰ কৱোলী ঘূৰাই কৱোক। ভাল আচে, নে পিন্ধ্ৰু আচে?"
+  },
+  "retry.pain": {
+    "display": "Map koribo, punor kobolee ghurai kowok. Olop, alpon, ne bahut?",
+    "spoken": "মাপ কৰিবো, পুনৰ কৱোলী ঘূৰাই কৱোক। অলপ, অলপন, নে বহুত?"
+  },
+  "retry.probe": {
+    "display": "Map koribo, punor kobolee ghurai kowok. Alpon ne bahut?",
+    "spoken": "মাপ কৰিবো, পুনৰ কৱোলী ঘূৰাই কৱোক। অলপন নে বহুত?"
+  },
+  "retry.yesno": {
+    "display": "Map koribo, punor kobolee ghurai kowok. Hoi ba na?",
+    "spoken": "মাপ কৰিবো, পুনৰ কৱোলী ঘূৰাই কৱোক। হয় বা না?"
+  },
+  "session.complete": {
+    "display": "{praise} {sal}, aajir kam xex hol!",
+    "spoken": "{praiseDeva} {salDeva}, আজীৰ কাম খেচ হোল!"
+  },
+  "silence.are_you_there": {
+    "display": "{sal}, apuni iyate asen ne?",
+    "spoken": "{salDeva}, আপুনি ইয়াতে আচেন নে?"
+  },
+  "silence.goodbye": {
+    "display": "Lage eti kothabarta hobo pora nai. Moi pisot punor xestta korim. Nizu zoton lobo, {sal}. Nomoskar.",
+    "spoken": "লাগে এতি কথাবাৰ্তা হোবো পৰা নাই। মই পিছত পুনৰ খেচ্ত্তা কৰিম। নিজু জতন লবো, {salDeva}। নমস্কাৰ।"
+  },
+  "transition.next": {
+    "display": "Bahut bhal. Etiya paror bosortu.",
+    "spoken": "বহুত ভাল। এতিয়া পৰৰ বসৰ্তু।"
+  },
+  "ui.stop.you_said": {
+    "display": "You said:",
+    "spoken": "আপুনি কৈছিল:"
+  },
+  "ui.stop.call_112": {
+    "display": "Call 112",
+    "spoken": "112-লৈ কল কৰক"
+  },
+  "ui.stop.call_family": {
+    "display": "Call {name}",
+    "spoken": "{name}-ক ফোন কৰক"
+  },
+  "ui.stop.end_call": {
+    "display": "End call",
+    "spoken": "কল শেষ কৰক"
+  }
+}

@@ -1,5 +1,7 @@
-import { LandingContent } from "@/components/landing-content";
+import { HydrogenLanding } from "@/components/hydrogen/landing-page";
+
+export const metadata = { title: { absolute: "Morning calls · Sahara" } };
 
 export default function LandingPage() {
-  return <LandingContent />;
+  return <HydrogenLanding />;
 }

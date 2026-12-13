@@ -1,0 +1,1 @@
+export { shouldStopOnPartial as shouldStopOnInterim } from "@/lib/conversation/stop-spotter";

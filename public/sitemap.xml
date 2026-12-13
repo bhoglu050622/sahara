@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sahara.example/about.html</loc></url>
+  <url><loc>https://sahara.example/ai-features.html</loc></url>
+  <url><loc>https://sahara.example/app/dashboard.html</loc></url>
+  <url><loc>https://sahara.example/app/empty.html</loc></url>
+  <url><loc>https://sahara.example/app/index.html</loc></url>
+  <url><loc>https://sahara.example/app/parents.html</loc></url>
+  <url><loc>https://sahara.example/app/physio.html</loc></url>
+  <url><loc>https://sahara.example/app/setup-1.html</loc></url>
+  <url><loc>https://sahara.example/app/setup-2.html</loc></url>
+  <url><loc>https://sahara.example/app/setup-3.html</loc></url>
+  <url><loc>https://sahara.example/app/setup-4.html</loc></url>
+  <url><loc>https://sahara.example/app/setup-done.html</loc></url>
+  <url><loc>https://sahara.example/app/situations.html</loc></url>
+  <url><loc>https://sahara.example/app/weekly-report.html</loc></url>
+  <url><loc>https://sahara.example/app/video-call</loc></url>
+  <url><loc>https://sahara.example/calls/active.html</loc></url>
+  <url><loc>https://sahara.example/calls/calm-check.html</loc></url>
+  <url><loc>https://sahara.example/calls/first-call-done.html</loc></url>
+  <url><loc>https://sahara.example/calls/index.html</loc></url>
+  <url><loc>https://sahara.example/calls/keypad-vs-smartphone.html</loc></url>
+  <url><loc>https://sahara.example/calls/physio.html</loc></url>
+  <url><loc>https://sahara.example/calls/red-flag.html</loc></url>
+  <url><loc>https://sahara.example/calls/rest-day.html</loc></url>
+  <url><loc>https://sahara.example/calls/stop.html</loc></url>
+  <url><loc>https://sahara.example/contact.html</loc></url>
+  <url><loc>https://sahara.example/faq.html</loc></url>
+  <url><loc>https://sahara.example/how-it-works.html</loc></url>
+  <url><loc>https://sahara.example/</loc></url>
+  <url><loc>https://sahara.example/pricing.html</loc></url>
+  <url><loc>https://sahara.example/programs.html</loc></url>
+  <url><loc>https://sahara.example/safety.html</loc></url>
+</urlset>

@@ -76,8 +76,12 @@ function loadManifest(): Promise<Set<string>> {
 }
 
 /** URL of the neural-voice MP3 for a line: a static clip when one exists, else the /api/tts route. */
-export async function clipUrl(line: Speakable, lang: TtsLang): Promise<string | null> {
-  const text = ttsTextFor(line, lang);
+export async function clipUrl(
+  line: Speakable,
+  lang: TtsLang,
+  speechLocale = "hi-IN",
+): Promise<string | null> {
+  const text = ttsTextFor(line, lang, speechLocale);
   if (!text || text.length > TTS_MAX_CHARS) return null;
   const key = ttsKey(lang, text);
   const manifest = await loadManifest();
@@ -199,25 +203,29 @@ export class SaharaVoice {
   rate = 0.9;
   muted = false;
   /** hi-IN or en-IN — drives preferred synthesis and STT locale */
-  speechLocale: "hi-IN" | "en-IN" = "hi-IN";
+  speechLocale = "hi-IN";
   /** Multiplier for simulated speaking time when no audio is played. */
   simulatedPace = 0.55;
   private hindiVoice: SpeechSynthesisVoice | null = null;
   private indianEnglishVoice: SpeechSynthesisVoice | null = null;
   private voicesLoaded = false;
   private speakToken = 0;
+  /** Token of the line that last set the shared audio element's src. */
+  private audioOwner = 0;
   /** One reusable element: once it has played on a tap, the browser lets it keep playing. */
   private audio: HTMLAudioElement | null = null;
   /** Set after the neural voice fails (offline Docker, blocked network): use the device voice. */
   private neuralDown = false;
   private neuralPlayed = false;
+  /** Fired once when the first audio byte of the current speak() starts playing. */
+  onPlaybackStart: (() => void) | null = null;
 
   /** Warms the browser cache for the next few lines so there is no gap between them. */
   prefetch(lines: Speakable[]) {
     if (this.muted || this.neuralDown || typeof window === "undefined") return;
     const lang = this.ttsLang();
     for (const line of lines.slice(0, 6)) {
-      void clipUrl(line, lang).then((url) => {
+      void clipUrl(line, lang, this.speechLocale).then((url) => {
         if (url) fetch(url).catch(() => {});
       });
     }
@@ -230,7 +238,7 @@ export class SaharaVoice {
   /** Plays the neural-voice clip. Resolves true when it played, false when we should fall back. */
   private async playClip(line: Speakable, token: number): Promise<boolean> {
     if (this.neuralDown || typeof Audio === "undefined") return false;
-    const url = await clipUrl(line, this.ttsLang());
+    const url = await clipUrl(line, this.ttsLang(), this.speechLocale);
     if (!url || token !== this.speakToken) return url !== null;
     const audio = (this.audio ??= new Audio());
     audio.preload = "auto";
@@ -254,19 +262,22 @@ export class SaharaVoice {
       }, 8000);
       const cancelTick = setInterval(() => {
         if (token !== this.speakToken) {
-          audio.pause();
+          // Shared element: only pause if a newer line hasn't already taken it over.
+          if (this.audioOwner === token) audio.pause();
           done(true);
         }
       }, 100);
       audio.onplaying = () => {
         started = true;
         this.neuralPlayed = true;
+        this.onPlaybackStart?.();
       };
       audio.onended = () => done(true);
       audio.onerror = () => {
         if (!this.neuralPlayed) this.neuralDown = true;
         done(started);
       };
+      this.audioOwner = token;
       audio.src = url;
       audio.play().catch((err: DOMException) => {
         // NotAllowedError: no tap yet (autoplay policy). Fall back for this line only.
@@ -348,18 +359,69 @@ export class SaharaVoice {
     if (speechSynthesisSupported()) window.speechSynthesis.cancel();
   }
 
+  /** Play a resolved clip or /api/tts URL (gateway L1). */
+  async playUrl(url: string): Promise<void> {
+    const token = ++this.speakToken;
+    if (this.muted || typeof Audio === "undefined") return;
+    const audio = (this.audio ??= new Audio());
+    audio.preload = "auto";
+    await new Promise<void>((resolve) => {
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        audio.onended = audio.onerror = audio.onplaying = null;
+        resolve();
+      };
+      const cancelTick = setInterval(() => {
+        if (token !== this.speakToken) {
+          // Shared element: only pause if a newer line (e.g. the stop line after a halt) hasn't taken it over.
+          if (this.audioOwner === token) audio.pause();
+          clearInterval(cancelTick);
+          done();
+        }
+      }, 50);
+      audio.onplaying = () => {
+        this.onPlaybackStart?.();
+        this.onPlaybackStart = null;
+      };
+      audio.onended = () => {
+        clearInterval(cancelTick);
+        done();
+      };
+      audio.onerror = () => {
+        clearInterval(cancelTick);
+        done();
+      };
+      this.audioOwner = token;
+      audio.src = url;
+      void audio.play().catch(() => {
+        clearInterval(cancelTick);
+        done();
+      });
+    });
+  }
+
   private estimateMs(text: string) {
     return Math.max(700, (text.length * 70) / this.rate);
   }
 
   async speak(line: Speakable): Promise<void> {
     const token = ++this.speakToken;
+    let firedPlayback = false;
+    const firePlayback = () => {
+      if (firedPlayback) return;
+      firedPlayback = true;
+      this.onPlaybackStart?.();
+      this.onPlaybackStart = null;
+    };
     const spoken = (line.speak?.trim() || line.text).trim();
     if (this.muted) {
       await sleep(this.estimateMs(spoken || line.text) * this.simulatedPace);
       return;
     }
     // Natural female neural voice first; the device's own voice only if that fails.
+    this.onPlaybackStart = firePlayback;
     if (await this.playClip(line, token)) return;
     if (token !== this.speakToken) return;
     if (!speechSynthesisSupported()) {
@@ -409,6 +471,7 @@ export class SaharaVoice {
       }, 400);
       // Some browsers never fire onend; never let the call hang on it.
       const timer = setTimeout(finish, budget);
+      utter.onstart = () => firePlayback();
       utter.onend = finish;
       utter.onerror = (e: Event) => {
         // "not-allowed" means the page has no user gesture yet (e.g. autostart after a reload):

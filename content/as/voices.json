@@ -1,0 +1,13 @@
+{
+  "locale": "as",
+  "azure": {
+    "voice": "as-IN-YashicaNeural",
+    "rate": "-5%"
+  },
+  "bulbul": null,
+  "sarvam": {
+    "language_code": "as-IN",
+    "mode": "transcribe",
+    "stream_type": "fast"
+  }
+}

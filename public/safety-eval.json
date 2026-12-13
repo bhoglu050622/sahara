@@ -1,0 +1,148 @@
+{
+  "generatedAt": "2026-12-11T05:47:59.976Z",
+  "setSize": 492,
+  "locales": [
+    {
+      "locale": "as",
+      "positives": 20,
+      "negatives": 10,
+      "recall": 1,
+      "recallThreshold": 0.9,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "bn",
+      "positives": 20,
+      "negatives": 10,
+      "recall": 1,
+      "recallThreshold": 0.9,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "en-IN",
+      "positives": 60,
+      "negatives": 0,
+      "recall": 1,
+      "recallThreshold": 0.98,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "gu",
+      "positives": 20,
+      "negatives": 10,
+      "recall": 1,
+      "recallThreshold": 0.9,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "hi",
+      "positives": 25,
+      "negatives": 0,
+      "recall": 1,
+      "recallThreshold": 0.98,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "hi-Latn",
+      "positives": 67,
+      "negatives": 0,
+      "recall": 1,
+      "recallThreshold": 0.98,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "kn",
+      "positives": 20,
+      "negatives": 10,
+      "recall": 1,
+      "recallThreshold": 0.9,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "ml",
+      "positives": 20,
+      "negatives": 10,
+      "recall": 1,
+      "recallThreshold": 0.9,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "mr",
+      "positives": 20,
+      "negatives": 10,
+      "recall": 1,
+      "recallThreshold": 0.9,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "or",
+      "positives": 20,
+      "negatives": 10,
+      "recall": 1,
+      "recallThreshold": 0.9,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "pa",
+      "positives": 40,
+      "negatives": 0,
+      "recall": 1,
+      "recallThreshold": 0.95,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "ta",
+      "positives": 20,
+      "negatives": 10,
+      "recall": 1,
+      "recallThreshold": 0.9,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "te",
+      "positives": 20,
+      "negatives": 10,
+      "recall": 1,
+      "recallThreshold": 0.9,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    },
+    {
+      "locale": "ur",
+      "positives": 20,
+      "negatives": 10,
+      "recall": 1,
+      "recallThreshold": 0.9,
+      "falseStopRate": 0,
+      "falseStopThreshold": 0.05,
+      "misses": []
+    }
+  ],
+  "criticalMisses": [],
+  "pass": true
+}

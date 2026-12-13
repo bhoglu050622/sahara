@@ -1,0 +1,647 @@
+{
+  "greeting": {
+    "display": "Namaste",
+    "spoken": "Namaste"
+  },
+  "praise": {
+    "display": "Bahut badhiya",
+    "spoken": "Bahut badhiya"
+  },
+  "salutations": {
+    "Mama ji": {
+      "display": "Mama ji",
+      "spoken": "Mama ji"
+    },
+    "Papa": {
+      "display": "Papa",
+      "spoken": "Papa"
+    },
+    "Mummy": {
+      "display": "Mummy",
+      "spoken": "Mummy"
+    },
+    "Dadi ji": {
+      "display": "Dadi ji",
+      "spoken": "Dadi ji"
+    },
+    "Dada ji": {
+      "display": "Dada ji",
+      "spoken": "Dada ji"
+    },
+    "Nana ji": {
+      "display": "Nana ji",
+      "spoken": "Nana ji"
+    },
+    "Nani ji": {
+      "display": "Nani ji",
+      "spoken": "Nani ji"
+    },
+    "Chacha ji": {
+      "display": "Chacha ji",
+      "spoken": "Chacha ji"
+    },
+    "Bua ji": {
+      "display": "Bua ji",
+      "spoken": "Bua ji"
+    },
+    "Amma": {
+      "display": "Amma",
+      "spoken": "Amma"
+    },
+    "Baba": {
+      "display": "Baba",
+      "spoken": "Baba"
+    },
+    "Papa ji": {
+      "display": "Papa ji",
+      "spoken": "Papa ji"
+    }
+  },
+  "bodyParts": {
+    "knee_pain": {
+      "display": "ghutne mein",
+      "spoken": "ghutne mein"
+    },
+    "hip_fracture": {
+      "display": "koolhe mein",
+      "spoken": "koolhe mein"
+    },
+    "back_pain": {
+      "display": "kamar mein",
+      "spoken": "kamar mein"
+    },
+    "hand_fracture": {
+      "display": "haath mein",
+      "spoken": "haath mein"
+    },
+    "general_strength": {
+      "display": "sharir mein",
+      "spoken": "sharir mein"
+    },
+    "general_mobility": {
+      "display": "sharir mein",
+      "spoken": "sharir mein"
+    }
+  },
+  "exercises": {
+    "sit_to_stand": {
+      "display": "kursi se uthna-baithna",
+      "spoken": "kursi se uthna-baithna",
+      "instruction": {
+        "display": "Kursi ke kinare baithiye. Haath ghutno par rakhiye. Dheere se uthiye, phir dheere se baithiye.",
+        "spoken": "Kursi ke kinare baithiye. Haath ghutno par rakhiye. Dheere se uthiye, phir dheere se baithiye."
+      }
+    },
+    "leg_raise": {
+      "display": "baithe-baithe pair uthana",
+      "spoken": "baithe-baithe pair uthana",
+      "instruction": {
+        "display": "Kursi par seedhe baithiye. Ek pair seedha aage uthaiye, do second rokiye, phir neeche. Phir doosra pair.",
+        "spoken": "Kursi par seedhe baithiye. Ek pair seedha aage uthaiye, do second rokiye, phir neeche. Phir doosra pair."
+      }
+    },
+    "ankle_circles": {
+      "display": "takhne ghumana",
+      "spoken": "takhne ghumana",
+      "instruction": {
+        "display": "Pair thoda uthaiye aur panje ko gol-gol ghumaiye. Aaram se, jaldi nahi.",
+        "spoken": "Pair thoda uthaiye aur panje ko gol-gol ghumaiye. Aaram se, jaldi nahi."
+      }
+    },
+    "chair_balance": {
+      "display": "kursi pakad kar santulan",
+      "spoken": "kursi pakad kar santulan",
+      "instruction": {
+        "display": "Kursi ki peeth pakad kar khade ho jaiye. Ek pair thoda uthaiye aur santulan banaiye. Kursi chhodiye mat.",
+        "spoken": "Kursi ki peeth pakad kar khade ho jaiye. Ek pair thoda uthaiye aur santulan banaiye. Kursi chhodiye mat."
+      }
+    },
+    "finger_bends": {
+      "display": "ungliyan modna",
+      "spoken": "ungliyan modna",
+      "instruction": {
+        "display": "Haath mez par rakhiye. Ek-ek ungli dheere se modiye, phir seedhi kijiye.",
+        "spoken": "Haath mez par rakhiye. Ek-ek ungli dheere se modiye, phir seedhi kijiye."
+      }
+    },
+    "fist_open_close": {
+      "display": "mutthi kholna-band karna",
+      "spoken": "mutthi kholna-band karna",
+      "instruction": {
+        "display": "Dheere se mutthi band kijiye, phir poori tarah kholiye. Zor mat lagaiye.",
+        "spoken": "Dheere se mutthi band kijiye, phir poori tarah kholiye. Zor mat lagaiye."
+      }
+    },
+    "wrist_rotation": {
+      "display": "kalai ghumana",
+      "spoken": "kalai ghumana",
+      "instruction": {
+        "display": "Kohni mez par tikaiye. Kalai ko dheere se gol ghumaiye, jitna aaram se ho sake.",
+        "spoken": "Kohni mez par tikaiye. Kalai ko dheere se gol ghumaiye, jitna aaram se ho sake."
+      }
+    },
+    "ball_squeeze": {
+      "display": "naram gend dabana",
+      "spoken": "naram gend dabana",
+      "instruction": {
+        "display": "Naram gend ya mude hue rumaal ko haath mein lijiye. Halka sa dabaiye, phir chhodiye.",
+        "spoken": "Naram gend ya mude hue rumaal ko haath mein lijiye. Halka sa dabaiye, phir chhodiye."
+      }
+    },
+    "pelvic_tilt": {
+      "display": "baithe-baithe kamar jhulana",
+      "spoken": "baithe-baithe kamar jhulana",
+      "instruction": {
+        "display": "Kursi par seedhe baithiye. Kamar ko halka sa aage le jaiye, phir peeche. Dheere-dheere.",
+        "spoken": "Kursi par seedhe baithiye. Kamar ko halka sa aage le jaiye, phir peeche. Dheere-dheere."
+      }
+    },
+    "seated_cat_camel": {
+      "display": "peeth gol aur seedhi karna",
+      "spoken": "peeth gol aur seedhi karna",
+      "instruction": {
+        "display": "Haath ghutno par rakhiye. Peeth ko gol kijiye, phir seena aage karke seedha kijiye.",
+        "spoken": "Haath ghutno par rakhiye. Peeth ko gol kijiye, phir seena aage karke seedha kijiye."
+      }
+    },
+    "side_bend": {
+      "display": "bagal mein jhukna",
+      "spoken": "bagal mein jhukna",
+      "instruction": {
+        "display": "Ek haath upar uthaiye aur halka sa doosri taraf jhukiye. Phir doosri taraf.",
+        "spoken": "Ek haath upar uthaiye aur halka sa doosri taraf jhukiye. Phir doosri taraf."
+      }
+    },
+    "wall_stand": {
+      "display": "deewar se peeth lagakar khade hona",
+      "spoken": "deewar se peeth lagakar khade hona",
+      "instruction": {
+        "display": "Deewar se peeth aur sir lagakar seedhe khade hoiye. Kandhe dheele rakhiye aur saans lete rahiye.",
+        "spoken": "Deewar se peeth aur sir lagakar seedhe khade hoiye. Kandhe dheele rakhiye aur saans lete rahiye."
+      }
+    },
+    "march_in_place": {
+      "display": "kursi pakad kar kadamtaal",
+      "spoken": "kursi pakad kar kadamtaal",
+      "instruction": {
+        "display": "Kursi pakad kar khade hoiye. Ek-ek karke ghutne upar uthaiye, jaise dheere chal rahe hon.",
+        "spoken": "Kursi pakad kar khade hoiye. Ek-ek karke ghutne upar uthaiye, jaise dheere chal rahe hon."
+      }
+    },
+    "wall_pushup": {
+      "display": "deewar par push-up",
+      "spoken": "deewar par push-up",
+      "instruction": {
+        "display": "Deewar se ek haath door khade hoiye. Hatheliyan deewar par rakhiye. Dheere se aage jhukiye, phir peeche.",
+        "spoken": "Deewar se ek haath door khade hoiye. Hatheliyan deewar par rakhiye. Dheere se aage jhukiye, phir peeche."
+      }
+    },
+    "heel_raise": {
+      "display": "panjon par uthna",
+      "spoken": "panjon par uthna",
+      "instruction": {
+        "display": "Kursi pakad kar khade hoiye. Edhiyan upar uthaiye, panjon par aaiye, phir dheere neeche.",
+        "spoken": "Kursi pakad kar khade hoiye. Edhiyan upar uthaiye, panjon par aaiye, phir dheere neeche."
+      }
+    },
+    "arm_raise": {
+      "display": "haath upar uthana",
+      "spoken": "haath upar uthana",
+      "instruction": {
+        "display": "Baithe-baithe dono haath saamne se upar uthaiye, phir dheere neeche laiye. Chahein to paani ki botal pakdiye.",
+        "spoken": "Baithe-baithe dono haath saamne se upar uthaiye, phir dheere neeche laiye. Chahein to paani ki botal pakdiye."
+      }
+    },
+    "deep_breathing": {
+      "display": "lambi saans",
+      "spoken": "lambi saans",
+      "instruction": {
+        "display": "Aaram se baithiye. Naak se lambi saans lijiye, phir munh se dheere chhodiye.",
+        "spoken": "Aaram se baithiye. Naak se lambi saans lijiye, phir munh se dheere chhodiye."
+      }
+    },
+    "shoulder_rolls": {
+      "display": "kandhe ghumana",
+      "spoken": "kandhe ghumana",
+      "instruction": {
+        "display": "Kandhon ko dheere se peeche ki taraf gol ghumaiye. Gardan dheeli rakhiye.",
+        "spoken": "Kandhon ko dheere se peeche ki taraf gol ghumaiye. Gardan dheeli rakhiye."
+      }
+    },
+    "neck_turns": {
+      "display": "gardan dheere ghumana",
+      "spoken": "gardan dheere ghumana",
+      "instruction": {
+        "display": "Sir ko dheere se daayein dekhiye, phir baayein. Jhatka mat dijiye.",
+        "spoken": "Sir ko dheere se daayein dekhiye, phir baayein. Jhatka mat dijiye."
+      }
+    },
+    "ankle_pumps": {
+      "display": "panja upar-neeche",
+      "spoken": "panja upar-neeche",
+      "instruction": {
+        "display": "Baithe-baithe panje ko upar kheenchiye, phir neeche. Ghutna bilkul mat hilaiye.",
+        "spoken": "Baithe-baithe panje ko upar kheenchiye, phir neeche. Ghutna bilkul mat hilaiye."
+      }
+    },
+    "finger_spread": {
+      "display": "ungliyan halke se phailana",
+      "spoken": "ungliyan halke se phailana",
+      "instruction": {
+        "display": "Haath ko mez par seedha rakhiye. Ungliyan halke se phailaiye, phir paas laiye.",
+        "spoken": "Haath ko mez par seedha rakhiye. Ungliyan halke se phailaiye, phir paas laiye."
+      }
+    }
+  },
+  "ordinals": [
+    {
+      "display": "Pehli",
+      "spoken": "Pehli"
+    },
+    {
+      "display": "Doosri",
+      "spoken": "Doosri"
+    },
+    {
+      "display": "Teesri",
+      "spoken": "Teesri"
+    },
+    {
+      "display": "Aakhri",
+      "spoken": "Aakhri"
+    }
+  ],
+  "countWords": [
+    {
+      "display": "Ek",
+      "spoken": "Ek"
+    },
+    {
+      "display": "Do",
+      "spoken": "Do"
+    },
+    {
+      "display": "Teen",
+      "spoken": "Teen"
+    },
+    {
+      "display": "Chaar",
+      "spoken": "Chaar"
+    },
+    {
+      "display": "Paanch",
+      "spoken": "Paanch"
+    },
+    {
+      "display": "Chhah",
+      "spoken": "Chhah"
+    },
+    {
+      "display": "Saat",
+      "spoken": "Saat"
+    },
+    {
+      "display": "Aath",
+      "spoken": "Aath"
+    },
+    {
+      "display": "Nau",
+      "spoken": "Nau"
+    },
+    {
+      "display": "Das",
+      "spoken": "Das"
+    },
+    {
+      "display": "Gyarah",
+      "spoken": "Gyarah"
+    },
+    {
+      "display": "Baarah",
+      "spoken": "Baarah"
+    }
+  ],
+  "time": {
+    "tomorrowMorning": {
+      "display": "kal subah saade saat baje",
+      "spoken": "kal subah saade saat baje"
+    },
+    "tomorrow": {
+      "display": "kal barah baje",
+      "spoken": "kal barah baje"
+    },
+    "tomorrowConfirmSuffix": {
+      "display": "saade saat baje phir call karoon?",
+      "spoken": "saade saat baje phir call karoon?"
+    },
+    "tomorrowYesClause": {
+      "display": "saade saat baje baat karte hain.",
+      "spoken": "saade saat baje baat karte hain."
+    }
+  },
+  "intents": {
+    "yes": [
+      "haan",
+      "han",
+      "haa",
+      "ha",
+      "haanji",
+      "hanji",
+      "haan ji",
+      "ha ji",
+      "ji",
+      "jee",
+      "ji haan",
+      "hau",
+      "hya",
+      "hyan",
+      "theek",
+      "thik",
+      "theek hai",
+      "thik hai",
+      "thik ache",
+      "theek aa",
+      "chalo",
+      "chaliye",
+      "chalo ji",
+      "ok",
+      "okay",
+      "okk",
+      "yes",
+      "yeah",
+      "yep",
+      "sure",
+      "bilkul",
+      "zaroor",
+      "jaroor",
+      "accha",
+      "achha",
+      "acha",
+      "karte hain",
+      "kar lete hain",
+      "kar lenge",
+      "karenge",
+      "shuru",
+      "ready",
+      "sahi",
+      "badhiya",
+      "haanji haanji",
+      "हाँ",
+      "हा",
+      "हान",
+      "हाँजी",
+      "हाँ जी",
+      "जी",
+      "जी हाँ",
+      "हौ",
+      "ठीक",
+      "ठीक है",
+      "चलो",
+      "चलिए",
+      "ओके",
+      "ओक",
+      "बिल्कुल",
+      "बिलकुल",
+      "ज़रूर",
+      "जरूर",
+      "अच्छा",
+      "करेंगे",
+      "करते हैं",
+      "कर लेंगे",
+      "शुरू",
+      "सही",
+      "बढ़िया"
+    ],
+    "noStrong": [
+      "nahi",
+      "nahin",
+      "nai",
+      "nahi ji",
+      "ji nahi",
+      "no",
+      "nope",
+      "mat",
+      "nako",
+      "mana",
+      "rehne do",
+      "nahi karna",
+      "नहीं",
+      "नही",
+      "नहि",
+      "मत",
+      "जी नहीं",
+      "रहने दो",
+      "नहीं करना"
+    ],
+    "noWeak": [
+      "na",
+      "naa",
+      "ना"
+    ],
+    "later": [
+      "abhi nahi",
+      "abhi nahin",
+      "abhi nai",
+      "abhi mat",
+      "baad mein",
+      "baad me",
+      "baad main",
+      "bad mein",
+      "bad me",
+      "thodi der",
+      "thodi der baad",
+      "phir kabhi",
+      "later",
+      "kal",
+      "abhi time nahi",
+      "time nahi",
+      "busy",
+      "vyast",
+      "abhi nahi ji",
+      "अभी नहीं",
+      "अभी नही",
+      "बाद में",
+      "बाद मे",
+      "थोड़ी देर",
+      "फिर कभी",
+      "व्यस्त",
+      "समय नहीं",
+      "कल"
+    ],
+    "painLow": [
+      "kam",
+      "kum",
+      "halka",
+      "halki",
+      "low",
+      "less",
+      "very little",
+      "no pain",
+      "none",
+      "nahi",
+      "nahin",
+      "bilkul nahi",
+      "koi dard nahi",
+      "dard nahi",
+      "na ke barabar",
+      "bahut kam",
+      "thoda kam",
+      "zyada nahi",
+      "jyada nahi",
+      "bahut nahi",
+      "theek hai",
+      "thik hai",
+      "theek",
+      "कम",
+      "हल्का",
+      "हल्की",
+      "नहीं",
+      "बिल्कुल नहीं",
+      "कोई दर्द नहीं",
+      "दर्द नहीं",
+      "बहुत कम",
+      "थोड़ा कम",
+      "ज़्यादा नहीं",
+      "ज्यादा नहीं",
+      "ठीक है"
+    ],
+    "painMedium": [
+      "thoda",
+      "thora",
+      "thodi",
+      "thori",
+      "thoda sa",
+      "medium",
+      "kuch",
+      "kuchh",
+      "moderate",
+      "some",
+      "little",
+      "beech",
+      "थोड़ा",
+      "थोड़ी",
+      "थोडा",
+      "कुछ",
+      "बीच"
+    ],
+    "painHigh": [
+      "bahut",
+      "bahot",
+      "bohot",
+      "bahut zyada",
+      "zyada",
+      "jyada",
+      "tez",
+      "kaafi",
+      "kafi",
+      "high",
+      "severe",
+      "a lot",
+      "much",
+      "dukhta",
+      "dukhta hai",
+      "tees",
+      "बहुत",
+      "ज़्यादा",
+      "ज्यादा",
+      "तेज़",
+      "तेज",
+      "काफी",
+      "काफ़ी",
+      "दुखता",
+      "टीस"
+    ],
+    "feedbackDiscomfort": [
+      "theek nahi",
+      "thik nahi",
+      "theek nahin",
+      "accha nahi",
+      "acha nahi",
+      "achha nahi",
+      "nahi laga",
+      "mushkil",
+      "takleef",
+      "taklif",
+      "problem",
+      "dikkat",
+      "bura",
+      "pareshani",
+      "not ok",
+      "not okay",
+      "not good",
+      "kamzori",
+      "ठीक नहीं",
+      "अच्छा नहीं",
+      "मुश्किल",
+      "तकलीफ",
+      "दिक्कत",
+      "परेशानी",
+      "कमज़ोरी",
+      "कमजोरी"
+    ],
+    "feedbackStop": [
+      "bas",
+      "ruko",
+      "rukiye",
+      "band karo",
+      "stop",
+      "aur nahi",
+      "nahi karna",
+      "rehne do",
+      "बस",
+      "रुको",
+      "रुकिए",
+      "बंद करो",
+      "और नहीं",
+      "नहीं करना",
+      "रहने दो"
+    ],
+    "feedbackFine": [
+      "koi dard nahi",
+      "dard nahi",
+      "no pain",
+      "nahi",
+      "nahin",
+      "nai",
+      "no",
+      "bilkul nahi",
+      "kuch nahi",
+      "कोई दर्द नहीं",
+      "दर्द नहीं",
+      "नहीं",
+      "बिल्कुल नहीं",
+      "कुछ नहीं",
+      "accha laga",
+      "acha laga",
+      "achha laga",
+      "badhiya",
+      "mast",
+      "sahi",
+      "good",
+      "fine",
+      "अच्छा लगा",
+      "बढ़िया"
+    ],
+    "painWords": [
+      "dard",
+      "pain",
+      "takleef",
+      "taklif",
+      "दर्द",
+      "तकलीफ"
+    ],
+    "mildQualifiers": [
+      "thoda",
+      "thodi",
+      "thora",
+      "halka",
+      "halki",
+      "kam",
+      "थोड़ा",
+      "थोड़ी",
+      "हल्का",
+      "हल्की",
+      "कम"
+    ]
+  }
+}

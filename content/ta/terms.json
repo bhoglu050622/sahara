@@ -1,0 +1,417 @@
+{
+  "greeting": {
+    "display": "Vanakkam",
+    "spoken": "வணக்கம்"
+  },
+  "praise": {
+    "display": "Romba nalla",
+    "spoken": "ரொம்ப நல்லா"
+  },
+  "salutations": {
+    "Mama ji": {
+      "display": "Mama ji",
+      "spoken": "मामा जी"
+    },
+    "Papa": {
+      "display": "Papa",
+      "spoken": "पापा"
+    },
+    "Mummy": {
+      "display": "Mummy",
+      "spoken": "मम्मी"
+    },
+    "Dadi ji": {
+      "display": "Dadi ji",
+      "spoken": "दादी जी"
+    },
+    "Dada ji": {
+      "display": "Dada ji",
+      "spoken": "दादा जी"
+    },
+    "Nana ji": {
+      "display": "Nana ji",
+      "spoken": "नाना जी"
+    },
+    "Nani ji": {
+      "display": "Nani ji",
+      "spoken": "नानी जी"
+    },
+    "Chacha ji": {
+      "display": "Chacha ji",
+      "spoken": "चाचा जी"
+    },
+    "Bua ji": {
+      "display": "Bua ji",
+      "spoken": "बुआ जी"
+    },
+    "Amma": {
+      "display": "Amma",
+      "spoken": "अम्मा"
+    },
+    "Baba": {
+      "display": "Baba",
+      "spoken": "बाबा"
+    },
+    "Papa ji": {
+      "display": "Papa ji",
+      "spoken": "தாயா அம்மா"
+    }
+  },
+  "bodyParts": {
+    "knee_pain": {
+      "display": "mutti la",
+      "spoken": "முழங்காலில்"
+    },
+    "hip_fracture": {
+      "display": "mudi la",
+      "spoken": "இடுப்பில்"
+    },
+    "back_pain": {
+      "display": "muthu la",
+      "spoken": "முதுகில்"
+    },
+    "hand_fracture": {
+      "display": "kai la",
+      "spoken": "கையில்"
+    },
+    "general_strength": {
+      "display": "udala la",
+      "spoken": "உடலில்"
+    },
+    "general_mobility": {
+      "display": "udala la",
+      "spoken": "உடலில்"
+    }
+  },
+  "exercises": {
+    "sit_to_stand": {
+      "display": "irundhu uthumbu",
+      "spoken": "இருக்கையில் இருந்து எழுந்து உட்கார்தல்",
+      "instruction": {
+        "display": "Kursi ke kinare baithiye. Haath ghutno par rakhiye. Dheere se uthiye, phir dheere se baithiye.",
+        "spoken": "இருக்கையில் இருந்து எழுந்து உட்கார்தல்"
+      }
+    },
+    "leg_raise": {
+      "display": "baithe-baithe pair uthana",
+      "spoken": "बैठे-बैठे पैर उठाना",
+      "instruction": {
+        "display": "Kursi par seedhe baithiye. Ek pair seedha aage uthaiye, do second rokiye, phir neeche. Phir doosra pair.",
+        "spoken": "कुर्सी पर सीधे बैठिए। एक पैर सीधा आगे उठाइए, दो सेकंड रोकिए, फिर नीचे। फिर दूसरा पैर।"
+      }
+    },
+    "ankle_circles": {
+      "display": "takhne ghumana",
+      "spoken": "टखने घुमाना",
+      "instruction": {
+        "display": "Pair thoda uthaiye aur panje ko gol-gol ghumaiye. Aaram se, jaldi nahi.",
+        "spoken": "पैर थोड़ा उठाइए और पंजे को गोल-गोल घुमाइए। आराम से, जल्दी नहीं।"
+      }
+    },
+    "chair_balance": {
+      "display": "kursi pakad kar santulan",
+      "spoken": "कुर्सी पकड़ कर संतुलन",
+      "instruction": {
+        "display": "Kursi ki peeth pakad kar khade ho jaiye. Ek pair thoda uthaiye aur santulan banaiye. Kursi chhodiye mat.",
+        "spoken": "कुर्सी की पीठ पकड़ कर खड़े हो जाइए। एक पैर थोड़ा उठाइए और संतुलन बनाइए। कुर्सी छोड़िए मत।"
+      }
+    },
+    "finger_bends": {
+      "display": "ungliyan modna",
+      "spoken": "उँगलियाँ मोड़ना",
+      "instruction": {
+        "display": "Haath mez par rakhiye. Ek-ek ungli dheere se modiye, phir seedhi kijiye.",
+        "spoken": "हाथ मेज़ पर रखिए। एक-एक उँगली धीरे से मोड़िए, फिर सीधी कीजिए।"
+      }
+    },
+    "fist_open_close": {
+      "display": "mutthi kholna-band karna",
+      "spoken": "मुट्ठी खोलना-बंद करना",
+      "instruction": {
+        "display": "Dheere se mutthi band kijiye, phir poori tarah kholiye. Zor mat lagaiye.",
+        "spoken": "धीरे से मुट्ठी बंद कीजिए, फिर पूरी तरह खोलिए। ज़ोर मत लगाइए।"
+      }
+    },
+    "wrist_rotation": {
+      "display": "kalai ghumana",
+      "spoken": "कलाई घुमाना",
+      "instruction": {
+        "display": "Kohni mez par tikaiye. Kalai ko dheere se gol ghumaiye, jitna aaram se ho sake.",
+        "spoken": "कोहनी मेज़ पर टिकाइए। कलाई को धीरे से गोल घुमाइए, जितना आराम से हो सके।"
+      }
+    },
+    "ball_squeeze": {
+      "display": "naram gend dabana",
+      "spoken": "नरम गेंद दबाना",
+      "instruction": {
+        "display": "Naram gend ya mude hue rumaal ko haath mein lijiye. Halka sa dabaiye, phir chhodiye.",
+        "spoken": "नरम गेंद या मुड़े हुए रूमाल को हाथ में लीजिए। हल्का सा दबाइए, फिर छोड़िए।"
+      }
+    },
+    "pelvic_tilt": {
+      "display": "baithe-baithe kamar jhulana",
+      "spoken": "बैठे-बैठे कमर झुलाना",
+      "instruction": {
+        "display": "Kursi par seedhe baithiye. Kamar ko halka sa aage le jaiye, phir peeche. Dheere-dheere.",
+        "spoken": "कुर्सी पर सीधे बैठिए। कमर को हल्का सा आगे ले जाइए, फिर पीछे। धीरे-धीरे।"
+      }
+    },
+    "seated_cat_camel": {
+      "display": "peeth gol aur seedhi karna",
+      "spoken": "पीठ गोल और सीधी करना",
+      "instruction": {
+        "display": "Haath ghutno par rakhiye. Peeth ko gol kijiye, phir seena aage karke seedha kijiye.",
+        "spoken": "हाथ घुटनों पर रखिए। पीठ को गोल कीजिए, फिर सीना आगे करके सीधा कीजिए।"
+      }
+    },
+    "side_bend": {
+      "display": "bagal mein jhukna",
+      "spoken": "बगल में झुकना",
+      "instruction": {
+        "display": "Ek haath upar uthaiye aur halka sa doosri taraf jhukiye. Phir doosri taraf.",
+        "spoken": "एक हाथ ऊपर उठाइए और हल्का सा दूसरी तरफ़ झुकिए। फिर दूसरी तरफ़।"
+      }
+    },
+    "wall_stand": {
+      "display": "deewar se peeth lagakar khade hona",
+      "spoken": "दीवार से पीठ लगाकर खड़े होना",
+      "instruction": {
+        "display": "Deewar se peeth aur sir lagakar seedhe khade hoiye. Kandhe dheele rakhiye aur saans lete rahiye.",
+        "spoken": "दीवार से पीठ और सिर लगाकर सीधे खड़े होइए। कंधे ढीले रखिए और साँस लेते रहिए।"
+      }
+    },
+    "march_in_place": {
+      "display": "kursi pakad kar kadamtaal",
+      "spoken": "कुर्सी पकड़ कर कदमताल",
+      "instruction": {
+        "display": "Kursi pakad kar khade hoiye. Ek-ek karke ghutne upar uthaiye, jaise dheere chal rahe hon.",
+        "spoken": "कुर्सी पकड़ कर खड़े होइए। एक-एक करके घुटने ऊपर उठाइए, जैसे धीरे चल रहे हों।"
+      }
+    },
+    "wall_pushup": {
+      "display": "deewar par push-up",
+      "spoken": "दीवार पर पुश-अप",
+      "instruction": {
+        "display": "Deewar se ek haath door khade hoiye. Hatheliyan deewar par rakhiye. Dheere se aage jhukiye, phir peeche.",
+        "spoken": "दीवार से एक हाथ दूर खड़े होइए। हथेलियाँ दीवार पर रखिए। धीरे से आगे झुकिए, फिर पीछे।"
+      }
+    },
+    "heel_raise": {
+      "display": "panjon par uthna",
+      "spoken": "पंजों पर उठना",
+      "instruction": {
+        "display": "Kursi pakad kar khade hoiye. Edhiyan upar uthaiye, panjon par aaiye, phir dheere neeche.",
+        "spoken": "कुर्सी पकड़ कर खड़े होइए। एड़ियाँ ऊपर उठाइए, पंजों पर आइए, फिर धीरे नीचे।"
+      }
+    },
+    "arm_raise": {
+      "display": "haath upar uthana",
+      "spoken": "हाथ ऊपर उठाना",
+      "instruction": {
+        "display": "Baithe-baithe dono haath saamne se upar uthaiye, phir dheere neeche laiye. Chahein to paani ki botal pakdiye.",
+        "spoken": "बैठे-बैठे दोनों हाथ सामने से ऊपर उठाइए, फिर धीरे नीचे लाइए। चाहें तो पानी की बोतल पकड़िए।"
+      }
+    },
+    "deep_breathing": {
+      "display": "lambi saans",
+      "spoken": "लंबी साँस",
+      "instruction": {
+        "display": "Aaram se baithiye. Naak se lambi saans lijiye, phir munh se dheere chhodiye.",
+        "spoken": "आराम से बैठिए। नाक से लंबी साँस लीजिए, फिर मुँह से धीरे छोड़िए।"
+      }
+    },
+    "shoulder_rolls": {
+      "display": "kandhe ghumana",
+      "spoken": "कंधे घुमाना",
+      "instruction": {
+        "display": "Kandhon ko dheere se peeche ki taraf gol ghumaiye. Gardan dheeli rakhiye.",
+        "spoken": "कंधों को धीरे से पीछे की तरफ़ गोल घुमाइए। गर्दन ढीली रखिए।"
+      }
+    },
+    "neck_turns": {
+      "display": "gardan dheere ghumana",
+      "spoken": "गर्दन धीरे घुमाना",
+      "instruction": {
+        "display": "Sir ko dheere se daayein dekhiye, phir baayein. Jhatka mat dijiye.",
+        "spoken": "सिर को धीरे से दाएँ देखिए, फिर बाएँ। झटका मत दीजिए।"
+      }
+    },
+    "ankle_pumps": {
+      "display": "panja upar-neeche",
+      "spoken": "पंजा ऊपर-नीचे",
+      "instruction": {
+        "display": "Baithe-baithe panje ko upar kheenchiye, phir neeche. Ghutna bilkul mat hilaiye.",
+        "spoken": "बैठे-बैठे पंजे को ऊपर खींचिए, फिर नीचे। घुटना बिल्कुल मत हिलाइए।"
+      }
+    },
+    "finger_spread": {
+      "display": "ungliyan halke se phailana",
+      "spoken": "उँगलियाँ हल्के से फैलाना",
+      "instruction": {
+        "display": "Haath ko mez par seedha rakhiye. Ungliyan halke se phailaiye, phir paas laiye.",
+        "spoken": "हाथ को मेज़ पर सीधा रखिए। उँगलियाँ हल्के से फैलाइए, फिर पास लाइए।"
+      }
+    }
+  },
+  "ordinals": [
+    {
+      "display": "Muthal",
+      "spoken": "முதல்"
+    },
+    {
+      "display": "Irandaam",
+      "spoken": "இரண்டாம்"
+    },
+    {
+      "display": "Moondraam",
+      "spoken": "மூன்றாம்"
+    },
+    {
+      "display": "Kadaisi",
+      "spoken": "கடைசி"
+    }
+  ],
+  "countWords": [
+    {
+      "display": "Onnu",
+      "spoken": "ஒன்று"
+    },
+    {
+      "display": "Rendu",
+      "spoken": "இரண்டு"
+    },
+    {
+      "display": "Moonu",
+      "spoken": "மூன்று"
+    },
+    {
+      "display": "Naalu",
+      "spoken": "நான்கு"
+    },
+    {
+      "display": "Anju",
+      "spoken": "ஐந்து"
+    },
+    {
+      "display": "Aaru",
+      "spoken": "ஆறு"
+    },
+    {
+      "display": "Eelu",
+      "spoken": "ஏழு"
+    },
+    {
+      "display": "Ettu",
+      "spoken": "எட்டு"
+    },
+    {
+      "display": "Onbadu",
+      "spoken": "ஒன்பது"
+    },
+    {
+      "display": "Pathu",
+      "spoken": "பத்து"
+    },
+    {
+      "display": "Pathinonnu",
+      "spoken": "பத்தினொன்று"
+    },
+    {
+      "display": "Pathirandu",
+      "spoken": "பனிரண்டு"
+    }
+  ],
+  "time": {
+    "tomorrowMorning": {
+      "display": "naalaiku kaalai elu mani",
+      "spoken": "நாளைக்கு காலை ஏழு மணி"
+    },
+    "tomorrow": {
+      "display": "naalaiku madhiyam",
+      "spoken": "நாளைக்கு மதியம்"
+    },
+    "tomorrowConfirmSuffix": {
+      "display": "naalaiku kaalai call pannalama?",
+      "spoken": "நாளைக்கு காலை கால் பண்ணலாமா?"
+    },
+    "tomorrowYesClause": {
+      "display": "naalaiku pesuvom.",
+      "spoken": "நாளைக்கு பேசுவோம்."
+    }
+  },
+  "intents": {
+    "yes": [
+      "aama",
+      "amam",
+      "seri",
+      "ok",
+      "sari",
+      "haan",
+      "ஆமா",
+      "ஆமாம்",
+      "சரி"
+    ],
+    "noStrong": [
+      "illa",
+      "illai",
+      "no",
+      "வேண்டாம்",
+      "இல்லை"
+    ],
+    "noWeak": [
+      "na"
+    ],
+    "later": [
+      "appuram",
+      "naalai",
+      "பிறகு",
+      "நாளைக்கு"
+    ],
+    "painLow": [
+      "kammi",
+      "vali illa",
+      "seri",
+      "குறைவு",
+      "வலி இல்லை"
+    ],
+    "painMedium": [
+      "konnjam",
+      "konjam",
+      "கொஞ்சம்"
+    ],
+    "painHigh": [
+      "romba",
+      "athigam",
+      "அதிகம்",
+      "ரொம்ப"
+    ],
+    "feedbackDiscomfort": [
+      "seri illa",
+      "nalla illa",
+      "சரி இல்லை"
+    ],
+    "feedbackStop": [
+      "stop",
+      "niruthu",
+      "போதும்",
+      "நிறுத்து"
+    ],
+    "feedbackFine": [
+      "nalla",
+      "seri",
+      "vali illa",
+      "நல்லா",
+      "சரி"
+    ],
+    "painWords": [
+      "vali",
+      "vedana",
+      "வலி"
+    ],
+    "mildQualifiers": [
+      "konnjam",
+      "kammi",
+      "கொஞ்சம்"
+    ]
+  }
+}

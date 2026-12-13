@@ -1,7 +1,9 @@
-import type { Condition, Language, PainLevel, RedFlag, Routine, SessionStatus } from "@/lib/types";
-import { CONDITION_LABELS, COUNT_WORDS, ORDINALS, routineFor, type Bilingual, type Exercise } from "./exercises";
+import type { Condition, ElderLimits, Language, PainLevel, RedFlag, RedFlagCategory, Routine, SessionStatus } from "@/lib/types";
+import { languageToLocale, speakForLocale, t, type Locale } from "@/lib/content";
+import { routineFor, skippedForLimits, type Bilingual, type Exercise } from "./exercises";
+import { resolveElderLimits } from "./limits";
+import { detect, detectStopUtterance, safetyToRedFlag } from "./safety/detect";
 import {
-  detectRedFlag,
   matchFeedback,
   matchPain,
   matchPainSeverity,
@@ -9,24 +11,47 @@ import {
   type Feedback,
   type YesNo,
 } from "./intents";
-import { greetingFor, praiseFor, salutationDeva, speakText, spokenTime } from "./language";
+import {
+  bodyPartForLocale,
+  countWordForLocale,
+  exerciseForLocale,
+  greetingForLocale,
+  ordinalForLocale,
+  praiseForLocale,
+  salutationFor,
+  tomorrowPhrases,
+} from "@/lib/content/terms";
 
 export type Expect =
+  | "consent_ledger"
   | "consent"
   | "reschedule"
+  | "gate_fall"
+  | "gate_q1"
+  | "gate_q2"
   | "pain_before"
   | "feedback"
   | "pain_probe"
   | "pain_after"
-  | "confirm_tomorrow";
+  | "confirm_tomorrow"
+  | "safety_confirm";
 
 export interface EngineConfig {
   salutation: string;
   condition: Condition;
   language: Language;
+  /** Content-pack locale; defaults from `language`. */
+  locale?: Locale;
   callTime: string;
   /** Fewer repetitions per exercise, for demos. */
   quick?: boolean;
+  limits?: ElderLimits;
+  /** ISO date (YYYY-MM-DD) for weekly fall gate; defaults to today UTC. */
+  sessionDate?: string;
+  /** When false, the first-call consent ledger runs before today's exercise. */
+  ledgerConsentGranted?: boolean;
+  /** Family member name for the ledger script ({family}). */
+  familyName?: string;
 }
 
 export interface SpokenLine {
@@ -36,6 +61,8 @@ export interface SpokenLine {
   alt: string;
   /** What the speech synthesiser should read. */
   speak: string;
+  /** Content pack id for pre-rendered `/clips/<locale>/<promptId>.mp3`. */
+  promptId?: string;
   kind: "speech" | "count" | "alert";
   pauseAfterMs: number;
   count?: { value: number; total: number; unit: Exercise["unit"] };
@@ -60,8 +87,15 @@ export interface EngineState {
   keypadMode: boolean;
   keypadUsed: boolean;
   redFlag: RedFlag | null;
+  pendingSafety: RedFlag | null;
+  safetyReturnExpect: Expect | null;
   concerns: string[];
   tomorrowConfirmed: boolean | null;
+  gateRetried: boolean;
+  /** Outcome of this call's consent-ledger interaction (if any). */
+  ledgerOutcome: "granted" | "declined" | "revoked" | null;
+  routineSummaries: boolean;
+  ledgerEvidence: string[];
 }
 
 export type EngineEvent =
@@ -80,7 +114,17 @@ export interface StepResult {
 export const LOW_CONFIDENCE = 0.4;
 export const SILENCE_TIMEOUT_MS = 8000;
 
-const YES_NO_EXPECTS: Expect[] = ["consent", "reschedule", "confirm_tomorrow"];
+const YES_NO_EXPECTS: Expect[] = [
+  "consent_ledger",
+  "consent",
+  "reschedule",
+  "gate_fall",
+  "gate_q1",
+  "gate_q2",
+  "confirm_tomorrow",
+  "safety_confirm",
+];
+const GATE_EXPECTS: Expect[] = ["gate_fall", "gate_q1", "gate_q2"];
 const PAIN_EXPECTS: Expect[] = ["pain_before", "pain_after"];
 
 export function expectKind(expect: Expect): "yesno" | "pain" | "feedback" | "probe" {
@@ -116,15 +160,33 @@ export function keypadOptions(expect: Expect): { key: string; label: string; hi:
   }
 }
 
+function sessionDateKey(config: EngineConfig): string {
+  if (config.sessionDate && /^\d{4}-\d{2}-\d{2}$/.test(config.sessionDate)) return config.sessionDate;
+  return new Date().toISOString().slice(0, 10);
+}
+
+function isMonday(dateKey: string): boolean {
+  return new Date(`${dateKey}T12:00:00Z`).getUTCDay() === 1;
+}
+
+function elderLimits(config: EngineConfig): ElderLimits {
+  return resolveElderLimits(config.condition, config.limits);
+}
+
+function refreshExercises(s: EngineState) {
+  s.exercises = routineFor(s.config.condition, s.routine, elderLimits(s.config));
+}
+
 export function createEngine(config: EngineConfig): EngineState {
+  const withDate = { ...config, sessionDate: sessionDateKey(config) };
   return {
-    config,
+    config: withDate,
     started: false,
     awaiting: null,
     ended: false,
     status: null,
     routine: "standard",
-    exercises: routineFor(config.condition, "standard"),
+    exercises: routineFor(withDate.condition, "standard", elderLimits(withDate)),
     exerciseIndex: 0,
     exercisesDone: 0,
     completedIds: [],
@@ -135,25 +197,187 @@ export function createEngine(config: EngineConfig): EngineState {
     keypadMode: false,
     keypadUsed: false,
     redFlag: null,
+    pendingSafety: null,
+    safetyReturnExpect: null,
     concerns: [],
     tomorrowConfirmed: null,
+    gateRetried: false,
+    ledgerOutcome: null,
+    routineSummaries: true,
+    ledgerEvidence: [],
   };
 }
 
-/** Builds a bilingual line; `sal` placeholders are filled with the elder's salutation. */
+function familyParams(config: EngineConfig): Record<string, string> {
+  const family = config.familyName?.trim() || "parivar";
+  return { family, familyDeva: family };
+}
+
+function matchPrivacyOptOut(raw: string): boolean {
+  const t = raw.toLowerCase();
+  return t.includes("mat batana") || t.includes("mat batao") || t.includes("मत बताना") || t.includes("मत बताओ");
+}
+
+function matchRevokePhrase(raw: string): boolean {
+  const t = raw.toLowerCase();
+  return (
+    t.includes("ab phone mat karna") ||
+    t.includes("ab phone mat kar") ||
+    t.includes("phone mat karna") ||
+    t.includes("call mat karna") ||
+    t.includes("अब फ़ोन मत करना") ||
+    t.includes("अब फोन मत करना") ||
+    t.includes("कॉल मत करना")
+  );
+}
+
+const GATE_UNSURE = [
+  "pata nahi",
+  "pakka nahi",
+  "yaad nahi",
+  "not sure",
+  "unsure",
+  "shayad",
+  "maybe",
+  "पता नहीं",
+  "याद नहीं",
+];
+
+function matchGateUnsure(raw: string): boolean {
+  const text = ` ${raw.toLowerCase().trim()} `;
+  return GATE_UNSURE.some((p) => text.includes(` ${p} `) || raw.toLowerCase().includes(p));
+}
+
+function beginReadinessGate(s: EngineState, sp: Speaker) {
+  s.gateRetried = false;
+  if (isMonday(sessionDateKey(s.config))) ask(s, sp, "gate_fall");
+  else ask(s, sp, "gate_q1");
+}
+
+function gateSymptomCategory(s: EngineState, quote: string): RedFlagCategory {
+  const locale = callLocale(s);
+  const m = detect(quote, [], locale, { includeSharpPain: false, includeTier2: false });
+  if (m && (m.category === "chest" || m.category === "breath" || m.category === "dizzy")) return m.category;
+  return "breath";
+}
+
+function stopReadinessSymptoms(s: EngineState, sp: Speaker, quote: string) {
+  const category = gateSymptomCategory(s, quote);
+  stopForRedFlag(s, sp, { category, term: "readiness gate", quote, tier: 1 });
+  s.concerns.push("Aaj readiness gate par seene/saans/chakkar bataya.");
+}
+
+function skipExerciseToday(s: EngineState, sp: Speaker, reason: string) {
+  s.concerns.push(reason);
+  sp.sayId("response.gate_skip_rest", { sal: sp.sal.roman, salDeva: sp.sal.deva }, { pauseAfterMs: 400 });
+  end(s, "skipped");
+}
+
+function proceedToPainBefore(s: EngineState, sp: Speaker) {
+  s.gateRetried = false;
+  ask(s, sp, "pain_before");
+}
+
+function treatGateYes(s: EngineState, sp: Speaker, expect: Expect, quote: string) {
+  if (expect === "gate_fall") {
+    stopForRedFlag(s, sp, { category: "fall", term: "weekly fall gate", quote, tier: 1 });
+    s.concerns.push("Pichhle hafte girne ya girne jaisa laga bataya.");
+    return;
+  }
+  if (expect === "gate_q1") {
+    stopReadinessSymptoms(s, sp, quote || "haan");
+    return;
+  }
+  skipExerciseToday(s, sp, "Aaj bukhar, sujan ya nayi chot batayi — kasrat skip.");
+}
+
+function callLocale(s: EngineState): Locale {
+  return s.config.locale ?? languageToLocale(s.config.language);
+}
+
+function runSafetyOnText(
+  s: EngineState,
+  sp: Speaker,
+  raw: string,
+  alternatives: string[],
+  includeSharpPain: boolean,
+): boolean {
+  const locale = callLocale(s);
+  if (detectStopUtterance(raw)) {
+    gentleStop(s, sp, raw);
+    return true;
+  }
+  const match = detect(raw, alternatives, locale, { includeSharpPain, includeTier2: true });
+  if (!match) return false;
+  const flag: RedFlag = { ...safetyToRedFlag(match), tier: match.tier, needsConfirm: match.needsConfirm };
+  if (match.needsConfirm) {
+    s.pendingSafety = flag;
+    s.safetyReturnExpect = s.awaiting;
+    askSafetyConfirm(s, sp);
+    return true;
+  }
+  if (match.tier === 1) {
+    stopForRedFlag(s, sp, flag);
+    return true;
+  }
+  if (match.tier === 2 && includeSharpPain && match.category === "sharp_pain") {
+    stopForRedFlag(s, sp, flag);
+    return true;
+  }
+  if (match.tier === 2) {
+    s.pendingSafety = flag;
+    s.safetyReturnExpect = s.awaiting;
+    askSafetyConfirm(s, sp, true);
+    return true;
+  }
+  return false;
+}
+
+function askSafetyConfirm(s: EngineState, sp: Speaker, tier2 = false) {
+  s.awaiting = "safety_confirm";
+  sp.sayId(tier2 ? "question.gate_q1.short" : "question.gate_q1", {}, { pauseAfterMs: 250 });
+}
+
+function capitalize(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/** Builds a line from the locale content pack. */
 class Speaker {
   readonly lines: SpokenLine[] = [];
   constructor(private readonly s: EngineState) {}
 
-  get sal(): Bilingual {
-    return { roman: this.s.config.salutation, deva: salutationDeva(this.s.config.salutation) };
+  private locale(): Locale {
+    return this.s.config.locale ?? languageToLocale(this.s.config.language);
   }
 
-  say(line: Bilingual, opts: Partial<Omit<SpokenLine, "text" | "alt" | "speak">> = {}) {
+  get sal(): Bilingual {
+    return salutationFor(this.locale(), this.s.config.salutation);
+  }
+
+  sayId(id: string, params: Record<string, string> = {}, opts: Partial<Omit<SpokenLine, "text" | "alt" | "speak">> = {}) {
+    const loc = this.locale();
+    const line = t(loc, id, params);
     this.lines.push({
       text: line.roman,
       alt: line.deva,
-      speak: speakText(line, this.s.config.language),
+      speak: speakForLocale(line, loc),
+      promptId: id,
+      kind: opts.kind ?? "speech",
+      pauseAfterMs: opts.pauseAfterMs ?? 350,
+      count: opts.count,
+      exercise: opts.exercise,
+    });
+  }
+
+  /** Exercise instructions stay in the bilingual exercise catalog for hi golden paths. */
+  say(line: Bilingual, opts: Partial<Omit<SpokenLine, "text" | "alt" | "speak">> = {}) {
+    const loc = this.locale();
+    this.lines.push({
+      text: line.roman,
+      alt: line.deva,
+      speak: speakForLocale(line, loc),
+      promptId: undefined,
       kind: opts.kind ?? "speech",
       pauseAfterMs: opts.pauseAfterMs ?? 350,
       count: opts.count,
@@ -162,86 +386,46 @@ class Speaker {
   }
 }
 
-const L = (roman: string, deva: string): Bilingual => ({ roman, deva });
-
 function bodyPart(s: EngineState): Bilingual {
-  return CONDITION_LABELS[s.config.condition].bodyPart;
+  return bodyPartForLocale(callLocale(s), s.config.condition);
+}
+
+function partParams(s: EngineState): Record<string, string> {
+  const p = bodyPart(s);
+  return { bodyPart: p.roman, bodyPartDeva: p.deva };
 }
 
 function tomorrowTime(s: EngineState): Bilingual {
-  const t = spokenTime(s.config.callTime);
-  const hour = parseInt(s.config.callTime.split(":")[0] ?? "7", 10);
-  return hour < 12 ? L(`kal subah ${t.roman}`, `कल सुबह ${t.deva}`) : L(`kal ${t.roman}`, `कल ${t.deva}`);
+  const t = tomorrowPhrases(callLocale(s), s.config.callTime);
+  return { roman: t.timePhrase, deva: t.timePhraseDeva };
 }
 
-function question(s: EngineState, expect: Expect, short = false): Bilingual {
-  const part = bodyPart(s);
-  switch (expect) {
-    case "consent":
-      return short
-        ? L("Aaj ki kasrat karein? Haan ya na?", "आज की कसरत करें? हाँ या ना?")
-        : L("Aaj ke 10 minute ki kasrat karein?", "आज के 10 मिनट की कसरत करें?");
-    case "reschedule":
-      return L("Aadhe ghante baad call karoon?", "आधे घंटे बाद कॉल करूँ?");
-    case "pain_before":
-      return L(
-        `Aaj ${part.roman} dard kitna hai? Kam, thoda, ya bahut?`,
-        `आज ${part.deva} दर्द कितना है? कम, थोड़ा, या बहुत?`,
-      );
-    case "feedback":
-      return L("Theek laga? Koi dard?", "ठीक लगा? कोई दर्द?");
-    case "pain_probe":
-      return L("Dard thoda hai ya bahut?", "दर्द थोड़ा है या बहुत?");
-    case "pain_after":
-      return L(
-        `Ab ${part.roman} dard kaisa hai? Kam, thoda, ya bahut?`,
-        `अब ${part.deva} दर्द कैसा है? कम, थोड़ा, या बहुत?`,
-      );
-    case "confirm_tomorrow": {
-      const t = tomorrowTime(s);
-      return L(`${capitalize(t.roman)} phir call karoon?`, `${t.deva} फिर कॉल करूँ?`);
-    }
-  }
+function timeParams(s: EngineState): Record<string, string> {
+  const t = tomorrowPhrases(callLocale(s), s.config.callTime);
+  return { timePhrase: t.timePhrase, timePhraseDeva: t.timePhraseDeva };
 }
 
-function simpleRetry(expect: Expect): Bilingual {
-  switch (expectKind(expect)) {
-    case "yesno":
-      return L("Maaf kijiye, phir se boliye. Haan ya na?", "माफ़ कीजिए, फिर से बोलिए। हाँ या ना?");
-    case "pain":
-      return L("Maaf kijiye, phir se boliye. Kam, thoda, ya bahut?", "माफ़ कीजिए, फिर से बोलिए। कम, थोड़ा, या बहुत?");
-    case "feedback":
-      return L("Maaf kijiye, phir se boliye. Theek hai, ya dard hai?", "माफ़ कीजिए, फिर से बोलिए। ठीक है, या दर्द है?");
-    case "probe":
-      return L("Maaf kijiye, phir se boliye. Thoda ya bahut?", "माफ़ कीजिए, फिर से बोलिए। थोड़ा या बहुत?");
-  }
-}
-
-function keypadHint(expect: Expect): Bilingual {
-  switch (expectKind(expect)) {
-    case "yesno":
-      return L("Haan ke liye 1 dabaiye. Na ke liye 2 dabaiye.", "हाँ के लिए 1 दबाइए। ना के लिए 2 दबाइए।");
-    case "pain":
-      return L(
-        "Kam ke liye 1, thoda ke liye 2, bahut ke liye 3 dabaiye.",
-        "कम के लिए 1, थोड़ा के लिए 2, बहुत के लिए 3 दबाइए।",
-      );
-    case "feedback":
-      return L("Theek hai to 1 dabaiye. Dard ho to 2 dabaiye.", "ठीक है तो 1 दबाइए। दर्द हो तो 2 दबाइए।");
-    case "probe":
-      return L("Thoda dard ho to 1, bahut ho to 2 dabaiye.", "थोड़ा दर्द हो तो 1, बहुत हो तो 2 दबाइए।");
-  }
-}
-
-function capitalize(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1);
+function questionId(expect: Expect, short: boolean): string {
+  if (expect === "consent_ledger") return short ? "question.consent.ledger.short" : "question.consent.ledger";
+  if (expect === "consent" && short) return "question.consent.short";
+  if (short && GATE_EXPECTS.includes(expect)) return `question.${expect}.short`;
+  return `question.${expect}`;
 }
 
 function ask(s: EngineState, sp: Speaker, expect: Expect, short = false) {
   s.awaiting = expect;
   s.misheard = 0;
-  sp.say(question(s, expect, short), { pauseAfterMs: 200 });
-  if (s.keypadMode) sp.say(keypadHint(expect), { pauseAfterMs: 200 });
+  const params =
+    expect === "pain_before" || expect === "pain_after"
+      ? partParams(s)
+      : expect === "confirm_tomorrow"
+        ? {
+            timeCap: capitalize(tomorrowPhrases(callLocale(s), s.config.callTime).timeCap),
+            timeDevaSuffix: tomorrowPhrases(callLocale(s), s.config.callTime).timeDevaSuffix,
+          }
+        : {};
+  sp.sayId(questionId(expect, short), params, { pauseAfterMs: 200 });
+  if (s.keypadMode) sp.sayId(`keypad.${expectKind(expect)}`, {}, { pauseAfterMs: 200 });
 }
 
 function end(s: EngineState, status: SessionStatus) {
@@ -251,31 +435,37 @@ function end(s: EngineState, status: SessionStatus) {
 }
 
 function startExercise(s: EngineState, sp: Speaker) {
-  const ex = s.exercises[s.exerciseIndex];
+  const base = s.exercises[s.exerciseIndex];
+  const loc = callLocale(s);
+  const ex = exerciseForLocale(loc, base.id) ?? base;
   const total = s.exercises.length;
-  const ordinal = s.exerciseIndex === total - 1 ? ORDINALS[3] : ORDINALS[s.exerciseIndex] ?? ORDINALS[3];
-  sp.say(L(`${ordinal.roman} kasrat: ${ex.name.roman}.`, `${ordinal.deva} कसरत: ${ex.name.deva}।`), {
-    pauseAfterMs: 400,
-    exercise: { index: s.exerciseIndex, total, name: ex.name.roman, english: ex.english },
-  });
+  const isLast = s.exerciseIndex === total - 1;
+  const ordinal = ordinalForLocale(loc, s.exerciseIndex, isLast);
+  sp.sayId("exercise.intro", {
+    ordinal: ordinal.roman,
+    ordinalDeva: ordinal.deva,
+    exName: ex.name.roman,
+    exNameDeva: ex.name.deva,
+  }, { pauseAfterMs: 400, exercise: { index: s.exerciseIndex, total, name: ex.name.roman, english: ex.english } });
   sp.say(ex.instruction, { pauseAfterMs: 600 });
-  const n = s.config.quick ? ex.quickCount : ex.count;
-  sp.say(
-    ex.unit === "seconds"
-      ? L(`Main ${COUNT_WORDS[n - 1].roman.toLowerCase()} tak ginti karti hoon. Shuru kijiye.`, `मैं ${COUNT_WORDS[n - 1].deva} तक गिनती करती हूँ। शुरू कीजिए।`)
-      : L("Main ginti karti hoon. Shuru kijiye.", "मैं गिनती करती हूँ। शुरू कीजिए।"),
-    { pauseAfterMs: 700 },
-  );
+  const maxReps = elderLimits(s.config).maxReps ?? ex.count;
+  const n = Math.min(s.config.quick ? ex.quickCount : ex.count, maxReps);
+  if (ex.unit === "seconds") {
+    const w = countWordForLocale(loc, n);
+    sp.sayId("exercise.count_seconds", { countLabel: w.roman.toLowerCase(), countLabelDeva: w.deva }, { pauseAfterMs: 700 });
+  } else {
+    sp.sayId("exercise.count_reps", {}, { pauseAfterMs: 700 });
+  }
   const gap = s.config.quick ? 450 : ex.unit === "seconds" ? 650 : 1100;
   for (let k = 1; k <= n; k++) {
-    const w = COUNT_WORDS[k - 1];
-    sp.say(L(`${w.roman}...`, `${w.deva}...`), {
+    const w = countWordForLocale(loc, k);
+    sp.sayId("count.tick", { word: w.roman, wordDeva: w.deva }, {
       kind: "count",
       pauseAfterMs: gap,
       count: { value: k, total: n, unit: ex.unit },
     });
   }
-  sp.say(L("Shabash!", "शाबाश!"), { pauseAfterMs: 400 });
+  sp.sayId("praise.shabash", {}, { pauseAfterMs: 400 });
   s.exercisesDone += 1;
   s.completedIds.push(ex.id);
   ask(s, sp, "feedback");
@@ -284,42 +474,31 @@ function startExercise(s: EngineState, sp: Speaker) {
 function nextOrClose(s: EngineState, sp: Speaker) {
   if (s.exerciseIndex < s.exercises.length - 1) {
     s.exerciseIndex += 1;
-    sp.say(L("Bahut accha. Ab agli kasrat.", "बहुत अच्छा। अब अगली कसरत।"), { pauseAfterMs: 500 });
+    sp.sayId("transition.next", {}, { pauseAfterMs: 500 });
     startExercise(s, sp);
     return;
   }
-  const praise = praiseFor(s.config.language);
-  sp.say(L(`${praise.roman} ${sp.sal.roman}, aaj ka kaam ho gaya!`, `${praise.deva} ${sp.sal.deva}, आज का काम हो गया!`), {
-    pauseAfterMs: 500,
-  });
+  const praise = praiseForLocale(callLocale(s));
+  sp.sayId("session.complete", {
+    praise: praise.roman,
+    praiseDeva: praise.deva,
+    sal: sp.sal.roman,
+    salDeva: sp.sal.deva,
+  }, { pauseAfterMs: 500 });
   ask(s, sp, "pain_after");
 }
 
 function stopForRedFlag(s: EngineState, sp: Speaker, flag: RedFlag) {
   s.redFlag = flag;
-  sp.say(L("Ruk jaiye, baith jaiye. Main ghar walon ko bata rahi hoon.", "रुक जाइए, बैठ जाइए। मैं घर वालों को बता रही हूँ।"), {
-    kind: "alert",
-    pauseAfterMs: 500,
-  });
-  sp.say(
-    L(
-      "Aaram se baithe rahiye. Aaj ki kasrat yahin band. Takleef badhe to turant 112 par call kijiye.",
-      "आराम से बैठे रहिए। आज की कसरत यहीं बंद। तकलीफ़ बढ़े तो तुरंत 112 पर कॉल कीजिए।",
-    ),
-    { kind: "alert", pauseAfterMs: 300 },
-  );
+  sp.sayId("alert.stop_now", {}, { kind: "alert", pauseAfterMs: 500 });
+  sp.sayId("alert.stop_rest", {}, { kind: "alert", pauseAfterMs: 300 });
   const afterExercises = s.awaiting === "pain_after" || s.awaiting === "confirm_tomorrow";
   end(s, afterExercises ? "completed" : "stopped");
 }
 
 function gentleStop(s: EngineState, sp: Speaker, quote: string) {
   s.concerns.push(`Session beech mein roka: "${quote}"`);
-  sp.say(
-    L(
-      `Koi baat nahi, ${sp.sal.roman}. Aaj yahin rok dete hain. Aaram kijiye aur paani pee lijiye. Main ghar walon ko bata dungi. Namaste.`,
-      `कोई बात नहीं, ${sp.sal.deva}। आज यहीं रोक देते हैं। आराम कीजिए और पानी पी लीजिए। मैं घर वालों को बता दूँगी। नमस्ते।`,
-    ),
-  );
+  sp.sayId("gentle.user_stop", { sal: sp.sal.roman, salDeva: sp.sal.deva });
   end(s, "stopped");
 }
 
@@ -327,12 +506,12 @@ function misheard(s: EngineState, sp: Speaker) {
   const expect = s.awaiting!;
   s.misheard += 1;
   if (s.misheard === 1 && !s.keypadMode) {
-    sp.say(simpleRetry(expect), { pauseAfterMs: 200 });
+    sp.sayId(`retry.${expectKind(expect)}`, {}, { pauseAfterMs: 200 });
     return;
   }
   s.keypadMode = true;
-  sp.say(L("Koi baat nahi.", "कोई बात नहीं।"), { pauseAfterMs: 200 });
-  sp.say(keypadHint(expect), { pauseAfterMs: 200 });
+  sp.sayId("response.ok", {}, { pauseAfterMs: 200 });
+  sp.sayId(`keypad.${expectKind(expect)}`, {}, { pauseAfterMs: 200 });
 }
 
 type Answer =
@@ -341,22 +520,22 @@ type Answer =
   | { kind: "feedback"; value: Feedback }
   | { kind: "probe"; value: "mild" | "severe" };
 
-function interpret(expect: Expect, text: string): Answer | null {
+function interpret(expect: Expect, text: string, locale: Locale = "hi"): Answer | null {
   switch (expectKind(expect)) {
     case "yesno": {
-      const v = matchYesNo(text);
+      const v = matchYesNo(text, locale);
       return v ? { kind: "yesno", value: v } : null;
     }
     case "pain": {
-      const v = matchPain(text);
+      const v = matchPain(text, locale);
       return v ? { kind: "pain", value: v } : null;
     }
     case "feedback": {
-      const v = matchFeedback(text);
+      const v = matchFeedback(text, locale);
       return v ? { kind: "feedback", value: v } : null;
     }
     case "probe": {
-      const v = matchPainSeverity(text);
+      const v = matchPainSeverity(text, locale);
       return v ? { kind: "probe", value: v } : null;
     }
   }
@@ -371,7 +550,6 @@ function keypadAnswer(expect: Expect, key: string): Answer | "pain_alert" | null
       return map[key] ? { kind: "pain", value: map[key] } : null;
     }
     case "feedback":
-      // On a keypad we cannot tell a twinge from sharp pain, so "2 = dard" is treated as a red flag.
       return key === "1" ? { kind: "feedback", value: "fine" } : key === "2" ? "pain_alert" : null;
     case "probe":
       return key === "1" ? { kind: "probe", value: "mild" } : key === "2" ? { kind: "probe", value: "severe" } : null;
@@ -384,13 +562,52 @@ function apply(s: EngineState, sp: Speaker, answer: Answer, quote: string) {
   const expect = s.awaiting!;
   s.misheard = 0;
   switch (expect) {
+    case "gate_fall": {
+      if (answer.kind !== "yesno") return;
+      if (answer.value === "yes") treatGateYes(s, sp, "gate_fall", quote);
+      else {
+        s.gateRetried = false;
+        ask(s, sp, "gate_q1");
+      }
+      return;
+    }
+    case "gate_q1": {
+      if (answer.kind !== "yesno") return;
+      if (answer.value === "yes") treatGateYes(s, sp, "gate_q1", quote);
+      else {
+        s.gateRetried = false;
+        ask(s, sp, "gate_q2");
+      }
+      return;
+    }
+    case "gate_q2": {
+      if (answer.kind !== "yesno") return;
+      if (answer.value === "yes") treatGateYes(s, sp, "gate_q2", quote);
+      else proceedToPainBefore(s, sp);
+      return;
+    }
+    case "consent_ledger": {
+      if (answer.kind !== "yesno") return;
+      if (answer.value === "yes") {
+        s.ledgerOutcome = "granted";
+        s.ledgerEvidence.push("consent_ledger:yes");
+        sp.sayId("response.consent.ledger.yes", {}, { pauseAfterMs: 300 });
+        ask(s, sp, "consent");
+      } else {
+        s.ledgerOutcome = "declined";
+        s.ledgerEvidence.push(`consent_ledger:${answer.value}`);
+        sp.sayId("response.consent.ledger.no", {}, { pauseAfterMs: 300 });
+        end(s, "stopped");
+      }
+      return;
+    }
     case "consent": {
       if (answer.kind !== "yesno") return;
       if (answer.value === "yes") {
-        sp.say(L("Bahut accha!", "बहुत अच्छा!"), { pauseAfterMs: 250 });
-        ask(s, sp, "pain_before");
+        sp.sayId("response.great", {}, { pauseAfterMs: 250 });
+        beginReadinessGate(s, sp);
       } else {
-        sp.say(L("Koi baat nahi.", "कोई बात नहीं।"), { pauseAfterMs: 250 });
+        sp.sayId("response.ok", {}, { pauseAfterMs: 250 });
         ask(s, sp, "reschedule");
       }
       return;
@@ -398,21 +615,10 @@ function apply(s: EngineState, sp: Speaker, answer: Answer, quote: string) {
     case "reschedule": {
       if (answer.kind !== "yesno") return;
       if (answer.value === "no") {
-        const t = tomorrowTime(s);
-        sp.say(
-          L(
-            `Theek hai, main ${t.roman} phir call karungi. Apna dhyan rakhiye. Namaste.`,
-            `ठीक है, मैं ${t.deva} फिर कॉल करूँगी। अपना ध्यान रखिए। नमस्ते।`,
-          ),
-        );
+        sp.sayId("response.reschedule_skip", timeParams(s));
         end(s, "skipped");
       } else {
-        sp.say(
-          L(
-            `Theek hai ${sp.sal.roman}, main aadhe ghante baad phir call karungi. Namaste.`,
-            `ठीक है ${sp.sal.deva}, मैं आधे घंटे बाद फिर कॉल करूँगी। नमस्ते।`,
-          ),
-        );
+        sp.sayId("response.reschedule_half", { sal: sp.sal.roman, salDeva: sp.sal.deva });
         end(s, "rescheduled");
       }
       return;
@@ -420,23 +626,26 @@ function apply(s: EngineState, sp: Speaker, answer: Answer, quote: string) {
     case "pain_before": {
       if (answer.kind !== "pain") return;
       s.painBefore = answer.value;
+      refreshExercises(s);
       if (answer.value === "high") {
         s.routine = "gentle";
-        s.exercises = routineFor(s.config.condition, "gentle");
+        refreshExercises(s);
         s.concerns.push("Shuru mein dard 'bahut' tha, isliye halki saans aur stretching karayi.");
-        sp.say(
-          L(
-            "Koi baat nahi. Aaj hum sirf halki saans aur stretching karenge.",
-            "कोई बात नहीं। आज हम सिर्फ़ हल्की साँस और स्ट्रेचिंग करेंगे।",
-          ),
-          { pauseAfterMs: 500 },
-        );
+        sp.sayId("response.gentle_routine", {}, { pauseAfterMs: 500 });
       } else if (answer.value === "medium") {
-        sp.say(L("Theek hai, aaj dheere-dheere karenge.", "ठीक है, आज धीरे-धीरे करेंगे।"), { pauseAfterMs: 500 });
+        sp.sayId("response.slow_pace", {}, { pauseAfterMs: 500 });
       } else {
-        sp.say(L("Yeh sunkar accha laga!", "यह सुनकर अच्छा लगा!"), { pauseAfterMs: 500 });
+        sp.sayId("response.pain_low_good", {}, { pauseAfterMs: 500 });
       }
-      sp.say(L("Aaj chaar aasaan kasratein hain.", "आज चार आसान कसरतें हैं।"), { pauseAfterMs: 500 });
+      const limits = elderLimits(s.config);
+      for (const omitted of skippedForLimits(s.config.condition, s.routine, limits)) {
+        s.concerns.push(`Limit ke kaaran aaj ${omitted.english} nahi.`);
+        sp.sayId("response.limit_omitted", {
+          move: omitted.name.roman,
+          moveDeva: omitted.name.deva,
+        }, { pauseAfterMs: 250 });
+      }
+      sp.sayId("response.four_moves", {}, { pauseAfterMs: 500 });
       s.exerciseIndex = 0;
       startExercise(s, sp);
       return;
@@ -450,7 +659,7 @@ function apply(s: EngineState, sp: Speaker, answer: Answer, quote: string) {
           return;
         case "mild":
           s.concerns.push(`${ex.english}: thoda dard bataya.`);
-          sp.say(L("Theek hai, agli kasrat aur dheere karenge.", "ठीक है, अगली कसरत और धीरे करेंगे।"), { pauseAfterMs: 400 });
+          sp.sayId("response.slower_next", {}, { pauseAfterMs: 400 });
           nextOrClose(s, sp);
           return;
         case "pain_unspecified":
@@ -471,7 +680,7 @@ function apply(s: EngineState, sp: Speaker, answer: Answer, quote: string) {
         return;
       }
       s.concerns.push(`${ex.english}: thoda dard bataya.`);
-      sp.say(L("Theek hai, agli kasrat aur dheere karenge.", "ठीक है, अगली कसरत और धीरे करेंगे।"), { pauseAfterMs: 400 });
+      sp.sayId("response.slower_next", {}, { pauseAfterMs: 400 });
       nextOrClose(s, sp);
       return;
     }
@@ -480,34 +689,43 @@ function apply(s: EngineState, sp: Speaker, answer: Answer, quote: string) {
       s.painAfter = answer.value;
       if (answer.value === "high") {
         s.concerns.push("Session ke baad dard 'bahut' bataya.");
-        sp.say(L("Aaram kijiye. Main ghar walon ko bata dungi.", "आराम कीजिए। मैं घर वालों को बता दूँगी।"), { pauseAfterMs: 400 });
+        sp.sayId("response.pain_after_rest", {}, { pauseAfterMs: 400 });
       } else if (answer.value === "medium") {
-        sp.say(L("Theek hai. Thoda aaram kijiye.", "ठीक है। थोड़ा आराम कीजिए।"), { pauseAfterMs: 400 });
+        sp.sayId("response.pain_after_ok", {}, { pauseAfterMs: 400 });
       } else {
-        sp.say(L("Yeh sunkar bahut accha laga.", "यह सुनकर बहुत अच्छा लगा।"), { pauseAfterMs: 400 });
+        sp.sayId("response.pain_after_good", {}, { pauseAfterMs: 400 });
       }
       ask(s, sp, "confirm_tomorrow");
       return;
     }
+    case "safety_confirm": {
+      if (answer.kind !== "yesno") return;
+      const pending = s.pendingSafety;
+      const resume = s.safetyReturnExpect;
+      s.pendingSafety = null;
+      s.safetyReturnExpect = null;
+      if (answer.value === "yes" && pending) {
+        stopForRedFlag(s, sp, pending);
+        return;
+      }
+      if (resume) {
+        s.awaiting = resume;
+        sp.sayId("response.ok", {}, { pauseAfterMs: 200 });
+      }
+      return;
+    }
     case "confirm_tomorrow": {
       if (answer.kind !== "yesno") return;
-      const t = tomorrowTime(s);
+      const tm = tomorrowTime(s);
       if (answer.value === "no") {
         s.tomorrowConfirmed = false;
-        sp.say(
-          L(
-            "Koi baat nahi. Main ghar walon ko samay badalne ke liye bata dungi. Apna dhyan rakhiye. Namaste!",
-            "कोई बात नहीं। मैं घर वालों को समय बदलने के लिए बता दूँगी। अपना ध्यान रखिए। नमस्ते!",
-          ),
-        );
+        sp.sayId("response.tomorrow_change");
       } else {
         s.tomorrowConfirmed = true;
-        sp.say(
-          L(
-            `Bahut accha. ${capitalize(t.roman)} baat karte hain. Apna dhyan rakhiye. Namaste!`,
-            `बहुत अच्छा। ${t.deva} बात करते हैं। अपना ध्यान रखिए। नमस्ते!`,
-          ),
-        );
+        sp.sayId("response.tomorrow_yes", {
+          timeCap: capitalize(tm.roman),
+          timeDevaClause: tomorrowPhrases(callLocale(s), s.config.callTime).timeDevaClause,
+        });
       }
       end(s, "completed");
       return;
@@ -516,7 +734,14 @@ function apply(s: EngineState, sp: Speaker, answer: Answer, quote: string) {
 }
 
 function cloneState(state: EngineState): EngineState {
-  return { ...state, completedIds: [...state.completedIds], concerns: [...state.concerns], exercises: [...state.exercises] };
+  return {
+    ...state,
+    completedIds: [...state.completedIds],
+    concerns: [...state.concerns],
+    exercises: [...state.exercises],
+    pendingSafety: state.pendingSafety ? { ...state.pendingSafety } : null,
+    ledgerEvidence: [...state.ledgerEvidence],
+  };
 }
 
 export function step(state: EngineState, event: EngineEvent): StepResult {
@@ -528,12 +753,20 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
     case "start": {
       if (s.started) return { state: s, lines: [] };
       s.started = true;
-      const greet = greetingFor(s.config.language);
-      sp.say(
-        L(`${greet.roman} ${sp.sal.roman}, main Sahara bol rahi hoon.`, `${greet.deva} ${sp.sal.deva}, मैं सहारा बोल रही हूँ।`),
-        { pauseAfterMs: 300 },
-      );
-      ask(s, sp, "consent");
+      const greet = greetingForLocale(callLocale(s));
+      sp.sayId("greeting.open", {
+        greet: greet.roman,
+        greetDeva: greet.deva,
+        sal: sp.sal.roman,
+        salDeva: sp.sal.deva,
+      }, { pauseAfterMs: 300 });
+      sp.sayId("disclosure.short", {}, { pauseAfterMs: 300 });
+      if (!s.config.ledgerConsentGranted) {
+        sp.sayId("consent.ledger.intro", familyParams(s.config), { pauseAfterMs: 400 });
+        ask(s, sp, "consent_ledger");
+      } else {
+        ask(s, sp, "consent");
+      }
       break;
     }
 
@@ -542,16 +775,11 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
       s.silences += 1;
       if (s.silences >= 2) {
         if (s.exercisesDone > 0) s.concerns.push(`${s.exercisesDone} exercise ke baad jawab aana band ho gaya.`);
-        sp.say(
-          L(
-            `Lagta hai abhi baat nahi ho pa rahi. Main baad mein phir koshish karungi. Apna dhyan rakhiye, ${sp.sal.roman}. Namaste.`,
-            `लगता है अभी बात नहीं हो पा रही। मैं बाद में फिर कोशिश करूँगी। अपना ध्यान रखिए, ${sp.sal.deva}। नमस्ते।`,
-          ),
-        );
+        sp.sayId("silence.goodbye", { sal: sp.sal.roman, salDeva: sp.sal.deva });
         end(s, "no_response");
         break;
       }
-      sp.say(L(`${sp.sal.roman}, aap wahan hain?`, `${sp.sal.deva}, आप वहाँ हैं?`), { pauseAfterMs: 300 });
+      sp.sayId("silence.are_you_there", { sal: sp.sal.roman, salDeva: sp.sal.deva }, { pauseAfterMs: 300 });
       const expect = s.awaiting;
       const misheardBefore = s.misheard;
       ask(s, sp, expect, true);
@@ -574,8 +802,21 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
     }
 
     case "keypad": {
-      if (!s.awaiting) break;
       s.silences = 0;
+      if (event.key === "0" && s.started && !s.ended) {
+        s.keypadUsed = true;
+        s.ledgerOutcome = "revoked";
+        s.ledgerEvidence.push("keypad:0");
+        sp.sayId("response.consent.revoked", {}, { pauseAfterMs: 300 });
+        end(s, "stopped");
+        break;
+      }
+      if (event.key === "9") {
+        s.keypadUsed = true;
+        gentleStop(s, sp, "Keypad: 9 (rukna)");
+        break;
+      }
+      if (!s.awaiting) break;
       s.keypadUsed = true;
       const ans = keypadAnswer(s.awaiting, event.key);
       if (ans === "pain_alert") {
@@ -589,23 +830,41 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
     }
 
     case "utterance": {
+      if (s.started && !s.ended && matchRevokePhrase(event.text)) {
+        s.ledgerOutcome = "revoked";
+        s.ledgerEvidence.push(`revoke:${event.text.slice(0, 80)}`);
+        sp.sayId("response.consent.revoked", {}, { pauseAfterMs: 300 });
+        end(s, "stopped");
+        break;
+      }
       if (!s.awaiting) break;
       s.silences = 0;
+      if (s.awaiting === "consent_ledger" && matchPrivacyOptOut(event.text)) {
+        s.routineSummaries = false;
+        s.ledgerEvidence.push("privacy:routine_off");
+        sp.sayId("response.consent.privacy", {}, { pauseAfterMs: 250 });
+      }
       const candidates = [event.text, ...(event.alternatives ?? [])].filter((t) => t && t.trim());
       const includeSharpPain = s.awaiting === "feedback" || s.awaiting === "pain_probe";
-      for (const c of candidates) {
-        const flag = detectRedFlag(c, { includeSharpPain });
-        if (flag) {
-          stopForRedFlag(s, sp, flag);
-          return { state: s, lines: sp.lines };
+      if (s.awaiting && GATE_EXPECTS.includes(s.awaiting) && matchGateUnsure(event.text)) {
+        if (!s.gateRetried) {
+          s.gateRetried = true;
+          sp.sayId("response.gate_unsure_retry", {}, { pauseAfterMs: 200 });
+          ask(s, sp, s.awaiting, true);
+          break;
         }
+        treatGateYes(s, sp, s.awaiting, event.text);
+        break;
+      }
+      if (runSafetyOnText(s, sp, event.text, event.alternatives ?? [], includeSharpPain)) {
+        return { state: s, lines: sp.lines };
       }
       const lowConfidence =
         typeof event.confidence === "number" && event.confidence > 0 && event.confidence < LOW_CONFIDENCE;
       let answer: Answer | null = null;
       if (!lowConfidence) {
         for (const c of candidates) {
-          answer = interpret(s.awaiting, c);
+          answer = interpret(s.awaiting, c, callLocale(s));
           if (answer) break;
         }
       }
@@ -613,9 +872,7 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
         apply(s, sp, answer, event.text);
         break;
       }
-      // "bas" / "ruko" while we are asking about pain still means "stop the session",
-      // not "I didn't understand the question".
-      if ((s.awaiting === "pain_before" || s.awaiting === "pain_probe") && candidates.some((c) => matchFeedback(c) === "stop")) {
+      if ((s.awaiting === "pain_before" || s.awaiting === "pain_probe") && candidates.some((c) => matchFeedback(c, callLocale(s)) === "stop")) {
         gentleStop(s, sp, event.text);
         break;
       }
@@ -630,11 +887,11 @@ export function step(state: EngineState, event: EngineEvent): StepResult {
 export function runScript(
   config: EngineConfig,
   script: (string | { keypad: string } | { silence: true } | { hangup: true })[],
-): { state: EngineState; turns: { speaker: "sahara" | "elder"; text: string; alt?: string }[] } {
+): { state: EngineState; turns: { speaker: "sahara" | "elder"; text: string; alt?: string; speak?: string }[] } {
   let res = step(createEngine(config), { type: "start" });
-  const turns: { speaker: "sahara" | "elder"; text: string; alt?: string }[] = [];
+  const turns: { speaker: "sahara" | "elder"; text: string; alt?: string; speak?: string }[] = [];
   const push = (lines: SpokenLine[]) =>
-    lines.forEach((l) => turns.push({ speaker: "sahara", text: l.text, alt: l.alt }));
+    lines.forEach((l) => turns.push({ speaker: "sahara", text: l.text, alt: l.alt, speak: l.speak }));
   push(res.lines);
   for (const item of script) {
     if (res.state.ended) break;

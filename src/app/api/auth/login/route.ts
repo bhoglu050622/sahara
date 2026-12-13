@@ -1,6 +1,6 @@
 import { withStore } from "@/lib/server/store";
 import { cookies } from "next/headers";
-import { normalizePhone, verifyMockOtp } from "@/lib/auth/otp";
+import { normalizePhone, verifyOtp } from "@/lib/auth/otp";
 import { issueSession, rememberedAccounts } from "@/lib/auth/issue-session";
 import { hydrateSnapshot } from "@/lib/auth/account-snapshot";
 import { readStore, updateStore } from "@/lib/server/store";
@@ -15,14 +15,10 @@ async function handlePOST(req: Request) {
 
   const phone = normalizePhone(body.phone);
   const otp = (body.otp ?? "").trim();
-  if (!body.demo && !verifyMockOtp(phone, otp)) {
-    return Response.json({ error: "Invalid OTP" }, { status: 401 });
-  }
-  if (body.demo && otp && !verifyMockOtp(phone, otp)) {
-    return Response.json({ error: "Invalid OTP" }, { status: 401 });
-  }
-  if (body.demo && !otp) {
-    verifyMockOtp(phone, "123456");
+  const effectiveOtp = body.demo && !otp ? "123456" : otp;
+  const verified = await verifyOtp(phone, effectiveOtp);
+  if (!verified.ok) {
+    return Response.json({ error: verified.error }, { status: verified.status });
   }
 
   let user = readStore().users.find((u) => u.phone === phone);
@@ -43,7 +39,7 @@ async function handlePOST(req: Request) {
       const u = data.users.find((x) => x.id === user.id);
       if (u) {
         u.uiLocale = uiLocale;
-        u.englishUi = uiLocale === "en";
+        u.englishUi = uiLocale === "en-IN";
       }
     });
   }

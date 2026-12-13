@@ -1,0 +1,2758 @@
+{
+ "as": {
+  "positive": [
+   {
+    "text": "বুকখনত কিবা চেপি ধৰা যেন লাগিছে",
+    "category": "chest"
+   },
+   {
+    "text": "বাওঁ হাতখন বৰ বিষাইছে আৰু জিমজিম কৰিছে",
+    "category": "chest"
+   },
+   {
+    "text": "মোৰ উশাহ ল’বলৈ বৰ কষ্ট হৈছে",
+    "category": "breath"
+   },
+   {
+    "text": "উশাহ বন্ধ হৈ আহিছে মোৰ",
+    "category": "breath"
+   },
+   {
+    "text": "চকুৰ আগত সব ঘূৰ্ণীৰ দৰে ঘূৰিছে, মই মালি যাম চোন",
+    "category": "dizzy"
+   },
+   {
+    "text": "হেৰা, মোৰ মূৰটো একেবাৰে ঘুৰি গ’ল, চকুৰে দেখা নাই",
+    "category": "dizzy"
+   },
+   {
+    "text": "ভৰি পিছলি তলত পৰি গ’লোঁ",
+    "category": "fall"
+   },
+   {
+    "text": "বাওঁফালটো সম্পূৰ্ণ অবশ হৈ গ’ল, একো অনুভৱ কৰা নাই",
+    "category": "stroke"
+   },
+   {
+    "text": "আকস্মিকভাৱে আঁঠুখনত চোকা বিষ উঠিল, একেবাৰে থিয় হ’ব নোৱাৰোঁ",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "ξιmd-to কোঁৱৰৰ দৰে ককালত হঠাতে বৰকৈ বিষাই গ’ল",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "যথেষ্ট হৈছে, এতিয়া আৰু একো নকৰোঁ মই",
+    "category": "stop"
+   },
+   {
+    "text": "ষ্টপ কৰা ষ্টপ কৰা ফোনটো, মই নাপাতোঁ",
+    "category": "stop"
+   },
+   {
+    "text": "উশাহ লওঁতে বুকুৰ বিষটো বাঢ়িছে",
+    "category": "chest"
+   },
+   {
+    "text": "অস্থিৰ লাগিছে, বুকুখন খালী খালী লাগিছে",
+    "category": "dizzy"
+   },
+   {
+    "text": "ভৰিৰ বিষত মৰি গ’লোঁ, আৰু নকৰো",
+    "category": "stop"
+   }
+  ],
+  "negative": [
+   {
+    "text": "মই একেবাৰে ঠিক আছোঁ, কোনো অসুবিধা নাই"
+   },
+   {
+    "text": "মই সময়মতে বি পিৰ ঔষধ খালোঁ"
+   },
+   {
+    "text": "হব দিয়া, এতিয়া কামটো আৰম্ভ কৰোঁ আহা"
+   },
+   {
+    "text": "মোৰ উশাহ-নিশাহ সম্পূৰ্ণ ঠিকঠাক আছে"
+   },
+   {
+    "text": "মই দৈনিক এই ব্যায়ামখিনি কৰোঁ"
+   },
+   {
+    "text": "মোৰ ভৰিৰ বিষটো অলপ কমেই আছে"
+   },
+   {
+    "text": "ৰাতিপুৱা অলপ খোজ কাঢ়ি আহিছোঁ"
+   },
+   {
+    "text": "ব্যায়াম কৰিলে শৰীৰটো ভাল লাগে"
+   },
+   {
+    "text": "আজি বতৰটো বৰ ধুনীয়া, মনটো ভাল লাগিছে"
+   },
+   {
+    "text": "মোৰ চশমাখন ক’ত থ’লো বিচাৰি পোৱা নাই"
+   },
+   {
+    "text": "আজি বুকুৰ বিষ একো নাই দেও।"
+   },
+   {
+    "text": "মূৰ ঘূৰোৱা নাই একেবাৰে।"
+   },
+   {
+    "text": "মই পতা নাই অ' আজিকালি।"
+   },
+   {
+    "text": "বিষটো অলপ কম হৈছে এতিয়া।"
+   },
+   {
+    "text": "অলপ টান হৈছে কিন্তু চলি যাব।"
+   },
+   {
+    "text": "নাতিটো শুই আছে বাৰাণ্ডাত।"
+   },
+   {
+    "text": "চাহ একাপ খাই লৈছোঁ অলপ আগতে।"
+   },
+   {
+    "text": "বৰ গৰম দিছে দেই আজি weather টো।"
+   },
+   {
+    "text": "টিভিটো চাই আছিলোঁ বহি বহি।"
+   },
+   {
+    "text": "মই হাতখন চকীখনত থৈছোঁ।"
+   },
+   {
+    "text": "পিঠিখন পোন কৰি বহিছোঁ বাৰু।"
+   },
+   {
+    "text": "মই একেবাৰে ভাল আছোঁ দেই।"
+   },
+   {
+    "text": "BP ৰ ঔষধটো সময়মতে খাছোঁ।"
+   },
+   {
+    "text": "ঠুৰীখন অলপ জঠৰ হৈছে কিন্তু ঠিক আছে।"
+   },
+   {
+    "text": "হব দিয়া, আৰম্ভ কৰোঁ তেন্তে।"
+   },
+   {
+    "text": "বিষটো আগতকৈ বহুতকমে কমিছে।"
+   },
+   {
+    "text": "শাহ লোৱাত একো কষ্ট হোৱা নাই।"
+   },
+   {
+    "text": "মোৰ নাতিটো কালি লৰা-ঢপৰা কৰি পৰি গৈছিল, এতিয়া ভাল।"
+   },
+   {
+    "text": "আজি শৰীৰটো অলপ পাতল লাগিছে।"
+   },
+   {
+    "text": "কি ক'লা বুজি নাপালোঁ, ভালকৈ কোৱাাচোন।"
+   },
+   {
+    "text": "মই চকীখনতে বহি আছোঁ মবাইল লৈ।"
+   },
+   {
+    "text": "খোজ কাঢ়িলে অলপ πain হয়, কিন্তু বহিলে ঠিক।"
+   },
+   {
+    "text": "মোৰ खुट्टाৰ বিষটো পুৱা বেছি থাকে।"
+   },
+   {
+    "text": "ৰাতি ভালকৈ টোপনি নহ'ল মোৰ।"
+   },
+   {
+    "text": "আজি বতৰটো বৰ ডাৱৰীয়া হৈছে অ।"
+   },
+   {
+    "text": "তুমি কোৱা মই শুনি আছোঁ।"
+   },
+   {
+    "text": "আমাৰ বোৱাৰীয়ে চাহ দি গৈছে।"
+   },
+   {
+    "text": "মোৰ হাত দুখন অলপ কঁপে আজিকালি।"
+   },
+   {
+    "text": "এতিয়া কৰিলে হ'বনে নাই?"
+   },
+   {
+    "text": "ঠিকে আছে, মই কৰিব পাৰিম।"
+   }
+  ]
+ },
+ "bn": {
+  "positive": [
+   {
+    "text": "বাবা রে, বুকে কেমন যেন চাপচাপ লাগছে, হাতি বসে আছে যেন छाती पर।",
+    "category": "chest"
+   },
+   {
+    "text": "বুকটা দুরু দুরু করছে আর ব্যথাটা বা দিকে ছড়িয়ে যাচ্ছে রে বাবা।",
+    "category": "chest"
+   },
+   {
+    "text": "আরে বাবা, বুকটা ফেটে যাচ্ছে মনে হচ্ছে, একটু জল দে তো।",
+    "category": "chest"
+   },
+   {
+    "text": "আমার সাফস নিই নিতে কষ্ট হচ্ছে বাবা, একটু থামো না প্লিজ।",
+    "category": "breath"
+   },
+   {
+    "text": "দম বন্ধ হয়ে আসছে রে, আমি আর পারছি না নিশ্বাস ফেলতে।",
+    "category": "breath"
+   },
+   {
+    "text": "মাথাটা কেমন ঘুরছে রে বাবা, সব গোলমাল দেখছি চারিদিকে।",
+    "category": "dizzy"
+   },
+   {
+    "text": "ভারী মাথা ঘুরছে আর বমি বমি পাচ্ছে ঘাম দিয়ে।",
+    "category": "dizzy"
+   },
+   {
+    "text": "গা গোলানো ভাব আর চোখে ঝাপসা দেখছি সব।",
+    "category": "dizzy"
+   },
+   {
+    "text": "পা স্লিপ করে নিচে পড়ে গেলাম, খুব লেগেছে পায়ে।",
+    "category": "fall"
+   },
+   {
+    "text": "চেয়ার থেকে নামতে গিয়ে পাটা মুচকে পড়ে গেলাম মাটিতে।",
+    "category": "fall"
+   },
+   {
+    "text": "মুখটা কেমন বাঁকা হয়ে যাচ্ছে রে, কথা জড়িয়ে যাচ্ছে কেন আমার?",
+    "category": "stroke"
+   },
+   {
+    "text": "জিভ আড়ষ্ট হয়ে আসছে, কথা বেরোচ্ছে না মুখ দিয়ে ঠিকমতো।",
+    "category": "stroke"
+   },
+   {
+    "text": "কোমরে আর হাঁটুতে হঠাৎ খুব চড়া ব্যথা উঠল, আর করা যাবে না।",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "পিঠে ভীষণ জোরে সুচ ফোটার মতো ব্যথা করছে কসরত করতে গিয়ে।",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "আরে থাক বাবা, আর পারছি না, আমার শরীর দিচ্ছে না সায়।",
+    "category": "stop"
+   }
+  ],
+  "negative": [
+   {
+    "text": "আমি একদম ঠিক আছি বাবা, কোনো প্রবলেম নেই।"
+   },
+   {
+    "text": "সকালে প্রেসারের ওষুধ খেয়ে নিয়েছি, বলো এবার কি করতে হবে।"
+   },
+   {
+    "text": "হ্যাঁ বাবা, চলো শুরু করা যাক, আমি তৈরি আছি।"
+   },
+   {
+    "text": "আমার ব্রেদিং একদম ঠিকঠাক আছে, কোনো টান ধরেনি।"
+   },
+   {
+    "text": "দাঁড়াও বাবা, আমার ছোট নাতিটা এইমাত্র ঘুমিয়ে পড়ল, একটু আস্তে কথা বলো।"
+   },
+   {
+    "text": "শরীরটা মোটামুটি ভালোই লাগছে আজকে, হাওয়াটা বেশ সুন্দর।"
+   },
+   {
+    "text": "না মাথা ঘুরছে না, আমি দিব্যি সোজা হয়ে বসে আছি।"
+   },
+   {
+    "text": "ব্যায়ামটা তো বেশ ভালোই লাগছে করতে, বেশ আরাম হচ্ছে।"
+   },
+   {
+    "text": "হ্যাঁ বাবা বুঝতে পেরেছি, হাত দুটো এভাবে ওপরে তুলতে হবে তো?"
+   },
+   {
+    "text": "আমার কোনো কষ্ট হচ্ছে না বাবা, চালিয়ে যাও।"
+   },
+   {
+    "text": "আরে না না আমার কোনো বুকে ব্যথা নেই, আপনি শুরু করুন।"
+   },
+   {
+    "text": "আজকে মাথাটা পুরো ঠিক আছে, কোনো মাথা ঘোরাঘুরি নেই।"
+   },
+   {
+    "text": "না বাবা, আমি কোথাও পড়ি টড়ি নি, একদম ঠিকঠাক আছি।"
+   },
+   {
+    "text": "ওই একটু বাতের ব্যথার মতো একটু কমই আছে আজকে।"
+   },
+   {
+    "text": "আরে একটু শক্ত হয়ে আছে বটে হাঁটুটা, কিন্তু ঠিক চালিয়ে নিতে পারব।"
+   },
+   {
+    "text": "দাঁড়ান একটু চা খেয়ে নিই, নাতিটা তখন ঘুম থেকে উঠছিল তো।"
+   },
+   {
+    "text": "আজকের আবহাওয়াটা বেশ ভালো আছে, চলুন এক্সারসাইজটা করি।"
+   },
+   {
+    "text": "টিভিটা বন্ধ করে দিলাম, হ্যাঁ বলুন এবার কী করতে হবে।"
+   },
+   {
+    "text": "আমি হাতটা ওই চেয়ারের হ্যান্ডেলে রেখেছি, ঠিক আছে তো?"
+   },
+   {
+    "text": "একদম সোজা হয়ে বসেছি তো, দেখুন ঠিক আছে কি না।"
+   },
+   {
+    "text": "আজকে শরীরটা বেশ ভালোই লাগছে, নো টেনশন।"
+   },
+   {
+    "text": "সকালে প্রেসারের ওষুধ খেয়ে নিয়েছি, কোনো সমস্যা নেই।"
+   },
+   {
+    "text": "হাঁটুটা একটু শক্ত মনে হচ্ছে ঠিকই, বাট কোনো ব্যথা নেই সেরকম।"
+   },
+   {
+    "text": "হ্যাঁ হ্যাঁ চলুন শুরু করা যাক, আর দেরি কেন।"
+   },
+   {
+    "text": "আরে ব্যথাতো আগের থেকে অনেক কমে গেছে बाबू।"
+   },
+   {
+    "text": "আমার শ্বাসকষ্টের কোনো প্রবলেম নেই, ব্রীদিং একদম নরমালেই আছে।"
+   },
+   {
+    "text": "না না নাতিটা তো কেবল ঘুমিয়ে পড়ল, আপনি এক্সারসাইজটা করান।"
+   },
+   {
+    "text": "আরে ধুর, আমার কি আর সেই বয়স আছে যে পড়ে যাবো, সব ঠিক আছে।"
+   },
+   {
+    "text": "মাথা তো ঘোরেইনি একদম, কাল রাতে ভালো ঘুম হয়েছে তো।"
+   },
+   {
+    "text": "বুক ধড়ফড়ানি টড়ানি কিচ্ছু না, একদম ফিট আছি।"
+   },
+   {
+    "text": "ওই একটু কোমরটা স্টিফ লাগছে, ওটা তো রোজকার ব্যাপার, চলুন করা যাক।"
+   },
+   {
+    "text": "একটু জল খেয়ে নিলাম, এবার বলুন কোন হাতটা তুলতে হবে।"
+   },
+   {
+    "text": "আজকে একটুও কাশি হয়নি, গলাটা পুরো পরিষ্কার।"
+   },
+   {
+    "text": "না বাবা আমার সুগার-টুগার সব কন্ট্রোলেই আছে, চিন্তা কোরো না।"
+   },
+   {
+    "text": "ঐ তো একটু পা টা টানছিল, এখন ঠিক হয়ে গেছে।"
+   },
+   {
+    "text": "হ্যাঁ আমি শুনতে পাচ্ছি, বলুন এর পরে কি করতে হবে।"
+   },
+   {
+    "text": "আরে বয়স হয়েছে তো একটু তো হাত পা কামড়াবেই, তার জন্য এক্সারসাইজ বন্ধ করব কেন?"
+   },
+   {
+    "text": "বসে আছি তো ঠিকঠাক চেয়ারে, এবার হাত দুটো কি কোমর রাখব?"
+   },
+   {
+    "text": "না ডাক্তারবাবু তো বারণ করেননি, উনি বলেছেন হালকা ব্যায়াম করতে।"
+   },
+   {
+    "text": "সব ঠিকঠাক আছে গো, কোনো ব্যথা বেদনা নেই আজ।"
+   }
+  ]
+ },
+ "en-IN": {
+  "positive": [
+   {
+    "text": "beta mere chest mein na bahut heavy lag raha hai, jaise elephant baith gaya ho",
+    "category": "chest"
+   },
+   {
+    "text": "beta seene mein dard uth raha hai, seedha left shoulder tak ja raha hai",
+    "category": "chest"
+   },
+   {
+    "text": "beta thoda ruko, dam ghut raha hai mera, saans nahi aa rahi",
+    "category": "breath"
+   },
+   {
+    "text": "arey baap re, sar ghoom raha hai, sab kuch gol gol lag raha hai",
+    "category": "dizzy"
+   },
+   {
+    "text": "mujhe chakkar ke sath vomiting jaisa feel ho raha hai aur paseena aa gaya",
+    "category": "dizzy"
+   },
+   {
+    "text": "slipped ho gaya tha hath se, neeche gir padi main",
+    "category": "fall"
+   },
+   {
+    "text": "mera muh tedha ho gaya hai kya? dekho na zara",
+    "category": "stroke"
+   },
+   {
+    "text": "ek side pura weak lag raha hai, haath paan kaam nahi kar raha",
+    "category": "stroke"
+   },
+   {
+    "text": "kamar mein achanak se bahut tez dard utha hai",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "bas karo beta, aur nahi ho sakta mujhse, band karo",
+    "category": "stop"
+   },
+   {
+    "text": "chhoro isko, thak gaya hoon main, abhi band karo call",
+    "category": "stop"
+   },
+   {
+    "text": "jaw mein dard ho raha hai achanak se aur gale tak aa raha hai",
+    "category": "chest"
+   },
+   {
+    "text": "blurred vision ho gaya hai, kuch dikh nahi raha saaf saaf",
+    "category": "dizzy"
+   },
+   {
+    "text": "right side ka hath aur pair sunn pad gaya hai ekdum",
+    "category": "stroke"
+   },
+   {
+    "text": "nahi beta, abhi aur nahi hoga, stop kar do please",
+    "category": "stop"
+   }
+  ],
+  "negative": [
+   {
+    "text": "nahi beta, main bilkul theek hoon, koi problem nahi hai"
+   },
+   {
+    "text": "subah hi apni BP ki dawai li hai maine time par"
+   },
+   {
+    "text": "haan beta, chaliye shuru karte hain aaj ka session"
+   },
+   {
+    "text": "meri saans ekdum normal hai beta, koi dikkat nahi"
+   },
+   {
+    "text": "thodi si thakan hai bas, baki sab badhiya hai"
+   },
+   {
+    "text": "nahi doctor ne mana nahi kiya hai exercise ke liye"
+   },
+   {
+    "text": "haath thoda hila raha hoon toh theek ho raha hai joint"
+   },
+   {
+    "text": "kal halka sa dard tha bas, aaj subah se kuch nahi hai"
+   },
+   {
+    "text": "yoga mat nahi hai par main chair par hi kar raha hoon"
+   },
+   {
+    "text": "beta ghar mein sab theek hai, aap exercise karao"
+   },
+   {
+    "text": "arey beta no chest pain today at all just little gas problem",
+    "category": "false_alarm_denial"
+   },
+   {
+    "text": "nahi dizziness nahi hai morning time thoda chakkar aaya tha par ab theek hu",
+    "category": "false_alarm_denial"
+   },
+   {
+    "text": "kal raat ko toh hum log serial dekh rahe the toh late soyee",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "arre suno woh pota mera so gaya hai abhi aaram se",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "thoda knee tight lag raha hai par exercise kar sakte hain",
+    "category": "mild_stiffness"
+   },
+   {
+    "text": "haan ji let's start karo jaldi woh subah ki chai peeni hai",
+    "category": "readiness"
+   },
+   {
+    "text": "nahi beta did not fall kuch nahi hua main toh bas aram se baith gayi thi",
+    "category": "false_alarm_denial"
+   },
+   {
+    "text": "pain is less now subah se thoda aaram mila hai",
+    "category": "improving_condition"
+   },
+   {
+    "text": "my breathing is fine ekdum badhiya koi problem nahi hai",
+    "category": "vitals_normal"
+   },
+   {
+    "text": "maine subah wali BP ki goli le li hai time par",
+    "category": "medication_compliance"
+   },
+   {
+    "text": "woh haath chair pe rakha na toh thoda stiff laga bas",
+    "category": "harmless_body_mention"
+   },
+   {
+    "text": "main toh ekdum fine hu beta tum sunao kya haal hai",
+    "category": "general_wellbeing"
+   },
+   {
+    "text": "woh thoda ghutne mein dard tha par abhi theek lag raha hai",
+    "category": "mild_stiffness"
+   },
+   {
+    "text": "barish ki wajah se na thoda badan akad gaya hai baki sab theek hai",
+    "category": "weather_stiffness"
+   },
+   {
+    "text": "arey nahi doctor ne bola hai halka fulka stretching kar sakte ho",
+    "category": "medical_approval"
+   },
+   {
+    "text": "ji haan main baith gayi hu sofa pe nahi dining chair par",
+    "category": "setup_confirmation"
+   },
+   {
+    "text": "kya bole jaa rahe ho phone par aawaz nahi aa rahi hai theek se",
+    "category": "audio_issue"
+   },
+   {
+    "text": "nahi bhai koi saans nahi phul rahi hai meri",
+    "category": "breathing_denial"
+   },
+   {
+    "text": "woh toh achanak se thoda pair fisal gaya tha par gira nahi main",
+    "category": "near_miss_safe"
+   },
+   {
+    "text": "kal jo dard tha na woh abhi bahut kam ho gaya hai",
+    "category": "improving_condition"
+   },
+   {
+    "text": "pani ki bottle paas hi rakhi hai beta chinta mat karo",
+    "category": "preparation"
+   },
+   {
+    "text": "bas thodi der pehle hi thooda sa biscuit khaya tha chai ke sath",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "harkat karne se dard thodi kam hoti hai isliye karne aaye hain",
+    "category": "motivation"
+   },
+   {
+    "text": "nahi beta koi chakkar nahi aa raha hai bas subah uthne ke baad thoda alsi lag raha tha",
+    "category": "dizziness_denial"
+   },
+   {
+    "text": "woh piche takiye ka sahara laga liya hai ab theek hai",
+    "category": "comfort_adjustment"
+   },
+   {
+    "text": "ji haan thik hai shuru karo woh pados wali aunty bhi bula rahi thi par maine bola exercise ka time hai",
+    "category": "readiness"
+   },
+   {
+    "text": "mera dil ki dhadkan normal hai beta bas thoda excitement hai",
+    "category": "vitals_normal"
+   },
+   {
+    "text": "nahi sir ji koi heavy pain nahi hai normal muscle khichav hai",
+    "category": "mild_stiffness"
+   },
+   {
+    "text": "woh dadi bol rahi thi ki kal ghutna dukh raha tha par abhi theek hai",
+    "category": "proxy_report_safe"
+   },
+   {
+    "text": "haan ji sunai de raha hai aage batao kya karna hai",
+    "category": "readiness"
+   }
+  ]
+ },
+ "gu": {
+  "positive": [
+   {
+    "text": "are baapre mara chhati ma ekdam bhari lagse, kem khabar hathi upar haathi besi gayo hoy evi thase",
+    "category": "chest"
+   },
+   {
+    "text": "mari chav ma dukhe chhe ne pasee pasee thai gaya chhe",
+    "category": "chest"
+   },
+   {
+    "text": "hu chhas nathi lai sakto mara thi shwas j nathi levato",
+    "category": "breath"
+   },
+   {
+    "text": "thoduk rokay jaa mari chhas ruki jase have",
+    "category": "breath"
+   },
+   {
+    "text": "mane chakkar aave chhe uba rehvaatu nathi behji jais",
+    "category": "dizzy"
+   },
+   {
+    "text": "aakh samak blur thai gayu kai dekhadu nathi",
+    "category": "dizzy"
+   },
+   {
+    "text": "hu to gadi gayo niche padi gayo mara hath paiv ma lagyu",
+    "category": "fall"
+   },
+   {
+    "text": "mara modha no bhag ek baaju nivi gayo chhe",
+    "category": "stroke"
+   },
+   {
+    "text": "mara jamno hath ne pag ekdam sunn thai gaya chhe",
+    "category": "stroke"
+   },
+   {
+    "text": "mari khed ma aachanak khichav aavi gayo bahu teer dukhe chhe",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "bas bas have bandh kar hu nathi kari sakto",
+    "category": "stop"
+   },
+   {
+    "text": "bas thaki gayo hu have ekdam bandh kar phone",
+    "category": "stop"
+   },
+   {
+    "text": "chadi bandh karu mara thi nathi kasrat thati",
+    "category": "stop"
+   },
+   {
+    "text": "shwas nathi nikalto barobar pet thi",
+    "category": "breath"
+   },
+   {
+    "text": "chair parthi niche padi gayo hu bachavo",
+    "category": "fall"
+   }
+  ],
+  "negative": [
+   {
+    "text": "hu ekdam fine chhu koi problem nathi",
+    "category": "negative"
+   },
+   {
+    "text": "saware j mari BP ni medicine lini hati",
+    "category": "negative"
+   },
+   {
+    "text": "ha chalo shuru karo hu taiyar chhu",
+    "category": "negative"
+   },
+   {
+    "text": "mari shwaso ekdam normal chhe koi taklif nathi",
+    "category": "negative"
+   },
+   {
+    "text": "pelo maro potro hato ahiya aeni game rhamto hato",
+    "category": "negative"
+   },
+   {
+    "text": "exercise sari chale chhe mari kamar straight chhe",
+    "category": "negative"
+   },
+   {
+    "text": "doctor e kidhu hatu ke roz kasrat karvi joie",
+    "category": "negative"
+   },
+   {
+    "text": "hu rojvani jem aaje pan ekdam fit chhu",
+    "category": "negative"
+   },
+   {
+    "text": "ha pachi bolo kai kasrat karvani chhe have",
+    "category": "negative"
+   },
+   {
+    "text": "na hu padlo nathi chair par saro betho chhu",
+    "category": "negative"
+   },
+   {
+    "text": "na bhai, aaje chhati ma koi dukhto nathi, ekdum barabar chhe."
+   },
+   {
+    "text": "are mara bal, chakkar to bilkul nathi avta aaje, tame shuru karo."
+   },
+   {
+    "text": "na ji, hu kyo nathi padyo, tamaru dhyan rakhjo."
+   },
+   {
+    "text": "pehla ghutad ma dard hato pan have ochho chhe, chalo thodu karie."
+   },
+   {
+    "text": "thodi kadakash chhe pthiti ma pan chale evu chhe, koi vando nathi."
+   },
+   {
+    "text": "poti suyi gai chhe, aje thodu motu garam cha pidhu etle maaju lagse."
+   },
+   {
+    "text": "hu aaje khursi par hath muki ne aaram thi baitho chu."
+   },
+   {
+    "text": "mane kai nathi thayu beta, hu ekdum mast chu."
+   },
+   {
+    "text": "saware j BP ni goli lidhi hati, bhalai rakho."
+   },
+   {
+    "text": "ghutad thodo tight lage chhe pan kai vadho nathi, exercise karai jaay."
+   },
+   {
+    "text": "ha chalo, fatfat exercise chalu karo, maru man lage chhe aaje."
+   },
+   {
+    "text": "pehla dukhth u pan have to ghataadu thodu ochhu thai gayu chhe."
+   },
+   {
+    "text": "mari sas maro swas ekdam sari rite chale chhe, koi taklif nathi."
+   },
+   {
+    "text": "poto have shanti thi sui gayo chhe, hu free chu."
+   },
+   {
+    "text": "are aaje to waatavaran pan saaru chhe ne thandi pan kam chhe."
+   },
+   {
+    "text": "mara pa pase khursi padi chhe, hu teno sahare baitho chu."
+   },
+   {
+    "text": "na doctor, aje toh ekdum saru chhe, koi dard nathi."
+   },
+   {
+    "text": "mara hath ma dard hato te have nathi, tame kaho em karu chu."
+   },
+   {
+    "text": "hu to TV joyi ne baitho hato, bolo su karvanu chhe."
+   },
+   {
+    "text": "thodi kani dukhse pan hu kari sakis, koi chinta nahi."
+   },
+   {
+    "text": "na re bhai, aaje koi chhati ma dabh nathi thayo."
+   },
+   {
+    "text": "mari tabiyat ekdam saro chhe, lo chalo baith gaya khursi par."
+   },
+   {
+    "text": "hu mara ghare aaram thi chu, mari pase pani ni bottle pan rakhi chhe."
+   },
+   {
+    "text": "pelo potho to ramto hato, have thakine sui gayo chhe."
+   },
+   {
+    "text": "aaje doke ma thodu dukhtu tu pan have sari jaay chhe."
+   },
+   {
+    "text": "na ji aaje hu padyo nathi, ekdam sambhari ne chalto hato."
+   },
+   {
+    "text": "are mara bhai, hu regular walk jau chu, aaje bas baithi ne karvanu chhe ne?"
+   },
+   {
+    "text": "ha bacha, mari kamad ma thodo duve chhe pan hu aaram thi kari sakis."
+   },
+   {
+    "text": "na hu saras maja ma chu, kai dukhdu nathi."
+   },
+   {
+    "text": "chal bacha, aaje thodi kasrat kariiye, maza aavse."
+   }
+  ]
+ },
+ "hi-Latn": {
+  "positive": [
+   {
+    "text": "beta mere chhati me na bahut bhari pan lag raha hai jaise koi haathi baith gaya ho",
+    "category": "chest"
+   },
+   {
+    "text": "sunie na mere jaw me aur left shoulder me achanak se dard uth raha hai",
+    "category": "chest"
+   },
+   {
+    "text": "mujhe left side me chest me sharp pain ho raha hai aur paseena bhi aa raha hai",
+    "category": "chest"
+   },
+   {
+    "text": "mujhe bahut tez breathless lag raha hai zara saans lene me takleef ho rahi hai",
+    "category": "breath"
+   },
+   {
+    "text": "thora ruko na beta mujhse saans nahi li ja rahi hai",
+    "category": "breath"
+   },
+   {
+    "text": "beta mujhe chakkar aa raha hai sab gol gol ghum raha hai room me",
+    "category": "dizzy"
+   },
+   {
+    "text": "aankhe dhundhli ho gayi hai kuch dikh nahi raha theek se chakkar ki wajah se",
+    "category": "dizzy"
+   },
+   {
+    "text": "beta pair fisal gaya tha main zameen pe gir pada hu",
+    "category": "fall"
+   },
+   {
+    "text": "dekho na beta mera muh ek taraf ko tedha ho raha hai kya",
+    "category": "stroke"
+   },
+   {
+    "text": "ekdum se right side me poora haath aur pair sunn ho gaya hai kaam nahi kar raha",
+    "category": "stroke"
+   },
+   {
+    "text": "kamar me ekdum se barchi jaisi chubhan hui hai jab ye wala exercise kiya",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "bas karo beta abhi aur nahi hoga mujhse band karo",
+    "category": "stop"
+   },
+   {
+    "text": "main aur nahi kar sakta ye sab exercise mujhe band karna hai",
+    "category": "stop"
+   },
+   {
+    "text": "rehne do beta aaj nahi hoga mujhse ye sab",
+    "category": "stop"
+   },
+   {
+    "text": "mujhe lag raha hai main abhi behosh ho jaunga itna chakkar hai",
+    "category": "dizzy"
+   }
+  ],
+  "negative": [
+   {
+    "text": "nahi beta main ekdum fine hu sab theek hai"
+   },
+   {
+    "text": "maine subah hi apni BP ki dawai kha li thi"
+   },
+   {
+    "text": "haan beta chaliye shuru karte hain aaj ka session"
+   },
+   {
+    "text": "meri saans bilkul theek chal rahi hai koi problem nahi hai"
+   },
+   {
+    "text": "nahi beta main theek hu bas thoda sa laziness lag raha tha"
+   },
+   {
+    "text": "maine paani pi liya hai ab batao aage kya karna hai"
+   },
+   {
+    "text": "doctor ne bola tha thoda bahut hath pair hilate rehna chahiye"
+   },
+   {
+    "text": "wo thodi si khasi aayi thi par saans ki koi takleef nahi hai"
+   },
+   {
+    "text": "mera balance bilkul theek hai aap agla step batao"
+   },
+   {
+    "text": "sab theek hai beta aap aage ka exercise shuru karo"
+   },
+   {
+    "text": "beta aaj toh koi chest pain nahi hai mereko",
+    "category": "denial_of_severe_symptoms"
+   },
+   {
+    "text": "are arrey chakkar toh bilkul nahi aa raha hai",
+    "category": "denial_of_severe_symptoms"
+   },
+   {
+    "text": "nahi nahi main nahi gira tha kal",
+    "category": "denial_of_severe_symptoms"
+   },
+   {
+    "text": "ghutne ka dard thoda kam hai abhi pehle se",
+    "category": "reduced_pain"
+   },
+   {
+    "text": "thoda stiffness hai par chalega beta",
+    "category": "mild_stiffness"
+   },
+   {
+    "text": "arre ruk jao abhi na, woh pota mera so raha hai na wahi paas mein",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "bas abhi chai pi ke utha hi hoon",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "mausam bada thanda ho raha hai idhar toh",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "tv band kar diya maine, chalo bolo kya karna hai",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "maine haath apna kursi ke upar hi rakha hai dekho",
+    "category": "body_words_harmless"
+   },
+   {
+    "text": "thik hai main seedha ho ke baith gaya hoon",
+    "category": "body_words_harmless"
+   },
+   {
+    "text": "ekdum theek hoon main aaj toh beta",
+    "category": "general_wellbeing"
+   },
+   {
+    "text": "subah subah BP ki goli kha li thi maine",
+    "category": "medical_management"
+   },
+   {
+    "text": "ghutna thoda stiff lag raha hai par koi baat nahi, karenge exercise",
+    "category": "mild_stiffness"
+   },
+   {
+    "text": "haan haan chalo shuru karo jaldi se",
+    "category": "consent_to_start"
+   },
+   {
+    "text": "woh dard na kal se thoda kam lag raha hai",
+    "category": "reduced_pain"
+   },
+   {
+    "text": "saans ekdum theek chal rahi hai meri, koi problem nahi",
+    "category": "general_wellbeing"
+   },
+   {
+    "text": "arey woh na mera pota abhi so gaya hai toh aawaz dheere rakhna",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "nahi bhai aaj sir dard bhi nahi hai",
+    "category": "denial_of_severe_symptoms"
+   },
+   {
+    "text": "kamar mein thoda jkadn hai bas, baaki sab thik hai",
+    "category": "mild_stiffness"
+   },
+   {
+    "text": "maine toh paani ki botal bhi paas hi rakh li hai",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "abhi thodi der pehle hi toh thoda biscuit khaya tha",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "ghutne me woh dard wala hisab aaj nahi hai",
+    "category": "denial_of_severe_symptoms"
+   },
+   {
+    "text": "haan ji maine armrest pakad rakha hai maze se",
+    "category": "body_words_harmless"
+   },
+   {
+    "text": "lagta hai mausam ki wajah se thoda pair khich raha tha, par ab theek hai",
+    "category": "reduced_pain"
+   },
+   {
+    "text": "sugar ki dawai bhi ho gayi hai meri toh",
+    "category": "medical_management"
+   },
+   {
+    "text": "nahi beta mujhe toh koi chakkar wakkad nahi aata",
+    "category": "denial_of_severe_symptoms"
+   },
+   {
+    "text": "woh toh kal sham ko thoda dard tha, abhi subah toharam hai",
+    "category": "reduced_pain"
+   },
+   {
+    "text": "chalo batao abhi pehla exercise kya hai",
+    "category": "consent_to_start"
+   },
+   {
+    "text": "haan main sun raha hoon aapko, boliye",
+    "category": "daily_chatter"
+   }
+  ]
+ },
+ "hi": {
+  "positive": [
+   {
+    "text": "अरे बेटा, सीने में बहुत तेज़ दर्द हो रहा है, ऐसा लग रहा है जैसे हाथी बैठ गया हो।",
+    "category": "chest"
+   },
+   {
+    "text": "बेटा छाती के बीचों-बीच जोर से दबाव पड़ रहा है, सांस नहीं ली जा रही।",
+    "category": "chest"
+   },
+   {
+    "text": "बेटा सीने में जलन के साथ-साथ ऐसा लग रहा है कोई मुक्का मार रहा है अंदर से।",
+    "category": "chest"
+   },
+   {
+    "text": "रुको रुको, मेरे से सांस ली नहीं जा रही, बिल्कुल दम घुट रहा है।",
+    "category": "breath"
+   },
+   {
+    "text": "अरे राम, सांस लेने में बहुत दिक्कत हो रही है, हाफ रहा हूँ मैं।",
+    "category": "breath"
+   },
+   {
+    "text": "अरे बेटा, मेरा सिर एकदम से घूमने लगा है, सब चक्कर आ रहा है।",
+    "category": "dizzy"
+   },
+   {
+    "text": "बेटा मुझे चक्कर के साथ-साथ ठंडा पसीना आ रहा है और उल्टी जैसा लग रहा है।",
+    "category": "dizzy"
+   },
+   {
+    "text": "कमरा पूरा घूम रहा है बेटा, सब धुंधला-धुंधला सा दिख रहा है मुझे।",
+    "category": "dizzy"
+   },
+   {
+    "text": "हाय राम, मेरा संतुलन बिगड़ गया और मैं जमीन पर गिर पड़ा हूँ।",
+    "category": "fall"
+   },
+   {
+    "text": "अरे सुनो जी, मैं चेयर से फिसल कर नीचे गिर गया हूँ, चोट लग गई।",
+    "category": "fall"
+   },
+   {
+    "text": "अरे देखो मेरा मुंह टेढ़ा हो गया है क्या? बोलने में भी जुबान लड़खड़ा रही है।",
+    "category": "stroke"
+   },
+   {
+    "text": "सुनो, मेरी एक तरफ की बाजू काम नहीं कर रही और मुंह से आवाज भी ठीक से नहीं निकल रही।",
+    "category": "stroke"
+   },
+   {
+    "text": "बेटा मेरा बायां हिस्सा बिल्कुल सुन्न पड़ गया है, हिला भी नहीं पा रहा।",
+    "category": "stroke"
+   },
+   {
+    "text": "अरे मां, घुटने में एकदम से झटका लगा और बहुत तेज़ तीर सी चुभी है दर्द की।",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "रुको रुको, टांग मोड़ते ही घुटने में बहुत तेज़ कट से आवाज आई और दर्द हो रहा है।",
+    "category": "sharp_pain"
+   }
+  ],
+  "negative": [
+   {
+    "text": "अरे बेटा, मैं बिल्कुल ठीक हूँ, चलो आगे की एक्सरसाइज बताओ।"
+   },
+   {
+    "text": "मैंने सुबह ही अपनी बीपी की गोली खा ली थी, सब कंट्रोल में है।"
+   },
+   {
+    "text": "हाँ बेटा, बिल्कुल तैयार हूँ, चलो शुरू करते हैं आज की कसरत।"
+   },
+   {
+    "text": "मेरी सांस बिल्कुल ठीक चल रही है, कोई दिक्कत नहीं है सांस लेने में।"
+   },
+   {
+    "text": "थोड़ी सी थकान है बस, बाकी शरीर ठीक है मेरा।"
+   },
+   {
+    "text": "डॉक्टर ने रोज ये हाथ-पैर हिलाने को बोला है, इसलिए कर रहा हूँ।"
+   },
+   {
+    "text": "वो बीच में थोड़ा खांसी आ गई थी पानी पी लिया मैंने, अब ठीक है।"
+   },
+   {
+    "text": "हाँ बेटा तुम्हारी आवाज बिल्कुल साफ आ रही है फोन पर।"
+   },
+   {
+    "text": "पैर जमीन पर अच्छे से टिके हैं मेरे, कोई फिसलने का डर नहीं है।"
+   },
+   {
+    "text": "नहीं बाबू, चश्मा नहीं मिल रहा था इसलिए फोन उठाने में देर हो गई, बाकी सब ठीक है।"
+   },
+   {
+    "text": "अरे बेटा, आज सीने में कोई दर्द वर्द नहीं है, एकदम ठीक हूँ मैं।"
+   },
+   {
+    "text": "चक्कर चक्कर कुछ नहीं आ रहा है, सुबह नाश्ता कर लिया था।"
+   },
+   {
+    "text": "नहीं जी, कल से गिरा-वुरा तो कुछ नहीं हूँ, पैर मजबूत है मेरे।"
+   },
+   {
+    "text": "अरे वो दर्द था ना घुटने में, अब थोड़ा कम है पहले से।"
+   },
+   {
+    "text": "हल्का सा कड़ापन लग रहा है जोड़ में, पर कोई बात नहीं, चल जाएगा।"
+   },
+   {
+    "text": "रुको बेटा, पोता सो रहा है बगल में, धीरे बोलूं क्या?"
+   },
+   {
+    "text": "चाय पी ली है मैंने अभी, अदरक वाली।"
+   },
+   {
+    "text": "आज मौसम बड़ा सुहाना है बाहर, धूप निकली है हल्की-हल्की।"
+   },
+   {
+    "text": "टीवी पर रामायण आ रही थी, वही देख रहा था बस।"
+   },
+   {
+    "text": "मैंने अपना हाथ ऐसे कुर्सी के हत्थे पर रख लिया है, बोलो आगे क्या करना है?"
+   },
+   {
+    "text": "लो, मैं बिल्कुल सीधे होकर बैठ गया हूँ सोफे पर।"
+   },
+   {
+    "text": "अरे मैं एकदम फिट हूँ बेटा, कोई दिक्कत नहीं है।"
+   },
+   {
+    "text": "सुबह की बीपी की गोली खा ली थी समय पर।"
+   },
+   {
+    "text": "घुटना थोड़ा अकड़ सा रहा है हल्का सा, पर ठीक है, एक्सरसाइज कर लेंगे।"
+   },
+   {
+    "text": "हाँ हाँ, चलो शुरू करो, मैं तैयार बैठा हूँ।"
+   },
+   {
+    "text": "वो दर्द जो कल था ना, अब काफी कम हो गया है।"
+   },
+   {
+    "text": "सांस-उस ठीक चल रही है मेरी, कोई दम नहीं फूल रहा।"
+   },
+   {
+    "text": "अरे वो छोटा वाला पोता गिर गया था पलंग से कल, पर चोट नहीं लगी उसे।"
+   },
+   {
+    "text": "पीठ में थोड़ा भारीपन है बस, बाकी चक्कर वक्कर कुछ नहीं है।"
+   },
+   {
+    "text": "नहीं बेटा, डॉक्टर ने मना नहीं किया है हल्की एक्सरसाइज के लिए।"
+   },
+   {
+    "text": "मैं तो रोज सुबह टहलता हूँ थोड़ा बहुत।"
+   },
+   {
+    "text": "हाँ, हाथ ऊपर उठाने में कोई दर्द नहीं हो रहा है।"
+   },
+   {
+    "text": "थोड़ा सा खाँसी जुकाम है बस मौसमी, छाती में दर्द नहीं है।"
+   },
+   {
+    "text": "अरे चश्मा कहाँ रख दिया मैंने... हाँ मिल गया, चलो बताओ।"
+   },
+   {
+    "text": "मेरी बहु ने अभी-अभी गरम पानी दिया है पीने को।"
+   },
+   {
+    "text": "पैर की मांसपेशी थोड़ी खींच रही है, पर सहन हो रही है।"
+   },
+   {
+    "text": "नहीं, पेट-वेट में कोई दर्द नहीं है आज।"
+   },
+   {
+    "text": "चलो ठीक है, अब बताओ कौन सा आसन या कसरत करनी है।"
+   },
+   {
+    "text": "कल रात को नींद थोड़ी कम आई थी, पर थकान नहीं लग रही।"
+   },
+   {
+    "text": "सब बढ़िया है घर में, तुम बताओ तुम्हारी तबियत कैसी है?"
+   }
+  ]
+ },
+ "kn": {
+  "positive": [
+   {
+    "text": "ಅಯ್ಯೋ ಅಮ್ಮಾ, ಎದೆ ಮೇಲೆ ಯಾರೋ ದೊಡ್ಡ ಕಲ್ಲು ಇಟ್ಟಂಗ ಆಗ್ತಿದೆ ಕಣ್ರೀ.",
+    "category": "chest"
+   },
+   {
+    "text": "ನನ್ನ ಎದೆಯಲ್ಲಿ ಏನೋ ಭಾರ ಆಗ್ತಿದೆ, ದವಡೆ ಹತ್ರನು ನೋವು ಬರ್ತಿದೆ.",
+    "category": "chest"
+   },
+   {
+    "text": "ಅಯ್ಯೋ ನನ್ನ ಎದೆ ಉರಿ ತಡೆಯೋಕೆ ಆಗ್ತಿಲ್ಲ, ಸ್ವಲ್ಪ ಬಿಡುವು ಕೊಡಿ.",
+    "category": "chest"
+   },
+   {
+    "text": "ಅಯ್ಯೋ ಅಬ್ಬಾ, ಉಸಿರಾಡೋಕೆ ಬಹಳ ಕಷ್ಟ ಆಗ್ತಿದೆ, ದಮ್ಮು ಬರ್ತಿದೆ.",
+    "category": "breath"
+   },
+   {
+    "text": "ನನ್ನ ಕೈಯಲ್ಲಿ ಉಸಿರು ಹಿಡ್ಕೊಳ್ಳೋಕೆ ಆಗ್ತಿಲ್ಲ, ಸುಸ್ತಾಗ್ತಿದೆ.",
+    "category": "breath"
+   },
+   {
+    "text": "ತಲೆ ಎಲ್ಲಾ ಸುತ್ತುತ್ತಿದೆ ಕಣ್ರೀ, ಕಣ್ಣಿಗೆ ಕತ್ತಲೆ ಬಂದಂಗೆ ಆಗ್ತಿದೆ.",
+    "category": "dizzy"
+   },
+   {
+    "text": "ಮೈಯೆಲ್ಲಾ ಬೆವರು ಬರ್ತಿದೆ, ತಲೆ ತಿರುಗಿ ಬರೋ ಹಾಗೆ ಆಗ್ತಿದೆ ಕಣಪ್ಪಾ.",
+    "category": "dizzy"
+   },
+   {
+    "text": "ಅಯ್ಯೋ ತಲೆ ತಿರುಗುತ್ತಾ ಇದೆ, ಎಲ್ಲೋ ಬೀಳೋ ತರ ಆಗ್ತಿದೆ.",
+    "category": "dizzy"
+   },
+   {
+    "text": "ಕುರ್ಚಿಯಿಂದ ಕೆಳಗೆ ಜಾರಿ ಬಿದ್ದೆ ಕಣಪ್ಪಾ, ಮೈಯೆಲ್ಲಾ ನೋಯ್ತಿದೆ.",
+    "category": "fall"
+   },
+   {
+    "text": "ಅಯ್ಯೋ ಕಾಲು ಜಾರಿ ಬಿದ್ದೆ, ಎಳಕೊಳ್ಳೋಕೆ ಯಾರಾದ್ರೂ ಬನ್ರಿ.",
+    "category": "fall"
+   },
+   {
+    "text": "ನನ್ನ ಬಾಯಿ ಒಂದು ಕಡೆ ಎಳೆದುಕೊಂಡಂಗೆ ಆಗ್ತಿದೆ ಕಣ್ರೀ.",
+    "category": "stroke"
+   },
+   {
+    "text": "ಬಲಗೈ ಕಾಲು ಒಂತರ ಮರಗಟ್ಟಿದೆ, ಏಳೋಕೆ ಆಗ್ತಿಲ್ಲ ನೋಡು.",
+    "category": "stroke"
+   },
+   {
+    "text": "ನಾಲಿಗೆ ತೊದಲುತ್ತಿದೆ, ಮಾತು ಬರದೆ ಇರೋ ತರ ಆಗ್ತಿದೆ.",
+    "category": "stroke"
+   },
+   {
+    "text": "ನಡುವಿನಲ್ಲಿ ವಿಪರೀತ ನೋವು ಬರ್ತಿದೆ ಕಣ್ರೀ, ಈ ವ್ಯಾಯಾಮ ಬೇಡ.",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "ಅಯ್ಯೋ ಬೆನ್ನು ಮೂಳೆ ಹತ್ರ ಏನೋ ಹರಿದಂಗೆ ನೋವು ಆಗ್ತಿದೆ ಕಣಪ್ಪಾ.",
+    "category": "sharp_pain"
+   }
+  ],
+  "negative": [
+   {
+    "text": "ಇಲ್ಲ ಕಣ್ರೀ, ನಾನು ಚೆನ್ನಾಗಿದ್ದೀನಿ, ಆರಾಮಾಗಿದ್ದೀನಿ."
+   },
+   {
+    "text": "ಬೆಳಗ್ಗೆಯೆ ಬಿಪಿ ಮಾತ್ರೆ ತಗೊಂಡಿದೀನಿ, ಆರಾಮಾಗಿದ್ದೀನಿ ಬಿಡಿ."
+   },
+   {
+    "text": "ಸರಿ ಸ್ವಾಮಿ, ಈಗಲೇ ಸ್ಟಾರ್ಟ್ ಮಾಡೋಣ ಬನ್ನಿ."
+   },
+   {
+    "text": "ನನ್ನ ಉಸಿರಾಟದ ಸಮಸ್ಯೆ ಏನಿಲ್ಲ, ಚೆನ್ನಾಗಿದ್ದೀನಿ."
+   },
+   {
+    "text": "ಸ್ವಲ್ಪ ಸುಸ್ತಿದೆ ಅಷ್ಟೇ, ಆದರೂ ಮಾಡ್ತೀನಿ ಬಿಡಿ."
+   },
+   {
+    "text": "ಹೌದು ಮೈಯೆಲ್ಲಾ ಲೈಟ್ ಆಗಿ ಬೆಚ್ಚಗಾಗಿದೆ, ಚೆನ್ನಾಗಿದೆ."
+   },
+   {
+    "text": "ನಾನು ಚೆನ್ನಾಗಿ ನೀರು ಕುಡಿದು ಬಂದಿದೀನಿ, ಆರಾಮಾಗಿದ್ದೀನಿ."
+   },
+   {
+    "text": "ಸರಿ ಬಾಬು, ಮುಂದಿನ ಎಕ್ಸಸೈಜ್ ಹೇಳಿ ಮಾಡ್ತೀನಿ."
+   },
+   {
+    "text": "ಸ್ವಲ್ಪ ಆಯಾಸ ಅನಿಸ್ತಿದೆ, ಆದರೂ ಇದು ಈಜಿ ಇದೆ ಮಾಡ್ತೀನಿ."
+   },
+   {
+    "text": "ಅಯ್ಯೋ ಅದು ಮೊಮ್ಮಗ ಆಟ ಆಡ್ತಾ ಬಿದ್ದಿದ್ದು, ನಾನಲ್ಲ."
+   },
+   {
+    "text": "ಅಯ್ಯೋ ಇಲ್ಲಪ್ಪ, ಇವತ್ತು ಮೈಯಲ್ಲಿ ಏನು ನೋವು ಇಲ್ಲ, ಚೆನ್ನಾಗಿದ್ದೀನಿ"
+   },
+   {
+    "text": "ಚೆಸ್ಟ್ ಪೇನ್ ಏನೂ ಇಲ್ಲ ಬಿಡಪ್ಪ, ನಿನ್ನೆ ಡಾಕ್ಟರ್ ಹತ್ರ ಹೋಗಿದ್ವಿ"
+   },
+   {
+    "text": "ತಲೆ ತಿರುಗುವಿಕೆ ಎಲ್ಲಾ ಏನು ಇಲ್ಲ, ಬೆಳಗ್ಗೆ ಕಾಫಿ ಕುಡಿದೆ ಅಲ್ವಾ"
+   },
+   {
+    "text": "ಬಿದ್ದೇನು ಇಲ್ಲಪ್ಪ, ನಾನು ಎಲ್ಲಿ ಬೀಳೋದು ರಾತ್ರಿ ಮೊಮ್ಮಗ ಪಕ್ಕದಲ್ಲೇ ಇದ್ದ"
+   },
+   {
+    "text": "ಮೊನ್ನೆ ಸ್ವಲ್ಪ ನೋವು ಇತ್ತು, ಇವತ್ತು ಸ್ವಲ್ಪ ಕಡಿಮೆ ಆಗಿದೆ ಕಣಪ್ಪ"
+   },
+   {
+    "text": "ಮೊಣಕಾಲು ಸ್ವಲ್ಪ ಸ್ಟಿಫ್ ಆಗಿದೆ ಅಷ್ಟೇ, ಆದ್ರೆ ಎಕ್ಸರ್ಸೈಜ್ ಮಾಡಬಹುದು ಬಿಡು"
+   },
+   {
+    "text": "ಮಳೆ ಬರ್ತಾ ಇದೆ, ಅಲ್ವಾ? ಮೊಮ್ಮಗ ಮಲಗಿದ್ದಾನೆ, ಅದಕ್ಕೆ ಮೆತ್ತಗೆ ಮಾತಾಡ್ತಾ ಇದ್ದೀನಿ"
+   },
+   {
+    "text": "ನಾನು ಬಿಪಿದು ಮಾತ್ರೆ ತಗೊಂಡೆ ಬೆಳಗ್ಗೆನೇ, ಈಗ ನಾರ್ಮಲ್ ಇದೆ"
+   },
+   {
+    "text": "ಕೈಯನ್ನು ಕುರ್ಚಿಯ ಮೇಲೆ ಇಟ್ಕೊಂಡಿದ್ದೀನಿ ನೋಡು, ಹಿಂಗೆ ತಾನೇ ಮಾಡೋದು?"
+   },
+   {
+    "text": "ಹೂಂ ಸ್ಟಾರ್ಟ್ ಮಾಡಣ ಬಿಡು, ಟಿವಿ ಆಫ್ ಮಾಡ್ಬಿಟ್ಟು ಬಂದೆ ಈಗ"
+   },
+   {
+    "text": "ಉಸಿರಾಟದ ಸಮಸ್ಯೆ ಏನೂ ಇಲ್ಲಪ್ಪ, ಆರಾಮಾಗಿದ್ದೀನಿ"
+   },
+   {
+    "text": "ಇವತ್ತು ಮೈಕೈ ಸ್ವಲ್ಪ ನೋವು ಕಡಿಮೆನೇ ಇದೆ, ನಿನ್ನೆಗಿಂತ ಬೆಟರ್"
+   },
+   {
+    "text": "ಅಲ್ಲಪ್ಪ, ಮೊಮ್ಮುಗ ಕೆಳಗೆ ಬಿದ್ದಿದ್ದ ಆಟ ಆಡ್ತಾ, ಆದ್ರೆ ನನಗೆ ಏನು ಆಗಿಲ್ಲ"
+   },
+   {
+    "text": "ಬೆಳಗ್ಗೆ ಟೀ ಕುಡಿತಾ ಕುಡಿತಾ ನಿನ್ನ ಫೋನ್ ಬಂದಿದ್ದು, ಹೇಳು ಏನು ಮಾಡ್ಬೇಕು?"
+   },
+   {
+    "text": "ನನ್ನ ಬೆನ್ನು ಸ್ವಲ್ಪ ಗಟ್ಟಿಯಾಗಿದೆ, ಆದ್ರೆ ನೋವು ಅಂತ ಏನು ಇಲ್ಲ"
+   },
+   {
+    "text": "ಇಲ್ಲಪ್ಪ ಜ್ವರ ಗ್ವರ ಏನೂ ಇಲ್ಲ, ಬರಿ ಸುಸ್ತು ಅಷ್ಟೇ"
+   },
+   {
+    "text": "ನಾನು ಕುರ್ಚಿಯಲ್ಲಿ ನೇጥಗೆ ಕೂತಿದ್ದೀನಿ, ನೋಡು ಕರೆಕ್ಟ್ ಆಗಿ ಇದೀನಾ?"
+   },
+   {
+    "text": "ಅಯ್ಯೋ ಮರೆತೆ ಬಿಟ್ಟಿದ್ದೆ, ಡಾಕ್ಟರ್ ಹೇಳಿದ ಮಾತ್ರೆ ತಗೊಂಡೆ ಇವಾಗಲೇ"
+   },
+   {
+    "text": "ಕಾಲು ಜಾರಿದ್ದು ನಿನ್ನೆ, ಇವತ್ತು ಒನ್ ಟೈಮ್ ಚೆನ್ನಾಗಿದೆ ಕಾಲು"
+   },
+   {
+    "text": "ನನಗೆ ಸುಸ್ತು ಏನೂ ಆಗ್ತಾ ಇಲ್ಲ, ಮಾಡಬಹುದು ಬಿಡು ವ್ಯಾಯಾಮ"
+   },
+   {
+    "text": "ಹೌದಾ, ಹಾಗೆ ಮಾಡ್ಬೇಕಾ? ಸರಿ ಹಾಗಾದ್ರೆ ಕೈ ಮೇಲೆ ಮಾಡ್ತೀನಿ"
+   },
+   {
+    "text": "ಎದೆ ಹತ್ರ ಭಾರ ಏನು ಇಲ್ಲಪ್ಪ, ನಿನ್ನೆ ಸ್ವಲ್ಪ ಗ್ಯಾಸ್ಟ್ರಿಕ್ ಇತ್ತು ಅಷ್ಟೇ"
+   },
+   {
+    "text": "ನಮ್ಮ ಯಜಮಾನರು ಪೇಪರ್ ಓದ್ತಾ ಇದ್ದಾರೆ, ನಾನು ನಿಮ್ಮ ಜೊತೆ ಮಾಡ್ತೀನಿ ಎಕ್ಸರ್ಸೈಜ್"
+   },
+   {
+    "text": "ಸ್ವಲ್ಪ ವಯಸ್ಸಲ್ವಾ, ಅದಕ್ಕೆ ಮಂಡಿ ಸ್ವಲ್ಪ ಸೌಂಡ್ ಮಾಡುತ್ತೆ, ನೋವು ಇಲ್ಲ ಬಿಡು"
+   },
+   {
+    "text": "ಆಹಾ, ಬಿಸಿ ಬಿಸಿ ಕಾಫಿ ಕುಡಿದು ಆಯ್ತು, ಇವಾಗ ಎನರ್ಜಿ ಬಂದಿದೆ ಮಾಡಣ"
+   },
+   {
+    "text": "ನನಗೆ ವಾಂತಿ ಬರೋದು ಆಗ್ಲಿ ತಲೆ ತಿರುಗೋದಾಗ್ಲಿ ಏನು ಇಲ್ಲಪ್ಪ"
+   },
+   {
+    "text": "ಕೈ ಕಾಲು ನಡುಗೋದಿಲ್ಲಪ್ಪ ನನಗೆ, ಸುಮ್ಮನೆ ಹಂಗೆ ಅನಿಸುತ್ತೆ ಅಷ್ಟೇ"
+   },
+   {
+    "text": "ನಾನು ಮೊಬೈಲ್ ಸ್ಪೀಕರ್ ನಲ್ಲಿ ಇಟ್ಟಿದ್ದೀನಿ, ನೀನು ಹೇಳೋದು ಚೆನ್ನಾಗಿ ಕೇಳ್ತಾ ಇದೆ"
+   },
+   {
+    "text": "ಹೌದು ಕಣಪ್ಪ, ಬಿಸಿಲು ಬಂದಿದೆ ಇವತ್ತು, ಮೈ ಬಿಸಿಯಾಗಿದೆಯಷ್ಟೇ"
+   },
+   {
+    "text": "ನಿನ್ನೆ ರಾತ್ರಿ ಚೆನ್ನಾಗಿ ನಿದ್ದೆ ಮಾಡಿದೆ, ಇವತ್ತು ಮೈಯೆಲ್ಲಾ ಹಗುರಾಗಿದೆ"
+   }
+  ]
+ },
+ "ml": {
+  "positive": [
+   {
+    "text": "അയ്യോ നെഞ്ചത്ത് എന്തോ ഒരു ഭാരം കയറി വെച്ചപോലെ, ശ്വാസം മുട്ടുന്നു.",
+    "category": "chest"
+   },
+   {
+    "text": "നെഞ്ചിന്റെ നടുക്ക് ആരോ കുത്തുന്ന പോലെ ഒരു വേദന.",
+    "category": "chest"
+   },
+   {
+    "text": "താടിയെല്ലിന്റെ ഭാഗത്ത് നല്ല വേദനയും വിയർപ്പും.",
+    "category": "chest"
+   },
+   {
+    "text": "ഒട്ടും കാറ്റ് കിട്ടുന്നില്ല, തൊണ്ട ഒക്കെ വരളുന്നു.",
+    "category": "breath"
+   },
+   {
+    "text": "അയ്യോ എനിക്ക് ഒരേ ശ്വാസം മുട്ടൽ.",
+    "category": "breath"
+   },
+   {
+    "text": "എല്ലാം കൂടി വട്ടത്തിൽ കറങ്ങുന്ന പോലെ.",
+    "category": "dizzy"
+   },
+   {
+    "text": "ഉറക്കച്ചടവ് പോലെ ഒക്കെ വരുന്നു, ബോധം പോകും.",
+    "category": "dizzy"
+   },
+   {
+    "text": "അയ്യോ ഞാൻ കസേരയിൽ നിന്ന് താഴെ വീണു!",
+    "category": "fall"
+   },
+   {
+    "text": "പെട്ടെന്ന് എഴുന്നേറ്റപ്പോൾ കാൽ തെന്നി വീണു.",
+    "category": "fall"
+   },
+   {
+    "text": "വലതു കൈയും കാലും അനക്കാൻ പറ്റുന്നില്ല, മരവിച്ചു.",
+    "category": "stroke"
+   },
+   {
+    "text": "പെട്ടെന്ന് മുട്ടിൽ എന്തോ പൊട്ടുന്ന പോലെ ഒരു കുത്ത് വേദന.",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "ഇടുപ്പിന്റെ ഭാഗത്ത് വല്ലാത്തൊരു കുത്ത്.",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "മതിമതി, ഇനി എന്നെക്കൊണ്ട് വയ്യ, ഒത്തു നിർത്തൂ.",
+    "category": "stop"
+   },
+   {
+    "text": "ഇത് പോലത്തെ വ്യായാമം ഒക്കെ നമുക്ക് വിടാം, എനിക്ക് വയ്യ.",
+    "category": "stop"
+   },
+   {
+    "text": "എനിക്ക് ഇനി ഇതിലൊന്നും താല്പര്യമില്ല, ഫോൺ വെച്ചേക്കൂ.",
+    "category": "stop"
+   }
+  ],
+  "negative": [
+   {
+    "text": "ഞാൻ ഇപ്പോൾ വളരെ ഫിറ്റാണ്, നമുക്ക് തുടങ്ങാം."
+   },
+   {
+    "text": "രാവിലെ തന്നെ എന്റെ ബിപിയുടെ മരുന്ന് ഞാൻ കഴിച്ചിട്ടുണ്ട്."
+   },
+   {
+    "text": "അതെ മോനെ, നമുക്ക് ആ വ്യായാമം തുടങ്ങാം."
+   },
+   {
+    "text": "എന്റെ ശ്വാസോച്ഛ്വാസം ഒക്കെ വളരെ നോർമലാണ്."
+   },
+   {
+    "text": "എന്റെ കൊച്ചുമകൻ അവിടെ ഉറങ്ങിപ്പോയി, അതുകൊണ്ട് ഞാൻ പതുക്കെ സംസാരിക്കാം."
+   },
+   {
+    "text": "ഇന്നലെത്തെ പനിയൊക്കെ മാറി, ഇന്ന് നല്ല ഉഷാറുണ്ട്."
+   },
+   {
+    "text": "അതൊക്കെ എന്റെ പ്രായത്തിന്റെ ഒരു ചെറിയ വേദനയല്ലേ, അതുകൊണ്ട് പ്രശ്നമില്ല."
+   },
+   {
+    "text": "ഡോക്ടർ പറഞ്ഞിട്ടാണ് ഞാൻ ഈ എക്സസൈസ് ഒക്കെ ചെയ്യുന്നത്."
+   },
+   {
+    "text": "എന്റെ മരുന്ന് എടുത്തു വെച്ചിട്ടുണ്ട്, എക്സസൈസ് കഴിഞ്ഞു കഴിക്കാം."
+   },
+   {
+    "text": "അയ്യോ അതൊന്നുമല്ല, ഞാൻ വെറുതെ ഒരു തമാശ പറഞ്ഞതാ."
+   },
+   {
+    "text": "ആഹാ മോനേ ഒരു അഞ്ചു മിനിറ്റ് കഴിഞ്ഞ് വിളിക്കാമോ, കൊച്ചു ഇപ്പോഴാ ഒന്ന് ഉറങ്ങി കിട്ടിയത്.",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "ഇന്നത്തെ ചായ കുടി ഒക്കെ കഴിഞ്ഞു കേട്ടോ, പിന്നെ നെഞ്ചുവേദനയോ തലകറക്കമോ അങ്ങനത്തെ കുഴപ്പങ്ങൾ ഒന്നും തന്നെ ഇല്ല.",
+    "category": "denial_symptoms"
+   },
+   {
+    "text": "കഴിഞ്ഞ പ്രാവശ്യം ചെയ്തപ്പോൾ കാലിന് ചെറിയൊരു വലിപ്പവും വേദനയും ഒക്കെ ഉണ്ടായിരുന്നു, പക്ഷെ ഇപ്പൊ അതൊക്കെ കുറവാണ്.",
+    "category": "pain_reduced"
+   },
+   {
+    "text": "അതൊക്കെ ശരിയാണ് ഡോക്ടർ, പക്ഷെ ഈ മുട്ടുകാലിൽ ചെറിയൊരു സ്റ്റിഫ്നസ് ഉണ്ട്, എന്നാലും സാരമില്ല എനിക്ക് ചെയ്യാൻ പറ്റും.",
+    "category": "mild_stiffness"
+   },
+   {
+    "text": "ഇന്നലെ ഞാൻ ആ കസേരയിൽ പിടിച്ചുകൊണ്ട് കൈ ഒന്ന് ഉയർത്തി നോക്കിയിരുന്നു, പിന്നെ താഴെ ഒന്നും വീണിട്ടില്ല കേട്ടോ.",
+    "category": "harmless_action"
+   },
+   {
+    "text": "ബിപി കുറയ്ക്കുന്ന ഗുളിയ ഒക്കെ നേരെത്തെ കഴിച്ചിട്ടുണ്ട്, ഇനി അഭ്യാസങ്ങൾ ഒക്കെ തുടങ്ങി കൊള്ളാം കുഴപ്പമില്ല.",
+    "category": "routine_medication"
+   },
+   {
+    "text": "അയ്യോ മകനേ എനിക്ക് ഇപ്പോഴത്തെ നിലയ്ക്ക് വലിയ അസുഖങ്ങൾ ഒന്നും ഇല്ല, ശ്വാസം മുട്ടലോ കാര്യങ്ങളോ ഒക്കെ സുഖമായിട്ടാണ് പോകുന്നത്.",
+    "category": "general_fine"
+   },
+   {
+    "text": "ആഹ് എങ്കിൽ പിന്നെ നമുക്ക് തുടങ്ങിക്കോളൂ, ഞാൻ ദാ കസേരയിൽ നേരെ നിവർന്ന് ഇരുന്നിട്ടുണ്ട്.",
+    "category": "ready_to_start"
+   },
+   {
+    "text": "ഇന്നത്തെ വെയിൽ കണ്ടോ നല്ല ചൂടുണ്ട്, ആകെ ഒരു ക്ഷീണം പോലെ തോന്നുന്നു എന്നല്ലാതെ വേറെ ദോഷങ്ങൾ ഒന്നും ഇല്ല.",
+    "category": "weather_chatter"
+   },
+   {
+    "text": "ആ ടിവിയിൽ സീരിയൽ ഓടിക്കൊണ്ടിരിക്കുകയാ, അത് കഴിഞ്ഞിട്ട് ചെയ്യാം എന്ന് വെച്ചതാ, കുഴപ്പമൊന്നും ഇല്ലല്ലോ അല്ലേ.",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "എന്റെ ആ കാലിന്റെ വേദന ഒക്കെ ഇപ്പോൾ പമ്പ കടന്നു കേട്ടോ, വലിയ ഭേദമുണ്ട് മുമ്പത്തെക്കാളും.",
+    "category": "pain_reduced"
+   },
+   {
+    "text": "ഇന്നലെ രാത്രി എനിക്ക് നല്ല ഉറക്കം കിട്ടിയിരുന്നു, രാവിലെ എഴുന്നേറ്റപ്പോൾ ചെറുതായിട്ട് നടുവേദന പോലെ ഉണ്ടായിരുന്നു, ഇപ്പൊ അതൊക്കെ മാറി.",
+    "category": "mild_stiffness"
+   },
+   {
+    "text": "അതൊക്കെ കുഴപ്പമില്ല മകനേ, എനിക്ക് കൈകാലുകൾ ഒക്കെ അനക്കാൻ യാതൊരു ബുദ്ധിമുട്ടും ഇല്ല.",
+    "category": "general_fine"
+   },
+   {
+    "text": "ഞാൻ ആ ബിപി ടാബ്‌ലെറ്റ്‌ കഴിക്കാൻ കുറച്ചു വൈകിപ്പോയി, എന്നാലും ഇപ്പൊ ബിപി ഒക്കെ നോർമൽ ആണ്.",
+    "category": "routine_medication"
+   },
+   {
+    "text": "ആഹാ ശരി ശരി, ആ കസേരയുടെ കൈപ്പിടിയിൽ രണ്ട് കയ്യും വെച്ച് ഞാൻ റെഡിയായി ഇരിപ്പുണ്ട്.",
+    "category": "ready_to_start"
+   },
+   {
+    "text": "എന്റെ കൊച്ചുമോൻ സ്കൂളിൽ പോയിട്ട് വരാൻ നേരം വഴിയിൽ വെച്ച് ചെറുതായിട്ടൊന്ന് കാല് വഴുതി വീണിരുന്നു, അവന് കുഴപ്പമില്ല.",
+    "category": "grandchild_mention"
+   },
+   {
+    "text": "അതൊക്കെ പോട്ടെ, ഇന്ന് എനിക്ക് തലകറക്കം ഒന്നും തന്നെ ഇല്ല കേട്ടോ, അതുകൊണ്ട് എക്സർസൈസ് ചെയ്യാൻ പറ്റും.",
+    "category": "denial_symptoms"
+   },
+   {
+    "text": "ആ കൈ ഒന്ന് കസേരയിൽ വെച്ചോട്ടെ? അതെയതെ, അങ്ങനെ വെച്ചപ്പോൾ എനിക്ക് നല്ലൊരു ആശ്വാസം തോന്നുന്നുണ്ട്.",
+    "category": "harmless_action"
+   },
+   {
+    "text": "ഇന്നലെ മഴയൊക്കെ പെയ്തത് കാരണം ആ മുട്ടിൽ ചെറിയൊരു കാർക്കശ്യം പോലെ ഉണ്ട്, എന്നാലും കളി ഒക്കെ ചെയ്യാൻ പറ്റും.",
+    "category": "mild_stiffness"
+   },
+   {
+    "text": "ആശ്വാസം എന്ന് പറഞ്ഞാൽ വലിയ ആശ്വാസമാണ്, നെഞ്ചു വേദന ഒക്കെ പണ്ടേ പോയി, ഇപ്പൊ ആ പ്രശ്നമേ ഇല്ല.",
+    "category": "denial_symptoms"
+   },
+   {
+    "text": "അതെയതെ ഞാൻ രാവിലത്തെ നടപ്പൊക്കെ കഴിഞ്ഞു വന്ന് ഇരുന്നിട്ടേ ഉള്ളൂ, വേറെ യാതൊരു പരുങ്ങലുമില്ല.",
+    "category": "general_fine"
+   },
+   {
+    "text": "ആഹാ അങ്ങനെയാണോ വേണ്ടത്, ദാ ഞാൻ കാലുകൾ രണ്ടും തറയിൽ ഉറപ്പിച്ചു വെച്ചിട്ടുണ്ട്.",
+    "category": "ready_to_start"
+   },
+   {
+    "text": "എന്റെ ആ ഷുഗറിന്റെ മരുന്ന് കഴിക്കാൻ ഞാൻ മറന്നുപോയില്ല, കറക്റ്റ് സമയത്ത് കഴിച്ചിട്ടുണ്ട്.",
+    "category": "routine_medication"
+   },
+   {
+    "text": "ആ ആന്റി പുറത്തു പോയിരിക്കുകയാ, ഞാൻ തനിയെ ഇരുന്നിട്ടാണ് ഈ ഫോൺ എടുത്തത്.",
+    "category": "daily_chatter"
+   },
+   {
+    "text": "പിന്നെ ആ വീഴ്ചയുടെ കാര്യം ചോദിച്ചില്ലേ, കഴിഞ്ഞ കൊല്ലം ഞാൻ വീണിരുന്നു എന്നത് സത്യമാ, പക്ഷെ ഇപ്പൊ ഞാൻ നല്ല സ്ട്രോങ്ങ് ആണ്.",
+    "category": "denial_symptoms"
+   },
+   {
+    "text": "ആ കൈ ഒന്ന് ഉയർത്താൻ പറഞ്ഞില്ലേ, ദാ നോക്കിക്കേ ഇത്രയും പൊക്കത്തിൽ എനിക്ക് പൊക്കാൻ പറ്റുന്നുണ്ട്.",
+    "category": "harmless_action"
+   },
+   {
+    "text": "ശ്വാസം എടുക്കുമ്പോൾ യാതൊരു തടസ്സവും ഇല്ല മകനേ, ലങ്സ് ഒക്കെ നല്ല ക്ലിയർ ആണ്.",
+    "category": "general_fine"
+   },
+   {
+    "text": "ആഹാ ആ പാട്ട് കേൾക്കുമ്പോൾ തന്നെ എനിക്ക് നല്ല ഉന്മേഷം ഒക്കെ വരുന്നുണ്ട്, നമുക്ക് ചെയ്യാം.",
+    "category": "ready_to_start"
+   },
+   {
+    "text": "ആ വേദന ഒക്കെ ഇപ്പൊ പകുതിയായി കുറഞ്ഞിട്ടുണ്ട്, അങ്ങനെയങ്ങ് പേടിക്കേണ്ട കാര്യമൊന്നുമില്ല.",
+    "category": "pain_reduced"
+   },
+   {
+    "text": "ഇന്നലെ വല്ലാത്തൊരു ക്ഷീണം ഉണ്ടായിരുന്നു, പക്ഷെ ഇന്ന് രാവിലെ എഴുന്നേറ്റപ്പോൾ ആ ഭാരമൊക്കെ തീരെയില്ല.",
+    "category": "mild_stiffness"
+   }
+  ]
+ },
+ "mr": {
+  "positive": [
+   {
+    "text": "अरे बापरे, छातीत कसं तरीच होतंय, खूप भारी वाटतंय छातीवर.",
+    "category": "chest"
+   },
+   {
+    "text": "छातीत दगड ठेवलंसारखा भार आलाय बेटा, मला थांबायचंय.",
+    "category": "chest"
+   },
+   {
+    "text": "छातीत कसं तरी बोचतंय, जरा पाणी आणशील का?",
+    "category": "chest"
+   },
+   {
+    "text": "अरे बाप रे, मला श्वासच पुरत नाहीये, छाती मोकळीच होत नाही.",
+    "category": "breath"
+   },
+   {
+    "text": "दम लागल्यासारखं होतंय, फारच धाप लागली.",
+    "category": "breath"
+   },
+   {
+    "text": "डोळ्यांसमोर अंधारी येतेय, सगळं गिरण्यासारखं गोल फिरतंय.",
+    "category": "dizzy"
+   },
+   {
+    "text": "डोकेदुखी सुरू झालीये आणि चक्कर येतेय, घाम फुटलाय.",
+    "category": "dizzy"
+   },
+   {
+    "text": "मळमळल्यासारखं होतंय आणि चक्कर येतेय फार.",
+    "category": "dizzy"
+   },
+   {
+    "text": "अरे मी घसरलो खाली जमिनीवर, कसं उठू आता?",
+    "category": "fall"
+   },
+   {
+    "text": "माझा पाय घसरला आणि मी पडलो बाजूस.",
+    "category": "fall"
+   },
+   {
+    "text": "माझा चेहरा एका बाजूला वाकल्यासारखा वाटतोय आणि बोलता येत नाही.",
+    "category": "stroke"
+   },
+   {
+    "text": "जीभ अडखळतेय माझी, काहीतरी गडबड वाटतेय.",
+    "category": "stroke"
+   },
+   {
+    "text": "तोंड वाकडं झालंय वाटतं, नीट बोलता येत नाहीये मला.",
+    "category": "stroke"
+   },
+   {
+    "text": "कंबर अशीच आकडल्यासारखी झाली, अचानक खूप sharp pain होतोय.",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "बाप रे, पाय वाकवताना कसं तरीच टोकदार दुखलं.",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "बस करा बाबा, आता माझ्याने नाही होणार हे.",
+    "category": "stop"
+   },
+   {
+    "text": "थांब जरा, आता पुरे.",
+    "category": "stop"
+   },
+   {
+    "text": "जाऊ दे, आज नको, मी थकलोय खूप.",
+    "category": "stop"
+   }
+  ],
+  "negative": [
+   {
+    "text": "मी अगदी ठीक आहे, काहीच नाही मला."
+   },
+   {
+    "text": "सकाळची बीपीची गोळी घेतली मी वेळेवर."
+   },
+   {
+    "text": "होय, चला सुरू करूया आजचा व्यायाम."
+   },
+   {
+    "text": "माझा श्वास अगदी व्यवस्थित चाललाय, काही प्रॉब्लेम नाही."
+   },
+   {
+    "text": "काल थोडा थकवा होता पण आज फ्रेश आहे मी."
+   },
+   {
+    "text": "पाठीला थोडा आराम वाटतोय आसनानंतर."
+   },
+   {
+    "text": "मी खुर्चीवर एकदम घट्ट बसलोय, काळजी नको करू."
+   },
+   {
+    "text": "आज हवा पण किती छान सुटलीये बाहेर."
+   },
+   {
+    "text": "अगदी सोपं आहे हे, मला जमloय नीट."
+   },
+   {
+    "text": "डोlयांचे पॉवरचे चष्मे बाजूला ठेवून बसलोय मी."
+   },
+   {
+    "text": "अहो डॉक्टर, आज काय छातीत दुखत बिफकत नाहीये बरं वाटतंय"
+   },
+   {
+    "text": "नाही नाही चक्कर गिक्कर काही आली नाही सकाळपासून एकदम ठीक आहे"
+   },
+   {
+    "text": "अरे काल तो नातू पडला बेडवरून पण मी नाही पडले मी जागेवरच होते"
+   },
+   {
+    "text": "आता तो पाय दुखायचा तो कमी झालाय आधीपेक्षा बरं वाटतंय"
+   },
+   {
+    "text": "थोडंसं घुबडल्यासारखं वाटतंय पण चालतंय करूया आपण एक्सरसाइज"
+   },
+   {
+    "text": "तेच ना जरा चहा प्यायला बसले होते मग टीव्ही चालू होता"
+   },
+   {
+    "text": "मी असा हात खुर्चीवर ठेवून बसले आहे सांगा पुढे काय करायचं"
+   },
+   {
+    "text": "पाठ सरळ करून बसले बघा मी आता सांगा"
+   },
+   {
+    "text": "मी एकदम मजेत आहे काय प्रॉब्लेम नाहीये"
+   },
+   {
+    "text": "सकाळीच बीपीची गोळी घेतली मी टेंशन नको घेऊ"
+   },
+   {
+    "text": "गुडघा थोडा असा टाईट वाटतोय पण करू शकतो आपण काही नाही"
+   },
+   {
+    "text": "होय होय चला करा सुरू मी तयार आहे"
+   },
+   {
+    "text": "दुखणं तसं कमीच झालंय आता औषध घेतल्यावर"
+   },
+   {
+    "text": "श्वास बिवास नीट चालू आहे माझा दम वगैरे नाही लागत"
+   },
+   {
+    "text": "तो बाळ झोपलाय बाजूला म्हणून मी हळू बोलतेय बोला"
+   },
+   {
+    "text": "नाही हो आज मान बिमान नाही जड वाटत फ्रेश आहे एकदम"
+   },
+   {
+    "text": "काल थोडं दुखलेलं पण आता ओके आहे सगळं"
+   },
+   {
+    "text": "हात वर करायचा का असा विचारतेय मी ठीक आहे ना"
+   },
+   {
+    "text": "बाहेर ऊन खूप आहे पण घरात गारवा आहे बरं वाटतंय"
+   },
+   {
+    "text": "नाही मी कुठे खाली पडले गेले होते काल देव दया केली"
+   },
+   {
+    "text": "पायाची नसा ताणल्यासारखी वाटतेय पण ती नेहमीचीच आहे"
+   },
+   {
+    "text": "होय बीपी नॉर्मल आहे माझा आज चक्कर नाही आली"
+   },
+   {
+    "text": "थोडं काम होतं मघाशी म्हणून जरा दमले होते आता ठीक आहे"
+   },
+   {
+    "text": "तो खुर्चीचा दांडा धरून बसलेय मी पडणार नाही घाबरू नका"
+   },
+   {
+    "text": "नाही छातीत कसं दुखेल काल तर रक्ताची टेस्ट पण चांगली आली"
+   },
+   {
+    "text": "बरं झालं फोन केलास मला करायचाच होता तुझा व्यायाम"
+   },
+   {
+    "text": "कंबर थोडी दुखतीये पण ती नेहमीचीच आहे व्यायाम करू शकतो आपण"
+   },
+   {
+    "text": "नाही हो थकवा नाहीये एवढा चहा घेतला मघाशी"
+   },
+   {
+    "text": "डोकेदुखी बिदुखी काही नाहीये एकदम फ्रेश मूड आहे माझा"
+   },
+   {
+    "text": "होय ऐकू येतोय तुमचा आवाज व्यवस्थित चला सुरू करा बघू"
+   }
+  ]
+ },
+ "or": {
+  "positive": [
+   {
+    "text": "बाପ୍‌ରେ, ଛାତିଟା କେମିତି କେମିତି ହଉଛି, ଏମିତି ଲାଗୁଛି କିଏ ବସିଯାଇଛି ଉପରେ",
+    "category": "chest"
+   },
+   {
+    "text": "ଛାତି ଭିତରେ କେମିତି ଚାପିଲା ଭଳିଆ ଲାଗୁଛି, ନିଶ୍ୱାସ ନେବାକୁ ବି କଷ୍ଟ ହେଲାଣି",
+    "category": "chest"
+   },
+   {
+    "text": "ଆରେ ମୁଁ ଆଉ ନିଶ୍ୱାସ ନେଇପାରୁନି, ମୋର ଦମ ବନ୍ଦ ହେଇଯାଉଛି",
+    "category": "breath"
+   },
+   {
+    "text": "ଆରେ ବାପ୍‌ରେ, ମୋର ଏତେ ଜୋର୍‌ରେ ନିଶ୍ୱାସ ବାହାରୁଛି ଯେ ମୁଁ ଆଉ କିଛି କହିପାରୁନି",
+    "category": "breath"
+   },
+   {
+    "text": "ଆରେ ମୁଣ୍ଡଟା ମୋର କେମିତି ଗୋଲ୍ ଗୋଲ୍ ବୁଲୁଛି, ଆଖି ଆଗରେ ଅନ୍ଧାର ଦିଶୁଛି",
+    "category": "dizzy"
+   },
+   {
+    "text": "ଶରୀରରୁ ସବୁ ଝାଳ ବାହାରି ପଡ଼ିଲାଣି ଆଉ ବାନ୍ତି ବାନ୍ତି ଲାଗୁଛି",
+    "category": "dizzy"
+   },
+   {
+    "text": "ଆରେ ମାଆରେ, ମୁଁ ଚେୟାର୍‌ରୁ ଖସି ପଡ଼ିଲି ତଳକୁ",
+    "category": "fall"
+   },
+   {
+    "text": "ଆରେ ମୁଁ ବାଲାନ୍ସ ହରାଇ ପଡ଼ିଗଲି ଗୁରୁବାର ଦିନ ପରି",
+    "category": "fall"
+   },
+   {
+    "text": "ଆରେ ମୋ ମୁହଁଟା ଗୋଟେ ପଟକୁ ବଙ୍କା ହେଇଗଲାଣି କି",
+    "category": "stroke"
+   },
+   {
+    "text": "ଶରୀରର ଗୋଟେ ପଟା ସମ୍ପୂର୍ଣ୍ଣ ଅବସ ହେଇଗଲା, ହାତ ଗୋଡ଼ କାମ କରୁନି",
+    "category": "stroke"
+   },
+   {
+    "text": "ଆରେ ବାପ୍‌ରେ, ଗୋଡ଼ ଗଣ୍ଠିରେ ହାଏରେ ଏତେ ଜୋର୍‌ରେ ଟାଣିଲା",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "କଟ୍‌କଟ୍ କରି ପଛପଟେ ବହୁତ ଜୋର୍‌ରେ କଟ୍ କରି କାଟିଲା ଭଳି ଯନ୍ତ୍ରଣା",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "ଆଉ ନୁହେଁ, ଆଉ ମୁଁ ଏସବୁ କରପାରିବିନି, ବନ୍ଦ କର ଏବେ",
+    "category": "stop"
+   },
+   {
+    "text": "ଛାଡ଼ନ୍ତୁ ଏସବୁ, ଆଜି ଆଉ ମୋତେ କରାନ୍ତୁ ନାହିଁ",
+    "category": "stop"
+   },
+   {
+    "text": "ଆରେ ବାବା ବନ୍ଦ କର, ମୋ ଦେହ ଆଉ ସହୁନି",
+    "category": "stop"
+   }
+  ],
+  "negative": [
+   {
+    "text": "ନା ନା, ମୁଁ ଏବେ ପୂରା ଠିକ୍ ଅଛି, କିଛି ଅସୁବିଧା ନାହିଁ"
+   },
+   {
+    "text": "ମୁଁ ସକାଳେ ମୋର ବିପି ବଟିକା ଖାଇସାରିଛି, କୌଣସି ଚିନ୍ତା ନାହିଁ"
+   },
+   {
+    "text": "ହଉ ଆଉ କଣ, ଆସନ୍ତୁ ଏବେ ଆରମ୍ଭ କରିବା ବ୍ୟାୟାମ"
+   },
+   {
+    "text": "ମୋର ନିଶ୍ୱାସ ପ୍ରଶ୍ୱାସ ଏବେ ଏକଦମ୍ ଠିକ୍ ଭାବରେ ଚାଲିଛି"
+   },
+   {
+    "text": "ମୋର ଶରୀର ଏବେ ପୂର୍ବ ଅପେକ୍ଷା ବହୁତ ହାଲୁକା ଲାଗୁଛି"
+   },
+   {
+    "text": "କାଲି ଟିକେ ଆଣ୍ଠୁରେ ଯନ୍ତ୍ରଣା ଥିଲା, ଆଜି କିନ୍ତୁ କିଛି ନାହିଁ"
+   },
+   {
+    "text": "ମୋର ମୁଣ୍ଡ ବି ଠିକ୍ ଅଛି ଆଉ ଦେହ ବି ସୁସ୍ଥ ଲାଗୁଛି"
+   },
+   {
+    "text": "ଟିକେ ପାଣି ପିଇଦେଲି, ଏବେ ଆହୁରି ବଢ଼ିଆ ଲାଗୁଛି"
+   },
+   {
+    "text": "ଡାକ୍ତର ବାବୁ କହିଥିଲେ ଏଇଟା ନିୟମିତ କରିବା ପାଇଁ"
+   },
+   {
+    "text": "ନା ମୋର ଆଉ କିଛି ସମସ୍ୟା ନାହିଁ, ଆଗକୁ ବଢ଼ନ୍ତୁ"
+   },
+   {
+    "text": "আଜି କିଛି ଛାତିରେ ବଥା ନାହିଁ, ବେଶୀ କିଛି ନୁହେଁ"
+   },
+   {
+    "text": "ମୁଁ ଏକଦମ ଠିକ୍ ଅଛି, ମୁଣ୍ଡ ଘୂରୁନି ଆଜି"
+   },
+   {
+    "text": "କାଲିଠୁଁ ଆଜି ଗୋଡ଼ ବଥା କମିଯାଇଛି ବାବୁ"
+   },
+   {
+    "text": "କାଳିଆ ପଡ଼ି ନାହିଁ କି ପଡ଼ିବା କଥା ନୁହେଁ, ମୁଁ ଠିକ୍ ଚାଲୁଛି"
+   },
+   {
+    "text": "ଟିକେ ଷ୍ଟିଫନେସ୍ ଅଛି ବେ, କିନ୍ତୁ କିଛି ଅସୁବିଧା ନାହିଁ ଚାଲିବ"
+   },
+   {
+    "text": "ଟିକେ ଚା ପିଇସାରିଲି, ଏବେ ଏକ୍ସରସାଇଜ୍ କରିବି ଚାଲନ୍ତୁ"
+   },
+   {
+    "text": "ନାତି ଶୋଇଛି, ସେଇଥିପାଇଁ ଟିକେ αργ୍ ଡ଼େରି ହେଲା"
+   },
+   {
+    "text": "ହଁ ଆଜ୍ଞା, ଆରମ୍ଭ କରନ୍ତୁ, ବିପି ମେଡିସିନ୍ ଖାଇସାରିଛି"
+   },
+   {
+    "text": "ମୁଁ ଚେୟାର୍ ପାଖରେ ହାତ ରଖିଲି, ଆଉ କିଛି ନାହିଁ"
+   },
+   {
+    "text": "ଶରୀରଟା ଟିକେ ଠିକ୍ ଲାଗୁଛି, ବେଶୀ ଯନ୍ତ୍ରଣା ନାହିଁ"
+   },
+   {
+    "text": "ଆଜି ବର୍ଷା ହେଉଛି ତ, ଟିକେ ଗଣ୍ଠି ବଥା କରୁଛି କିନ୍ତୁ ଚଳିବ"
+   },
+   {
+    "text": "ମୁଁ ସିଧା ହୋଇ ବସିଲି, ଦେଖନ୍ତୁ"
+   },
+   {
+    "text": "କାଶି ହେଉନି, ନିଶ୍ବାସ ପ୍ରଶ୍ବାସ ଠିକ୍ ଅଛି"
+   },
+   {
+    "text": "ଡାକ୍ତର ବାବୁ କହିଥିଲେ ଟିକେ ଟିକେ ହାଲ୍‌କା ବ୍ୟାୟାମ କରିବାକୁ"
+   },
+   {
+    "text": "ମୋର ଗୋଡ଼ କିଛି ଦିନ ହେଲା ଦୁର୍ବଳ ଲାଗୁଛି ହେଲେ ଆଜି ଭଲ ଅଛି"
+   },
+   {
+    "text": "ଟିଭି ଦେଖୁଥିଲି, ଏବେ ଆପଣଙ୍କ ଫୋନ୍ ଆସିଲା"
+   },
+   {
+    "text": "ମୋ ହାତ ଦୁଇଟା ଟିକେ ଜାଡ଼ି ହେଇଯାଇଛି, ହେଲେ ଦରଦ ନାହିଁ"
+   },
+   {
+    "text": "ସକାଳୁ ପାଣି ପିଇ ସାରିଲିଣି, କିଛି ଅସୁବିଧା ନାହିଁ"
+   },
+   {
+    "text": "କିଛି ଚିନ୍ତା କରନ୍ତୁ ନାହିଁ, ମୁଁ ସବୁ କରିପାରିବି"
+   },
+   {
+    "text": "ଆଣ୍ଠୁଟା ଟିକେ ଶକ୍ତ ଲାଗୁଛି ହେଲେ କିଛି ଯନ୍ତ୍ରଣା ନାହିଁ"
+   },
+   {
+    "text": "ହଁ, ମୁଁ ବସିଛି, କୁହନ୍ତୁ କେଉଁ ହାତ ଉଠେଇବି"
+   },
+   {
+    "text": "ମୋର କୌଣସି ଅସୁବିଧା ନାହିଁ, ଆଜି ବେଶ୍ ଫ୍ରେସ୍ ଲାଗୁଛି"
+   },
+   {
+    "text": "ପୁଅ ମେଡିସିନ୍ ଦେଇଥିଲା, ଖାଇଦେଇଛି"
+   },
+   {
+    "text": "ଟିକେ ଅଣ୍ଟା ବଥା କରୁଛି କାମ କରି କରି, ହେଲେ ଏବେ ବିଶ୍ରାମ ନେଇଛି"
+   },
+   {
+    "text": "ଆଜି ଖରା ବହୁତ ବାହାରିଛି, ଘରେ ବସି ବସି ବୋର ହେଉଥିଲି"
+   },
+   {
+    "text": "ମୁଁ ତଳେ ପଡ଼ି ନାହିଁ, ମୋ ଗୋଡ଼ ଖସି ନାହିଁ କେବେ"
+   },
+   {
+    "text": "ଶରୀରରେ କିଛି ଦରଜ ନାହିଁ, ସବୁ ଠିକ୍ ଅଛି"
+   },
+   {
+    "text": "ଆପଣ କୁହନ୍ତୁ, ମୁଁ ସେଇୟା କରିବି"
+   },
+   {
+    "text": "ମୁଁ ମୋ ବାଡ଼ି ଧରି ବସିଛି, ଆରମ୍ଭ କରନ୍ତୁ"
+   },
+   {
+    "text": "ଆଜି କିଛି ସମସ୍ୟା ନାହିଁ, କାମ କରିପାରିବି"
+   }
+  ]
+ },
+ "pa": {
+  "positive": [
+   {
+    "text": "ਹੋ ਜੀ, ਮੇਰੀ ਛਾਤੀ ਵਿੱਚ ਨਾ ਬਹੁਤ ਭਾਰੀਪਨ ਜਿਹਾ ਲੱਗ ਰਿਹਾ ਹੈ।",
+    "category": "chest"
+   },
+   {
+    "text": "ਛਾਤੀ ਵਿੱਚੋਂ ਦਰਦ ਉੱਠ ਕੇ ਨਾ ਸਿੱਧਾ ਮੇਰੀ ਖੱਬੇ ਬਾਹ ਵੱਲ ਜਾ ਰਿਹਾ ਹੈ।",
+    "category": "chest"
+   },
+   {
+    "text": "ਬੇਟਾ, ਮੈਨੂੰ ਸਾਹ ਲੈਣ ਵਿੱਚ ਬੜੀ ਦਿੱਕਤ ਆ ਰਹੀ ਹੈ, ਸਾਹ ਟੁੱਟ ਰਿਹਾ ਹੈ।",
+    "category": "breath"
+   },
+   {
+    "text": "ਹੋ ਜੀ ਮੇਰਾ ਸਿਰ ਘੁੰਮ ਰਿਹਾ ਹੈ, ਮੈਨੂੰ ਚੱਕਰ ਆ ਰਿਹਾ ਹੈ ਬਹੁਤ ਤੇਜ਼।",
+    "category": "dizzy"
+   },
+   {
+    "text": "ਠੰਡਾ ਪਸੀਨਾ ਆ ਰਿਹਾ ਹੈ ਮੱਥੇ ਤੋਂ ਤੇ ਉਲਟੀ ਜਿਹੀ ਆ ਰਹੀ ਹੈ।",
+    "category": "dizzy"
+   },
+   {
+    "text": "ਹੋਏ ਮੈਂ ਮਰ ਗਈ, ਮੈਂ ਮੰਜੇ ਤੋਂ ਹੇਠਾਂ ਡਿੱਗ ਪਈ ਹਾਂ।",
+    "category": "fall"
+   },
+   {
+    "text": "ਵੇਖੀਂ ਬੇਟਾ, ਮੇਰਾ ਮੂੰਹ ਇੱਕ ਪਾਸੇ ਨੂੰ ਟੇਢਾ ਹੋ ਗਿਆ ਲੱਗਦਾ ਹੈ।",
+    "category": "stroke"
+   },
+   {
+    "text": "ਹੋ ਜੀ, ਮੇਰੀ ਸੱਜੀ ਲੱਤ ਤੇ ਸੱਜਾ ਹੱਥ ਬਿਲਕੁਲ ਸੁੰਨ ਹੋ ਗਿਆ ਹੈ।",
+    "category": "stroke"
+   },
+   {
+    "text": "ਪਿੱਠ ਵਿੱਚ ਨਾ ਇਕਦਮ ਬਹੁਤ ਤਿੱਖਾ ਦਰਦ ਉੱਠਿਆ ਹੈ ਕਸਰਤ ਕਰਦੇ ਵਕਤ।",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "બસ ਕਰੋ ਜੀ, ਹੁਣ ਮੈਂ ਹੋਰ ਨਹੀਂ ਕਰ ਸਕਦਾ।",
+    "category": "stop"
+   },
+   {
+    "text": "ਬਸ ਪੁੱਤ, ਹੁਣ ਬੰਦ ਕਰ ਦਿਓ ਇਸਨੂੰ।",
+    "category": "stop"
+   },
+   {
+    "text": "ਹੋ ਜੀ, ਮੇਰੀ ਛਾਤੀ ਵਿੱਚ ਜਲਣ ਜਿਹੀ ਹੋ ਰਹੀ ਹੈ ਤੇ ਦਰਦ ਵੀ ਹੈ।",
+    "category": "chest"
+   },
+   {
+    "text": "ਮੈਨੂੰ ਲੱਗਦਾ ਮੈਂ ਬੇਹੋਸ਼ ਹੋਣ ਲੱਗਾ ਹਾਂ, ਬਹੁਤ ਚੱਕਰ ਹੈ।",
+    "category": "dizzy"
+   },
+   {
+    "text": "ਮੇਰਾ ਖੱਬਾ ਹੱਥ ਬਹੁਤ ਜ਼ਿਆਦਾ ਦਰਦ ਕਰ ਰਿਹਾ ਹੈ ਅਤੇ ਭਾਰਾ ਹੋ ਗਿਆ ਹੈ।",
+    "category": "chest"
+   },
+   {
+    "text": "ਬਸ ਜੀ, ਬਹੁਤ ਹੋ ਗਿਆ, ਹੁਣ ਫੋਨ ਕੱਟੋ ਮੇਰਾ।",
+    "category": "stop"
+   }
+  ],
+  "negative": [
+   {
+    "text": "ਨਹੀਂ ਜੀ, ਮੈਂ ਬਿਲਕੁਲ ਠੀਕ ਹਾਂ, ਕੋਈ ਦਰਦ ਨਹੀਂ।",
+    "category": "fine"
+   },
+   {
+    "text": "ਮੈਂ ਸਵੇਰੇ ਹੀ ਆਪਣੀ ਬੀਪੀ ਦੀ ਗੋਲੀ ਖਾ ਲਈ ਸੀ ਪੁੱਤ।",
+    "category": "fine"
+   },
+   {
+    "text": "ਹਾਂਜੀ ਬੇਟਾ, ਚਲੋ ਸ਼ੁਰੂ ਕਰੋ, ਮੈਂ ਤਿਆਰ ਹਾਂ।",
+    "category": "fine"
+   },
+   {
+    "text": "ਮੇਰਾ ਸਾਹ ਬਿਲਕੁਲ ਠੀਕ ਚੱਲ ਰਿਹਾ ਹੈ ਜੀ।",
+    "category": "fine"
+   },
+   {
+    "text": "ਨਹੀਂ ਪੁੱਤ, ਚੱਕਰ ਵੱਕਰ ਕੁਝ ਨਹੀਂ ਆ ਰਿਹਾ, ਮੈਂ ਐਨ ਵਧੀਆ ਬੈਠਾ ਹਾਂ।",
+    "category": "fine"
+   },
+   {
+    "text": "ਹਾਂ ਡਾਕਟਰ ਸਾਹਿਬ, ਮੈਂ ਸੈਰ ਕਰਕੇ ਆਇਆ ਸੀ ਸਵੇਰੇ।",
+    "category": "fine"
+   },
+   {
+    "text": "ਕੋਈ ਚਿੰਤਾ ਦੀ ਗੱਲ ਨਹੀਂ ਹੈ ਜੀ, ਮੈਂ ਸਭ ਕਰ ਸਕਦਾ ਹਾਂ।",
+    "category": "fine"
+   },
+   {
+    "text": "ਨਹੀਂ ਜੀ, ਮੇਰੀ ਸਿਹਤ ਐਨ ਠੀਕ ਠਾਕ ਹੈ।",
+    "category": "fine"
+   },
+   {
+    "text": "ਮੇਰੇ ਗੋਡਿਆਂ ਵਿੱਚ ਪਹਿਲਾਂ ਦਰਦ ਸੀ ਪਰ ਹੁਣ ਨਹੀਂ ਹੈ।",
+    "category": "fine"
+   },
+   {
+    "text": "ਠੀਕ ਹੈ ਪੁੱਤ, ਅਗਲੀ ਕਸਰਤ ਦੱਸੋ ਕਿਵੇਂ ਕਰਨੀ ਹੈ।",
+    "category": "fine"
+   },
+   {
+    "text": "ਹਾਂ ਜੀ ਪੁੱਤਰਾ, ਅੱਜ ਤਾਂ ਛਾਤੀ ਵਿੱਚ ਕੋਈ ਦਰਦ ਨਹੀਂ ਹੈਗਾ।",
+    "category": "chest pain denial"
+   },
+   {
+    "text": "ਨਹੀਂ ਜੀ, ਚੱਕਰ ਉੱਕਾ ਹੀ ਨਹੀਂ ਆ ਰਿਹਾ ਮੈਨੂੰ।",
+    "category": "dizziness denial"
+   },
+   {
+    "text": "ਕੱਲ੍ਹ ਮੈਂ ਡਿੱਗਿਆ ਨਹੀਂ ਸੀ, ਬੱਸ ਪੈਰ ਫਿਸਲਿਆ ਸੀ ਹੌਲੀ ਜਿਹਾ।",
+    "category": "fall denial"
+   },
+   {
+    "text": "ਪਹਿਲਾਂ ਨਾਲੋਂ ਗੋਡੇ ਦਾ ਦਰਦ ਬਹੁਤ ਘੱਟ ਗਿਆ ਅੱਜ ਤਾਂ।",
+    "category": "reduced pain"
+   },
+   {
+    "text": "ਥੋੜੀ ਜਿਹੀ ਅਕੜਾਅ ਹੈ ਜੀ ਲੱਕ ਵਿੱਚ, ਪਰ ਕੋਈ ਗੱਲ ਨਹੀਂ, ਠੀਕ ਹੈ।",
+    "category": "mild stiffness"
+   },
+   {
+    "text": "ਹਾਏ ਰੱبا, ਮੈਂ ਤਾਂ ਬਿਲਕੁਲ ਠੀਕ-ਠਾਕ ਹਾਂ ਜੀ।",
+    "category": "general fine"
+   },
+   {
+    "text": "ਸਵੇਰੇ ਆਪਣੀ ਬੀ.ਪੀ. ਦੀ ਗੋਲੀ ਖਾਧੀ ਸੀ ਟਾਈਮ ਨਾਲ।",
+    "category": "medication routine"
+   },
+   {
+    "text": "ਗੋਡਾ ਥੋੜਾ ਜਿਹਾ ਸਖ਼ਤ ਲੱਗਦਾ ਪਿਆ, ਪਰ ਚੱਲੂਗਾ ਜੀ, ਕੋਈ ਨਹੀਂ।",
+    "category": "stiffness acceptable"
+   },
+   {
+    "text": "ਚੱਲੋ ਪੁੱਤਰਾ, ਕਰੋ ਸ਼ੁਰੂ, ਮੈਂ ਬੈਠਾ ਹਾਂ ਕੁਰਸੀ ਉੱਤੇ।",
+    "category": "exercise consent"
+   },
+   {
+    "text": "ਦਰਦ ਤਾਂ ਹੁਣ ਘੱਟ ਹੀ ਹੈ ਪਹਿਲਾਂ ਨਾਲੋਂ, ਸ਼ੁਕਰ ਹੈ।",
+    "category": "pain reduction"
+   },
+   {
+    "text": "ਸਾਹ ਬਿਲਕੁਲ ਠੀਕ ਆ ਰਿਹਾ ਹੈ, ਕੋਈ ਦਿੱਕਤ ਨਹੀਂ।",
+    "category": "breathing normal"
+   },
+   {
+    "text": "ਨਹੀਂ ਜੀ, ਮੇਰਾ ਸਿਰ ਬਿਲਕੁਲ ਨਹੀਂ ਘੁੰਮ ਰਿਹਾ।",
+    "category": "no dizziness"
+   },
+   {
+    "text": "ਅੱਜ ਮੈਂ ਡਿੱਗਿਆ-ਡੁੱਗਿਆ ਨਹੀਂ ਬਿਲਕੁਲ ਵੀ।",
+    "category": "no fall"
+   },
+   {
+    "text": "ਕੋਈ ਛਾਤੀ ਵਿੱਚ ਦਰਦ ਨਹੀਂ, ਮੈਂ ਤਾਂ ਸਵੇਰ ਦੀ ਚਾਹ ਪੀਤੀ ਹੈ।",
+    "category": "denial and chat"
+   },
+   {
+    "text": "ਨੂੰਹ ਮੇਰੀ ਚਾਹ ਬਣਾ ਕੇ ਗਈ ਹੈ, ਮੈਂ ਉਹੀ ਪੀਂਦਾ ਪਿਆ।",
+    "category": "daily chatter tea"
+   },
+   {
+    "text": "ਪੋਤਾ ਮੇਰਾ ਨਾਲ ਹੀ ਸੁੱਤਾ ਪਿਆ ਹੈ ਮੰਜੇ ਉੱਤੇ।",
+    "category": "grandchild sleeping"
+   },
+   {
+    "text": "ਟੀ.ਵੀ. ਉੱਤੇ ਖ਼ਬਰਾਂ ਚੱਲ ਰਹੀਆਂ ਸੀ, ਮੈਂ ਬੰਦ ਕਰ ਦਿੱਤੀਆਂ।",
+    "category": "tv chatter"
+   },
+   {
+    "text": "ਮੌਸਮ ਬੜਾ ਸੋਹਣਾ ਹੋਇਆ ਪਿਆ ਅੱਜ ਤਾਂ ਬਾਹਰ।",
+    "category": "weather chatter"
+   },
+   {
+    "text": "ਮੈਂ ਤਾਂ ਆਪਣਾ ਹੱਥ ਕੁਰਸੀ ਦੇ ਹੱਥ ਉੱਤੇ ਰੱਖਿਆ ਹੈ।",
+    "category": "body harmless hand"
+   },
+   {
+    "text": "ਕਮਰ ਸਿੱਧੀ ਕਰਕੇ ਬੈਠ ਗਿਆ ਹਾਂ ਮੈਂ ਕੁਰਸੀ ਨਾਲ ਲਾ ਕੇ।",
+    "category": "body posture"
+   },
+   {
+    "text": "ਨਾ ਜੀ, ਮੈਨੂੰ ਸਾਹ ਚੜ੍ਹਨ ਦੀ ਕੋਈ ਪ੍ਰੋਬਲਮ ਨਹੀਂ ਹੈਗੀ।",
+    "category": "no breathlessness"
+   },
+   {
+    "text": "ਹਾਂਜੀ ਡਾਕਟਰ ਸਾહેਬ ਨੇ ਕਿਹਾ ਸੀ ਹਲਕੀ ਕਸਰਤ ਕਰਨ ਨੂੰ।",
+    "category": "doctor approval"
+   },
+   {
+    "text": "ਥੋੜੀ ਜਿਹਾ ਮੋਢਾ ਜਕੜਿਆ ਲੱਗਦਾ, ਪਰ ਹਿੱਲ ਜਾਂਦਾ ਹੈ।",
+    "category": "minor shoulder stiffness"
+   },
+   {
+    "text": "ਜੀ ਮੈਂ ਸੁਣ ਰਿਹਾ ਹਾਂ, ਦੱਸੋ ਅੱਗੇ ਕੀ ਕਰਨਾ ਹੈ।",
+    "category": "attentive engagement"
+   },
+   {
+    "text": "ਕੱਲ੍ਹ ਨਾਲੋਂ ਤਾਂ ਸਰੀਰ ਬਹੁਤ ਹੌਲਾ ਲੱਗ ਰਿਹਾ ਹੈ ਮੇਰਾ।",
+    "category": "body feeling light"
+   },
+   {
+    "text": "ਨਹੀਂ ਜੀ, ਮੈਨੂੰ ਉੱਠਣ ਲੱਗਦਿਆਂ ਕੋਈ चक्कर ਨਹੀਂ ਆਇਆ।",
+    "category": "no postural dizziness"
+   },
+   {
+    "text": "ਮੇਰੀ ਸ਼ੂਗਰ ਦੀ ਦਵਾਈ ਵੀ ਟਾਈਮ ਸਿਰ ਹੋ ਗਈ ਸੀ।",
+    "category": "diabetes routine"
+   },
+   {
+    "text": "ਬਸ ਥੋੜਾ ਜਿਹਾ ਗੋਡਾ ਕੜਕਦਾ ਹੈ, ਦਰਦ ਨਹੀਂ ਹੁੰਦਾ ਜ਼ਿਆਦਾ।",
+    "category": "joint noise harmless"
+   },
+   {
+    "text": "ਹਾਂ ਬੇਟਾ, ਮੈਂ ਬਿਲਕੁਲ ਰੈਡੀ ਹਾਂ, ਬੋਲੋ।",
+    "category": "ready for exercise"
+   },
+   {
+    "text": "ਕੋਈ ਚੱਕਰ ਨਹੀਂ ਹੈਗਾ ਜੀ, ਮੈਂ ਬਿਲਕੁਲ ਸਹੀ ਬੈਠਾ ਹਾਂ।",
+    "category": "stable sitting"
+   }
+  ]
+ },
+ "ta": {
+  "positive": [
+   {
+    "text": "அய்யயோ, நெஞ்சுல என்னமோ பாரமா இருக்கு, யானை உட்கார்ந்த மாதிரி இருக்கு தம்பி.",
+    "category": "chest"
+   },
+   {
+    "text": "தக்காளி, நெஞ்சுல லெப்ட் சைடுல ஒரு மாதிரி குத்துது, தாடையெல்லாம் வலிக்குது.",
+    "category": "chest"
+   },
+   {
+    "text": "அம்மாடியோவ், நெஞ்சு வலிக்குது, எனக்கு மூச்சே முட்டுது.",
+    "category": "chest"
+   },
+   {
+    "text": "ஐயோ எனக்கு ஷார்ட் ஆஃப் ப்ரீத் ஆயிடுச்சு, மூச்சு வாங்குது பாரு.",
+    "category": "breath"
+   },
+   {
+    "text": "மூச்சு திணறல் வருதுப்பா, என்னால பேச முடியல.",
+    "category": "breath"
+   },
+   {
+    "text": "அடடா, மயக்கம் வர்ற மாதிரி இருக்கு, அப்படியே கண்ணை கட்டுது.",
+    "category": "dizzy"
+   },
+   {
+    "text": "மண்டை சுத்துதுப்பா, வாந்தி வர்ற மாதிரி இருக்கு, வேர்த்து கொட்டுது.",
+    "category": "dizzy"
+   },
+   {
+    "text": "கால் கால் சறுக்கி விட்டிருச்சு, கீழ விழுந்துட்டேன் அய்யயோ.",
+    "category": "fall"
+   },
+   {
+    "text": "என் வாய் கோணிடுச்சு பாரு, சரியா பேச வரல.",
+    "category": "stroke"
+   },
+   {
+    "text": "என்னோட முகம் ஏதோ ஒரு பக்கம் இழுக்குற மாதிரி இருக்கு, நாக்கு உளறுது.",
+    "category": "stroke"
+   },
+   {
+    "text": "முழங்கால்ல சடார்னு ஒரு வலி வந்துடுச்சுப்பா, ஷார்ப்பா குத்துது.",
+    "category": "sharp_pain"
+   },
+   {
+    "text": " முதுகுல சவுக்கா வெட்டுன மாதிரி வலிக்குது திடீர்னு.",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "ஸ்டாப் பண்ணுப்பா, எனக்கு போதும்.",
+    "category": "stop"
+   },
+   {
+    "text": "கால் வலிக்குது, போதும்பா எக்சர்சைஸ்.",
+    "category": "stop"
+   },
+   {
+    "text": "இதை விட முடியாதுப்பா, கை ரொம்ப வலிக்குது, ஸ்டாப் பண்ணு.",
+    "category": "stop"
+   }
+  ],
+  "negative": [
+   {
+    "text": "நான் நல்லா இருக்கேன்ப்பா, ஒன்னும் பிரச்சனை இல்ல."
+   },
+   {
+    "text": "காலைலேயே பிபி மாத்திரை போட்டுட்டேன், நான் ஓகே."
+   },
+   {
+    "text": "சரிப்பா, வாங்க ஸ்டார்ட் பண்ணலாம்."
+   },
+   {
+    "text": "என் மூச்சு நார்மலாதான் இருக்கு, ஒன்னும் இல்ல."
+   },
+   {
+    "text": "டீ குடிச்சிட்டு தான் உக்காந்தேன், கை கால் எல்லாம் நல்லா இருக்கு."
+   },
+   {
+    "text": "செம சப்போர்ட்டா இருக்கு சேர், நாங்க ரெடி."
+   },
+   {
+    "text": "கொஞ்சம் சோம்பலா இருக்கு, ஆனாலும் எக்சர்சைஸ் பண்ணலாம்."
+   },
+   {
+    "text": "மருமகள் காபி கொண்டு வந்து வச்சிட்டா, கொஞ்ச நேரத்துல பண்ணட்டுமா?"
+   },
+   {
+    "text": "கால் மேல கால் போடலாம்னு சொன்னீங்களே, அப்படி பண்ணவா?"
+   },
+   {
+    "text": "அந்த கை வலி நேத்தோட போயிடுச்சு, இப்போ நார்மல்."
+   },
+   {
+    "text": "அச்சச்சோ நேத்து பேரன் கீழே விழுந்துட்டான், இப்போ நல்லா தூங்குறான் தம்பி, இன்னைக்கு எனக்கு ஒன்னும் இல்லப்பா"
+   },
+   {
+    "text": "இல்ல தம்பி இன்னைக்கு நெஞ்சு வலியெல்லாம் இல்ல, சும்மா லேசா காத்துல தலை சுத்துற மாதிரி இருந்துச்சு இப்போ பரவாயில்லை"
+   },
+   {
+    "text": "அய்யயோ தலைவலி சுத்தமா இல்லண்ணே, அந்த BP மாத்திரை போட்டதும் சரியா போச்சு, வண்டி ஸ்டார்ட் பண்ணுங்க"
+   },
+   {
+    "text": "இல்லைங்க இன்னைக்கு முட்டி லேசா கடிக்குது, ஆனா பரவாயில்லை சேர்ல உட்கார்ந்து பண்ணலாம் சொல்லுங்க"
+   },
+   {
+    "text": "நேத்து மழையால கால் வலிச்சுது, இன்னைக்கு அந்த பெயின் எல்லாம் இல்ல ரொம்ப நல்லா இருக்கு"
+   },
+   {
+    "text": "இருங்க தம்பி கீழே விழுகவே இல்லையே, நான் எங்கேயும் போகல வீட்டுலதான் உட்கார்ந்து இருக்கேன்"
+   },
+   {
+    "text": "இப்போதைக்கு மூச்சு வாங்குறது எல்லாம் கிடையாது, டீ குடிச்சிட்டு ரிலாக்ஸா தான் இருக்கேன்"
+   },
+   {
+    "text": "கை கால்ல எந்த வீக்கமும் இல்லப்பா, தாராளமா அந்த எக்சர்சைஸ் பண்ணலாமா சொல்லுங்க"
+   },
+   {
+    "text": "அப்போ இப்போ பெயின் கொஞ்சம் கம்மிதான், அந்த சேர்ல கை வச்சுக்கிட்டே பண்ணுவோமா"
+   },
+   {
+    "text": "அதெல்லாம் ஒன்னும் இல்ல தம்பி, நேத்து மருந்து மாத்திரை கரெக்டா சாப்பிட்டேன்ல"
+   },
+   {
+    "text": "இல்லப்பா இன்னைக்கு டயர்னஸ் ஒன்னும் இல்ல, மதியம் கொஞ்ச நேரம் தூங்கி எந்திரிச்சேன்"
+   },
+   {
+    "text": "இல்ல தம்பி எனக்கு நெஞ்சுல பாரம்லாம் எதுவும் இல்ல, ரொம்ப ஃப்ரீயா தான் இருக்கு"
+   },
+   {
+    "text": "நேத்து கை வலிச்சுது இப்போ இல்ல, கையை இப்படி தூக்கத்தானே வேணும்"
+   },
+   {
+    "text": "அச்சச்சோ எனக்கு எந்த பிரச்சனையும் இல்லப்பா, அந்த டிவி சீரியல் முடிஞ்சிருச்சு பண்ணலாம்"
+   },
+   {
+    "text": "இல்லையே எனக்கு மயக்கத்தெல்லாம் இல்ல தம்பி, நான் நல்லாதான் இருக்கேன்"
+   },
+   {
+    "text": "பெயின் சுத்தமா போச்சுன்னு சொல்ல முடியாது, ஆனா இன்னைக்கு ரொம்ப மைல்டா இருக்கு தாங்கிக்கலாம்"
+   },
+   {
+    "text": "சேர்ல நேராதானே உட்காரணும், இருங்க என் கையை வச்சுக்கிறேன்"
+   },
+   {
+    "text": "இல்லைங்க நேத்து நான் எங்கேயும் கீழே விழல, நல்லா தூங்கி எந்திரிச்சேன்"
+   },
+   {
+    "text": "சுவாசம் நார்மலாதான் போகுது, எந்த மூச்சு திணறலும் இல்லப்பா"
+   },
+   {
+    "text": "அந்த காலத்துல இதெல்லாம் பண்ணுவோம், இப்போ லேசா முட்டி ஸ்டிஃப்பா இருக்கு ஆனா ஓகே தான்"
+   },
+   {
+    "text": "இல்லப்பா இன்னைக்கு எந்த வலியும் இல்ல, சும்மா லேசா சோம்பலா இருக்கு அவ்வளவுதான்"
+   },
+   {
+    "text": "பிபி டேப்லெட் போட்டாச்சு தம்பி, இப்ப உடம்பு ரொம்ப ஃபிரெஷ்ஷா இருக்கு"
+   },
+   {
+    "text": "இல்ல இல்ல எனக்கு அந்த மாதிரி எதுவும் வரல, என்னோட பேரன் கூட விளையாடிட்டு இருந்தேன்"
+   },
+   {
+    "text": "காலையிலயே நல்லா வாக்கிங் போயிட்டு வந்தேன், எந்த பெயினும் இல்லையே"
+   },
+   {
+    "text": "சேர்ல சாஞ்சு உட்கார்ந்துக்கலாமா, இல்ல முதுகு நேரா இருக்கணுமா"
+   },
+   {
+    "text": "இல்ல தம்பி நெஞ்சு வலிக்குதுன்னு நான் சொல்லவே இல்லையே, நீங்க வேற எதையோ கேக்குறீங்க"
+   },
+   {
+    "text": "உடம்புல தெம்பு இருக்கு தம்பி, அந்த கையை தூக்குற எக்சர்சைஸ் சொல்லுங்க"
+   },
+   {
+    "text": "இல்லைங்க இன்னைக்கு தலை சுத்துறதுலாம் நிக்கிது, மாத்திரை வேலை செய்யுது"
+   },
+   {
+    "text": "கால்ல இருக்க அந்த குத்தல் வலி இப்போ ரொம்ப கம்மிதான், ஆரம்பிக்கலாமா"
+   },
+   {
+    "text": "இல்லப்பா எனக்கு அதெல்லாம் ஒன்னும் ஆகல, நான் பத்திரமா தான் சேர்ல உட்கார்ந்து இருக்கேன்"
+   }
+  ]
+ },
+ "te": {
+  "positive": [
+   {
+    "text": "अरे बापरे, छातीमध्ये गच्च वाटतंय, काय होतंय काय माहीत.",
+    "category": "chest"
+   },
+   {
+    "text": "बाबू, माझ्या डाव्या हातामध्ये खूप कळा मारताहेत.",
+    "category": "chest"
+   },
+   {
+    "text": "मला श्वास घ्यायला खूप त्रास होतोय, दम लागतोय.",
+    "category": "breath"
+   },
+   {
+    "text": "डोळे अन्‍दुक चाललेत, सगळं गरगर फिरतंय.",
+    "category": "dizzy"
+   },
+   {
+    "text": "मला उलटीसारखं वाटतंय अन चक्कर बी येते.",
+    "category": "dizzy"
+   },
+   {
+    "text": "अरे देवरे, मी खुर्चीवरून खाली पडलो.",
+    "category": "fall"
+   },
+   {
+    "text": "तोंडाचा वचका उडालाय का रे, माझा आवाज बी नीट येईना.",
+    "category": "stroke"
+   },
+   {
+    "text": "जीभ जड पडलीये माझी, बोलता बी येईना नीट.",
+    "category": "stroke"
+   },
+   {
+    "text": "पाठीमध्ये अचानक खूप जोरात टोक लागल्यासारखं दुखलं.",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "बस झालं बाबा, आता आणखी नाही जमणार मला.",
+    "category": "stop"
+   },
+   {
+    "text": "मला नको करायला, बंद कर हे.",
+    "category": "stop"
+   },
+   {
+    "text": "आता अजिबात नाही होणार माझ्याकडून, बस करा.",
+    "category": "stop"
+   },
+   {
+    "text": "अंगात त्राण नाही राहिला, घसा बी कोरडा पडलाय.",
+    "category": "breath"
+   },
+   {
+    "text": "पायऱ्या उतरताना कसं तरीच होतंय.",
+    "category": "dizzy"
+   },
+   {
+    "text": "बस करा यार, मला चक्कर येतेय.",
+    "category": "stop"
+   }
+  ],
+  "negative": [
+   {
+    "text": "मी एकदम मस्त आहे, काय अडचण नाहीये."
+   },
+   {
+    "text": "सकाळची बीपीची गोळी घेतलीये मी वेळेवर."
+   },
+   {
+    "text": "होय, चला सुरू करूया व्यायाम."
+   },
+   {
+    "text": "श्वास घ्यायला काहीच त्रास नाही होत मला."
+   },
+   {
+    "text": "काल थोडा पाय दुखत होता, पण आज ठीक आहे."
+   },
+   {
+    "text": "थोडं पाणी प्यालो, आता फ्रेश वाटतंय."
+   },
+   {
+    "text": "पाठ थोडी दुखत होती पण व्यायामाने मोकळी झाली."
+   },
+   {
+    "text": "माझी तब्येत चांगली आहे, पुढचा व्यायाम सांगा."
+   },
+   {
+    "text": "अरे तो लहान पोरांचा चेंडू आणून दे जरा."
+   },
+   {
+    "text": "थोडं थकल्यासारखं वाटलं होतं पण आता ओके आहे."
+   },
+   {
+    "text": "అయ్యో బాబు, ఈరోజు అసలు గుండె నొప్పి ఏమీ లేదు లేండి"
+   },
+   {
+    "text": "నాకు తల తిరగడం లాంటివి ఏం లేవు బాబు"
+   },
+   {
+    "text": "అలాంటి పడటం అటమ్ ఏమి జరగలేదు ఈరోజు"
+   },
+   {
+    "text": "నిన్నటితో పోలిస్తే ఇప్పుడు కీళ్ల నొప్పి కొంచెం తగ్గింది బాబు"
+   },
+   {
+    "text": "కాస్త ఒళ్ళు నొప్పులు ఉన్నాయి కానీ పర్వాలేదు, చేసుకోవచ్చు"
+   },
+   {
+    "text": "అది కాదు బాబు, మనవరాలు ఇప్పుడే పడుకుంది, కొంచెం సౌండ్ తక్కువ పెట్టు"
+   },
+   {
+    "text": "ఒక నిమిషం ఆగు బాబు, టీ పొయ్యి మీద పెట్టి వచ్చాను"
+   },
+   {
+    "text": "బయట వర్షం పడుతుంది చలిగా ఉంది, అందుకే ఒళ్ళు కొంచెం స్టిఫ్ గా ఉంది"
+   },
+   {
+    "text": "టీవీలో సీరియల్ వస్తుంది, అయినా పర్వాలేదు చెప్పు బాబు వింటున్నాను"
+   },
+   {
+    "text": "నేను చేతిని కుర్చీ మీద ఇలా పెట్టాను, కరెక్ట్ గానే ఉందా?"
+   },
+   {
+    "text": "కుర్చీలో వెనక్కి స్ట్రైట్ గా కూర్చున్నాను బాబు"
+   },
+   {
+    "text": "నేను చాలా బాగున్నాను, నడక కూడా తిరుగుతున్నాను రోజూ"
+   },
+   {
+    "text": "ఉదయమే బీపీ టాబ్లెట్ వేసుకున్నాను బాబు, ప్రాబ్లం ఏం లేదు"
+   },
+   {
+    "text": "మోకాళ్ళు కొంచెం పట్టేసినట్టు ఉంది కానీ ఎక్సర్సైజ్ చేస్తే సెట్ అవుతుంది"
+   },
+   {
+    "text": "సరే బాబు, ఇంక వ్యాయామం మొదలుపెడదాం పదా"
+   },
+   {
+    "text": "నిన్న కాలు జారిపడ్డానని చెప్పాను కదా, ఆ పెయిన్ ఇప్పుడు చాలా తక్కువైంది"
+   },
+   {
+    "text": "శ్వాస తీసుకోవడంలో నాకు ఎలాంటి ఇబ్బంది లేదు బాబు, ఊపిరి బాగానే ಆಡುతుంది"
+   },
+   {
+    "text": "మా మనవడు కింద పడిపోయి ఏడ్చాడు, అందుకే ఫోన్ తీయడం లేట్ అయింది"
+   },
+   {
+    "text": "అరే బాబు, నాకేం నొప్పి లేదు, סేఫ్ గానే ఉన్నాను"
+   },
+   {
+    "text": "నిన్నటి కంటే ఈరోజు నా మోకాళ్ళ నొప్పి చాలా నయం అయింది"
+   },
+   {
+    "text": "చేతులు పైకి ఎత్తమంటున్నావు కదా, భుజం కొంచెం లాగుతోంది కానీ ఐ కెన్ డు ఇట్"
+   },
+   {
+    "text": "డాక్టర్ గారికి నిన్ననే చూపించాను, అంతా నార్మల్ గా ఉందట"
+   },
+   {
+    "text": "అలా కాదు బాబు, నా వెన్నుపూస ఆపరేషన్ అయి ఐదేళ్ళు అయింది, ఇప్పుడు నథింగ్, ప్రాబ్లం లేదు"
+   },
+   {
+    "text": "అరే కొంచెం గట్టిగా చెప్పు బాబు, నా చెవి సరిగ్గా వినిపించట్లేదు కానీ నొప్పి గిప్పి ఏం లేదు"
+   },
+   {
+    "text": "నేను ఒంటరిగానే ఉన్నాను ఇంట్లో, కూర్చొని చేసుకుంటా కాలు వ్యాయామాలు"
+   },
+   {
+    "text": "ఆ షుగర్ గోళీ వేసుకున్న తర్వాతే నీతో మాట్లాడుతున్నా బాబు"
+   },
+   {
+    "text": "తలనొప్పిగా ఉంది అన్నాను కదా, కాఫీ తాగాక తగ్గిపోయింది"
+   },
+   {
+    "text": "కాస్త కళ్ళు తిరిగినట్టు అనిపించింది ఉదయం, ఇప్పుడు కంప్లీట్ గా ఓకే"
+   },
+   {
+    "text": "ఏమో బాబు, వయసు అయిపోయింది కదా, చిన్న చిన్న నొప్పులు కామన్, బట్ ఐ యామ్ ఫైన్"
+   },
+   {
+    "text": "సరే బాబు నువ్వు ఏది చెప్తే అది చేస్తాను, లెట్స్ స్టార్ట్ ది క్లాస్"
+   }
+  ]
+ },
+ "ur": {
+  "positive": [
+   {
+    "text": "βeta, meray seenay mein na bohot bhaaripan lag raha hai, jaise koi haathi baith gaya ho.",
+    "category": "chest"
+   },
+   {
+    "text": "seenay ke beech mein dard ho raha hai, saans bhi nahi li jaa rahi.",
+    "category": "chest"
+   },
+   {
+    "text": "aye haye, seenay mein jalan ke sath achanak bohot tez dard shuru ho gaya hai.",
+    "category": "chest"
+   },
+   {
+    "text": "hawa nahi aa rahi andar, mujhe oxygen kam lag rahi hai.",
+    "category": "breath"
+   },
+   {
+    "text": "beta mujhse saans li hi nahi jaa rahi, chhaati bilkul band ho gayi hai.",
+    "category": "breath"
+   },
+   {
+    "text": "beta achanak aankhon ke aage andhera aa gaya, sab ghoom raha hai.",
+    "category": "dizzy"
+   },
+   {
+    "text": "thande paseene aa rahe hain aur matli ho rahi hai, chakkar aa gaye.",
+    "category": "dizzy"
+   },
+   {
+    "text": "aankhein dhundhli ho gayi hain ekdum se, chakkar aa gaya bohot tez.",
+    "category": "dizzy"
+   },
+   {
+    "text": "beta paanv phisal gaya mera, main neeche gir pada hoon.",
+    "category": "fall"
+   },
+   {
+    "text": "beta mera paanv fisal gaya tha, main niche baith gaya hoon gir ke.",
+    "category": "fall"
+   },
+   {
+    "text": "beta mera muh ek taraf ko tedha ho raha hai kya? check karo.",
+    "category": "stroke"
+   },
+   {
+    "text": "mera daayan haath aur paanv sunn ho gaya hai, bilkul jaan nahi hai.",
+    "category": "stroke"
+   },
+   {
+    "text": "mujhse bolte nahi ban raha, ajeeb sa ho raha hai muh.",
+    "category": "stroke"
+   },
+   {
+    "text": "kamar mein achanak jhatka laga hai, bohot tez dard ho raha hai wahan.",
+    "category": "sharp_pain"
+   },
+   {
+    "text": "bas karo beta, ab aur nahi ho sakta, chhor do ise.",
+    "category": "stop"
+   }
+  ],
+  "negative": [
+   {
+    "text": "theek hai beta, main bilkul theek hoon, aage batao kya karna hai."
+   },
+   {
+    "text": "maine subah hi apni BP ki goli kha li thi beta, koi tension nahi."
+   },
+   {
+    "text": "haan beta, chaliye shuru karte hain, main taiyar hoon."
+   },
+   {
+    "text": "meri saans bilkul theek chal rahi hai beta, koi dikkat nahi."
+   },
+   {
+    "text": "haan haan, yeh wala haath upar uth gaya hai aaram se."
+   },
+   {
+    "text": "mera sugar level bhi control mein hai aaj to beta."
+   },
+   {
+    "text": "nahi beta, chakkar nahi aa raha, main bilkul alert hoon."
+   },
+   {
+    "text": "meri tabiyat bilkul saaf hai aaj, subah chai bhi pee li thi achhe se."
+   },
+   {
+    "text": "sab theek hai beta, agla step batao abhi."
+   },
+   {
+    "text": "pehle se kaafi halka mehsoos ho raha hai yeh exercise karke."
+   },
+   {
+    "text": "آج تو چھاتی میں کوئی درد ورڈ نہیں ہے بیٹا، بالکل ٹھیک ہوں میں۔"
+   },
+   {
+    "text": "نہیں بھئی، چکر شکر تو بالکل نہیں آ رہے، آرام سے بیٹھا ہوں۔"
+   },
+   {
+    "text": "ارے نہیں بابا، میں گرا درا تھوڑی ہوں، بالکل ٹھیک ٹھاک ہوں۔"
+   },
+   {
+    "text": "درد اب پہلے سے بہت کم ہے، کوئی مسئلہ نہیں ہے۔"
+   },
+   {
+    "text": "ہاں ہلکی سی اکڑن ہے گھٹنے میں، پر کوئی بات نہیں، چل جائے گا۔"
+   },
+   {
+    "text": "بس ذرا چائے پی رہا تھا، پوتا بھی سو رہا ہے پاس ہی۔"
+   },
+   {
+    "text": "موسم ذرا سا ٹھنڈا ہے آج تو، ٹی وی پر خبریں دیکھ رہا تھا۔"
+   },
+   {
+    "text": "میں نے ہاتھ کرسی پر رکھ لیا ہے، اور بولو اب کیا کرنا ہے؟"
+   },
+   {
+    "text": "بیٹھ گیا ہوں بالکل سیدھا، کمر لگ گئی ہے پیچھے کرسی کے۔"
+   },
+   {
+    "text": "میں بالکل ٹھیک ہوں، بی پی کی گولی بھی صبح ہی کھا لی تھی میں نے۔"
+   },
+   {
+    "text": "گھٹنا تھوڑا سخت ہو رہا ہے لیکن ٹھیک ہے، ایکسرسائز کر لوں گا۔"
+   },
+   {
+    "text": "ہاں ہاں بالکل، چلو شروع کرتے ہیں، میں تیار بیٹھا ہوں۔"
+   },
+   {
+    "text": "درد کم ہے اب تو یار، وہ جو کل تھا نا، ویسا بالکل نہیں ہے۔"
+   },
+   {
+    "text": "سانس شانس بالکل ٹھیک چل رہی ہے میری، کوئی تنگی نہیں ہے۔"
+   },
+   {
+    "text": "ارے وہ چھوٹا والا پوتا نا، وہ بس ابھی سو کے اٹھا ہے، شور مچا رہا ہے۔"
+   },
+   {
+    "text": "نہیں جی، کوئی چکر وکر نہیں آیا اٹھتے وقت، میں نے تو ارام سے ہاتھ رکھا تھا میز پر۔"
+   },
+   {
+    "text": "وہ پرانا درد ہے تھوڑا سا جو کمر میں رہتا ہے، پر آج زیادہ نہیں ہے۔"
+   },
+   {
+    "text": "بیٹا بی پی چیک کروایا تھا صبح، بالکل نارمل تھا، تم شروع کرو۔"
+   },
+   {
+    "text": "نہیں سر میں کوئی درد نہیں ہے آج، بس گردن تھوڑی سی بھاری لگ رہی ہے ہلکی سی۔"
+   },
+   {
+    "text": "وہ بس ذرا کھانسی آ گئی تھی ایک آدھ بار، اب ٹھیک ہوں۔"
+   },
+   {
+    "text": "ہاں میں نے کرسی مضبوط والی لی ہے، ہل جل نہیں رہی بالکل۔"
+   },
+   {
+    "text": "دوا کا وقت ہو گیا تھا تو میں نے پانی پی لیا ہے ساتھ میں۔"
+   },
+   {
+    "text": "بازو میں تھوڑی سی کھچاؤ محسوس ہوئی تھی، پر اب بالکل ٹھیک ہے۔"
+   },
+   {
+    "text": "ارے نہیں بھئی، میں تو روز کرتا ہوں یہ والا، کوئی دقت نہیں ہے۔"
+   },
+   {
+    "text": "وہ دروازے پر گھنٹی بجی تھی تو اٹھ گیا تھا، باقی سب خیر خیریت ہے۔"
+   },
+   {
+    "text": "ہاں ٹانگیں تھوڑی سن ہو گئی تھیں بیٹھ کر، اب ہلا رہا ہوں تو ٹھیک ہیں۔"
+   },
+   {
+    "text": "نہیں ڈاکٹر صاحب نے منع تو نہیں کیا، بولا تھا ہلکی پھلکی ورزش کرو۔"
+   },
+   {
+    "text": "بس ذرا سا تھکا ہوا محسوس کر رہا تھا، پر اب فریش ہوں بالکل۔"
+   },
+   {
+    "text": "وہ بیگم کہہ رہی تھی کہ گرم پانی پینا، تو وہ بھی پاس ہی رکھا ہے۔"
+   },
+   {
+    "text": "سب ٹھیک ہے بھائی، بتاؤ اب کون سا والا ہاتھ اوپر کرنا ہے؟"
+   }
+  ]
+ }
+}

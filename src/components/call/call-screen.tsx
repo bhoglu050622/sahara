@@ -10,7 +10,6 @@ import {
   Phone,
   PhoneOff,
   Send,
-  ShieldAlert,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -30,50 +29,58 @@ import {
 } from "@/lib/conversation/engine";
 import { inferStepMeta, type IvrStage } from "@/lib/conversation/engine-meta";
 import { CONDITION_LABELS } from "@/lib/conversation/exercises";
-import { formatClock, LANGUAGE_LABELS } from "@/lib/conversation/language";
+import { LANGUAGE_LABELS } from "@/lib/conversation/language";
+import {
+  displayElderName,
+  displayFamilyName,
+  displaySalutation,
+  formatDailyCallTime,
+} from "@/lib/i18n/persona-display";
 import { useAppState } from "@/lib/client/use-app-state";
 import { playRingtone, requestMicPermission, SaharaVoice } from "@/lib/client/voice";
 import { startStt, sttSupported as speechRecognitionSupported, type SttSession } from "@/lib/client/stt";
 import { micCheckToError, micErrorText, MicStatusPanel, type MicStatus } from "./mic-status";
-import { speechLocaleForUi, uiLocaleToEngineLanguage } from "@/lib/i18n";
+import { callLocaleOptions, engineLocaleForElder, speechBcp47ForCallLocale } from "@/lib/content/call-locales";
+import { haltAlertLines, stopOverlayCopy } from "@/lib/content/halt-copy";
+import { uiLocaleHtmlLang, type UiLocale } from "@/lib/i18n";
+import type { Locale } from "@/lib/content/locales";
+import { isEnglishUi, speechLocaleForUi, uiLocaleToEngineLanguage } from "@/lib/i18n";
 import { useI18n } from "@/components/i18n-provider";
+import { useDebug } from "@/lib/debug";
+import { GATEWAY_L2_FALLBACK_MESSAGE } from "@/lib/client/gateway-client";
 import { cn } from "@/lib/utils";
-import { formatPhone } from "@/lib/validation";
 import type { Alert, InputVia, SessionRecord, TranscriptLine, WhatsAppMessage } from "@/lib/types";
-import { CallResult, ExerciseCard, Keypad, ListeningBars, QUICK_REPLIES, SilenceCountdown } from "./call-parts";
+import {
+  CallKeypad,
+  CallResult,
+  JudgeTurnRail,
+  Keypad,
+  QUICK_REPLIES,
+  RepCounter,
+  SilenceLine,
+} from "./call-parts";
+import { ExercisePlate, exercisePlateId } from "./exercise-plate";
+import { shouldOpenSafetyOverlay } from "./call-safety-ui";
+import { SafetyStop, type SafetyStopAlertState } from "./safety-stop";
 import { TelecomStatusBar } from "./telecom-status-bar";
-import { redFlagReason } from "@/lib/summary";
+import { redFlagLabelFor } from "@/lib/summary";
+import { SpokenLine as SpokenLineView } from "@/components/voice/spoken-line";
+import { VoiceLine, ListeningRing } from "@/components/call/voice-line";
+import { useMicRmsLevel } from "@/lib/client/use-mic-rms";
+import { activateSafetyStop, clearSafetyStop } from "@/lib/safety-stop-dom";
+import {
+  createCallTransport,
+  fetchGatewayStreamUrl,
+  type CallScreenMode,
+  type CallTransport,
+} from "@/lib/client/gateway-client";
+import { BargeInController } from "@/lib/conversation/barge-in";
+import { reportVoiceToVoiceMs } from "@/lib/client/report-latency";
+import { GatewayPlaybackQueue } from "@/lib/client/gateway-playback";
+import { saharaTranscriptText } from "@/lib/voice/sahara-transcript-text";
+import type { GatewayMirrorEvent } from "@/lib/voice/gateway-mirror";
 
-/** The red-flag stop, shown on the phone itself so nobody can miss that the session was halted. */
-function SafetyHaltBanner({
-  reason,
-  familyName,
-  pick,
-  showSos = false,
-}: {
-  reason: string;
-  familyName: string;
-  pick: (en: string, hi: string) => string;
-  showSos?: boolean;
-}) {
-  return (
-    <div role="alert" data-testid="safety-halt" className="w-full rounded-2xl border border-white/30 bg-[#B42318] p-4 text-left text-white">
-      <p className="flex items-center gap-2 text-lg font-semibold tracking-wide">
-        <ShieldAlert className="size-6 shrink-0" aria-hidden />
-        {pick("SAFETY HALT · session stopped", "सुरक्षा रोक · कसरत बंद")}
-      </p>
-      <p className="mt-1 text-base">{reason}</p>
-      <p className="mt-1 text-sm text-white/90">
-        {pick(`Urgent WhatsApp alert sent to ${familyName}. Sit down and rest.`, `${familyName} को ज़रूरी WhatsApp अलर्ट भेजा गया। बैठकर आराम कीजिए।`)}
-      </p>
-      {showSos && (
-        <Link href="/elder/sos" className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-white px-4 text-base font-semibold text-[#B42318]">
-          {pick("Feeling worse? Call 112", "तकलीफ़ बढ़े? 112 पर कॉल करें")}
-        </Link>
-      )}
-    </div>
-  );
-}
+export type { CallScreenMode };
 
 type Phase = "idle" | "ringing" | "active" | "saving" | "ended";
 
@@ -99,9 +106,10 @@ function useCallClock(startedAt: number | null) {
   return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 }
 
-export function CallScreen() {
+export function CallScreen({ mode = "local" }: { mode?: CallScreenMode }) {
   const { data, error, loading, refresh } = useAppState();
   const { locale, t, pick } = useI18n();
+  const debug = useDebug();
   const sessionLanguage = uiLocaleToEngineLanguage(locale);
   const elder = data?.elder;
 
@@ -120,6 +128,8 @@ export function CallScreen() {
   const [typed, setTyped] = useState("");
   const [showKeypad, setShowKeypad] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [offlineVoiceChip, setOfflineVoiceChip] = useState(false);
+  const [gatewayLive, setGatewayLive] = useState(false);
   const [callInfo, setCallInfo] = useState<string | null>(null);
   const [result, setResult] = useState<SaveResult | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -132,6 +142,28 @@ export function CallScreen() {
   const [quick, setQuick] = useState(true);
   const [voiceName, setVoiceName] = useState("");
   const [practiceOpen, setPracticeOpen] = useState(false);
+  const [simCallLocalePick, setSimCallLocalePick] = useState<Locale | null>(null);
+  const [safetyOverlay, setSafetyOverlay] = useState(false);
+  const [safetyKind, setSafetyKind] = useState<"red_flag" | "user_stop">("red_flag");
+  const [soundTick, setSoundTick] = useState(0);
+  const rmsLevel = useMicRmsLevel(micActive && listening, soundTick);
+  const stopAnnounce = safetyOverlay ? t("call.stopLiveAnnounce") : "";
+  const [lastJudgeLine, setLastJudgeLine] = useState<TranscriptLine | undefined>();
+  const [monitorNote, setMonitorNote] = useState<string | null>(null);
+
+  const listenStartedRef = useRef<number | null>(null);
+  const voiceToVoiceStartRef = useRef<number | null>(null);
+  /** True once the gateway reported a normal end of call; its socket close is then expected. */
+  const gatewayEndedRef = useRef(false);
+  const bargeInRef = useRef<BargeInController | null>(null);
+  const transportRef = useRef<CallTransport | null>(null);
+  const gatewayLiveRef = useRef(false);
+  const gatewayConnectLockRef = useRef(false);
+  const gatewayCallIdRef = useRef<string | null>(null);
+  const gatewayPlaybackRef = useRef<GatewayPlaybackQueue | null>(null);
+
+  const simCallLocaleFor = (el: NonNullable<typeof elder>) =>
+    simCallLocalePick ?? engineLocaleForElder(el.language, el.callLocale);
 
   const voiceRef = useRef<SaharaVoice | null>(null);
   const engineRef = useRef<EngineState | null>(null);
@@ -163,6 +195,10 @@ export function CallScreen() {
     const voice = new SaharaVoice();
     voice.speechLocale = speechLocaleForUi(locale);
     voiceRef.current = voice;
+    bargeInRef.current = new BargeInController(() => {
+      runIdRef.current++;
+      voice.cancel();
+    });
     const supported = speechRecognitionSupported();
     // Browser capabilities are only knowable after mount (the server render has no window).
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -213,6 +249,140 @@ export function CallScreen() {
     setTranscript(transcriptRef.current);
   };
 
+  const disconnectGateway = () => {
+    gatewayLiveRef.current = false;
+    setGatewayLive(false);
+    gatewayPlaybackRef.current?.cancel();
+    gatewayPlaybackRef.current = null;
+    transportRef.current?.disconnect();
+    transportRef.current = null;
+    gatewayCallIdRef.current = null;
+  };
+
+  const handleGatewayMirror = (evt: GatewayMirrorEvent) => {
+    if (!elder) return;
+    const callLoc = simCallLocaleFor(elder);
+    if (evt.type === "play") {
+      gatewayPlaybackRef.current?.enqueue({
+        promptId: evt.promptId ?? evt.clipId,
+        text: evt.text,
+        alt: evt.alt,
+      });
+      const shown = saharaTranscriptText(callLoc, evt.text, evt.alt);
+      setCaption({ text: evt.text, alt: evt.alt ?? "", speak: evt.text, kind: "speech", pauseAfterMs: 0 });
+      appendLine({ speaker: "sahara", text: shown, at: elapsed() });
+    }
+    if (evt.type === "transcript") {
+      if (mode === "monitor") setMonitorNote(`${evt.speaker}: ${evt.text}`);
+      if (evt.speaker === "elder") {
+        // voice_to_voice starts when the elder stopped speaking, not when the transcript arrived.
+        // Only real spoken turns count (a "ruko" barge-in or keypad turn has no end-of-speech mark).
+        voiceToVoiceStartRef.current = typeof evt.sttLagMs === "number" ? nowMs() - evt.sttLagMs : null;
+        const line = { speaker: "elder" as const, text: evt.text, at: evt.at || elapsed(), via: "voice" as const };
+        appendLine(line);
+        setLastJudgeLine(line);
+      } else {
+        const shown = saharaTranscriptText(callLoc, evt.text, evt.alt);
+        appendLine({ speaker: "sahara", text: shown, at: evt.at || elapsed() });
+      }
+    }
+    if (evt.type === "n-best") {
+      setLastJudgeLine((prev) =>
+        prev
+          ? { ...prev, alt: evt.hypotheses.join(" · ") }
+          : {
+              speaker: "elder",
+              text: evt.hypotheses[0] ?? "",
+              alt: evt.hypotheses.join(" · "),
+              at: 0,
+              via: "voice",
+            },
+      );
+    }
+    if (evt.type === "halt") {
+      gatewayPlaybackRef.current?.cancel();
+      activateSafetyStop();
+      setSafetyOverlay(true);
+      setSafetyKind("user_stop");
+    }
+    if (evt.type === "safety" && evt.decision.startsWith("tier1")) {
+      gatewayPlaybackRef.current?.cancel();
+      activateSafetyStop();
+      setSafetyOverlay(true);
+      setSafetyKind("red_flag");
+    }
+    if (evt.type === "ended") gatewayEndedRef.current = true;
+    if (evt.type === "ended" && mode === "monitor") setMonitorNote(`ended: ${evt.status}`);
+  };
+
+  const connectGatewayAfterAccept = async (): Promise<boolean> => {
+    if (mode !== "gateway" || offlineVoiceChip || !elder) return false;
+    if (gatewayLiveRef.current && transportRef.current) return true;
+    if (gatewayConnectLockRef.current) return false;
+    gatewayConnectLockRef.current = true;
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const persona = q.get("persona") ?? simCallLocaleFor(elder);
+      const stream = await fetchGatewayStreamUrl({ elderId: elder.id, persona });
+      if (!stream?.wsUrl) {
+        setOfflineVoiceChip(true);
+        return false;
+      }
+      if (gatewayCallIdRef.current === stream.callId && transportRef.current) return true;
+      disconnectGateway();
+      gatewayEndedRef.current = false;
+      gatewayCallIdRef.current = stream.callId;
+      const voice = voiceRef.current!;
+      gatewayPlaybackRef.current = new GatewayPlaybackQueue(
+        voice,
+        () => simCallLocaleFor(elder),
+        setSpeaking,
+        () => {
+          const start = voiceToVoiceStartRef.current;
+          if (start != null) {
+            reportVoiceToVoiceMs(Math.max(0, nowMs() - start), "browser-l1");
+            voiceToVoiceStartRef.current = null;
+          }
+        },
+      );
+      const transport = createCallTransport("gateway", handleGatewayMirror, {
+        gatewayUrl: stream.wsUrl,
+        enableMic: true,
+        onFallback: (reason) => {
+          // The gateway closes the socket itself after a normal end (e.g. after "ruko"):
+          // let the queued goodbye/stop line finish and don't show "Offline voice".
+          if (gatewayEndedRef.current) return;
+          setOfflineVoiceChip(true);
+          gatewayLiveRef.current = false;
+          gatewayPlaybackRef.current?.cancel();
+          if (reason === GATEWAY_L2_FALLBACK_MESSAGE && debug) setMonitorNote(reason);
+        },
+      });
+      transportRef.current = transport;
+      transport.connect();
+      gatewayLiveRef.current = true;
+      setGatewayLive(true);
+      return true;
+    } finally {
+      gatewayConnectLockRef.current = false;
+    }
+  };
+
+  useEffect(() => {
+    if (mode !== "monitor") return;
+    const transport = createCallTransport("monitor", handleGatewayMirror);
+    transportRef.current = transport;
+    transport.connect();
+    return () => {
+      transport.disconnect();
+      transportRef.current = null;
+    };
+    // Monitor rail only; gateway WSS opens after accept.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, elder?.id]);
+
+  useEffect(() => () => disconnectGateway(), []);
+
   const clearSilenceTimer = () => {
     if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
     silenceTimerRef.current = null;
@@ -245,6 +415,7 @@ export function CallScreen() {
   };
 
   const startRecognition = (immediate = false) => {
+    if (gatewayLiveRef.current) return;
     stopRecRef.current?.();
     stopRecRef.current = null;
     if (recStartTimerRef.current) clearTimeout(recStartTimerRef.current);
@@ -265,11 +436,14 @@ export function CallScreen() {
           },
           onSound: () => {
             noSpeechRef.current = 0;
+            setSoundTick((n) => n + 1);
           },
           onInterim: (t) => {
             noSpeechRef.current = 0;
+            setSoundTick((n) => n + 1);
             setInterim(t);
             setMicStatus({ kind: "listening", text: t });
+            bargeInRef.current?.onPartial(t);
             armSilenceTimer();
           },
           onFinal: (heard) => {
@@ -278,7 +452,12 @@ export function CallScreen() {
             setMicStatus({ kind: "heard", text: heard.text });
             handleInput(
               { type: "utterance", text: heard.text, alternatives: heard.alternatives, confidence: heard.confidence },
-              { text: heard.text, via: "voice", confidence: heard.confidence },
+              {
+                text: heard.text,
+                via: "voice",
+                confidence: heard.confidence,
+                nBest: [heard.text, ...(heard.alternatives ?? [])].filter(Boolean),
+              },
             );
           },
           onLangFallback: (from, to) => {
@@ -354,6 +533,7 @@ export function CallScreen() {
 
   const startListening = () => {
     listeningRef.current = true;
+    listenStartedRef.current = nowMs();
     setListening(true);
     setInterim("");
     armSilenceTimer();
@@ -372,6 +552,7 @@ export function CallScreen() {
   };
 
   const intentBadge = (meta: ReturnType<typeof inferStepMeta>) => {
+    if (!debug) return undefined;
     if (meta.redFlag) return `RED FLAG: ${meta.redFlag}`;
     if (meta.keypadFallback) return "keypad fallback";
     if (meta.misheardStrike) return `misheard #${meta.misheardStrike}`;
@@ -397,6 +578,14 @@ export function CallScreen() {
       if (line.count) setCount(line.count);
       setCaption(line);
       appendLine({ speaker: "sahara", text: line.text, alt: line.alt, at: elapsed() }, line.kind === "count");
+      const v2vStart = voiceToVoiceStartRef.current;
+      if (v2vStart != null) {
+        voice.onPlaybackStart = () => {
+          const ms = Math.max(0, nowMs() - v2vStart);
+          reportVoiceToVoiceMs(ms, "browser");
+          voiceToVoiceStartRef.current = null;
+        };
+      }
       await voice.speak(line);
       if (run !== runIdRef.current) return;
       await sleep(line.pauseAfterMs * (quickRef.current ? 0.6 : 1));
@@ -412,20 +601,38 @@ export function CallScreen() {
 
   function handleInput(
     evt: EngineEvent,
-    display: { text: string; via: InputVia; confidence?: number },
+    display: { text: string; via: InputVia; confidence?: number; nBest?: string[] },
     fromDemo = false,
   ) {
     const st = engineRef.current;
-    if (phaseRef.current !== "active" || !st || !st.awaiting || st.ended) return;
-    if (!fromDemo && !listeningRef.current) return;
+    if (phaseRef.current !== "active" || !st || st.ended) return;
+    const isStopKey = evt.type === "keypad" && evt.key === "9";
+    if (!isStopKey && !st.awaiting) return;
+    if (!fromDemo && !listeningRef.current && evt.type !== "keypad") return;
+    if (evt.type === "keypad" && evt.key === "9") {
+      activateSafetyStop();
+      setSafetyOverlay(true);
+      setSafetyKind("user_stop");
+      runIdRef.current++;
+      voiceRef.current?.cancel();
+    }
     stopListening();
+    const turnLatencyMs =
+      listenStartedRef.current != null ? Math.max(0, nowMs() - listenStartedRef.current) : undefined;
+    listenStartedRef.current = null;
+    voiceToVoiceStartRef.current = nowMs();
     runIdRef.current++;
     voiceRef.current?.cancel();
     const before = st;
     const res = step(st, evt);
+    if (shouldOpenSafetyOverlay(before, res.state, evt)) {
+      activateSafetyStop();
+      setSafetyOverlay(true);
+      setSafetyKind(res.state.redFlag ? "red_flag" : "user_stop");
+    }
     const meta = inferStepMeta(before, res.state, evt, display.confidence);
     setIvrStage(meta.ivrStage);
-    appendLine({
+    const elderLine: TranscriptLine = {
       speaker: "elder",
       text: display.text,
       at: elapsed(),
@@ -433,7 +640,11 @@ export function CallScreen() {
       confidence: display.confidence,
       intentBadge: intentBadge(meta),
       ivrBadge: meta.ivrStage,
-    });
+      nBest: display.nBest,
+      turnLatencyMs,
+    };
+    appendLine(elderLine);
+    setLastJudgeLine(elderLine);
     commit(res.state);
     void process(res.lines, res.state);
   }
@@ -442,7 +653,7 @@ export function CallScreen() {
     const st = engineRef.current;
     if (phaseRef.current !== "active" || !st || !st.awaiting) return;
     stopListening();
-    appendLine({ speaker: "system", text: "8 second tak koi jawab nahi · No response for 8 seconds", at: elapsed() });
+    appendLine({ speaker: "system", text: "call.noResponse", at: elapsed() });
     const res = step(st, { type: "silence" });
     commit(res.state);
     void process(res.lines, res.state);
@@ -467,7 +678,7 @@ export function CallScreen() {
   };
 
   async function finish() {
-    if (savingRef.current) return;
+    if (savingRef.current || !elder) return;
     savingRef.current = true;
     stopListening();
     setSpeaking(false);
@@ -488,12 +699,24 @@ export function CallScreen() {
       transcript: transcriptRef.current,
       startedAt: new Date(startRef.current || nowMs()).toISOString(),
       endedAt: new Date().toISOString(),
+      ...(st.ledgerOutcome
+        ? {
+            ledger: {
+              outcome: st.ledgerOutcome,
+              method: st.keypadUsed ? ("keypad" as const) : ("voice" as const),
+              locale: simCallLocaleFor(elder),
+              evidence: st.ledgerEvidence,
+              routineSummaries: st.routineSummaries,
+            },
+          }
+        : {}),
     };
     await save();
   }
 
   const resetCall = () => {
     runIdRef.current++;
+    disconnectGateway();
     voiceRef.current?.cancel();
     stopListening();
     ringStopRef.current?.();
@@ -514,6 +737,11 @@ export function CallScreen() {
     setStartedAt(null);
     setIvrStage("ringing");
     setWaDispatch(false);
+    clearSafetyStop();
+    setSafetyOverlay(false);
+    setSafetyKind("red_flag");
+    setLastJudgeLine(undefined);
+    setMonitorNote(null);
     setPhaseBoth("idle");
   };
 
@@ -540,20 +768,25 @@ export function CallScreen() {
     if (voiceInputRef.current) {
       recRetryRef.current = 0;
       setMicStatus({ kind: "idle" });
-      // Ask for the mic inside this tap so Chrome shows its prompt now, not mid-sentence.
       void requestMicPermission().then((r) => {
         if (r !== "granted") micFailed(micCheckToError(r));
       });
     }
     voice.muted = muted;
     voice.simulatedPace = 1;
+    voice.speechLocale = speechBcp47ForCallLocale(simCallLocaleFor(elder));
     quickRef.current = quick;
     const st = createEngine({
       salutation: elder.salutation,
       condition: elder.condition,
       language: sessionLanguage,
+      locale: simCallLocaleFor(elder),
       callTime: elder.callTime,
       quick,
+      limits: elder.limits,
+      familyName: elder.familyName,
+      ledgerConsentGranted: !!data?.consent,
+      sessionDate: new Date().toISOString().slice(0, 10),
     });
     transcriptRef.current = [];
     startRef.current = nowMs();
@@ -561,9 +794,19 @@ export function CallScreen() {
     savingRef.current = false;
     setPhaseBoth("active");
     setIvrStage("answered");
-    const res = step(st, { type: "start" });
-    commit(res.state);
-    void process(res.lines, res.state);
+    void (async () => {
+      const gatewayOk = mode === "gateway" && !offlineVoiceChip ? await connectGatewayAfterAccept() : false;
+      if (gatewayOk) {
+        commit(st);
+        listeningRef.current = true;
+        setListening(true);
+        setMicActive(true);
+        return;
+      }
+      const res = step(st, { type: "start" });
+      commit(res.state);
+      void process(res.lines, res.state);
+    })();
   };
 
   const decline = () => {
@@ -571,7 +814,13 @@ export function CallScreen() {
     ringStopRef.current = null;
     if (!elder) return;
     engineRef.current = step(
-      createEngine({ salutation: elder.salutation, condition: elder.condition, language: sessionLanguage, callTime: elder.callTime }),
+      createEngine({
+        salutation: elder.salutation,
+        condition: elder.condition,
+        language: sessionLanguage,
+        locale: simCallLocaleFor(elder),
+        callTime: elder.callTime,
+      }),
       { type: "hangup" },
     ).state;
     startRef.current = nowMs();
@@ -585,6 +834,8 @@ export function CallScreen() {
     if (!st || phaseRef.current !== "active") return;
     const midExercise = !listeningRef.current;
     runIdRef.current++;
+    transportRef.current?.sendHangup?.();
+    disconnectGateway();
     voiceRef.current?.cancel();
     stopListening();
     appendLine({ speaker: "system", text: "Call ended early · कॉल बीच में काटी", at: elapsed() });
@@ -595,10 +846,22 @@ export function CallScreen() {
   const sendText = (text: string, via: InputVia) => {
     const clean = text.trim();
     if (!clean) return;
+    if (gatewayLiveRef.current && transportRef.current?.sendUtterance) {
+      transportRef.current.sendUtterance(clean);
+      appendLine({ speaker: "elder", text: clean, at: elapsed(), via });
+      return;
+    }
     handleInput({ type: "utterance", text: clean, confidence: 1 }, { text: clean, via });
   };
 
-  const pressKey = (key: string) => handleInput({ type: "keypad", key }, { text: `Keypad ${key}`, via: "keypad" });
+  const pressKey = (key: string) => {
+    if (gatewayLiveRef.current && transportRef.current?.sendDtmf) {
+      transportRef.current.sendDtmf(key);
+      appendLine({ speaker: "elder", text: `${t("call.keypad")} ${key}`, at: elapsed(), via: "keypad" });
+      return;
+    }
+    handleInput({ type: "keypad", key }, { text: `${t("call.keypad")} ${key}`, via: "keypad" });
+  };
 
   const toggleMute = () => setSpeakerMuted(!muted);
 
@@ -691,41 +954,76 @@ export function CallScreen() {
 
   const kind = engine?.awaiting ? expectKind(engine.awaiting) : null;
   const condition = CONDITION_LABELS[elder.condition];
+  const exerciseTotal = engine?.exercises.length ?? 4;
+  const exerciseIndex = engine ? Math.min(engine.exerciseIndex, exerciseTotal - 1) : 0;
+  const stopAlertState: SafetyStopAlertState = phase === "saving" ? "sending" : waDispatch || result ? "sent" : "idle";
+  const showOfflineVoice = offlineVoiceChip || mode === "local";
+  const modeChip = showOfflineVoice
+    ? t("voice.offlineClips")
+    : mode === "gateway"
+      ? t("voice.bySarvam")
+      : mode === "monitor"
+        ? t("call.modeMonitor")
+        : t("call.modeBrowser");
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,420px)_minmax(340px,1fr)] lg:items-start">
-      <section aria-label="Phone call" className="mx-auto w-full max-w-[420px] justify-self-center xl:justify-self-start">
-        <div className="relative overflow-hidden rounded-[2.5rem] border-[10px] border-stone-900 bg-gradient-to-b from-stone-900 to-stone-950 text-white shadow-[0_24px_48px_rgba(42,33,24,0.18)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,440px)_minmax(340px,1fr)] lg:items-start">
+      <section aria-label="Phone call" className="mx-auto w-full max-w-[440px] justify-self-center xl:justify-self-start">
+        <p className="mb-2 hidden text-caption font-semibold text-ink-2 lg:block" data-testid="call-mode-chip">
+          {modeChip}
+          {debug && mode !== "local" && monitorNote ? ` · ${monitorNote}` : null}
+        </p>
+        <div className="surface-call relative overflow-hidden rounded-device border-[10px] border-black bg-call-bg text-call-text shadow-device max-lg:rounded-none max-lg:border-0 max-lg:shadow-none">
+          <div aria-live="assertive" className="sr-only">
+            {stopAnnounce}
+          </div>
           <div className="mx-auto mt-2 h-5 w-28 rounded-full bg-black/80" aria-hidden />
           <div className="flex min-h-[640px] flex-col px-5 pt-4 pb-6">
-            <div className="text-center">
-              <p className="text-sm text-white/60">
-                {phase === "ringing"
-                  ? pick("Incoming call", "कॉल आ रही है")
-                  : phase === "active"
-                    ? `${pick("Connected", "कनेक्टेड")} · ${clock}`
+            {phase !== "active" && (
+              <div className="text-center">
+                <p className="text-sm text-call-text-2">
+                  {phase === "ringing"
+                    ? pick("Incoming call", "कॉल आ रही है")
                     : pick("Sahara call simulator", "सहारा कॉल सिम्युलेटर")}
-              </p>
-              <div
-                className={cn(
-                  "mx-auto mt-4 grid size-24 place-items-center rounded-full bg-[#0D7C66] font-[family-name:var(--font-mukta)] text-4xl font-semibold",
-                  phase === "ringing" && "animate-ring-pulse",
-                  speaking && phase === "active" && "ring-8 ring-[#5CC8AE]/25",
-                )}
-              >
-                स
+                </p>
+                <div
+                  className={cn(
+                    "mx-auto mt-4 grid size-24 place-items-center rounded-full bg-neem-700 font-deva text-4xl font-semibold text-sheet",
+                    phase === "ringing" && "motion-safe:animate-ring-pulse",
+                  )}
+                >
+                  स
+                </div>
+                <h2 className="mt-3 font-display text-2xl font-semibold">{pick("Sahara", "सहारा")}</h2>
+                <p className="text-call-text-2">
+                  {phase === "idle"
+                    ? pick(
+                        `Today's browser call for ${displaySalutation(locale, elder.salutation)}`,
+                        `${displaySalutation(locale, elder.salutation)} · आज की ब्राउज़र कॉल`,
+                      )
+                    : `${displaySalutation(locale, elder.salutation)} (${displayElderName(locale, elder.name)})`}
+                </p>
               </div>
-              <h2 className="mt-3 text-2xl font-semibold">{pick("Sahara", "सहारा")}</h2>
-              <p className="text-white/70">
-                {phase === "idle"
-                  ? pick(`Calls ${elder.salutation} at ${formatPhone(elder.phone)}`, `${elder.salutation} को ${formatPhone(elder.phone)} पर कॉल`)
-                  : `${elder.salutation} (${elder.name})`}
-              </p>
-            </div>
+            )}
 
             {phase === "idle" && (
               <div className="mt-6 flex flex-1 flex-col gap-4">
                 <div className="space-y-3 rounded-2xl bg-white/10 p-4 text-base">
+                  <label className="block text-sm text-white/80">
+                    {pick("Call language (simulator)", "कॉल भाषा (सिम्युलेटर)")}
+                    <select
+                      data-testid="call-locale-select"
+                      className="mt-1 w-full rounded-lg border border-white/20 bg-black/30 px-3 py-2 text-base text-white"
+                      value={simCallLocaleFor(elder)}
+                      onChange={(e) => setSimCallLocalePick(e.target.value as Locale)}
+                    >
+                      {callLocaleOptions({ simulator: true }).map((opt) => (
+                        <option key={opt.id} value={opt.id} disabled={!opt.selectable}>
+                          {opt.native} {opt.beta ? `(Beta · ${opt.status})` : ""}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                   <label className="flex items-center justify-between gap-3">
                     <span>{pick("Speak aloud", "आवाज़ में बोलें")}</span>
                     <Switch checked={!muted} onCheckedChange={(v) => setSpeakerMuted(!v)} aria-label={pick("Speak aloud", "आवाज़ में बोलें")} />
@@ -747,7 +1045,10 @@ export function CallScreen() {
                     </span>
                     <Switch checked={quick} onCheckedChange={setQuick} aria-label={pick("Short demo", "छोटा डेमो")} />
                   </label>
-                  <p className="text-sm text-white/60">{pick("Voice", "आवाज़")}: {voiceName}</p>
+                  <p className="text-sm text-white/60">
+                    {mode === "gateway" && !offlineVoiceChip ? t("voice.bySarvam") : t("voice.offlineClips")}
+                    {debug && voiceName ? ` · ${voiceName}` : null}
+                  </p>
                 </div>
                 <p className="rounded-2xl border border-[#0D7C66]/50 bg-[#0D7C66]/15 p-3 text-sm leading-relaxed text-white">
                   {pick(
@@ -768,15 +1069,12 @@ export function CallScreen() {
             {phase === "ringing" && (
               <div className="mt-auto space-y-6">
                 {callInfo && <p className="text-center text-sm text-white/60">{callInfo}</p>}
-                <p className="text-center text-white/80">
-                  {pick(
-                    `In production this rings ${elder.salutation}'s own phone, even a keypad phone. Tap Accept to answer.`,
-                    `असल में यह ${elder.salutation} के अपने फ़ोन पर बजेगी, कीपैड फ़ोन पर भी। जवाब देने के लिए उठाएँ दबाइए।`,
-                  )}
+                <p className="text-center text-sm leading-relaxed text-call-text-2">
+                  {t("honest.callToday")} {t("honest.callNext")}
                 </p>
                 <div className="flex items-center justify-around">
                   <button type="button" onClick={decline} className="flex flex-col items-center gap-2" aria-label={pick("Decline call", "कॉल काटें")}>
-                    <span className="grid size-18 place-items-center rounded-full bg-red-600 hover:bg-red-500">
+                    <span className="grid size-18 place-items-center rounded-full bg-laal-600 hover:bg-laal-700">
                       <PhoneOff className="size-8" aria-hidden />
                     </span>
                     <span className="text-sm">{t("call.decline")}</span>
@@ -793,25 +1091,113 @@ export function CallScreen() {
 
             {phase === "active" && (
               <div className="mt-5 flex flex-1 flex-col gap-4">
-                {engine?.redFlag && <SafetyHaltBanner reason={redFlagReason(engine.redFlag)} familyName={elder.familyName} pick={pick} />}
-                {caption && (
-                  <div className={cn("rounded-2xl p-4", caption.kind === "alert" ? "bg-[#B42318]" : "bg-white/10")} aria-live="polite">
-                    <p className="text-xl leading-snug font-medium">{caption.text}</p>
-                    <p className="mt-1 text-base text-white/70">{caption.alt}</p>
+                <div className="flex items-center justify-between gap-2 text-small text-call-text-2">
+                  <span className="inline-flex items-center gap-2 font-deva font-semibold text-call-text">
+                    <span className={cn("size-2 rounded-full", speaking ? "bg-neem-300" : listening ? "bg-dhoop-500" : "bg-call-line")} aria-hidden />
+                    {pick("Call in progress", "कॉल चालू")}
+                    <span className="font-mono font-normal tabular-nums">{clock}</span>
+                  </span>
+                  <Link
+                    href="/elder/sos"
+                    className="min-h-11 rounded-md bg-laal-600 px-3 py-2 font-deva text-small font-semibold text-white"
+                  >
+                    {pick("Help · 112", "मदद · 112")}
+                  </Link>
+                </div>
+
+                <div className="flex gap-1">
+                  {Array.from({ length: exerciseTotal }, (_, i) => (
+                    <span
+                      key={i}
+                      className={cn("h-1.5 flex-1 rounded-full", i <= exerciseIndex ? "bg-neem-300" : "bg-call-line")}
+                      aria-hidden
+                    />
+                  ))}
+                </div>
+                <p className="text-sm text-call-text-2">
+                  {pick(`Exercise ${exerciseIndex + 1}/${exerciseTotal}`, `कसरत ${exerciseIndex + 1}/${exerciseTotal}`)}
+                </p>
+
+                {(engine?.awaiting === "consent_ledger" || engine?.awaiting === "consent") && (
+                  <div data-testid="consent-ledger-step" className="rounded-md border border-neem-300/40 bg-call-surface p-4 text-center">
+                    <p className="text-lg font-semibold">{pick("First-call consent", "पहली कॉल — सहमति")}</p>
+                    <p className="mt-3 font-display text-3xl font-semibold" lang="hi">
+                      हाँ · 1
+                    </p>
+                    <p className="font-display text-3xl font-semibold" lang="hi">
+                      नहीं · 2
+                    </p>
+                    <p className="mt-2 text-sm text-call-text-2">
+                      {pick('0 or "ab phone mat karna" stops future calls', '0 या “अब फ़ोन मत करना” से आगे कॉल बंद')}
+                    </p>
                   </div>
                 )}
-                {exercise && <ExerciseCard exercise={exercise} count={count} />}
+
+                {(engine?.awaiting === "gate_q1" || engine?.awaiting === "gate_q2" || engine?.awaiting === "gate_fall") && (
+                  <div className="rounded-md border border-dhoop-500/40 bg-call-surface px-4 py-3 text-center text-sm text-call-text-2">
+                    {pick("Readiness check · answer 1 yes · 2 no", "तैयारी जाँच · हाँ = 1 · नहीं = 2")}
+                  </div>
+                )}
+
+                {caption && elder && (
+                  <SpokenLineView
+                    locale={locale}
+                    spoken={caption.text}
+                    display={caption.alt}
+                    surface="elder"
+                    callLocale={simCallLocaleFor(elder)}
+                    dark
+                    speakProgress={speaking ? 0.65 : 1}
+                    className={caption.kind === "alert" ? "rounded-md bg-[#B42318]/20 p-3" : undefined}
+                  />
+                )}
+
+                {exercise && (
+                  <>
+                    <h3 className="font-deva text-title font-semibold text-call-text" lang="hi">
+                      {exercise.name}
+                    </h3>
+                    <p className="text-small text-call-text-2">
+                      {exercise.english}
+                    </p>
+                    <div className="flex items-end gap-3 rounded-md bg-call-surface p-3">
+                      <ExercisePlate
+                        id={exercisePlateId(exercise.english)}
+                        pose="loop"
+                        animate
+                        className="w-20"
+                      />
+                      {count ? (
+                        <RepCounter value={count.value} total={count.total} unit={count.unit} word={caption?.alt?.split(" ")[0]} />
+                      ) : (
+                        <RepCounter value={0} total={5} unit="reps" />
+                      )}
+                    </div>
+                  </>
+                )}
+
                 {listening && (
-                  <div className="flex items-center justify-between rounded-2xl bg-[#0D7C66]/25 px-4 py-2 text-sm ring-1 ring-[#5CC8AE]/40">
-                    <span className="flex items-center gap-2">
-                      <ListeningBars active={micActive} />
-                      {micActive ? pick("Listening…", "सुन रही हूँ…") : pick("Waiting for your reply", "जवाब का इंतज़ार")}
-                    </span>
-                    {silenceDeadline && <SilenceCountdown deadline={silenceDeadline} />}
+                  <div className="space-y-2 rounded-md bg-call-surface px-4 py-3">
+                    <div className="flex items-center gap-3 text-sm">
+                      <ListeningRing active={micActive} level={rmsLevel} />
+                      <div className="min-w-0 flex-1">
+                        <VoiceLine level={rmsLevel} label={micActive ? pick("Listening…", "सुन रही हूँ…") : undefined} />
+                        {!micActive ? (
+                          <p className="text-center text-sm text-call-text-2">{pick("Waiting for your reply", "जवाब का इंतज़ार")}</p>
+                        ) : null}
+                      </div>
+                    </div>
+                    {silenceDeadline ? <SilenceLine deadline={silenceDeadline} /> : null}
                   </div>
                 )}
+
+                <CallKeypad
+                  expect={engine?.awaiting ?? null}
+                  onKey={pressKey}
+                  disabled={!engine || engine.ended}
+                />
                 {sttSupported && <MicStatusPanel status={micStatus} listening={listening} voiceInput={voiceInput} pick={pick} onRetry={toggleMicOn} />}
-                {sttSupported && engine?.awaiting && !engine.ended && (
+                {sttSupported && (engine?.awaiting || gatewayLive) && !engine?.ended && (
                   <button
                     type="button"
                     onClick={pushToTalk}
@@ -873,7 +1259,7 @@ export function CallScreen() {
                     {t("call.keypad")}
                   </button>
                   <button type="button" onClick={hangUp} className="flex flex-col items-center gap-1 text-xs" aria-label={pick("End call", "कॉल काटें")}>
-                    <span className="grid size-14 place-items-center rounded-full bg-red-600 hover:bg-red-500">
+                    <span className="grid size-14 place-items-center rounded-full bg-laal-600 hover:bg-laal-700">
                       <PhoneOff className="size-6" aria-hidden />
                     </span>
                     {pick("End", "काटें")}
@@ -889,11 +1275,36 @@ export function CallScreen() {
               </div>
             )}
 
+            {safetyOverlay && (phase === "active" || phase === "saving") && (() => {
+              const callLoc = simCallLocaleFor(elder);
+              const halt = haltAlertLines(callLoc);
+              const overlay = stopOverlayCopy(callLoc, { familyName: elder.familyName });
+              return (
+              <SafetyStop
+                kind={safetyKind}
+                reason={
+                  engine?.redFlag
+                    ? redFlagLabelFor(engine.redFlag.category, callLoc)
+                    : halt.stopRest.spoken
+                }
+                haltPrimary={halt.stopNow.spoken}
+                haltSecondary={halt.stopNow.display}
+                haltLang={uiLocaleHtmlLang(callLoc as UiLocale).split("-")[0]}
+                callLocale={callLoc}
+                showRomanSubtitle={callLoc === "hi-Latn"}
+                overlay={overlay}
+                quote={engine?.redFlag?.quote}
+                familyName={elder.familyName}
+                familyPhone={elder.familyWhatsapp}
+                alertState={stopAlertState}
+                pick={pick}
+                onEndCall={hangUp}
+              />
+              );
+            })()}
+
             {phase === "ended" && (
               <div className="mt-8 flex flex-1 flex-col items-center gap-4 text-center">
-                {engine?.redFlag && (
-                  <SafetyHaltBanner reason={redFlagReason(engine.redFlag)} familyName={elder.familyName} pick={pick} showSos />
-                )}
                 <p className="text-xl font-semibold">{pick("Call ended", "कॉल समाप्त")}</p>
                 {saveError ? (
                   <>
@@ -903,7 +1314,12 @@ export function CallScreen() {
                     </Button>
                   </>
                 ) : (
-                  <p className="text-white/70">{pick(`Summary sent to ${elder.familyName} on WhatsApp.`, `${elder.familyName} को WhatsApp पर सारांश भेजा गया।`)}</p>
+                  <p className="text-white/70">
+                    {pick(
+                      `Summary sent to ${displayFamilyName(locale, elder.familyName)} on WhatsApp.`,
+                      `${displayFamilyName(locale, elder.familyName)} को WhatsApp पर सारांश भेजा गया।`,
+                    )}
+                  </p>
                 )}
                 <button
                   type="button"
@@ -919,8 +1335,21 @@ export function CallScreen() {
       </section>
 
       <section className="min-w-0 w-full space-y-4 xl:max-w-none" aria-label="Call details">
+        <div className="hidden lg:block">
+          <h2 className="font-display text-2xl font-semibold">{pick("Today's exercise", "आज की कसरत")}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {pick("Today: call runs in this browser.", "आज: कॉल इसी ब्राउज़र में।")}{" "}
+            {pick("Next: ordinary phone call.", "आगे: साधारण फ़ोन कॉल।")}
+          </p>
+          <JudgeTurnRail line={lastJudgeLine} pick={pick} />
+        </div>
         {(phase === "active" || phase === "saving" || phase === "ended") && (
-          <TelecomStatusBar stage={ivrStage} dispatching={waDispatch} halted={Boolean(engine?.redFlag)} />
+          <TelecomStatusBar
+            stage={ivrStage}
+            dispatching={waDispatch}
+            halted={Boolean(engine?.redFlag || safetyOverlay)}
+            gatherTag={elder ? speechBcp47ForCallLocale(simCallLocaleFor(elder)) : "hi-IN"}
+          />
         )}
         {notice && (
           <div className="rounded-2xl bg-[#F3EEE6] p-4 text-[#2A2118] ring-1 ring-[#2A2118]/10" role="status">
@@ -951,19 +1380,22 @@ export function CallScreen() {
           <Card>
             <CardHeader>
               <CardTitle className="text-xl">
-                {pick(`Today's call for ${elder.salutation}`, `${elder.salutation} की आज की कॉल`)}
+                {pick(
+                  `Today's call for ${displaySalutation(locale, elder.salutation)}`,
+                  `${displaySalutation(locale, elder.salutation)} की आज की कॉल`,
+                )}
               </CardTitle>
               <CardDescription className="text-base">
-                {locale === "en"
-                  ? `${condition.en} · ${LANGUAGE_LABELS[elder.language].en} · daily at ${formatClock(elder.callTime)}`
-                  : `${condition.hi} · ${LANGUAGE_LABELS[elder.language].hi} · रोज़ ${formatClock(elder.callTime)}`}
+                {isEnglishUi(locale)
+                  ? `${condition.en} · ${LANGUAGE_LABELS[elder.language].en} · ${formatDailyCallTime(locale, elder.callTime)}`
+                  : `${condition.hi} · ${LANGUAGE_LABELS[elder.language].hi} · ${formatDailyCallTime(locale, elder.callTime)}`}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-base">
               <p>
                 {pick(
-                  `Sahara greets ${elder.salutation}, asks about pain, guides 4 chair exercises with spoken counting, checks after each one, and sends ${elder.familyName} a WhatsApp summary.`,
-                  `सहारा ${elder.salutation} को नमस्ते कहती है, दर्द पूछती है, गिनती के साथ 4 कुर्सी वाली कसरतें कराती है, हर कसरत के बाद हाल पूछती है, और ${elder.familyName} को WhatsApp पर सारांश भेजती है।`,
+                  `Sahara greets ${displaySalutation(locale, elder.salutation)}, asks about pain, guides 4 chair exercises with spoken counting, checks after each one, and sends ${displayFamilyName(locale, elder.familyName)} a WhatsApp summary.`,
+                  `सहारा ${displaySalutation(locale, elder.salutation)} को नमस्ते कहती है, दर्द पूछती है, गिनती के साथ 4 कुर्सी वाली कसरतें कराती है, हर कसरत के बाद हाल पूछती है, और ${displayFamilyName(locale, elder.familyName)} को WhatsApp पर सारांश भेजती है।`,
                 )}
               </p>
               <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
@@ -995,8 +1427,14 @@ export function CallScreen() {
               {engine?.keypadMode && <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-900">{pick("Keypad mode", "कीपैड मोड")}</span>}
             </CardHeader>
             <CardContent>
-              <div className="max-h-[420px] overflow-y-auto pr-1">
-                <Transcript lines={transcript} elderLabel={elder.salutation} />
+              <div className="max-h-[420px] overflow-y-auto pr-1" data-testid="transcript">
+                <Transcript
+                  variant="ledger"
+                  lines={transcript}
+                  elderLabel={displaySalutation(locale, elder.salutation)}
+                  callLocale={elder.callLocale ?? "hi"}
+                  latinToggle
+                />
               </div>
               {phase === "active" && (
                 <form
@@ -1026,7 +1464,7 @@ export function CallScreen() {
           </Card>
         )}
 
-        {phase === "active" && (
+        {debug && phase === "active" && (
           <Card size="sm">
             <CardHeader className="pb-2">
               <button
@@ -1044,13 +1482,13 @@ export function CallScreen() {
             </CardHeader>
             {practiceOpen && (
               <CardContent className="flex flex-wrap gap-2 pt-0">
-                <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => onSilence()} disabled={!listening}>
+                <Button variant="outline" className="min-h-11 px-3 text-base" onClick={() => onSilence()} disabled={!listening}>
                   {pick("Simulate 8s silence", "8 सेकंड चुप्पी")}
                 </Button>
-                <Button variant="outline" className="h-10 px-3 text-sm" onClick={() => sendText("hmm kya bola", "typed")} disabled={!listening}>
+                <Button variant="outline" className="min-h-11 px-3 text-base" onClick={() => sendText("hmm kya bola", "typed")} disabled={!listening}>
                   {pick("Unclear reply", "अस्पष्ट जवाब")}
                 </Button>
-                <Button variant="destructive" className="h-10 px-3 text-sm" onClick={() => sendText("seene mein dard ho raha hai", "typed")} disabled={!listening}>
+                <Button variant="destructive" className="min-h-11 px-3 text-base" onClick={() => sendText("seene mein dard ho raha hai", "typed")} disabled={!listening}>
                   {t("call.redFlagBtn")}
                 </Button>
               </CardContent>

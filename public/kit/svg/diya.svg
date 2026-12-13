@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<defs><radialGradient id="dy-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6C343" stop-opacity=".6"/><stop offset="1" stop-color="#F6C343" stop-opacity="0"/></radialGradient>
+<linearGradient id="dy-f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E65100"/><stop offset=".5" stop-color="#F6C343"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient></defs>
+<style>.dy-glow{transform-box:fill-box;transform-origin:center;animation:dy-g 2.4s ease-in-out infinite}@keyframes dy-g{0%,100%{transform:scale(.92);opacity:.85}40%{transform:scale(1.08);opacity:1}70%{transform:scale(.98)}}.dy-flame{transform-box:fill-box;transform-origin:50% 100%;animation:dy-f 1.6s ease-in-out infinite}@keyframes dy-f{0%,100%{transform:skewX(0) scaleY(1)}30%{transform:skewX(3deg) scaleY(1.06)}60%{transform:skewX(-2deg) scaleY(.96)}}</style><circle class="dy-glow" cx="32" cy="26" r="20" fill="url(#dy-glow)"/>
+<path d="M32 12c5 6 7 11 5 16-1 4-4 6-5 6s-4-2-5-6c-2-5 0-10 5-16z" fill="url(#dy-f)" class="dy-flame"/>
+<path d="M6 38c8 12 44 12 52 0l-6 10c-6 8-34 8-40 0z" fill="#C2552D"/><path d="M6 38c8 6 44 6 52 0-8-4-44-4-52 0z" fill="#E07A4B"/><path d="M14 46h36" stroke="#F6C343" stroke-width="2" stroke-dasharray="2 4"/>
+</svg>

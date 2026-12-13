@@ -1,4 +1,5 @@
-import type { Condition, Routine } from "@/lib/types";
+import type { Condition, ElderLimits, Routine } from "@/lib/types";
+import { resolveElderLimits } from "./limits";
 
 export interface Bilingual {
   roman: string;
@@ -14,13 +15,17 @@ export interface Exercise {
   unit: "reps" | "seconds";
   count: number;
   quickCount: number;
+  requires?: { standing?: boolean; overhead?: boolean };
+  contraindications?: ("deep_bend" | "knee_load" | "hip_precautions")[];
 }
 
 const b = (roman: string, deva: string): Bilingual => ({ roman, deva });
 
-const EXERCISES: Record<string, Exercise> = {
+export const EXERCISES: Record<string, Exercise> = {
   sit_to_stand: {
     id: "sit_to_stand",
+    requires: { standing: true },
+    contraindications: ["knee_load", "hip_precautions"],
     name: b("kursi se uthna-baithna", "कुर्सी से उठना-बैठना"),
     english: "Chair sit-to-stand",
     instruction: b(
@@ -33,6 +38,7 @@ const EXERCISES: Record<string, Exercise> = {
   },
   leg_raise: {
     id: "leg_raise",
+    contraindications: ["knee_load"],
     name: b("baithe-baithe pair uthana", "बैठे-बैठे पैर उठाना"),
     english: "Seated leg raises",
     instruction: b(
@@ -57,6 +63,8 @@ const EXERCISES: Record<string, Exercise> = {
   },
   chair_balance: {
     id: "chair_balance",
+    requires: { standing: true },
+    contraindications: ["hip_precautions"],
     name: b("kursi pakad kar santulan", "कुर्सी पकड़ कर संतुलन"),
     english: "Standing balance holding a chair",
     instruction: b(
@@ -141,6 +149,8 @@ const EXERCISES: Record<string, Exercise> = {
   },
   side_bend: {
     id: "side_bend",
+    requires: { overhead: true },
+    contraindications: ["deep_bend"],
     name: b("bagal mein jhukna", "बगल में झुकना"),
     english: "Seated side bend",
     instruction: b(
@@ -153,6 +163,7 @@ const EXERCISES: Record<string, Exercise> = {
   },
   wall_stand: {
     id: "wall_stand",
+    requires: { standing: true },
     name: b("deewar se peeth lagakar khade hona", "दीवार से पीठ लगाकर खड़े होना"),
     english: "Wall posture hold",
     instruction: b(
@@ -165,6 +176,7 @@ const EXERCISES: Record<string, Exercise> = {
   },
   march_in_place: {
     id: "march_in_place",
+    requires: { standing: true },
     name: b("kursi pakad kar kadamtaal", "कुर्सी पकड़ कर कदमताल"),
     english: "Marching in place holding a chair",
     instruction: b(
@@ -177,6 +189,7 @@ const EXERCISES: Record<string, Exercise> = {
   },
   wall_pushup: {
     id: "wall_pushup",
+    requires: { standing: true },
     name: b("deewar par push-up", "दीवार पर पुश-अप"),
     english: "Wall push-ups",
     instruction: b(
@@ -189,6 +202,7 @@ const EXERCISES: Record<string, Exercise> = {
   },
   heel_raise: {
     id: "heel_raise",
+    requires: { standing: true },
     name: b("panjon par uthna", "पंजों पर उठना"),
     english: "Heel raises holding a chair",
     instruction: b(
@@ -201,6 +215,7 @@ const EXERCISES: Record<string, Exercise> = {
   },
   arm_raise: {
     id: "arm_raise",
+    requires: { overhead: true },
     name: b("haath upar uthana", "हाथ ऊपर उठाना"),
     english: "Arm raises",
     instruction: b(
@@ -291,12 +306,50 @@ const GENTLE_LAST: Record<Condition, string> = {
   general_mobility: "arm_raise",
 };
 
-export function routineFor(condition: Condition, routine: Routine): Exercise[] {
-  const ids =
+const SEATED_FALLBACKS = ["ankle_pumps", "leg_raise", "deep_breathing", "shoulder_rolls", "arm_raise", "pelvic_tilt"];
+
+function exerciseAllowed(ex: Exercise, limits: ElderLimits, condition: Condition): boolean {
+  if (limits.seatedOnly && ex.requires?.standing) return false;
+  if (limits.noOverhead && ex.requires?.overhead) return false;
+  if (limits.recentSurgery && ex.contraindications?.includes("hip_precautions")) return false;
+  if (limits.kneeReplacement && ex.contraindications?.includes("knee_load")) return false;
+  if (condition === "hip_fracture" && ex.contraindications?.includes("hip_precautions")) return false;
+  return true;
+}
+
+function fillRoutine(ids: string[], limits: ElderLimits, condition: Condition): string[] {
+  const picked: string[] = [];
+  for (const id of ids) {
+    const ex = EXERCISES[id];
+    if (ex && exerciseAllowed(ex, limits, condition)) picked.push(id);
+  }
+  if (picked.length >= 4) return picked.slice(0, 4);
+  for (const id of SEATED_FALLBACKS) {
+    if (picked.includes(id)) continue;
+    const ex = EXERCISES[id];
+    if (ex && exerciseAllowed(ex, limits, condition)) picked.push(id);
+    if (picked.length >= 4) break;
+  }
+  return picked.slice(0, 4);
+}
+
+export function routineFor(condition: Condition, routine: Routine, limitsInput?: ElderLimits): Exercise[] {
+  const limits = limitsInput ?? resolveElderLimits(condition);
+  const base =
     routine === "gentle"
       ? ["deep_breathing", "shoulder_rolls", "neck_turns", GENTLE_LAST[condition]]
       : STANDARD[condition];
-  return ids.map((id) => EXERCISES[id]);
+  return fillRoutine(base, limits, condition).map((id) => EXERCISES[id]);
+}
+
+/** Moves removed from the default plan because of limits (for narration). */
+export function skippedForLimits(condition: Condition, routine: Routine, limits: ElderLimits): Exercise[] {
+  const base =
+    routine === "gentle"
+      ? ["deep_breathing", "shoulder_rolls", "neck_turns", GENTLE_LAST[condition]]
+      : STANDARD[condition];
+  const kept = new Set(fillRoutine(base, limits, condition));
+  return base.filter((id) => !kept.has(id)).map((id) => EXERCISES[id]).filter(Boolean);
 }
 
 export const CONDITION_LABELS: Record<Condition, { hi: string; en: string; bodyPart: Bilingual }> = {

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-11T06:39:15.507Z",
+  "minBytes": 4096,
+  "languages": [
+    "hi",
+    "pa"
+  ],
+  "showcase": {
+    "hi": {
+      "greeting": {
+        "promptId": "greeting.open",
+        "spoken": "नमस्ते पापा जी, मैं सहारा बोल रही हूँ।",
+        "url": "/clips/hi/greeting.open.mp3",
+        "bytes": 23616,
+        "ok": true
+      },
+      "exercise_intro": {
+        "promptId": "exercise.intro",
+        "spoken": "पहली कसरत: कुर्सी पर पैर उछालना।",
+        "url": "/clips/hi/exercise.intro.mp3",
+        "bytes": 24768,
+        "ok": true
+      },
+      "counting": {
+        "promptId": "count.tick",
+        "spoken": "एक...",
+        "url": "/clips/hi/count.tick.mp3",
+        "bytes": 5760,
+        "ok": true
+      },
+      "pain_question": {
+        "promptId": "question.pain_probe",
+        "spoken": "दर्द थोड़ा है या बहुत?",
+        "url": "/clips/hi/question.pain_probe.mp3",
+        "bytes": 16704,
+        "ok": true
+      },
+      "slow_down": {
+        "promptId": "response.slow_pace",
+        "spoken": "ठीक है, आज धीरे-धीरे करेंगे।",
+        "url": "/clips/hi/response.slow_pace.mp3",
+        "bytes": 21888,
+        "ok": true
+      },
+      "stop9_gentle": {
+        "promptId": "gentle.user_stop",
+        "spoken": "कोई बात नहीं, पापा जी। आज यहीं रोक देते हैं। आराम कीजिए और पानी पी लीजिए। मैं घर वालों को बता दूँगी। नमस्ते।",
+        "url": "/clips/hi/gentle.user_stop.mp3",
+        "bytes": 62784,
+        "ok": true
+      },
+      "alert_stop": {
+        "promptId": "alert.stop_now",
+        "spoken": "रुक जाइए, बैठ जाइए। मैं घर वालों को बता रही हूँ।",
+        "url": "/clips/hi/alert.stop_now.mp3",
+        "bytes": 29376,
+        "ok": true
+      },
+      "family_alert": {
+        "promptId": "ui.stop.call_family",
+        "spoken": "{name} को फ़ोन करें",
+        "url": "/clips/hi/ui.stop.call_family.mp3",
+        "bytes": 16704,
+        "ok": true
+      },
+      "praise": {
+        "promptId": "praise.shabash",
+        "spoken": "शाबाश!",
+        "url": "/clips/hi/praise.shabash.mp3",
+        "bytes": 10944,
+        "ok": true
+      },
+      "session_complete": {
+        "promptId": "session.complete",
+        "spoken": "{praiseDeva} पापा जी, आज का काम हो गया!",
+        "url": "/clips/hi/session.complete.mp3",
+        "bytes": 25920,
+        "ok": true
+      },
+      "tomorrow": {
+        "promptId": "question.confirm_tomorrow",
+        "spoken": "{timeDevaSuffix}",
+        "url": "/clips/hi/question.confirm_tomorrow.mp3",
+        "bytes": 19008,
+        "ok": true
+      },
+      "weekly_summary": {
+        "promptId": "response.gentle_routine",
+        "spoken": "कोई बात नहीं। आज हम सिर्फ़ हल्की साँस और स्ट्रेचिंग करेंगे।",
+        "url": "/clips/hi/response.gentle_routine.mp3",
+        "bytes": 35136,
+        "ok": true
+      }
+    },
+    "pa": {
+      "greeting": {
+        "promptId": "greeting.open",
+        "spoken": "नमस्ते पापा जी, ਮੈਂ ਸਹਾਰਾ ਬੋਲ ਰਹੀ ਹਾਂ।",
+        "url": "/clips/pa/greeting.open.mp3",
+        "bytes": 23040,
+        "ok": true
+      },
+      "exercise_intro": {
+        "promptId": "exercise.intro",
+        "spoken": "पहली ਕਸਰਤ: कुर्सी पर पैर उछालना।",
+        "url": "/clips/pa/exercise.intro.mp3",
+        "bytes": 24768,
+        "ok": true
+      },
+      "counting": {
+        "promptId": "count.tick",
+        "spoken": "एक...",
+        "url": "/clips/pa/count.tick.mp3",
+        "bytes": 5184,
+        "ok": true
+      },
+      "pain_question": {
+        "promptId": "question.pain_probe",
+        "spoken": "ਦਰਦ ਥੋੜ੍ਹਾ ਹੈ ਜਾਂ ਬਹੁਤ?",
+        "url": "/clips/pa/question.pain_probe.mp3",
+        "bytes": 17856,
+        "ok": true
+      },
+      "slow_down": {
+        "promptId": "response.slow_pace",
+        "spoken": "ਠੀਕ ਹੈ, ਅੱਜ ਹੌਲੀ-ਹੌਲੀ ਕਰਾਂਗੇ।",
+        "url": "/clips/pa/response.slow_pace.mp3",
+        "bytes": 17856,
+        "ok": true
+      },
+      "stop9_gentle": {
+        "promptId": "gentle.user_stop",
+        "spoken": "ਕੋਈ ਗੱਲ ਨਹੀਂ, पापा जी। ਅੱਜ ਇੱਥੇ ਹੀ ਰੋਕ ਦਿੰਦੇ ਹਾਂ। ਆਰਾਮ ਕਰੋ ਅਤੇ ਪਾਣੀ ਪੀ ਲਓ। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸ ਦਿਆਂਗੀ। ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ।",
+        "url": "/clips/pa/gentle.user_stop.mp3",
+        "bytes": 62208,
+        "ok": true
+      },
+      "alert_stop": {
+        "promptId": "alert.stop_now",
+        "spoken": "ਰੁਕ ਜਾਓ, ਬਹਿ ਜਾਓ। ਮੈਂ ਘਰ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸ ਰਹੀ ਹਾਂ।",
+        "url": "/clips/pa/alert.stop_now.mp3",
+        "bytes": 25920,
+        "ok": true
+      },
+      "family_alert": {
+        "promptId": "ui.stop.call_family",
+        "spoken": "{name} ਨੂੰ ਫੋਨ ਕਰੋ",
+        "url": "/clips/pa/ui.stop.call_family.mp3",
+        "bytes": 10944,
+        "ok": true
+      },
+      "praise": {
+        "promptId": "praise.shabash",
+        "spoken": "ਸ਼ਾਬਾਸ਼!",
+        "url": "/clips/pa/praise.shabash.mp3",
+        "bytes": 9216,
+        "ok": true
+      },
+      "session_complete": {
+        "promptId": "session.complete",
+        "spoken": "{praiseDeva} पापा जी, ਅੱਜ ਦਾ ਕੰਮ ਹੋ ਗਿਆ!",
+        "url": "/clips/pa/session.complete.mp3",
+        "bytes": 25344,
+        "ok": true
+      },
+      "tomorrow": {
+        "promptId": "question.confirm_tomorrow",
+        "spoken": "{timeDevaSuffix}",
+        "url": "/clips/pa/question.confirm_tomorrow.mp3",
+        "bytes": 20160,
+        "ok": true
+      },
+      "weekly_summary": {
+        "promptId": "response.gentle_routine",
+        "spoken": "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਅਸੀਂ ਸਿਰਫ਼ ਹਲਕਾ ਸਾਹ ਅਤੇ ਸਟ੍ਰੈਚਿੰਗ ਕਰਾਂਗੇ।",
+        "url": "/clips/pa/response.gentle_routine.mp3",
+        "bytes": 31680,
+        "ok": true
+      }
+    }
+  },
+  "demoPlaylist": {
+    "hi": [
+      "greeting.open",
+      "exercise.intro",
+      "count.tick",
+      "praise.shabash",
+      "session.complete"
+    ],
+    "pa": [
+      "greeting.open",
+      "exercise.intro",
+      "count.tick",
+      "praise.shabash",
+      "session.complete"
+    ]
+  }
+}

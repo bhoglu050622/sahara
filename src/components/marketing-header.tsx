@@ -1,37 +1,54 @@
 "use client";
 
 import Link from "next/link";
+import { Wordmark } from "@/components/brand/wordmark";
 import { LanguageSwitcher } from "./language-switcher";
 import { useI18n } from "./i18n-provider";
+import { cn } from "@/lib/utils";
+
+const NAV = [
+  { href: "#how", key: "landing.navHow" as const },
+  { href: "#features", key: "landing.navFeatures" as const },
+  { href: "#safety", key: "landing.navSafety" as const },
+];
 
 export function MarketingHeader({ showAuth = true }: { showAuth?: boolean }) {
   const { t } = useI18n();
   return (
-    <header className="border-b border-[#2A2118]/8 bg-[#FAF6F1]">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 md:px-8">
-        <Link href="/" className="flex items-center gap-2" aria-label="Sahara">
-          <span className="grid size-9 place-items-center rounded-lg bg-[#0D7C66] font-[family-name:var(--font-mukta)] text-lg font-semibold text-white">
-            स
-          </span>
-          <span className="leading-none">
-            <span className="block font-[family-name:var(--font-mukta)] text-lg font-semibold">{t("common.brandHi")}</span>
-            <span className="text-xs text-[#6B5C4E]">{t("common.brand")}</span>
-          </span>
-        </Link>
-        <div className="flex items-center gap-2 sm:gap-4">
+    <header className="sticky top-0 z-20 border-b border-rule bg-paper overflow-x-clip">
+      <div className="mx-auto flex h-[4.5rem] max-w-[1240px] min-w-0 items-center gap-3 px-5 md:h-[4.75rem] md:gap-6 md:px-8">
+        <Wordmark size={36} variant="lockup" />
+        <nav
+          className="ml-auto hidden min-w-0 items-center gap-6 text-small font-medium text-ink-2 md:flex"
+          aria-label="Landing"
+        >
+          {NAV.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="border-b-2 border-transparent py-2 whitespace-nowrap hover:border-ink hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neem-700"
+            >
+              {t(item.key)}
+            </a>
+          ))}
+        </nav>
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 md:ml-0">
           <LanguageSwitcher />
           {showAuth && (
-            <nav className="flex items-center gap-2 text-sm font-medium sm:gap-4">
-              <Link href="/login" className="text-[#5C4A3A] transition-colors hover:text-[#0D7C66]">
+            <>
+              <Link href="/login" className="hidden text-small font-semibold text-ink-2 sm:inline">
                 {t("nav.login")}
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex h-9 items-center rounded-[10px] bg-[#0D7C66] px-4 text-white transition-colors hover:bg-[#0a6b58]"
+                className={cn(
+                  "inline-flex h-11 shrink-0 items-center rounded-md bg-neem-700 px-4 text-small font-bold text-sheet",
+                  "hover:bg-neem-800 active:translate-y-px",
+                )}
               >
-                {t("nav.signup")}
+                {t("nav.getStarted")}
               </Link>
-            </nav>
+            </>
           )}
         </div>
       </div>

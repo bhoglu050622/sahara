@@ -90,14 +90,21 @@ describe("detectRedFlag", () => {
     },
   );
 
-  it("errs on the side of safety when a symptom is mentioned with a negation", () => {
-    expect(detectRedFlag("chakkar nahi hai", { includeSharpPain: true })?.category).toBe("dizzy");
+  it("asks to confirm when a symptom is mentioned with ambiguous negation", () => {
+    const flag = detectRedFlag("chakkar nahi hai", { includeSharpPain: true });
+    expect(flag?.category).toBe("dizzy");
+    expect(flag?.needsConfirm).toBe(true);
   });
 
   it("ignores normal answers", () => {
     for (const t of ["haan", "theek hai", "thoda dard", "koi dard nahi", "saans le li", "kam"]) {
       expect(detectRedFlag(t, { includeSharpPain: true })).toBeNull();
     }
+  });
+
+  it("does not flag blood pressure or heart medicine phrases", () => {
+    expect(detectRedFlag("blood pressure theek hai", { includeSharpPain: true })).toBeNull();
+    expect(detectRedFlag("heart ki dawai le li", { includeSharpPain: true })).toBeNull();
   });
 });
 

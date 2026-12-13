@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "prompts": {
+    "greeting.open": {
+      "placeholders": ["greet", "greetDeva", "sal", "salDeva"],
+      "maxWords": 12,
+      "intent": "Who Sahara is, in the elder's greeting register.",
+      "safetyCritical": false
+    },
+    "disclosure.short": {
+      "placeholders": [],
+      "maxWords": 18,
+      "intent": "Short computer-voice and non-clinical disclosure on every call.",
+      "safetyCritical": true
+    },
+    "consent.ledger.intro": {
+      "placeholders": ["family", "familyDeva"],
+      "maxWords": 40,
+      "intent": "First-call consent: who set up, purposes, mat batana, keypad 1/2.",
+      "safetyCritical": true
+    },
+    "question.consent.ledger": {
+      "placeholders": [],
+      "maxWords": 16,
+      "intent": "Explicit yes/no for ledger consent.",
+      "safetyCritical": true
+    },
+    "question.consent.ledger.short": {
+      "placeholders": [],
+      "maxWords": 10,
+      "intent": "Short ledger consent after silence.",
+      "safetyCritical": true
+    },
+    "response.consent.ledger.yes": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Thank elder after ledger yes.",
+      "safetyCritical": true
+    },
+    "response.consent.ledger.no": {
+      "placeholders": [],
+      "maxWords": 16,
+      "intent": "Polite end when elder says no on ledger.",
+      "safetyCritical": true
+    },
+    "response.consent.privacy": {
+      "placeholders": [],
+      "maxWords": 14,
+      "intent": "Acknowledge mat batana; safety alerts stay on.",
+      "safetyCritical": true
+    },
+    "response.consent.revoked": {
+      "placeholders": [],
+      "maxWords": 14,
+      "intent": "Acknowledge call opt-out / revoke.",
+      "safetyCritical": true
+    },
+    "question.consent": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Ask permission to start today's exercise block.",
+      "safetyCritical": false
+    },
+    "question.consent.short": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Shorter consent after silence check-in.",
+      "safetyCritical": false
+    },
+    "question.reschedule": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Offer a callback in thirty minutes.",
+      "safetyCritical": false
+    },
+    "question.gate_fall": {
+      "placeholders": [],
+      "maxWords": 14,
+      "intent": "Weekly fall screen (Mondays).",
+      "safetyCritical": true
+    },
+    "question.gate_fall.short": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Short weekly fall screen.",
+      "safetyCritical": true
+    },
+    "question.gate_q1": {
+      "placeholders": [],
+      "maxWords": 16,
+      "intent": "Daily chest/breath/dizziness screen.",
+      "safetyCritical": true
+    },
+    "question.gate_q1.short": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Short chest/breath/dizziness screen.",
+      "safetyCritical": true
+    },
+    "question.gate_q2": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Daily fever/swelling/injury screen.",
+      "safetyCritical": true
+    },
+    "question.gate_q2.short": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Short fever/swelling/injury screen.",
+      "safetyCritical": true
+    },
+    "question.pain_before": {
+      "placeholders": ["bodyPart", "bodyPartDeva"],
+      "maxWords": 12,
+      "intent": "Pain severity before exercise.",
+      "safetyCritical": false
+    },
+    "question.feedback": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "After each move: fine or pain.",
+      "safetyCritical": false
+    },
+    "question.pain_probe": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Clarify mild vs severe pain.",
+      "safetyCritical": false
+    },
+    "question.pain_after": {
+      "placeholders": ["bodyPart", "bodyPartDeva"],
+      "maxWords": 12,
+      "intent": "Pain severity after session.",
+      "safetyCritical": false
+    },
+    "question.confirm_tomorrow": {
+      "placeholders": ["timeCap", "timeDevaSuffix"],
+      "maxWords": 12,
+      "intent": "Confirm tomorrow's call time.",
+      "safetyCritical": false
+    },
+    "retry.yesno": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Repeat yes/no question simply.",
+      "safetyCritical": false
+    },
+    "retry.pain": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Repeat pain scale question.",
+      "safetyCritical": false
+    },
+    "retry.feedback": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Repeat feedback question.",
+      "safetyCritical": false
+    },
+    "retry.probe": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Repeat pain severity probe.",
+      "safetyCritical": false
+    },
+    "keypad.yesno": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Keypad map for yes/no.",
+      "safetyCritical": false
+    },
+    "keypad.pain": {
+      "placeholders": [],
+      "maxWords": 15,
+      "intent": "Keypad map for pain scale.",
+      "safetyCritical": false
+    },
+    "keypad.feedback": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Keypad map after a move.",
+      "safetyCritical": false
+    },
+    "keypad.probe": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Keypad map for pain probe.",
+      "safetyCritical": false
+    },
+    "exercise.intro": {
+      "placeholders": ["ordinal", "ordinalDeva", "exName", "exNameDeva"],
+      "maxWords": 12,
+      "intent": "Name the next move.",
+      "safetyCritical": false
+    },
+    "exercise.count_seconds": {
+      "placeholders": ["countLabel", "countLabelDeva"],
+      "maxWords": 12,
+      "intent": "Count-down intro for holds.",
+      "safetyCritical": false
+    },
+    "exercise.count_reps": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Count-up intro for reps.",
+      "safetyCritical": false
+    },
+    "count.tick": {
+      "placeholders": ["word", "wordDeva"],
+      "maxWords": 2,
+      "intent": "Spoken count beat.",
+      "safetyCritical": false
+    },
+    "praise.shabash": {
+      "placeholders": [],
+      "maxWords": 3,
+      "intent": "Mid-move encouragement.",
+      "safetyCritical": false
+    },
+    "transition.next": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Bridge to next exercise.",
+      "safetyCritical": false
+    },
+    "session.complete": {
+      "placeholders": ["praise", "praiseDeva", "sal", "salDeva"],
+      "maxWords": 12,
+      "intent": "All moves done praise.",
+      "safetyCritical": false
+    },
+    "alert.stop_now": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Tier-1 stop: sit, alert family.",
+      "safetyCritical": true
+    },
+    "alert.stop_rest": {
+      "placeholders": [],
+      "maxWords": 20,
+      "intent": "Tier-1 stop: rest and 112 guidance.",
+      "safetyCritical": true
+    },
+    "gentle.user_stop": {
+      "placeholders": ["sal", "salDeva"],
+      "maxWords": 25,
+      "intent": "Elder chose to stop without red flag.",
+      "safetyCritical": false
+    },
+    "response.great": {
+      "placeholders": [],
+      "maxWords": 4,
+      "intent": "Affirm yes.",
+      "safetyCritical": false
+    },
+    "response.gate_skip_rest": {
+      "placeholders": ["sal", "salDeva"],
+      "maxWords": 18,
+      "intent": "No exercise today after gate q2.",
+      "safetyCritical": false
+    },
+    "response.gate_unsure_retry": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Re-ask gate after unsure.",
+      "safetyCritical": false
+    },
+    "response.limit_omitted": {
+      "placeholders": ["move", "moveDeva"],
+      "maxWords": 16,
+      "intent": "Explain a move removed by limits.",
+      "safetyCritical": false
+    },
+    "response.ok": {
+      "placeholders": [],
+      "maxWords": 4,
+      "intent": "Neutral acknowledgement.",
+      "safetyCritical": false
+    },
+    "response.reschedule_skip": {
+      "placeholders": ["timePhrase", "timePhraseDeva"],
+      "maxWords": 12,
+      "intent": "Decline today; call tomorrow.",
+      "safetyCritical": false
+    },
+    "response.reschedule_half": {
+      "placeholders": ["sal", "salDeva"],
+      "maxWords": 12,
+      "intent": "Callback in thirty minutes.",
+      "safetyCritical": false
+    },
+    "response.gentle_routine": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "High pain → gentle routine.",
+      "safetyCritical": false
+    },
+    "response.slow_pace": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Medium pain → go slower.",
+      "safetyCritical": false
+    },
+    "response.pain_low_good": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Low pain acknowledgement.",
+      "safetyCritical": false
+    },
+    "response.four_moves": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Set expectation of four moves.",
+      "safetyCritical": false
+    },
+    "response.slower_next": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Mild pain on a move.",
+      "safetyCritical": false
+    },
+    "response.pain_after_rest": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "High pain after session.",
+      "safetyCritical": false
+    },
+    "response.pain_after_ok": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Medium pain after session.",
+      "safetyCritical": false
+    },
+    "response.pain_after_good": {
+      "placeholders": [],
+      "maxWords": 12,
+      "intent": "Low pain after session.",
+      "safetyCritical": false
+    },
+    "response.tomorrow_change": {
+      "placeholders": [],
+      "maxWords": 20,
+      "intent": "Tomorrow call declined.",
+      "safetyCritical": false
+    },
+    "response.tomorrow_yes": {
+      "placeholders": ["timeCap", "timeDevaClause"],
+      "maxWords": 12,
+      "intent": "Confirm tomorrow slot.",
+      "safetyCritical": false
+    },
+    "silence.are_you_there": {
+      "placeholders": ["sal", "salDeva"],
+      "maxWords": 12,
+      "intent": "First silence nudge.",
+      "safetyCritical": false
+    },
+    "silence.goodbye": {
+      "placeholders": ["sal", "salDeva"],
+      "maxWords": 20,
+      "intent": "End after two silences.",
+      "safetyCritical": false
+    },
+    "ui.stop.you_said": {
+      "placeholders": [],
+      "maxWords": 6,
+      "intent": "STOP overlay label before the elder quote.",
+      "safetyCritical": true
+    },
+    "ui.stop.call_112": {
+      "placeholders": [],
+      "maxWords": 8,
+      "intent": "STOP overlay primary 112 tel button.",
+      "safetyCritical": true
+    },
+    "ui.stop.call_family": {
+      "placeholders": ["name"],
+      "maxWords": 12,
+      "intent": "STOP overlay call family tel button.",
+      "safetyCritical": true
+    },
+    "ui.stop.end_call": {
+      "placeholders": [],
+      "maxWords": 8,
+      "intent": "STOP overlay end session button.",
+      "safetyCritical": true
+    }
+  }
+}

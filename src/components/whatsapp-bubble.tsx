@@ -19,26 +19,36 @@ export function WhatsAppBubble({
   compact = false,
   onQuickReply,
   replying = false,
+  motionEnter = false,
 }: {
   message: WhatsAppMessage;
   compact?: boolean;
   onQuickReply?: () => void;
   replying?: boolean;
+  /** When true, skip CSS fade-in (parent handles motion). */
+  motionEnter?: boolean;
 }) {
-  const { pick } = useI18n();
+  const { pick, locale } = useI18n();
   const inbound = message.direction === "inbound";
   const urgent = message.kind === "alert" && !inbound;
-  const [stage, setStage] = useState<WhatsAppDeliveryStage>(message.deliveryStage ?? (inbound ? "read" : "sending"));
+  const [simStage, setSimStage] = useState<WhatsAppDeliveryStage>(inbound ? "read" : "sending");
+  const stage = message.deliveryStage ?? simStage;
 
   useEffect(() => {
-    if (inbound || message.status === "failed") return;
+    if (message.deliveryStage || inbound || message.status === "failed") return;
     const stages: WhatsAppDeliveryStage[] = ["sending", "sent", "delivered", "read"];
-    const timers = stages.map((s, i) => setTimeout(() => setStage(s), i * 500));
+    const timers = stages.map((s, i) => setTimeout(() => setSimStage(s), i * 500));
     return () => timers.forEach(clearTimeout);
-  }, [message.id, inbound, message.status]);
+  }, [message.id, message.deliveryStage, inbound, message.status]);
 
   return (
-    <div className={cn("flex animate-in fade-in duration-300", inbound ? "justify-start" : "justify-end")}>
+    <div
+      className={cn(
+        "flex",
+        !motionEnter && "animate-in fade-in duration-300",
+        inbound ? "justify-start" : "justify-end",
+      )}
+    >
       <div
         className={cn(
           "relative max-w-[92%] rounded-xl px-3 py-2 text-[0.95rem] leading-relaxed text-stone-900 shadow-sm",
@@ -63,7 +73,7 @@ export function WhatsAppBubble({
                   : pick("Failed", "नहीं गया")}
             </span>
           )}
-          <span>{formatDateTimeIST(message.createdAt)}</span>
+          <span>{formatDateTimeIST(message.createdAt, locale)}</span>
           {message.status === "failed" ? (
             <TriangleAlert className="size-3.5 text-red-600" aria-label="failed" />
           ) : (

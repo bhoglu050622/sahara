@@ -4,6 +4,7 @@ import type { StoreData } from "@/lib/types";
 import { buildSeedData, DEMO_IDS } from "./seed";
 import { migrateStore } from "./migrate";
 import { emptyBaseline, loadRemote, pushChanges, remoteEnabled, trySeedLock, type Baseline } from "./remote-store";
+import { getSandboxId, runWithStoreContext, SBX_COOKIE } from "./store-context";
 
 // Resolved on every call, not at import time, so DATA_DIR set after the module loads
 // (tests, scripts) is respected instead of silently writing to ./data/sahara.json.
@@ -16,40 +17,67 @@ function dataDir(): string {
 }
 
 function dataFile(): string {
+  const sbx = getSandboxId();
+  if (sbx) return path.join(dataDir(), "sandboxes", sbx, "sahara.json");
   return path.join(dataDir(), "sahara.json");
 }
 
+interface Slot {
+  store?: StoreData;
+  base?: Baseline;
+  dirty?: boolean;
+  writable?: boolean;
+}
+
 const globalStore = globalThis as unknown as {
-  __saharaStore?: StoreData;
-  __saharaWritable?: boolean;
-  /** What Redis held at the last sync, to work out this instance's changes. */
-  __saharaBase?: Baseline;
-  __saharaDirty?: boolean;
+  __saharaSlots?: Map<string, Slot>;
 };
+
+function slotKey(): string {
+  return getSandboxId() ?? "__canonical__";
+}
+
+function slot(): Slot {
+  const map = (globalStore.__saharaSlots ??= new Map());
+  let s = map.get(slotKey());
+  if (!s) {
+    s = {};
+    map.set(slotKey(), s);
+  }
+  return s;
+}
 
 function isValid(data: unknown): data is StoreData {
   const d = data as StoreData;
-  return !!d && d.version === 2 && Array.isArray(d.elders) && d.elders.length > 0 && Array.isArray(d.users) && Array.isArray(d.sessions);
+  return (
+    !!d &&
+    (d.version === 2 || d.version === 3) &&
+    Array.isArray(d.elders) &&
+    d.elders.length > 0 &&
+    Array.isArray(d.users) &&
+    Array.isArray(d.sessions)
+  );
 }
 
 function persist(data: StoreData) {
-  if (remoteEnabled()) globalStore.__saharaDirty = true;
+  const s = slot();
+  if (remoteEnabled()) s.dirty = true;
   try {
-    fs.mkdirSync(dataDir(), { recursive: true });
+    fs.mkdirSync(path.dirname(dataFile()), { recursive: true });
     const file = dataFile();
     const tmp = `${file}.${process.pid}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
     fs.renameSync(tmp, file);
-    globalStore.__saharaWritable = true;
+    s.writable = true;
   } catch (err) {
-    // Keep serving from memory if the volume is read-only; the demo must not crash.
-    globalStore.__saharaWritable = false;
+    s.writable = false;
     console.warn(`[sahara] could not write ${dataFile()}:`, (err as Error).message);
   }
 }
 
 export function readStore(): StoreData {
-  if (globalStore.__saharaStore) return globalStore.__saharaStore;
+  const s = slot();
+  if (s.store) return s.store;
   let data: StoreData | null = null;
   try {
     const parsed = JSON.parse(fs.readFileSync(dataFile(), "utf8"));
@@ -69,7 +97,16 @@ export function readStore(): StoreData {
     persist(data);
   }
   if (!data.events) data.events = [];
-  globalStore.__saharaStore = data;
+  s.store = data;
+  return data;
+}
+
+export function replaceStore(data: StoreData): StoreData {
+  const s = slot();
+  if (!data.events) data.events = [];
+  s.store = data;
+  if (remoteEnabled()) s.dirty = true;
+  persist(data);
   return data;
 }
 
@@ -81,39 +118,63 @@ export function updateStore<T>(fn: (data: StoreData) => T): T {
 }
 
 /**
- * Restores the demo elder's two weeks of history. Accounts that visitors created themselves
- * (and their elders, links, invites and sessions) are kept, so nobody is signed out.
+ * Restores the demo elder's history in the **canonical** namespace only.
+ * Visitor sandbox clones are untouched.
  */
 export function resetStore(): StoreData {
-  const data = buildSeedData();
-  const prev = globalStore.__saharaStore;
-  if (prev) {
-    const demoUserIds = new Set<string>([DEMO_IDS.elderUser, DEMO_IDS.familyUser]);
-    const demoPhones = new Set(data.users.map((u) => u.phone));
-    const keptUsers = (prev.users ?? []).filter((u) => !demoUserIds.has(u.id) && !demoPhones.has(u.phone));
-    const keptUserIds = new Set(keptUsers.map((u) => u.id));
-    const keptElders = (prev.elders ?? []).filter((e) => e.id !== DEMO_IDS.elder);
-    const keptElderIds = new Set(keptElders.map((e) => e.id));
-    data.users.push(...keptUsers);
-    data.elders.push(...keptElders);
-    data.familyLinks.push(
-      ...(prev.familyLinks ?? []).filter(
-        (l) => keptUserIds.has(l.familyUserId) && (keptElderIds.has(l.elderId) || l.elderId === DEMO_IDS.elder),
-      ),
-    );
-    data.invites.push(...(prev.invites ?? []).filter((i) => keptElderIds.has(i.elderId)));
-    data.sessions.push(...prev.sessions.filter((x) => keptElderIds.has(x.elderId)));
-    data.messages.push(...(prev.messages ?? []).filter((m) => keptElderIds.has(m.elderId)));
-    data.alerts.push(...(prev.alerts ?? []).filter((a) => keptElderIds.has(a.elderId)));
+  return runWithStoreContext({}, () => {
+    const data = buildSeedData();
+    const prev = slot().store;
+    if (prev && slotKey() === "__canonical__") {
+      const demoUserIds = new Set<string>([DEMO_IDS.elderUser, DEMO_IDS.familyUser]);
+      const demoPhones = new Set(data.users.map((u) => u.phone));
+      const keptUsers = (prev.users ?? []).filter((u) => !demoUserIds.has(u.id) && !demoPhones.has(u.phone));
+      const keptUserIds = new Set(keptUsers.map((u) => u.id));
+      const keptElders = (prev.elders ?? []).filter((e) => e.id !== DEMO_IDS.elder);
+      const keptElderIds = new Set(keptElders.map((e) => e.id));
+      data.users.push(...keptUsers);
+      data.elders.push(...keptElders);
+      data.familyLinks.push(
+        ...(prev.familyLinks ?? []).filter(
+          (l) => keptUserIds.has(l.familyUserId) && (keptElderIds.has(l.elderId) || l.elderId === DEMO_IDS.elder),
+        ),
+      );
+      data.invites.push(...(prev.invites ?? []).filter((i) => keptElderIds.has(i.elderId)));
+      data.sessions.push(...prev.sessions.filter((x) => keptElderIds.has(x.elderId)));
+      data.messages.push(...(prev.messages ?? []).filter((m) => keptElderIds.has(m.elderId)));
+      data.alerts.push(...(prev.alerts ?? []).filter((a) => keptElderIds.has(a.elderId)));
+    }
+    return replaceStore(data);
+  });
+}
+
+/** Wipes and rebuilds the active namespace (canonical when called from reseed script). */
+export function reseedActiveStore(now: Date = new Date()): StoreData {
+  const map = globalStore.__saharaSlots;
+  if (map) map.delete(slotKey());
+  try {
+    fs.rmSync(path.dirname(dataFile()), { recursive: true, force: true });
+  } catch {
   }
-  globalStore.__saharaStore = data;
-  persist(data);
-  return data;
+  const s = slot();
+  s.base = emptyBaseline();
+  s.dirty = true;
+  return replaceStore(buildSeedData(now));
 }
 
 export function storageInfo() {
   readStore();
-  return { file: dataFile(), writable: globalStore.__saharaWritable !== false, shared: remoteEnabled() ? "redis" : "none" };
+  const s = slot();
+  return {
+    file: dataFile(),
+    writable: s.writable !== false,
+    shared: remoteEnabled() ? "redis" : "none",
+    sandboxId: getSandboxId() ?? null,
+  };
+}
+
+export function clearStoreSlotsForTests() {
+  globalStore.__saharaSlots?.clear();
 }
 
 // ---- shared store (Upstash / Vercel KV), only when its env vars are set ----
@@ -121,14 +182,16 @@ export function storageInfo() {
 /** Read-through: refresh this instance's copy from Redis (after pushing any pending changes). */
 export async function syncStore(): Promise<void> {
   if (!remoteEnabled()) return;
+  const s = slot();
   try {
-    if (globalStore.__saharaDirty) await flushStore();
+    if (s.dirty) await flushStore();
     let loaded = await loadRemote();
     if (!loaded) {
       if (await trySeedLock()) {
         const seed = buildSeedData();
         seed.events = seed.events ?? [];
         const base = emptyBaseline();
+        s.base = base;
         await pushChanges(seed, base, { seed: true });
         loaded = { data: seed, base };
       } else {
@@ -139,39 +202,55 @@ export async function syncStore(): Promise<void> {
       }
     }
     if (!loaded) return;
-    for (const k of ["elders", "users", "familyLinks", "invites", "sessions", "messages", "alerts", "events"] as const) {
+    for (const k of ["elders", "users", "familyLinks", "invites", "sessions", "messages", "alerts", "events", "consents"] as const) {
       if (!Array.isArray(loaded.data[k])) (loaded.data as unknown as Record<string, unknown[]>)[k] = [];
     }
-    globalStore.__saharaStore = loaded.data;
-    globalStore.__saharaBase = loaded.base;
-    globalStore.__saharaDirty = false;
+    s.store = loaded.data;
+    s.base = loaded.base;
+    s.dirty = false;
   } catch (err) {
-    // Redis unreachable: keep serving this instance's copy rather than failing the request.
     console.warn("[sahara] shared store read failed:", (err as Error).message);
   }
 }
 
 /** Write-through: push the records this instance changed since the last sync. */
 export async function flushStore(): Promise<void> {
-  if (!remoteEnabled() || !globalStore.__saharaDirty || !globalStore.__saharaBase || !globalStore.__saharaStore) return;
-  globalStore.__saharaDirty = false;
+  if (!remoteEnabled()) return;
+  const s = slot();
+  if (!s.dirty || !s.base || !s.store) return;
+  s.dirty = false;
   try {
-    await pushChanges(globalStore.__saharaStore, globalStore.__saharaBase);
+    await pushChanges(s.store, s.base);
   } catch (err) {
-    globalStore.__saharaDirty = true;
+    s.dirty = true;
     console.warn("[sahara] shared store write failed:", (err as Error).message);
+  }
+}
+
+async function resolveSandboxId(): Promise<string | undefined> {
+  const active = getSandboxId();
+  if (active) return active;
+  try {
+    const { cookies } = await import("next/headers");
+    const jar = await cookies();
+    return jar.get(SBX_COOKIE)?.value;
+  } catch {
+    return undefined;
   }
 }
 
 /** Wraps a route handler: sync from Redis before it runs, push its changes before responding. */
 export function withStore<A extends unknown[], R>(handler: (...args: A) => R | Promise<R>) {
   return async (...args: A): Promise<R> => {
-    await syncStore();
-    try {
-      return await handler(...args);
-    } finally {
-      await flushStore();
-    }
+    const sandboxId = await resolveSandboxId();
+    return runWithStoreContext({ sandboxId }, async () => {
+      await syncStore();
+      try {
+        return await handler(...args);
+      } finally {
+        await flushStore();
+      }
+    });
   };
 }
 

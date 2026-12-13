@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { resetStore, readStore, updateStore } from "@/lib/server/store";
+import { resetStore, readStore, updateStore, clearStoreSlotsForTests } from "@/lib/server/store";
 import { logMockTelephonyCall, logMockWhatsApp } from "@/lib/server/provider-events";
 import { buildSeedData, DEMO_IDS } from "@/lib/server/seed";
 import { DEMO_ELDER_PHONE, DEMO_FAMILY_PHONE } from "@/lib/auth/constants";
@@ -17,7 +17,7 @@ describe("store and provider events API data", () => {
     const data = buildSeedData();
     data.events = [];
     fs.writeFileSync(path.join(tmp, "sahara.json"), JSON.stringify(data));
-    delete (globalThis as { __saharaStore?: unknown }).__saharaStore;
+    clearStoreSlotsForTests();
   });
 
   afterEach(() => {
@@ -25,7 +25,7 @@ describe("store and provider events API data", () => {
     if (prev === undefined) delete process.env.DATA_DIR;
     else process.env.DATA_DIR = prev;
     fs.rmSync(tmp, { recursive: true, force: true });
-    delete (globalThis as { __saharaStore?: unknown }).__saharaStore;
+    clearStoreSlotsForTests();
   });
 
   it("persists provider events on mock telephony", () => {
@@ -104,13 +104,13 @@ describe("store location", () => {
     const prev = process.env.DATA_DIR;
     try {
       process.env.DATA_DIR = dir;
-      delete (globalThis as { __saharaStore?: unknown }).__saharaStore;
+      clearStoreSlotsForTests();
       readStore();
       expect(fs.existsSync(path.join(dir, "sahara.json"))).toBe(true);
     } finally {
       if (prev === undefined) delete process.env.DATA_DIR;
       else process.env.DATA_DIR = prev;
-      delete (globalThis as { __saharaStore?: unknown }).__saharaStore;
+      clearStoreSlotsForTests();
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });

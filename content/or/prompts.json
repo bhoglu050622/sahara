@@ -1,0 +1,258 @@
+{
+  "greeting.open": {
+    "display": "{greet} {sal}, muun Sahara kahuchhi.",
+    "spoken": "{greetDeva} {salDeva}, ମୁଁ ସାହାରା କହୁଛି।"
+  },
+  "disclosure.short": {
+    "display": "Main Sahara hoon — computer awaaz, doctor nahi. Baat likhi jaati hai; awaaz save nahi hoti.",
+    "spoken": "मैं सहारा हूँ — कंप्यूटर आवाज़, डॉक्टर नहीं। बात लिखी जाती है; आवाज़ सेव नहीं होती।"
+  },
+  "consent.ledger.intro": {
+    "display": "{family} ne yeh setup kiya. Main roz kasrat guide karungi, family ko chhota update bhejungi, aur zaruri safety alert. 'Mat batana' bolne par sirf routine update band; safety alert rehti hai. Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "{familyDeva} ने यह सेटअप किया। मैं रोज़ कसरत गाइड करूँगी, परिवार को छोटा अपडेट और ज़रूरी सुरक्षा अलर्ट। 'मत बताना' पर सिर्फ़ रोज़ का अपडेट बंद; सुरक्षा अलर्ट रहती है। हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "question.consent.ledger": {
+    "display": "Kya main aapki madad kar sakti hoon? Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "क्या मैं आपकी मदद कर सकती हूँ? हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "question.consent.ledger.short": {
+    "display": "Haan ke liye 1, nahi ke liye 2.",
+    "spoken": "हाँ के लिए 1, नहीं के लिए 2।"
+  },
+  "response.consent.ledger.yes": {
+    "display": "Dhanyavaad. Ab aaj ki kasrat shuru karte hain.",
+    "spoken": "धन्यवाद। अब आज की कसरत शुरू करते हैं।"
+  },
+  "response.consent.ledger.no": {
+    "display": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili.",
+    "spoken": "ठीक है। आज यहीं रुकते हैं। परिवार को बता देंगे — अभी सहमति नहीं मिली।"
+  },
+  "response.consent.privacy": {
+    "display": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi.",
+    "spoken": "समझ गई — रोज़ के अपडेट बंद। ज़रूरी सुरक्षा अलर्ट फिर भी जाएँगी।"
+  },
+  "response.consent.revoked": {
+    "display": "Theek hai. Ab aage se Sahara call nahi karegi. Parivar ko bata denge.",
+    "spoken": "ठीक है। अब आगे से सहारा कॉल नहीं करेगी। परिवार को बता देंगे।"
+  },
+  "alert.stop_now": {
+    "display": "Ruki jaantu, basi jaantu. Muun ghara loka naku janauchhi.",
+    "spoken": "ରୁକି ଯାଆନ୍ତୁ, ବସି ଯାଆନ୍ତୁ। ମୁଁ ଘର ଲୋକ ନାକୁ ଜଣାଉଛି।"
+  },
+  "alert.stop_rest": {
+    "display": "Aaram re basi rahantu. Aaji ra byaayama ethi banda. Kashta badhile turanta 112 re call karantu.",
+    "spoken": "ଆରାମ ରେ ବସି ରହନ୍ତୁ। ଆଜି ର ବ୍ୟାୟାମ ଏଥି ବନ୍ଦ। କଷ୍ଟ ବଢିଲେ ତୁରନ୍ତ 112 ରେ କଲ୍ କରନ୍ତୁ।"
+  },
+  "count.tick": {
+    "display": "{word}...",
+    "spoken": "{wordDeva}..."
+  },
+  "exercise.count_reps": {
+    "display": "Muun gunti karuchhi. Arambha karantu.",
+    "spoken": "ମୁଁ ଗୁଣ୍ଟି କରୁଛି। ଆରମ୍ଭ କରନ୍ତୁ।"
+  },
+  "exercise.count_seconds": {
+    "display": "Muun {countLabel} parjanta ginti karuchhi. Arambha karantu.",
+    "spoken": "ମୁଁ {countLabelDeva} ପର୍ଯ୍ୟନ୍ତ ଗିଣତି କରୁଛି। ଆରମ୍ଭ କରନ୍ତୁ।"
+  },
+  "exercise.intro": {
+    "display": "{ordinal} byayam: {exName}.",
+    "spoken": "{ordinalDeva} ବ୍ୟାୟାମ: {exNameDeva}।"
+  },
+  "gentle.user_stop": {
+    "display": "Kichhi asubidha nahi, {sal}. Aaji aethi rakhiba. Aram karantu ebong pani pi diantu. Muun ghara loka nku janai debi. Namaste.",
+    "spoken": "କିଛି ଅସୁବିଧା ନାହିଁ, {salDeva}। ଆଜି ଏଥି ରଖିବା। ଆରାମ କରନ୍ତୁ ଏବଂ ପାଣି ପି ଦିଅନ୍ତୁ। ମୁଁ ଘର ଲୋକ ନକୁ ଜଣାଇ ଦେବି। ନମସ୍ତେ।"
+  },
+  "keypad.feedback": {
+    "display": "Thik thile 1 dabantu. Pindha hele 2 dabantu.",
+    "spoken": "ଠିକ୍ ଥିଲେ 1 ଦବାନ୍ତୁ। ପିଣ୍ଡା ହେଲେ 2 ଦବାନ୍ତୁ।"
+  },
+  "keypad.pain": {
+    "display": "Kam pain 1, thike pain 2, bahut pain 3 dabantu.",
+    "spoken": "କମ ପାଇଁ 1, ଟିକେ ପାଇଁ 2, ବହୁତ୍ ପାଇଁ 3 ଦବାନ୍ତୁ।"
+  },
+  "keypad.probe": {
+    "display": "Thike pindha hele 1, bahut hele 2 dabantu.",
+    "spoken": "ଟିକେ ପିଣ୍ଡା ହେଲେ 1, ବହୁତ୍ ହେଲେ 2 ଦବାନ୍ତୁ।"
+  },
+  "keypad.yesno": {
+    "display": "Hën pain 1 dabantu. Na pain 2 dabantu.",
+    "spoken": "ହଁ ପାଇଁ 1 ଦବାନ୍ତୁ। ନା ପାଇଁ 2 ଦବାନ୍ତୁ।"
+  },
+  "praise.shabash": {
+    "display": "Bhalo heichi!",
+    "spoken": "ଭଲ ହେଇଛି!"
+  },
+  "question.confirm_tomorrow": {
+    "display": "{timeCap} puni call karibi ki?",
+    "spoken": "{timeDevaSuffix}"
+  },
+  "question.consent": {
+    "display": "Aaji ra dasa minute byaayama karibe ki?",
+    "spoken": "ଆଜି ର ଦଶ ମିନିଟ୍ ବ୍ୟାୟାମ କରିବେ କି?"
+  },
+  "question.consent.short": {
+    "display": "Aaji ra byaayama karibe? Hën ki na?",
+    "spoken": "ଆଜି ର ବ୍ୟାୟାମ କରିବେ? ହଁ କି ନା?"
+  },
+  "question.feedback": {
+    "display": "Bhalo lagila? Kichhi pindha achhi ki?",
+    "spoken": "ଭଲ ଲାଗିଲା? କିଛି ପିଣ୍ଡା ଅଛି କି?"
+  },
+  "question.gate_fall": {
+    "display": "Pichhle hafte koi girna ya girne jaisa laga?",
+    "spoken": "पिछले हफ़्ते कोई गिरना या गिरने जैसा लगा?"
+  },
+  "question.gate_fall.short": {
+    "display": "Koi girna ya girne jaisa laga? Haan ya na?",
+    "spoken": "कोई गिरना या गिरने जैसा लगा? हाँ या ना?"
+  },
+  "question.gate_q1": {
+    "display": "Aaj seene mein dard, saans ki takleef ya chakkar to nahi?",
+    "spoken": "आज सीने में दर्द, साँस की तकलीफ या चक्कर तो नहीं?"
+  },
+  "question.gate_q1.short": {
+    "display": "Seene, saans ya chakkar? Haan ya na?",
+    "spoken": "सीने, साँस या चक्कर? हाँ या ना?"
+  },
+  "question.gate_q2": {
+    "display": "Aaj bukhar, nayi sujan ya chot to nahi?",
+    "spoken": "आज बुखार, नई सूजन या चोट तो नहीं?"
+  },
+  "question.gate_q2.short": {
+    "display": "Bukhar, sujan ya chot? Haan ya na?",
+    "spoken": "बुखार, सूजन या चोट? हाँ या ना?"
+  },
+  "question.pain_after": {
+    "display": "Ebe {bodyPart} re dard kemiti achhi? Kam, tikie, ki bahut?",
+    "spoken": "ଏବେ {bodyPartDeva} ରେ ଦର୍ଦ କେମିତି ଅଛି? କମ, ଟିକିଏ, କି ବହୁତ?"
+  },
+  "question.pain_before": {
+    "display": "Aaji {bodyPart} re dard kete achhi? Kam, tikie, ki bahut?",
+    "spoken": "ଆଜି {bodyPartDeva} ରେ ଦର୍ଦ କେତେ ଅଛି? କମ, ଟିକିଏ, କି ବହୁତ?"
+  },
+  "question.pain_probe": {
+    "display": "Pindha thike achhi ki bahut?",
+    "spoken": "ପିଣ୍ଡା ଟିକେ ଅଛି କି ବହୁତ୍?"
+  },
+  "question.reschedule": {
+    "display": "Aadha ghanta pare call karibi ki?",
+    "spoken": "ଆଧା ଘଣ୍ଟା ପରେ କଲ୍ କରିବି କି?"
+  },
+  "response.four_moves": {
+    "display": "Aaji chaari ta sahaja byaayama achhi.",
+    "spoken": "ଆଜି ଚାରି ଟା ସହଜ ବ୍ୟାୟାମ ଅଛି।"
+  },
+  "response.gate_skip_rest": {
+    "display": "Aaj kasrat nahi. Aaram kijiye, {sal}. Main ghar walon ko bata dungi. Namaste.",
+    "spoken": "आज कसरत नहीं। आराम कीजिए, {salDeva}। मैं घर वालों को बता दूँगी। नमस्ते।"
+  },
+  "response.gate_unsure_retry": {
+    "display": "Samajh gayi. Ek baar phir soch kar boliye. Haan ya na?",
+    "spoken": "समझ गई। एक बार फिर सोच कर बोलिए। हाँ या ना?"
+  },
+  "response.gentle_routine": {
+    "display": "Kichhi haba nahi. Aaji ame kebala halka swasa o stretching kariba.",
+    "spoken": "କିଛି ହବ ନାହିଁ। ଆଜି ଆମେ କେବଳ ହଲ୍କା ଶ୍ଵାସ ଓ ଷ୍ଟ୍ରେଚିଂ କରିବା।"
+  },
+  "response.great": {
+    "display": "Bahut bhalo!",
+    "spoken": "ବହୁତ୍ ଭଲ!"
+  },
+  "response.limit_omitted": {
+    "display": "Doctor ke limit ke kaaran aaj {move} nahi. Baaki se shuru karte hain.",
+    "spoken": "डॉक्टर के लिमिट के कारण आज {moveDeva} नहीं। बाकी से शुरू करते हैं।"
+  },
+  "response.ok": {
+    "display": "Kichhi haba nahi.",
+    "spoken": "କିଛି ହବ ନାହିଁ।"
+  },
+  "response.pain_after_good": {
+    "display": "Ye shuni bahut bhalo lagila.",
+    "spoken": "ଏ ଶୁଣି ବହୁତ୍ ଭଲ ଲାଗିଲା।"
+  },
+  "response.pain_after_ok": {
+    "display": "Thik achhi. Thike aaram karantu.",
+    "spoken": "ଠିକ୍ ଅଛି। ଟିକେ ଆରାମ କରନ୍ତୁ।"
+  },
+  "response.pain_after_rest": {
+    "display": "Aaram karantu. Muun ghara loka naku janadebi.",
+    "spoken": "ଆରାମ କରନ୍ତୁ। ମୁଁ ଘର ଲୋକ ନାକୁ ଜଣାଦେବି।"
+  },
+  "response.pain_low_good": {
+    "display": "Ye shuni bhalo lagila!",
+    "spoken": "ଏ ଶୁଣି ଭଲ ଲାଗିଲା!"
+  },
+  "response.reschedule_half": {
+    "display": "Thik achhi {sal}, muun adha ghanta pare puni call karibi. Namaste.",
+    "spoken": "ଠିକ୍ ଅଛି {salDeva}, ମୁଁ ଅଧା ଘଣ୍ଟା ପରେ ପୁନି କଲ୍ କରିବି। ନମସ୍ତେ।"
+  },
+  "response.reschedule_skip": {
+    "display": "Thik achhi, muun {timePhrase} re puni call karibi. Nijara yatna nianthu. Namaste.",
+    "spoken": "ଠିକ୍ ଅଛି, ମୁଁ {timePhraseDeva} ରେ ପୁନି କଲ୍ କରିବି। ନିଜର ଯତ୍ନ ନିଅନ୍ତୁ। ନମସ୍ତେ।"
+  },
+  "response.slow_pace": {
+    "display": "Thik achhi, aaji dheere dheere kariba.",
+    "spoken": "ଠିକ୍ ଅଛି, ଆଜି ଧୀରେ ଧୀରେ କରିବା।"
+  },
+  "response.slower_next": {
+    "display": "Thik achhi, tara byaayama auri dheere kariba.",
+    "spoken": "ଠିକ୍ ଅଛି, ତାରା ବ୍ୟାୟାମ ଅଉରି ଧୀରେ କରିବା।"
+  },
+  "response.tomorrow_change": {
+    "display": "Kichhi haba nahi. Muun ghara loka naku samaya badaliba pain kahidebi. Nija yatna nientu. Namaste!",
+    "spoken": "କିଛି ହବ ନାହିଁ। ମୁଁ ଘର ଲୋକ ନାକୁ ସମୟ ବଦଳିବା ପାଇଁ କହିଦେବି। ନିଜ ଯତ୍ନ ନିଅନ୍ତୁ। ନମସ୍ତେ!"
+  },
+  "response.tomorrow_yes": {
+    "display": "Bahut bhala. {timeCap} katha heba. Nijara yatna nianthu. Namaste!",
+    "spoken": "ବହୁତ ଭଲ। {timeDevaClause} କଥା ହେବା। ନିଜର ଯତ୍ନ ନିଅନ୍ତୁ। ନମସ୍ତେ!"
+  },
+  "retry.feedback": {
+    "display": "Kshama karibe, puni thare kahantu. Thik achhi, ki pindha achhi?",
+    "spoken": "କ୍ଷମା କରିବେ, ପୁନି ଥରେ କହନ୍ତୁ। ଠିକ୍ ଅଛି, କି ପିଣ୍ଡା ଅଛି?"
+  },
+  "retry.pain": {
+    "display": "Kshama karibe, puni thare kahantu. Kam, thike, ki bahut?",
+    "spoken": "କ୍ଷମା କରିବେ, ପୁନି ଥରେ କହନ୍ତୁ। କମ, ଟିକେ, କି ବହୁତ୍?"
+  },
+  "retry.probe": {
+    "display": "Kshama karibe, puni thare kahantu. Thike ki bahut?",
+    "spoken": "କ୍ଷମା କରିବେ, ପୁନି ଥରେ କହନ୍ତୁ। ଟିକେ କି ବହୁତ୍?"
+  },
+  "retry.yesno": {
+    "display": "Kshama karibe, puni thare kahantu. Hën ki na?",
+    "spoken": "କ୍ଷମା କରିବେ, ପୁନି ଥରେ କହନ୍ତୁ। ହଁ କି ନା?"
+  },
+  "session.complete": {
+    "display": "{praise} {sal}, aaji ra byayam sari gala!",
+    "spoken": "{praiseDeva} {salDeva}, ଆଜି ର ବ୍ୟାୟାମ ସରି ଗଲା!"
+  },
+  "silence.are_you_there": {
+    "display": "{sal}, aapane sethire achhanti ki?",
+    "spoken": "{salDeva}, ଆପଣେ ସେଥିରେ ଅଛନ୍ତି କି?"
+  },
+  "silence.goodbye": {
+    "display": "Laguchi ebe katha hei pau nahi. Muun pare puni chesta karibi. Nijara yatna nianthu, {sal}. Namaste.",
+    "spoken": "ଲାଗୁଛି ଏବେ କଥା ହେଇ ପାଉ ନାହିଁ। ମୁଁ ପରେ ପୁନି ଚେଷ୍ଟା କରିବି। ନିଜର ଯତ୍ନ ନିଅନ୍ତୁ, {salDeva}। ନମସ୍ତେ।"
+  },
+  "transition.next": {
+    "display": "Bahut bhalo. Ebe tara byaayama.",
+    "spoken": "ବହୁତ୍ ଭଲ। ଏବେ ତାରା ବ୍ୟାୟାମ।"
+  },
+  "ui.stop.you_said": {
+    "display": "You said:",
+    "spoken": "ଆପଣ କହିଲେ:"
+  },
+  "ui.stop.call_112": {
+    "display": "Call 112",
+    "spoken": "112 କୁ କଲ୍ କରନ୍ତୁ"
+  },
+  "ui.stop.call_family": {
+    "display": "Call {name}",
+    "spoken": "{name} କୁ ଫୋନ୍ କରନ୍ତୁ"
+  },
+  "ui.stop.end_call": {
+    "display": "End call",
+    "spoken": "କଲ୍ ଶେଷ କରନ୍ତୁ"
+  }
+}

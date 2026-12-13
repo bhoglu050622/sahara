@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { DEMO_IDS } from "@/lib/auth/constants";
+import { getSessionSecret } from "./session";
 import { ensureFamilyLink } from "@/lib/server/elders";
 import { readStore, updateStore } from "@/lib/server/store";
 import type { Elder, StoreData, User } from "@/lib/types";
@@ -19,14 +20,13 @@ export interface AccountSnapshot {
   linked?: { elder: Elder; inviteCode?: string; elderUserId?: string }[];
 }
 
-const SECRET = process.env.SAHARA_SESSION_SECRET || "sahara-demo-session-secret-do-not-use-in-production";
 const DEMO_CODE = "482916";
 const DEMO_USER_IDS = new Set<string>([DEMO_IDS.elderUser, DEMO_IDS.familyUser]);
 
 /** Same elder id → same 6-digit family code on every instance. */
 export function inviteCodeFor(elderId: string): string {
   for (let salt = 0; ; salt++) {
-    const h = createHmac("sha256", SECRET).update(`invite:${elderId}:${salt}`).digest();
+    const h = createHmac("sha256", getSessionSecret()).update(`invite:${elderId}:${salt}`).digest();
     const code = String(100000 + (h.readUInt32BE(0) % 900000));
     if (code !== DEMO_CODE) return code;
   }
@@ -115,7 +115,7 @@ export function hydrateSnapshot(snap: AccountSnapshot | undefined): boolean {
 
 // ---- signed list of accounts used in this browser (kept after logout) ----
 function sign(body: string) {
-  return createHmac("sha256", SECRET).update(body).digest("base64url");
+  return createHmac("sha256", getSessionSecret()).update(body).digest("base64url");
 }
 
 export function encodeAccounts(list: AccountSnapshot[]): string {

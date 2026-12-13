@@ -1,6 +1,7 @@
-import { withStore } from "@/lib/server/store";
+import { withAdmin } from "@/lib/server/with-auth";
 import { readStore } from "@/lib/server/store";
 import type { ProviderEventKind } from "@/lib/types";
+import { redactProviderEvent } from "@/lib/server/redact";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ async function handleGET(request: Request) {
   let events = [...(readStore().events ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   if (kind === "telephony" || kind === "whatsapp" || kind === "llm") events = events.filter((e) => e.kind === kind);
   if (sessionId) events = events.filter((e) => e.sessionId === sessionId);
-  return Response.json({ events: events.slice(0, limit) });
+  return Response.json({ events: events.slice(0, limit).map(redactProviderEvent) });
 }
 
-export const GET = withStore(handleGET);
+export const GET = withAdmin(handleGET);

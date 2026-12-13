@@ -9,6 +9,7 @@ import { eventTabs, prettyXml } from "@/lib/event-tabs";
 import { eventLabelHi, eventModeHi } from "@/lib/event-labels";
 import type { ProviderEvent, ProviderEventKind } from "@/lib/types";
 import { useI18n } from "@/components/i18n-provider";
+import { useDebug } from "@/lib/debug";
 
 const KINDS: { id: ProviderEventKind | "all"; label: string; labelHi: string }[] = [
   { id: "all", label: "All", labelHi: "सभी" },
@@ -43,7 +44,8 @@ export function ProviderEventLogPanel({
   className?: string;
   limit?: number;
 }) {
-  const { pick } = useI18n();
+  const { pick, t } = useI18n();
+  const debug = useDebug();
   const [events, setEvents] = useState<ProviderEvent[]>([]);
   const [filter, setFilter] = useState<ProviderEventKind | "all">("all");
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -56,9 +58,14 @@ export function ProviderEventLogPanel({
     if (filter !== "all") params.set("kind", filter);
     if (sessionId) params.set("sessionId", sessionId);
     setLoading(true);
-    fetch(`/api/events?${params}`)
+    fetch("/api/state")
       .then((r) => r.json())
-      .then((d) => setEvents(d.events ?? []))
+      .then((d) => {
+        let list: ProviderEvent[] = d.events ?? [];
+        if (filter !== "all") list = list.filter((e) => e.kind === filter);
+        if (sessionId) list = list.filter((e) => e.sessionId === sessionId);
+        setEvents(list.slice(0, limit));
+      })
       .catch(() => setEvents([]))
       .finally(() => setLoading(false));
   }, [filter, sessionId, limit]);
@@ -86,12 +93,8 @@ export function ProviderEventLogPanel({
     <div className={cn("min-w-0 rounded-2xl border border-border bg-card shadow-sm", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div>
-          <p className="text-sm font-semibold">{pick("Provider event log", "प्रोवाइडर इवेंट लॉग")}</p>
-          {!compact && (
-            <p className="text-xs text-muted-foreground">
-              {pick("Exact Twilio TwiML, Exotel ExoML, Meta WhatsApp JSON and OpenAI payloads", "Twilio TwiML, Exotel ExoML, Meta WhatsApp JSON और OpenAI के असली पेलोड")}
-            </p>
-          )}
+          <p className="text-sm font-semibold">{t("integrations.messagesTitle")}</p>
+          {!compact && <p className="text-xs text-muted-foreground">{t("integrations.sub")}</p>}
         </div>
         <div className="flex flex-wrap gap-1">
           {KINDS.map((k) => (
@@ -116,16 +119,14 @@ export function ProviderEventLogPanel({
       {loading && events.length === 0 ? (
         <p className="p-4 text-sm text-muted-foreground">{pick("Loading events…", "इवेंट लोड हो रहे हैं…")}</p>
       ) : events.length === 0 ? (
-        <p className="p-4 text-sm text-muted-foreground">
-          {pick(
-            "No events yet. Finish an exercise call (Taya ji's demo) and the Twilio/Exotel, WhatsApp and LLM payloads appear here.",
-            "अभी कोई इवेंट नहीं। ताया जी के डेमो में एक कसरत कॉल पूरी करें, फिर Twilio/Exotel, WhatsApp और LLM पेलोड यहाँ दिखेंगे।",
-          )}
-        </p>
+        <div className="space-y-2 p-4 text-sm text-muted-foreground">
+          <p>{t("integrations.emptyHint")}</p>
+          <p className="rounded-md border border-dashed border-border bg-muted/40 px-3 py-2 text-ink">{t("integrations.emptyExample")}</p>
+        </div>
       ) : (
         <ul className={cn("divide-y divide-border", compact ? "max-h-64 overflow-y-auto" : "max-h-[480px] overflow-y-auto")}>
           {events.map((event) => {
-            const open = expanded === event.id;
+            const open = debug && expanded === event.id;
             const tabs = eventTabs(event);
             const tab = Math.min(variantTab[event.id] ?? 0, tabs.length - 1);
             const current = tabs[tab]!;
@@ -138,24 +139,25 @@ export function ProviderEventLogPanel({
                 <button
                   type="button"
                   className="flex w-full items-start justify-between gap-3 text-left"
-                  onClick={() => setExpanded(open ? null : event.id)}
+                  disabled={!debug}
+                  onClick={() => debug && setExpanded(expanded === event.id ? null : event.id)}
                 >
                   <span>
                     <span className="block text-sm font-medium">{pick(event.label, eventLabelHi(event.label))}</span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      <span className="rounded bg-muted px-1.5 py-0.5 font-mono">{event.kind}</span>
                       <span>{formatTimeIST(event.createdAt)} IST</span>
-                      {event.durationMs != null && <span>{event.durationMs} ms</span>}
+                      {debug && <span className="rounded bg-muted px-1.5 py-0.5 font-mono">{event.kind}</span>}
+                      {debug && event.durationMs != null && <span>{event.durationMs} ms</span>}
                       <span className={event.mode === "mock" ? "text-amber-700" : "text-emerald-700"}>{pick(event.mode, eventModeHi(event.mode))}</span>
                     </span>
                     {event.demoNotice && (
                       <span className="mt-1 block text-xs font-semibold text-amber-800">{pick(event.demoNotice, eventLabelHi(event.demoNotice))}</span>
                     )}
                   </span>
-                  {open ? <ChevronUp className="size-4 shrink-0" /> : <ChevronDown className="size-4 shrink-0" />}
+                  {debug ? (open ? <ChevronUp className="size-4 shrink-0" /> : <ChevronDown className="size-4 shrink-0" />) : null}
                 </button>
 
-                {open && (
+                {open && debug && (
                   <div className="mt-3 space-y-3 animate-in fade-in slide-in-from-top-1 duration-200">
                     {tabs.length > 1 && (
                       <div className="flex flex-wrap gap-1" role="tablist" aria-label="Provider">

@@ -24,7 +24,7 @@ Sahara doesn't ask elders to learn an app. It talks to them, in Hindi.
 
 # Slide 4 — How it works
 Every morning, one short call ends with an update for the family.
-1. Calls and greets by name: "Namaste Taya ji, main Sahara bol rahi hoon."
+1. Calls and greets by name: "Namaste Papa ji, main Sahara bol rahi hoon."
 2. Asks about pain first: kam, thoda or bahut. High pain, gentler moves.
 3. Guides 4 chair-safe exercises, counts every rep aloud, asks "theek laga?"
 4. Logs it and tells the family: pain before and after, plus a WhatsApp summary.

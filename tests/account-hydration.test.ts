@@ -15,7 +15,8 @@ vi.mock("next/headers", () => ({
   }),
 }));
 
-const { readStore } = await import("@/lib/server/store");
+const { resetOtpStateForTests } = await import("@/lib/auth/otp");
+const { readStore, clearStoreSlotsForTests } = await import("@/lib/server/store");
 const { elderForUser } = await import("@/lib/server/elders");
 const { currentUser } = await import("@/lib/auth/server-user");
 const snap = await import("@/lib/auth/account-snapshot");
@@ -31,24 +32,32 @@ const json = (body: object) => ({
 });
 const dirs: string[] = [];
 
+async function otpFor(phone: string): Promise<string> {
+  const { POST: sendOtp } = await import("@/app/api/auth/otp/send/route");
+  const res = await sendOtp(new Request("http://x/api/auth/otp/send", json({ phone })));
+  const data = (await res.json()) as { demoCode: string };
+  return data.demoCode;
+}
+
 /** Simulates a different serverless instance: its own /tmp store and an empty module cache. */
 function freshInstance() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sahara-inst-"));
   dirs.push(dir);
   process.env.DATA_DIR = dir;
-  delete (globalThis as { __saharaStore?: unknown }).__saharaStore;
+  clearStoreSlotsForTests();
 }
 
 async function signUpElder(phone: string) {
+  const otp = await otpFor(phone);
   await signup(
     new Request(
       "http://x/api/auth/signup",
       json({
         name: "Kamla Devi",
         phone,
-        otp: "123456",
+        otp,
         role: "elder",
-        uiLocale: "en",
+        uiLocale: "en-IN",
       }),
     ),
   );
@@ -60,13 +69,14 @@ describe("account snapshot hydration across serverless instances", () => {
   const prev = process.env.DATA_DIR;
   beforeEach(() => {
     jar.clear();
+    resetOtpStateForTests();
     freshInstance();
   });
   afterEach(() => {
     if (prev === undefined) delete process.env.DATA_DIR;
     else process.env.DATA_DIR = prev;
     for (const d of dirs.splice(0)) fs.rmSync(d, { recursive: true, force: true });
-    delete (globalThis as { __saharaStore?: unknown }).__saharaStore;
+    clearStoreSlotsForTests();
   });
 
   it("derives the same 6-digit family code for an elder on every instance, never the demo code", () => {
@@ -100,39 +110,43 @@ describe("account snapshot hydration across serverless instances", () => {
     expect(snap.hydrateSnapshot(payload.acct)).toBe(false);
   });
 
-  it("a family member links with a code from an elder who signed up on another instance in the same browser", async () => {
-    const { inviteCode, elder } = await signUpElder("9811122244");
-    await logout();
-    freshInstance();
-    await signup(
-      new Request(
-        "http://x/api/auth/signup",
-        json({
-          name: "Neha",
-          phone: "9811122255",
-          otp: "123456",
-          role: "family",
-        }),
-      ),
-    );
-    const res = await onboarding(new Request("http://x/api/onboarding", json({ inviteCode })));
-    expect(res.status).toBe(200);
+  it(
+    "a family member links with a code from an elder who signed up on another instance in the same browser",
+    async () => {
+      const { inviteCode, elder } = await signUpElder("9811122244");
+      await logout();
+      freshInstance();
+      await signup(
+        new Request(
+          "http://x/api/auth/signup",
+          json({
+            name: "Neha",
+            phone: "9811122255",
+            otp: await otpFor("9811122255"),
+            role: "family",
+          }),
+        ),
+      );
+      const res = await onboarding(new Request("http://x/api/onboarding", json({ inviteCode })));
+      expect(res.status).toBe(200);
 
-    freshInstance(); // family dashboard served by yet another instance
-    const fam = await currentUser();
-    expect(fam?.role).toBe("family");
-    expect(fam?.onboardingComplete).toBe(true);
-    expect(elderForUser(readStore(), fam!)?.id).toBe(elder.id);
-  });
+      freshInstance(); // family dashboard served by yet another instance
+      const fam = await currentUser();
+      expect(fam?.role).toBe("family");
+      expect(fam?.onboardingComplete).toBe(true);
+      expect(elderForUser(readStore(), fam!)?.id).toBe(elder.id);
+    },
+    15_000,
+  );
 
-  it("the demo code 482916 still links to Taya ji", async () => {
+  it("the demo code 482916 still links to Papa ji", async () => {
     await signup(
       new Request(
         "http://x/api/auth/signup",
         json({
           name: "Arjun",
           phone: "9811122266",
-          otp: "123456",
+          otp: await otpFor("9811122266"),
           role: "family",
         }),
       ),
@@ -140,7 +154,7 @@ describe("account snapshot hydration across serverless instances", () => {
     const res = await onboarding(new Request("http://x/api/onboarding", json({ inviteCode: "482916" })));
     expect(res.status).toBe(200);
     const fam = await currentUser();
-    expect(elderForUser(readStore(), fam!)?.salutation).toMatch(/Taya/);
+    expect(elderForUser(readStore(), fam!)?.salutation).toMatch(/Papa/);
   });
 
   it("an unknown code is still rejected", async () => {
@@ -150,7 +164,7 @@ describe("account snapshot hydration across serverless instances", () => {
         json({
           name: "Arjun",
           phone: "9811122277",
-          otp: "123456",
+          otp: await otpFor("9811122277"),
           role: "family",
         }),
       ),
@@ -163,7 +177,9 @@ describe("account snapshot hydration across serverless instances", () => {
     await signUpElder("9811122288");
     await logout();
     freshInstance();
-    const res = await login(new Request("http://x/api/auth/login", json({ phone: "98111 22288", otp: "123456" })));
+    const res = await login(
+      new Request("http://x/api/auth/login", json({ phone: "98111 22288", otp: await otpFor("9811122288") })),
+    );
     expect(res.status).toBe(200);
     expect((await res.json()).redirect).toBe("/elder");
   });

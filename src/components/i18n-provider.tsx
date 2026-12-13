@@ -13,8 +13,12 @@ import {
   type MessageKey,
   UI_LOCALE_COOKIE,
   parseUiLocale,
+  uiLocaleDir,
+  uiLocaleHtmlLang,
+  isLatinMarketingUi,
   type UiLocale,
 } from "@/lib/i18n";
+import { activeFontFamilyClass } from "@/lib/i18n/font-classes";
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 400;
 
@@ -27,6 +31,13 @@ type I18nContextValue = {
 };
 
 const I18nContext = createContext<I18nContextValue | null>(null);
+
+function applyDocumentLocale(next: UiLocale) {
+  const root = document.documentElement;
+  root.lang = uiLocaleHtmlLang(next);
+  root.dir = uiLocaleDir(next);
+  document.body.className = `min-h-full bg-[#FAF6F1] text-[#2A2118] ${activeFontFamilyClass(next)}`;
+}
 
 export function I18nProvider({
   initialLocale,
@@ -44,7 +55,7 @@ export function I18nProvider({
       /* ignore */
     }
     document.cookie = `${UI_LOCALE_COOKIE}=${next};path=/;max-age=${COOKIE_MAX_AGE};SameSite=Lax`;
-    document.documentElement.lang = next === "en" ? "en-IN" : "hi-IN";
+    applyDocumentLocale(next);
     void fetch("/api/user/locale", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -65,7 +76,7 @@ export function I18nProvider({
       locale,
       setLocale,
       t: (key: MessageKey) => translate(locale, key),
-      pick: (en: string, hi: string) => (locale === "en" ? en : hi),
+      pick: (en: string, hi: string) => (isLatinMarketingUi(locale) ? en : hi),
     }),
     [locale, setLocale],
   );
@@ -88,6 +99,6 @@ export function readStoredLocale(fallback: UiLocale = "hi"): UiLocale {
   } catch {
     /* ignore */
   }
-  const match = document.cookie.match(new RegExp(`${UI_LOCALE_COOKIE}=(hi|en)`));
+  const match = document.cookie.match(new RegExp(`${UI_LOCALE_COOKIE}=([^;]+)`));
   return parseUiLocale(match?.[1]);
 }

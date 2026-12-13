@@ -9,13 +9,13 @@ describe("Hindi wording for server-side provider text", () => {
       "Daily WhatsApp summary to family",
       "URGENT WhatsApp alert to family",
       "Optional summary wording polish (skipped — using template)",
-      "Outbound morning call to Taya ji",
+      "Outbound morning call to Papa ji",
       "Outbound call to Amma ji",
       "Demo mode: this is exactly what would be sent",
     ]) {
       expect(eventLabelHi(l)).toMatch(/[\u0900-\u097F]/);
     }
-    expect(eventLabelHi("Outbound morning call to Taya ji")).toContain("Taya ji");
+    expect(eventLabelHi("Outbound morning call to Papa ji")).toContain("Papa ji");
     expect(eventModeHi("mock")).toBe("डेमो");
   });
 

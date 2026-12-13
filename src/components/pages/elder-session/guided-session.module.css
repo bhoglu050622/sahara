@@ -1,0 +1,129 @@
+/* Elder session: warm paper stage instead of phone chrome (CallScreen stays the engine). */
+.guidedRoot {
+  --session-stop-offset: calc(var(--elder-nav-height, 5.5rem) + 0.5rem);
+}
+
+.embed {
+  min-width: 0;
+}
+
+.embed :global(.grid.lg\:grid-cols-\[minmax\(0\,440px\)_minmax\(340px\,1fr\)\]) {
+  display: block;
+}
+
+.embed :global(section[aria-label="Call details"]) {
+  display: none;
+}
+
+.embed :global(section[aria-label="Phone call"]) {
+  max-width: none;
+}
+
+.embed :global(.surface-call) {
+  border: 1px solid var(--color-rule, #dccfbb);
+  border-radius: var(--radius-card, 24px);
+  background: var(--color-sheet, #fffcf6);
+  box-shadow: var(--shadow-warm, 0 1px 0 rgba(28, 24, 19, 0.04), 0 18px 40px -18px rgba(92, 52, 20, 0.25));
+  color: var(--color-ink, #1c1813);
+  overflow: hidden;
+}
+
+.embed :global(.surface-call > div[aria-hidden]) {
+  display: none;
+}
+
+.embed :global(.surface-call .min-h-\[640px\]) {
+  min-height: min(72vh, 42rem);
+}
+
+.embed :global(.text-call-text) {
+  color: var(--color-ink, #1c1813);
+}
+
+.embed :global(.text-call-text-2) {
+  color: var(--color-ink-2, #4a4036);
+}
+
+.embed :global(.bg-call-bg),
+.embed :global(.bg-call-surface) {
+  background: var(--color-paper-2, #efe6d6);
+}
+
+.embed :global(.bg-call-line) {
+  background: var(--color-rule, #dccfbb);
+}
+
+.embed :global(.border-neem-300\/40) {
+  border-color: color-mix(in srgb, var(--color-neem, #2e8a5e) 35%, transparent);
+}
+
+.embed :global(.text-small) {
+  font-size: var(--text-elder, 1.3125rem);
+  line-height: 1.45;
+}
+
+.embed :global(.font-display.text-\[5\.5rem\]) {
+  font-size: clamp(3.5rem, 14vw, 5.5rem);
+}
+
+.embed :global(button.min-h-14.rounded-2xl) {
+  min-height: 4rem;
+  font-size: var(--text-elder, 1.3125rem);
+  border-radius: var(--radius-btn, 14px);
+}
+
+.embed :global(.grid.grid-cols-2.gap-2) {
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 390px) {
+  .embed :global(.grid.grid-cols-2.gap-2) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.embed :global(.grid.grid-cols-2.gap-2 button) {
+  min-height: 4rem;
+}
+
+.embed :global(button[data-testid="push-to-talk"]) {
+  min-height: 4.5rem;
+  border-radius: var(--radius-btn, 14px);
+  background: var(--color-terracotta, #b9471b);
+  font-size: var(--text-elder, 1.3125rem);
+}
+
+.embed :global(button[data-testid="push-to-talk"]:hover) {
+  background: var(--color-terracotta-dark, #8f3412);
+}
+
+.embed :global(.bg-\[\#0D7C66\]),
+.embed :global(.bg-\[\#0a6b58\]) {
+  background: var(--color-neem-700, #17603f);
+}
+
+.embed :global(.bg-\[\#F5EFE6\]) {
+  background: var(--color-paper, #f6f0e6);
+  color: var(--color-ink, #1c1813);
+}
+
+.embed :global(.bg-\[\#B42318\]) {
+  background: var(--color-laal, #b42318);
+}
+
+.embed :global(.rounded-device) {
+  border-radius: var(--radius-card, 24px);
+}
+
+.embed :global(.border-\[10px\]) {
+  border-width: 1px;
+}
+
+.embed :global(.border-black) {
+  border-color: var(--color-rule, #dccfbb);
+}
+
+.embed :global(.shadow-device) {
+  box-shadow: var(--shadow-warm, 0 1px 0 rgba(28, 24, 19, 0.04), 0 18px 40px -18px rgba(92, 52, 20, 0.25));
+}

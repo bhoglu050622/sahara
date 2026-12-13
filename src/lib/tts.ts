@@ -28,14 +28,18 @@ export function normalizeTtsText(text: string): string {
   return text.replace(/\s+/g, " ").trim();
 }
 
-/** Hindi voices must get Devanagari: Roman Hinglish comes out with English letter sounds. */
-export function ttsTextFor(line: TtsLine, lang: TtsLang): string {
-  if (lang === "en") return normalizeTtsText(line.text);
-  const alt = line.alt?.trim();
-  if (alt && DEVANAGARI.test(alt)) return normalizeTtsText(alt);
+/** Prefer `speak` for non-Hindi speech locales; Hindi voices need Devanagari in alt/speak. */
+export function ttsTextFor(line: TtsLine, lang: TtsLang, speechLocale = "hi-IN"): string {
+  if (lang === "en" || speechLocale.startsWith("en")) return normalizeTtsText(line.text);
   const speak = line.speak?.trim();
-  if (speak && DEVANAGARI.test(speak)) return normalizeTtsText(speak);
-  return normalizeTtsText(speak || line.text);
+  const alt = line.alt?.trim();
+  if (speechLocale.startsWith("hi")) {
+    if (alt && DEVANAGARI.test(alt)) return normalizeTtsText(alt);
+    if (speak && DEVANAGARI.test(speak)) return normalizeTtsText(speak);
+    return normalizeTtsText(speak || line.text);
+  }
+  if (speak) return normalizeTtsText(speak);
+  return normalizeTtsText(line.text);
 }
 
 /** cyrb53: small, fast, stable string hash; good enough to name cache files. */

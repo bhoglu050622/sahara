@@ -1,0 +1,190 @@
+/* Round 2 jury Q&A modal + extra honest-stack badge colours (index only). */
+.ai-badge[data-ai="gemini"] {
+  background: color-mix(in srgb, var(--haldi) 18%, var(--surface));
+  border-color: color-mix(in srgb, var(--haldi) 48%, var(--line));
+}
+.ai-badge[data-ai="mediapipe"] {
+  background: color-mix(in srgb, var(--call) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--call) 38%, var(--line));
+}
+
+.jury-qa-trigger {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+}
+.jury-qa-trigger:hover,
+.jury-qa-trigger:focus-visible {
+  color: var(--ink);
+  outline: 2px solid var(--haldi);
+  outline-offset: 2px;
+}
+
+.jury-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: color-mix(in srgb, var(--neel) 55%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.jury-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.jury-modal {
+  width: min(640px, 100%);
+  max-height: min(88vh, 720px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--r-lg, 16px);
+  box-shadow: 0 24px 64px color-mix(in srgb, var(--neel) 35%, transparent);
+}
+
+.jury-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 20px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.jury-modal__head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.jury-modal__head p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.jury-modal__close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+}
+.jury-modal__close:focus-visible {
+  outline: 2px solid var(--haldi);
+  outline-offset: 2px;
+}
+
+.jury-modal__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.jury-modal__tab {
+  flex: 1 1 45%;
+  min-width: 140px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: var(--font-head);
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+}
+.jury-modal__tab[aria-selected="true"] {
+  border-color: color-mix(in srgb, var(--call) 50%, var(--line));
+  background: color-mix(in srgb, var(--call) 12%, var(--surface));
+}
+.jury-modal__tab:focus-visible {
+  outline: 2px solid var(--haldi);
+  outline-offset: 2px;
+}
+.jury-modal__tab small {
+  display: block;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.jury-modal__body {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+}
+.jury-modal__panel h3 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+.jury-modal__panel ul {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+}
+.jury-modal__panel li {
+  margin-bottom: 8px;
+}
+
+.jury-econ {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-strong);
+}
+.jury-econ h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.jury-econ table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.jury-econ th,
+.jury-econ td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.jury-econ th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.jury-econ tfoot td {
+  font-weight: 800;
+  border-bottom: none;
+  padding-top: 10px;
+}
+.jury-econ .note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+.judge-sandbox-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12px;
+  font-weight: 700;
+  color: var(--call);
+  text-underline-offset: 3px;
+}
+.judge-sandbox-link:focus-visible {
+  outline: 2px solid var(--haldi);
+  outline-offset: 2px;
+}

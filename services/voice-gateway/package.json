@@ -1,0 +1,13 @@
+{
+  "name": "@sahara/voice-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "start": "node --import tsx src/server.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

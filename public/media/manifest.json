@@ -1,0 +1,577 @@
+{
+ "generated": "2026-12-10",
+ "note": "All imagery is AI-generated (illustrative). Label as such in UI per DESIGN-PLAN §3.2.",
+ "assets": [
+  {
+   "id": "hero-16x9",
+   "kind": "image",
+   "files": [
+    {
+     "path": "images/hero-16x9@1x.webp",
+     "width": 1344,
+     "height": 756,
+     "bytes": 46846
+    },
+    {
+     "path": "images/hero-16x9@1x.avif",
+     "width": 1344,
+     "height": 756,
+     "bytes": 35599
+    },
+    {
+     "path": "images/hero-16x9@2x.webp",
+     "width": 2688,
+     "height": 1512,
+     "bytes": 150074
+    },
+    {
+     "path": "images/hero-16x9@2x.avif",
+     "width": 2688,
+     "height": 1512,
+     "bytes": 113879
+    }
+   ],
+   "tool": "Gemini app (gemini.google.com, Google AI Pro account) – Create image, model shown in UI: Nano Banana 3",
+   "prompt": "Generate an image: a photograph. A 74-year-old Indian man with grey stubble and thinning white hair, grey wool cardigan over a white cotton kurta-pyjama, sits on a white plastic monobloc chair in his small-city Indian home, slowly raising both arms overhead in a gentle stretch, calm face looking slightly away. Beside him on a small steel stool: a basic black keypad feature phone lying face-up (on speaker), a steel glass of water, a folded printed paper sheet. Low morning sun from the left through an iron window grille casts faint striped shadows on a red-oxide floor and a cream lime-washed wall. Whole chair and floor visible, generous empty wall space on the left for headline text. Documentary photograph, 35mm lens, natural soft morning side light, muted warm palette of cream, paper beige, soft neem green and ink brown, candid and unposed, no eye contact with camera, real skin texture and wrinkles, anatomically correct hands with five fingers, slight film grain. No text, no letters, no logos, no studio lighting, no golden-hour glow, not a glossy stock photo.",
+   "page": "/ (landing)",
+   "section": "Hero (desktop ≥768px)",
+   "alt": {
+    "en": "Illustrative photo: an older man in a grey cardigan sits on a white plastic chair by a barred window and raises both arms in a gentle morning stretch; a keypad phone and a steel glass rest on a stool beside him.",
+    "hi": "चित्रात्मक फ़ोटो: सलेटी स्वेटर पहने एक बुज़ुर्ग खिड़की के पास सफ़ेद प्लास्टिक की कुर्सी पर बैठकर सुबह धीरे से दोनों हाथ ऊपर उठा रहे हैं; पास के स्टूल पर कीपैड फ़ोन और स्टील का गिलास रखा है।"
+   },
+   "watermark": "Small Gemini sparkle watermark visible bottom-right",
+   "source_raw": "raw/hero-16x9.png",
+   "vector": null,
+   "ai_generated": true
+  },
+  {
+   "id": "hero-4x5",
+   "kind": "image",
+   "files": [
+    {
+     "path": "images/hero-4x5@1x.webp",
+     "width": 640,
+     "height": 800,
+     "bytes": 29568
+    },
+    {
+     "path": "images/hero-4x5@1x.avif",
+     "width": 640,
+     "height": 800,
+     "bytes": 24160
+    },
+    {
+     "path": "images/hero-4x5@2x.webp",
+     "width": 1210,
+     "height": 1512,
+     "bytes": 92608
+    },
+    {
+     "path": "images/hero-4x5@2x.avif",
+     "width": 1210,
+     "height": 1512,
+     "bytes": 74449
+    }
+   ],
+   "tool": "Gemini app (gemini.google.com, Google AI Pro account) – Create image, model shown in UI: Nano Banana 3",
+   "prompt": "Generate an image: a photograph. A 74-year-old Indian man with grey stubble and thinning white hair, grey wool cardigan over a white cotton kurta-pyjama, sits on a white plastic monobloc chair in his small-city Indian home, slowly raising both arms overhead in a gentle stretch, calm face looking slightly away. Beside him on a small steel stool: a basic black keypad feature phone lying face-up (on speaker), a steel glass of water, a folded printed paper sheet. Low morning sun from the left through an iron window grille casts faint striped shadows on a red-oxide floor and a cream lime-washed wall. Whole chair and floor visible, generous empty wall space on the left for headline text. Documentary photograph, 35mm lens, natural soft morning side light, muted warm palette of cream, paper beige, soft neem green and ink brown, candid and unposed, no eye contact with camera, real skin texture and wrinkles, anatomically correct hands with five fingers, slight film grain. No text, no letters, no logos, no studio lighting, no golden-hour glow, not a glossy stock photo.",
+   "page": "/ (landing)",
+   "section": "Hero (mobile <768px) – art-directed crop of hero-16x9",
+   "alt": {
+    "en": "Illustrative photo: an older man on a white plastic chair raises both arms overhead in a slow stretch, a keypad phone on the stool beside him.",
+    "hi": "चित्रात्मक फ़ोटो: सफ़ेद प्लास्टिक की कुर्सी पर बैठे बुज़ुर्ग धीरे-धीरे दोनों हाथ सिर के ऊपर उठा रहे हैं, पास के स्टूल पर कीपैड फ़ोन रखा है।"
+   },
+   "watermark": "none visible (cropped by art direction)",
+   "source_raw": "raw/hero-4x5.png",
+   "vector": null,
+   "ai_generated": true
+  },
+  {
+   "id": "family-update",
+   "kind": "image",
+   "files": [
+    {
+     "path": "images/family-update@1x.webp",
+     "width": 720,
+     "height": 960,
+     "bytes": 58966
+    },
+    {
+     "path": "images/family-update@1x.avif",
+     "width": 720,
+     "height": 960,
+     "bytes": 39420
+    },
+    {
+     "path": "images/family-update@2x.webp",
+     "width": 1440,
+     "height": 1920,
+     "bytes": 160268
+    },
+    {
+     "path": "images/family-update@2x.avif",
+     "width": 1440,
+     "height": 1920,
+     "bytes": 118596
+    }
+   ],
+   "tool": "Gemini app (gemini.google.com, Google AI Pro account) – Create image, model shown in UI: Nano Banana 3",
+   "prompt": "Generate an image: a photograph. A 38-year-old Indian woman in a muted cotton kurta and a lanyard, standing by the window of a modest city apartment or office pantry in Bengaluru in the morning, looking down at her smartphone with a soft relieved smile, coffee mug in the other hand; the phone screen faces away from camera so no screen is visible. Soft daylight, city buildings blurred outside. Documentary photograph, 35mm lens, natural soft morning side light, muted warm palette of cream, paper beige, soft neem green and ink brown, candid and unposed, no eye contact with camera, real skin texture and wrinkles, anatomically correct hands with five fingers, slight film grain. No text, no letters, no logos, no studio lighting, no golden-hour glow, not a glossy stock photo.",
+   "page": "/ (landing), /family",
+   "section": "Family gets WhatsApp updates",
+   "alt": {
+    "en": "Illustrative photo: a woman with an office lanyard stands by her apartment window in the city, smiling softly as she reads an update on her phone, a mug in her other hand.",
+    "hi": "चित्रात्मक फ़ोटो: ऑफ़िस का लैनयार्ड पहने एक महिला शहर में अपने फ़्लैट की खिड़की के पास खड़ी फ़ोन पर आया अपडेट पढ़कर हल्का-सा मुस्कुरा रही है, दूसरे हाथ में कप है।"
+   },
+   "watermark": "Small Gemini sparkle watermark visible bottom-right",
+   "source_raw": "raw/family-update.png",
+   "vector": null,
+   "ai_generated": true
+  },
+  {
+   "id": "seated-march",
+   "kind": "image",
+   "files": [
+    {
+     "path": "images/seated-march@1x.webp",
+     "width": 960,
+     "height": 720,
+     "bytes": 73590
+    },
+    {
+     "path": "images/seated-march@1x.avif",
+     "width": 960,
+     "height": 720,
+     "bytes": 49184
+    },
+    {
+     "path": "images/seated-march@2x.webp",
+     "width": 1920,
+     "height": 1440,
+     "bytes": 217498
+    },
+    {
+     "path": "images/seated-march@2x.avif",
+     "width": 1920,
+     "height": 1440,
+     "bytes": 151993
+    }
+   ],
+   "tool": "Gemini app (gemini.google.com, Google AI Pro account) – Create image, model shown in UI: Nano Banana 3",
+   "prompt": "Generate an image: a warm documentary photograph of a grandmother exercising at home in India. An Indian grandmother in her early seventies with silver hair tied back, dressed in a modest plain cotton salwar suit, a beige cardigan and a shawl, sits upright on a green plastic chair and gently marches in place while seated, one knee raised a little, hands resting on the sides of the seat. A basic keypad phone rests on a small steel stool next to her. Morning light through a window with an iron grille, patterned floor tiles, the whole chair and her feet in frame. 35mm lens, natural light, muted warm cream and green tones, candid, realistic, slight film grain, no text, no logos.",
+   "page": "/ (landing)",
+   "section": "How a session works – seated march",
+   "alt": {
+    "en": "Illustrative photo: an older woman in a salwar suit, cardigan and shawl sits on a green plastic chair by a grilled window and gently lifts one knee in a seated march; a keypad phone lies on a steel stool.",
+    "hi": "चित्रात्मक फ़ोटो: सलवार-सूट, स्वेटर और शॉल में एक बुज़ुर्ग महिला जाली वाली खिड़की के पास हरी प्लास्टिक कुर्सी पर बैठकर धीरे से एक घुटना उठा रही हैं; स्टील के स्टूल पर कीपैड फ़ोन रखा है।"
+   },
+   "watermark": "Small Gemini sparkle watermark visible bottom-right",
+   "source_raw": "raw/seated-march.png",
+   "vector": null,
+   "ai_generated": true
+  },
+  {
+   "id": "sikh-punjab",
+   "kind": "image",
+   "files": [
+    {
+     "path": "images/sikh-punjab@1x.webp",
+     "width": 960,
+     "height": 720,
+     "bytes": 91376
+    },
+    {
+     "path": "images/sikh-punjab@1x.avif",
+     "width": 960,
+     "height": 720,
+     "bytes": 61995
+    },
+    {
+     "path": "images/sikh-punjab@2x.webp",
+     "width": 1920,
+     "height": 1440,
+     "bytes": 266454
+    },
+    {
+     "path": "images/sikh-punjab@2x.avif",
+     "width": 1920,
+     "height": 1440,
+     "bytes": 184668
+    }
+   ],
+   "tool": "Gemini app (gemini.google.com, Google AI Pro account) – Create image, model shown in UI: Nano Banana 3",
+   "prompt": "Generate an image: a warm documentary photograph of a grandfather exercising at home in rural Punjab, India. A Punjabi Sikh grandfather in his late seventies with a long white beard and a navy blue turban, dressed in a cream kurta-pyjama and a brown sleeveless sweater, sits on a wooden chair in the sunny verandah of his brick farmhouse and gently rolls his shoulders, eyes relaxed and peaceful. A basic keypad phone and a steel glass rest on a small table beside him. Potted plants, lime-plastered walls, soft winter morning haze. 35mm lens, natural light, muted warm cream and green tones, candid, realistic, slight film grain, no text, no logos.",
+   "page": "/ (landing), /languages",
+   "section": "Every language – Punjabi",
+   "alt": {
+    "en": "Illustrative photo: an older Sikh man in a navy turban and brown sweater vest sits on a wooden chair in the courtyard of a brick farmhouse in Punjab, hands on his knees, a keypad phone and steel glass on the table beside him.",
+    "hi": "चित्रात्मक फ़ोटो: नीली पगड़ी और भूरी स्वेटर-बंडी पहने एक बुज़ुर्ग सिख पंजाब के ईंटों वाले घर के आँगन में लकड़ी की कुर्सी पर बैठे हैं, हाथ घुटनों पर हैं, पास की मेज़ पर कीपैड फ़ोन और स्टील का गिलास है।"
+   },
+   "watermark": "Small Gemini sparkle watermark visible bottom-right",
+   "source_raw": "raw/sikh-punjab.png",
+   "vector": null,
+   "ai_generated": true
+  },
+  {
+   "id": "keypad-9",
+   "kind": "image",
+   "files": [
+    {
+     "path": "images/keypad-9@1x.webp",
+     "width": 960,
+     "height": 720,
+     "bytes": 36346
+    },
+    {
+     "path": "images/keypad-9@1x.avif",
+     "width": 960,
+     "height": 720,
+     "bytes": 25039
+    },
+    {
+     "path": "images/keypad-9@2x.webp",
+     "width": 1920,
+     "height": 1440,
+     "bytes": 99362
+    },
+    {
+     "path": "images/keypad-9@2x.avif",
+     "width": 1920,
+     "height": 1440,
+     "bytes": 70920
+    }
+   ],
+   "tool": "Gemini app (gemini.google.com, Google AI Pro account) – Create image, model shown in UI: Nano Banana 3",
+   "prompt": "Generate an image: a close-up macro photograph of an older person's hand holding a worn black basic keypad mobile phone, the thumb pressing one of the number keys on the lower right of the keypad. Shallow depth of field, soft warm morning window light, a grey cardigan sleeve and a softly blurred Indian home interior in the background. Realistic, natural skin texture, muted warm tones, slight film grain. No readable text or numbers on the keys, no logos.",
+   "page": "/ (landing), /safety",
+   "section": "Any phone works / Press 9 to stop",
+   "alt": {
+    "en": "Illustrative photo: close-up of an older person's weathered hand holding a basic keypad phone, thumb pressing a key on the lower right of the keypad.",
+    "hi": "चित्रात्मक फ़ोटो: एक बुज़ुर्ग के झुर्रियों वाले हाथ में साधारण कीपैड फ़ोन, अँगूठा कीपैड के नीचे दाईं ओर की एक कुंजी दबा रहा है।"
+   },
+   "watermark": "Small Gemini sparkle watermark visible bottom-right",
+   "source_raw": "raw/keypad-9.png",
+   "vector": null,
+   "ai_generated": true
+  },
+  {
+   "id": "move-ankle-circles",
+   "kind": "illustration",
+   "files": [
+    {
+     "path": "illustrations/move-ankle-circles@1x.webp",
+     "width": 400,
+     "height": 400,
+     "bytes": 6440
+    },
+    {
+     "path": "illustrations/move-ankle-circles@1x.avif",
+     "width": 400,
+     "height": 400,
+     "bytes": 4161
+    },
+    {
+     "path": "illustrations/move-ankle-circles@2x.webp",
+     "width": 800,
+     "height": 800,
+     "bytes": 13784
+    },
+    {
+     "path": "illustrations/move-ankle-circles@2x.avif",
+     "width": 800,
+     "height": 800,
+     "bytes": 8427
+    }
+   ],
+   "tool": "Hand-built SVG (Python generator tools/make_illustrations.py) – fallback because Gemini image generation was failing; replace with Gemini art if it recovers",
+   "prompt": "",
+   "page": "/ (landing), /exercises",
+   "section": "How a session works – routine movements card",
+   "alt": {
+    "en": "Illustration: an older person on a chair showing 'seated ankle circles' – circle the foot at the ankle.",
+    "hi": "चित्र: कुर्सी पर बैठे बुज़ुर्ग 'टखने घुमाना' का अभ्यास कर रहे हैं।"
+   },
+   "watermark": "none",
+   "source_raw": "raw/move-ankle-circles.png",
+   "vector": "illustrations/move-ankle-circles.svg",
+   "ai_generated": false
+  },
+  {
+   "id": "move-arm-raise",
+   "kind": "illustration",
+   "files": [
+    {
+     "path": "illustrations/move-arm-raise@1x.webp",
+     "width": 400,
+     "height": 400,
+     "bytes": 6964
+    },
+    {
+     "path": "illustrations/move-arm-raise@1x.avif",
+     "width": 400,
+     "height": 400,
+     "bytes": 4515
+    },
+    {
+     "path": "illustrations/move-arm-raise@2x.webp",
+     "width": 800,
+     "height": 800,
+     "bytes": 15856
+    },
+    {
+     "path": "illustrations/move-arm-raise@2x.avif",
+     "width": 800,
+     "height": 800,
+     "bytes": 9222
+    }
+   ],
+   "tool": "Hand-built SVG (Python generator tools/make_illustrations.py) – fallback because Gemini image generation was failing; replace with Gemini art if it recovers",
+   "prompt": "",
+   "page": "/ (landing), /exercises",
+   "section": "How a session works – routine movements card",
+   "alt": {
+    "en": "Illustration: an older person on a chair showing 'seated arm raise' – raise one arm overhead.",
+    "hi": "चित्र: कुर्सी पर बैठे बुज़ुर्ग 'हाथ ऊपर उठाना' का अभ्यास कर रहे हैं।"
+   },
+   "watermark": "none",
+   "source_raw": "raw/move-arm-raise.png",
+   "vector": "illustrations/move-arm-raise.svg",
+   "ai_generated": false
+  },
+  {
+   "id": "move-breathing",
+   "kind": "illustration",
+   "files": [
+    {
+     "path": "illustrations/move-breathing@1x.webp",
+     "width": 400,
+     "height": 400,
+     "bytes": 6318
+    },
+    {
+     "path": "illustrations/move-breathing@1x.avif",
+     "width": 400,
+     "height": 400,
+     "bytes": 4049
+    },
+    {
+     "path": "illustrations/move-breathing@2x.webp",
+     "width": 800,
+     "height": 800,
+     "bytes": 14042
+    },
+    {
+     "path": "illustrations/move-breathing@2x.avif",
+     "width": 800,
+     "height": 800,
+     "bytes": 8282
+    }
+   ],
+   "tool": "Hand-built SVG (Python generator tools/make_illustrations.py) – fallback because Gemini image generation was failing; replace with Gemini art if it recovers",
+   "prompt": "",
+   "page": "/ (landing), /exercises",
+   "section": "How a session works – routine movements card",
+   "alt": {
+    "en": "Illustration: an older person on a chair showing 'seated deep breathing' – breathe in and out with hands on the belly.",
+    "hi": "चित्र: कुर्सी पर बैठे बुज़ुर्ग 'गहरी साँस लेना' का अभ्यास कर रहे हैं।"
+   },
+   "watermark": "none",
+   "source_raw": "raw/move-breathing.png",
+   "vector": "illustrations/move-breathing.svg",
+   "ai_generated": false
+  },
+  {
+   "id": "move-neck-turn",
+   "kind": "illustration",
+   "files": [
+    {
+     "path": "illustrations/move-neck-turn@1x.webp",
+     "width": 400,
+     "height": 400,
+     "bytes": 6718
+    },
+    {
+     "path": "illustrations/move-neck-turn@1x.avif",
+     "width": 400,
+     "height": 400,
+     "bytes": 4112
+    },
+    {
+     "path": "illustrations/move-neck-turn@2x.webp",
+     "width": 800,
+     "height": 800,
+     "bytes": 14364
+    },
+    {
+     "path": "illustrations/move-neck-turn@2x.avif",
+     "width": 800,
+     "height": 800,
+     "bytes": 8669
+    }
+   ],
+   "tool": "Hand-built SVG (Python generator tools/make_illustrations.py) – fallback because Gemini image generation was failing; replace with Gemini art if it recovers",
+   "prompt": "",
+   "page": "/ (landing), /exercises",
+   "section": "How a session works – routine movements card",
+   "alt": {
+    "en": "Illustration: an older person on a chair showing 'seated neck turn' – turn the neck slowly to one side.",
+    "hi": "चित्र: कुर्सी पर बैठे बुज़ुर्ग 'बैठे-बैठे गर्दन घुमाना' का अभ्यास कर रहे हैं।"
+   },
+   "watermark": "none",
+   "source_raw": "raw/move-neck-turn.png",
+   "vector": "illustrations/move-neck-turn.svg",
+   "ai_generated": false
+  },
+  {
+   "id": "move-seated-march",
+   "kind": "illustration",
+   "files": [
+    {
+     "path": "illustrations/move-seated-march@1x.webp",
+     "width": 400,
+     "height": 400,
+     "bytes": 7006
+    },
+    {
+     "path": "illustrations/move-seated-march@1x.avif",
+     "width": 400,
+     "height": 400,
+     "bytes": 4489
+    },
+    {
+     "path": "illustrations/move-seated-march@2x.webp",
+     "width": 800,
+     "height": 800,
+     "bytes": 15682
+    },
+    {
+     "path": "illustrations/move-seated-march@2x.avif",
+     "width": 800,
+     "height": 800,
+     "bytes": 9325
+    }
+   ],
+   "tool": "Hand-built SVG (Python generator tools/make_illustrations.py) – fallback because Gemini image generation was failing; replace with Gemini art if it recovers",
+   "prompt": "",
+   "page": "/ (landing), /exercises",
+   "section": "How a session works – routine movements card",
+   "alt": {
+    "en": "Illustration: an older person on a chair showing 'seated march' – lift one knee, then the other.",
+    "hi": "चित्र: कुर्सी पर बैठे बुज़ुर्ग 'बैठे-बैठे घुटना उठाना' का अभ्यास कर रहे हैं।"
+   },
+   "watermark": "none",
+   "source_raw": "raw/move-seated-march.png",
+   "vector": "illustrations/move-seated-march.svg",
+   "ai_generated": false
+  },
+  {
+   "id": "move-shoulder-roll",
+   "kind": "illustration",
+   "files": [
+    {
+     "path": "illustrations/move-shoulder-roll@1x.webp",
+     "width": 400,
+     "height": 400,
+     "bytes": 6616
+    },
+    {
+     "path": "illustrations/move-shoulder-roll@1x.avif",
+     "width": 400,
+     "height": 400,
+     "bytes": 4242
+    },
+    {
+     "path": "illustrations/move-shoulder-roll@2x.webp",
+     "width": 800,
+     "height": 800,
+     "bytes": 14344
+    },
+    {
+     "path": "illustrations/move-shoulder-roll@2x.avif",
+     "width": 800,
+     "height": 800,
+     "bytes": 8440
+    }
+   ],
+   "tool": "Hand-built SVG (Python generator tools/make_illustrations.py) – fallback because Gemini image generation was failing; replace with Gemini art if it recovers",
+   "prompt": "",
+   "page": "/ (landing), /exercises",
+   "section": "How a session works – routine movements card",
+   "alt": {
+    "en": "Illustration: an older person on a chair showing 'seated shoulder roll' – roll the shoulders in a slow circle.",
+    "hi": "चित्र: कुर्सी पर बैठे बुज़ुर्ग 'कंधे घुमाना' का अभ्यास कर रहे हैं।"
+   },
+   "watermark": "none",
+   "source_raw": "raw/move-shoulder-roll.png",
+   "vector": "illustrations/move-shoulder-roll.svg",
+   "ai_generated": false
+  },
+  {
+   "id": "move-sit-to-stand",
+   "kind": "illustration",
+   "files": [
+    {
+     "path": "illustrations/move-sit-to-stand@1x.webp",
+     "width": 400,
+     "height": 400,
+     "bytes": 7250
+    },
+    {
+     "path": "illustrations/move-sit-to-stand@1x.avif",
+     "width": 400,
+     "height": 400,
+     "bytes": 4708
+    },
+    {
+     "path": "illustrations/move-sit-to-stand@2x.webp",
+     "width": 800,
+     "height": 800,
+     "bytes": 15874
+    },
+    {
+     "path": "illustrations/move-sit-to-stand@2x.avif",
+     "width": 800,
+     "height": 800,
+     "bytes": 9714
+    }
+   ],
+   "tool": "Hand-built SVG (Python generator tools/make_illustrations.py) – fallback because Gemini image generation was failing; replace with Gemini art if it recovers",
+   "prompt": "",
+   "page": "/ (landing), /exercises",
+   "section": "How a session works – routine movements card",
+   "alt": {
+    "en": "Illustration: an older person on a chair showing 'sit to stand' – rise from the chair and sit back down.",
+    "hi": "चित्र: कुर्सी पर बैठे बुज़ुर्ग 'कुर्सी से उठना-बैठना' का अभ्यास कर रहे हैं।"
+   },
+   "watermark": "none",
+   "source_raw": "raw/move-sit-to-stand.png",
+   "vector": "illustrations/move-sit-to-stand.svg",
+   "ai_generated": false
+  },
+  {
+   "id": "hero-loop",
+   "path": "motion/hero-loop.mp4",
+   "poster": "motion/hero-loop.jpg",
+   "source_raw": "raw/hero-loop.mp4",
+   "prompt": "Animate this exact photo into a calm 8-second seamless loop for a muted website background. Keep the same man, room, chair, stool, phone and framing; locked-off tripod camera with an extremely slow push-in. The man slowly lowers his arms to his knees and raises them again in one smooth, gentle breath-paced movement. Soft morning light and the window-grille shadow drift very slightly on the wall; a faint dust shimmer in the sunbeam. Realistic, natural, no cuts, no text, no music, no new objects, start and end on the same pose so it loops.",
+   "input_image": "images/hero-16x9",
+   "page": "/ (landing)",
+   "section": "Hero background loop (desktop only)",
+   "alt": {
+    "en": "",
+    "hi": ""
+   },
+   "decorative": true,
+   "post": "trimmed 10s→8s seamless via 0.8s crossfade (tools/loopify.sh), audio stripped, H.264 CRF27",
+   "watermark": "Gemini sparkle visible bottom-right of frame",
+   "kind": "video",
+   "tool": "Gemini app – Create video (Gemini Omni / Veo family), image-to-video from the hero still",
+   "bytes": 710007,
+   "width": 1280,
+   "height": 720,
+   "duration_s": 8.0,
+   "codec": "h264",
+   "audio": false
+  }
+ ]
+}

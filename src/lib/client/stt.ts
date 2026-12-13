@@ -85,7 +85,7 @@ export function sttSupported(): boolean {
   return ctor() !== null;
 }
 
-/** Which implementation the browser exposes, for diagnostics. */
+/** Which STT implementation the browser exposes (mic-test label). */
 export function sttImplementation(): "SpeechRecognition" | "webkitSpeechRecognition" | "none" {
   if (typeof window === "undefined") return "none";
   const w = window as unknown as Record<string, unknown>;

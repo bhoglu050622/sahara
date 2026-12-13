@@ -1,0 +1,258 @@
+{
+  "greeting.open": {
+    "display": "{greet} {sal}, mi Sahara bolteye.",
+    "spoken": "{greetDeva} {salDeva}, मी सहारा बोलतेय."
+  },
+  "disclosure.short": {
+    "display": "Main Sahara hoon — computer awaaz, doctor nahi. Baat likhi jaati hai; awaaz save nahi hoti.",
+    "spoken": "मैं सहारा हूँ — कंप्यूटर आवाज़, डॉक्टर नहीं। बात लिखी जाती है; आवाज़ सेव नहीं होती।"
+  },
+  "consent.ledger.intro": {
+    "display": "{family} ne hi sethap kela aahe. Mi roz vyayam shivwin, kutumbala chhota apadet ani mahattvachi suraksha alart pathwin. 'Nako sangu' mhatlyas fakt nemka apadet band rahil; suraksha alart chalu rahil. Hohi sathi 1 dabava, nahi sathi 2.",
+    "spoken": "{familyDeva} ने ही सेटअप केला आहे. मी रोज व्यायाम शिखवीन, कुटुंबाला छोटा अपडेट आणि महत्त्वाची सुरक्षा अलर्ट पाठवीन. 'नको सांगू' म्हटल्यास फक्त नेमका अपडेट बंद राहील; सुरक्षा अलर्ट चालू राहील. होही साठी 1 दबावा, नाही साठी 2."
+  },
+  "question.consent.ledger": {
+    "display": "Kay mi tumchi madat karu sakte? Hohi sathi 1, nahi sathi 2.",
+    "spoken": "काय मी तुमची मदत करू शकते? होही साठी 1, नाही साठी 2."
+  },
+  "question.consent.ledger.short": {
+    "display": "Hohi sathi 1, nahi sathi 2.",
+    "spoken": "होही साठी 1, नाही साठी 2."
+  },
+  "response.consent.ledger.yes": {
+    "display": "Dhanyavad. Ata ajcha vyayam suru karuya.",
+    "spoken": "धन्यवाद. आता आजचा व्यायाम सुरू करूया."
+  },
+  "response.consent.ledger.no": {
+    "display": "Theek hai. Aaj yahin rukte hain. Parivar ko bata denge — abhi sehmati nahi mili.",
+    "spoken": "ठीक है। आज यहीं रुकते हैं। परिवार को बता देंगे — अभी सहमति नहीं मिली।"
+  },
+  "response.consent.privacy": {
+    "display": "Samajh gayi — routine updates band. Zaruri safety alerts phir bhi jayengi.",
+    "spoken": "समझ गई — रोज़ के अपडेट बंद। ज़रूरी सुरक्षा अलर्ट फिर भी जाएँगी।"
+  },
+  "response.consent.revoked": {
+    "display": "Thik aahe. Ata pudhe Sahara kol karnar nahi. Kutumbana sangu.",
+    "spoken": "ठीक आहे. आता पुढे सहारा कॉल करणार नाही. कुटुंबना सांगू."
+  },
+  "alert.stop_now": {
+    "display": "Thamba, basa. Mi gharichya lokanna sangatie.",
+    "spoken": "थांबा, बसा. मी घरच्या लोकांना सांगतेय."
+  },
+  "alert.stop_rest": {
+    "display": "Nivant basa. Ajcha vyayam ithech thambavla. Dukhnemat wad zali tar tatkal 112 var kol kara.",
+    "spoken": "निवांत बसा. आजचा व्यायाम इथेच थांबवला. दुखण्यात वाढ झाली तर तत्काळ 112 वर कॉल करा."
+  },
+  "count.tick": {
+    "display": "{word}...",
+    "spoken": "{wordDeva}..."
+  },
+  "exercise.count_reps": {
+    "display": "Mi mojtie. Suru kara.",
+    "spoken": "मी मोज्तेय. सुरू करा."
+  },
+  "exercise.count_seconds": {
+    "display": "Mi {countLabel} paryant mojtie. Suru kara.",
+    "spoken": "मी {countLabelDeva} पर्यंत मोज्तेय. सुरू करा."
+  },
+  "exercise.intro": {
+    "display": "{ordinal} vyayam: {exName}.",
+    "spoken": "{ordinalDeva} व्यायाम: {exNameDeva}."
+  },
+  "gentle.user_stop": {
+    "display": "Kahi harkat nahi, {sal}. Aaj ithech thamabto. Vishranthi ghya ani pani pya. Mi gharcyanna sangun deen. Namaste.",
+    "spoken": "काही हरकत नाही, {salDeva}। आज इथेच थांबतो. विश्रांती घ्या आणि पाणी प्या. मी घरच्यांना सांगून डीन. नमस्ते।"
+  },
+  "keypad.feedback": {
+    "display": "Thik asel tar 1 dabava. Dukhat asel tar 2 dabava.",
+    "spoken": "ठीक असेल तर 1 दबावा. दुखत असेल तर 2 दबावा."
+  },
+  "keypad.pain": {
+    "display": "Kammi sathi 1, thoda sathi 2, khup sathi 3 dabava.",
+    "spoken": "कम् मी साठी 1, थोडा साठी 2, खूप साठी 3 दबावा."
+  },
+  "keypad.probe": {
+    "display": "Thode dukhat asel tar 1, khup asel tar 2 dabava.",
+    "spoken": "थोडे दुखत असेल तर 1, खूप असेल तर 2 दबावा."
+  },
+  "keypad.yesno": {
+    "display": "Hohi sathi 1 dabava. Nahi sathi 2 dabava.",
+    "spoken": "होही साठी 1 दबावा. नाही साठी 2 दबावा."
+  },
+  "praise.shabash": {
+    "display": "Shabash!",
+    "spoken": "शाब्बास!"
+  },
+  "question.confirm_tomorrow": {
+    "display": "{timeCap} punha kol karu?",
+    "spoken": "{timeDevaSuffix}"
+  },
+  "question.consent": {
+    "display": "Ajchya 10 minitancha vyayam karaycha ka?",
+    "spoken": "आजच्या 10 मिनिटांचा व्यायाम करायचा का?"
+  },
+  "question.consent.short": {
+    "display": "Ajcha vyayam karu ka? Ho ki nahi?",
+    "spoken": "आजचा व्यायाम करू का? हो की नाही?"
+  },
+  "question.feedback": {
+    "display": "Changla vatla ka? Kahi dukhnem ahe ka?",
+    "spoken": "छान वाटलं का? काही दुखणे आहे का?"
+  },
+  "question.gate_fall": {
+    "display": "Gelya aathyavrat koni padle ka kinwa padanyasarkhe vatle ka?",
+    "spoken": "गेल्या आथ्याव्रत कोणी पडले का किंवा पडण्यासारखे वाटले का?"
+  },
+  "question.gate_fall.short": {
+    "display": "Koni padle kinwa padanyasarkhe vatle ka? Ho ki nahi?",
+    "spoken": "कोणी पडले किंवा पडण्यासारखे वाटले का? हो की नाही?"
+  },
+  "question.gate_q1": {
+    "display": "Aj chhatit dukhnem, shwasachi takraf kinwa chakkar tar aliy na?",
+    "spoken": "आज छातीत दुखणे, श्वासाची तक्रार किंवा चक्कर तर आलीय ना?"
+  },
+  "question.gate_q1.short": {
+    "display": "Chati, shwas kinwa chakkar? Ho ki nahi?",
+    "spoken": "छाती, श्वास किंवा चक्कर? हो की नाही?"
+  },
+  "question.gate_q2": {
+    "display": "Aj tap, navin suz kinwa ijhar tar nahiye na?",
+    "spoken": "आज ताप, नवीन सूज किंवा इजार तर नाहीये ना?"
+  },
+  "question.gate_q2.short": {
+    "display": "Tap, sujan ki duhkapat? Ho ki nahi?",
+    "spoken": "ताप, सूज किंवा दुखापत? हो की नाही?"
+  },
+  "question.pain_after": {
+    "display": "Ata {bodyPart} dukhnem kase ahe? Kammi, thoda, kinwa khup?",
+    "spoken": "आता {bodyPartDeva} दुखणे कसे आहे? कम् मी, थोडा, किंवा खूप?"
+  },
+  "question.pain_before": {
+    "display": "Aj {bodyPart} dukhnem kiti ahe? Kammi, thoda, kinwa khup?",
+    "spoken": "आज {bodyPartDeva} दुखणे किती आहे? कम् मी, थोडा, किंवा खूप?"
+  },
+  "question.pain_probe": {
+    "display": "Dukhnem thode ahe ki khup?",
+    "spoken": "दुखणे थोडे आहे की खूप?"
+  },
+  "question.reschedule": {
+    "display": "Ardha tasane kol karu?",
+    "spoken": "अर्धा तासाने कॉल करू?"
+  },
+  "response.four_moves": {
+    "display": "Aj char sope vyayam ahet.",
+    "spoken": "आज चार सोपे व्यायाम आहेत."
+  },
+  "response.gate_skip_rest": {
+    "display": "Aj vyayam nako. Vishranti ghya, {sal}. Mi gharichya lokanna sangun dein. Namaste.",
+    "spoken": "आज व्यायाम नको. विश्रांती घ्या, {salDeva}. मी घरच्या लोकांना सांगून देईन. नमस्ते."
+  },
+  "response.gate_unsure_retry": {
+    "display": "Samajle. Ekda punha vichar karun sanga. Ho ki nahi?",
+    "spoken": "समजले. एकदा पुन्हा विचार करून सांगा. हो की नाही?"
+  },
+  "response.gentle_routine": {
+    "display": "Kahi harkat nahi. Aj apan fakt halka shwas ani streching karu.",
+    "spoken": "काही हरकत नाही. आज आपण फक्त हलका श्वास आणि स्ट्रेचिंग करू."
+  },
+  "response.great": {
+    "display": "Khup chhan!",
+    "spoken": "खूप छान!"
+  },
+  "response.limit_omitted": {
+    "display": "Doktarchya maryademane aj {move} nako. Urarlelya vyayamapasun suru karuya.",
+    "spoken": "डॉक्टरांच्या मर्यादेमने आज {moveDeva} नको. उरलेल्या व्यायामापासून सुरू करूया."
+  },
+  "response.ok": {
+    "display": "Kahi harkat nahi.",
+    "spoken": "काही हरकत नाही."
+  },
+  "response.pain_after_good": {
+    "display": "He aikun khup chhan vatle.",
+    "spoken": "हे ऐकून खूप छान वाटले."
+  },
+  "response.pain_after_ok": {
+    "display": "Thik aahe. Thode vishranti ghya.",
+    "spoken": "ठीक आहे. थोडे विश्रांती घ्या."
+  },
+  "response.pain_after_rest": {
+    "display": "Vishranti ghya. Mi gharichya lokanna sangun dein.",
+    "spoken": "विश्रांती घ्या. मी घरच्या लोकांना सांगून देईन."
+  },
+  "response.pain_low_good": {
+    "display": "He aikun chhan vatle!",
+    "spoken": "हे ऐकून छान वाटले!"
+  },
+  "response.reschedule_half": {
+    "display": "Thik aahe {sal}, mi ardha tasane punha kol kareen. Namaste.",
+    "spoken": "ठीक आहे {salDeva}, मी अर्धा तासाने पुन्हा कॉल करेन. नमस्ते."
+  },
+  "response.reschedule_skip": {
+    "display": "Thik aahe, mi {timePhrase} punha kol kareen. Apali kalji ghya. Namaste.",
+    "spoken": "ठीक आहे, मी {timePhraseDeva} पुन्हा कॉल करेन. आपली काळजी घ्या. नमस्ते."
+  },
+  "response.slow_pace": {
+    "display": "Thik aahe, aj sakash-sakash karu.",
+    "spoken": "ठीक आहे, आज सकाळ-सकाळ करू."
+  },
+  "response.slower_next": {
+    "display": "Thik aahe, pudhil vyayam ajun sakash karu.",
+    "spoken": "ठीक आहे, पुढील व्यायाम अजून सकाश करू."
+  },
+  "response.tomorrow_change": {
+    "display": "Kahi harkat nahi. Mi gharichya lokanna vel badalnyasathi sangun dein. Apali kalji ghya. Namaste!",
+    "spoken": "काही हरकत नाही. मी घरच्या लोकांना वेळ बदलण्यासाठी सांगून देईन. आपली काळजी घ्या. नमस्ते!"
+  },
+  "response.tomorrow_yes": {
+    "display": "Bahut chan. {timeCap} bolu. Aapan kalji ghya. Namaste!",
+    "spoken": "बहुत छान। {timeDevaClause} आपण काळजी घ्या. नमस्ते!"
+  },
+  "retry.feedback": {
+    "display": "Kshama kara, punha bola. Thik ahe ki dukhat ahe?",
+    "spoken": "क्षमा करा, पुन्हा बोला. ठीक आहे की दुखत आहे?"
+  },
+  "retry.pain": {
+    "display": "Kshama kara, punha bola. Kammi, thoda, kinwa khup?",
+    "spoken": "क्षमा करा, पुन्हा बोला. कम् मी, थोडा, किंवा खूप?"
+  },
+  "retry.probe": {
+    "display": "Kshama kara, punha bola. Thode ki khup?",
+    "spoken": "क्षमा करा, पुन्हा बोला. थोडे की खूप?"
+  },
+  "retry.yesno": {
+    "display": "Kshama kara, punha bola. Ho ki nahi?",
+    "spoken": "क्षमा करा, पुन्हा बोला. हो की नाही?"
+  },
+  "session.complete": {
+    "display": "{praise} {sal}, ajche kam zale!",
+    "spoken": "{praiseDeva} {salDeva}, आजचे काम झाले!"
+  },
+  "silence.are_you_there": {
+    "display": "{sal}, tumhi tithe ahat ka?",
+    "spoken": "{salDeva}, तुम्ही तिथे आहात का?"
+  },
+  "silence.goodbye": {
+    "display": "Ase vatatey ki ata bolane hot naye. Mi nantarchya veli prayatna karein. Apali kalji ghya, {sal}. Namaste.",
+    "spoken": "असे वाटतेय की आता बोलणे होत नये. मी नंतरच्या वेळी प्रयत्न करेन. आपली काळजी घ्या, {salDeva}. नमस्ते."
+  },
+  "transition.next": {
+    "display": "Khup chhan. Ata pudhil vyayam.",
+    "spoken": "खूप छान. आता पुढील व्यायाम."
+  },
+  "ui.stop.you_said": {
+    "display": "You said:",
+    "spoken": "तुम्ही म्हणालात:"
+  },
+  "ui.stop.call_112": {
+    "display": "Call 112",
+    "spoken": "112 वर कॉल करा"
+  },
+  "ui.stop.call_family": {
+    "display": "Call {name}",
+    "spoken": "{name} ला फोन करा"
+  },
+  "ui.stop.end_call": {
+    "display": "End call",
+    "spoken": "कॉल संपवा"
+  }
+}

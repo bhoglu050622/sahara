@@ -1,9 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { SESSION_COOKIE } from "./constants";
+import { cookieSecure } from "./cookie-secure";
+import { DEFAULT_SESSION_SECRET, SESSION_COOKIE } from "./constants";
 
 export { SESSION_COOKIE } from "./constants";
-
-const SECRET = process.env.SAHARA_SESSION_SECRET || "sahara-demo-session-secret-do-not-use-in-production";
 
 import type { UserRole } from "@/lib/types";
 import type { AccountSnapshot } from "./account-snapshot";
@@ -17,9 +16,24 @@ export interface SessionPayload {
   acct?: AccountSnapshot;
 }
 
+let warnedDemoSecret = false;
+
+export function getSessionSecret(): string {
+  const fromEnv = process.env.SAHARA_SESSION_SECRET?.trim();
+  if (fromEnv) return fromEnv;
+  if (process.env.SAHARA_MODE === "live") return DEFAULT_SESSION_SECRET;
+  if (!warnedDemoSecret) {
+    console.warn(
+      "[sahara] SAHARA_SESSION_SECRET is unset; using the demo default. Set a 32+ character secret before SAHARA_MODE=live.",
+    );
+    warnedDemoSecret = true;
+  }
+  return DEFAULT_SESSION_SECRET;
+}
+
 function sign(payload: SessionPayload): string {
   const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
-  const sig = createHmac("sha256", SECRET).update(body).digest("base64url");
+  const sig = createHmac("sha256", getSessionSecret()).update(body).digest("base64url");
   return `${body}.${sig}`;
 }
 
@@ -28,7 +42,7 @@ function verify(token: string): SessionPayload | null {
   if (dot <= 0) return null;
   const body = token.slice(0, dot);
   const sig = token.slice(dot + 1);
-  const expected = createHmac("sha256", SECRET).update(body).digest("base64url");
+  const expected = createHmac("sha256", getSessionSecret()).update(body).digest("base64url");
   try {
     if (sig.length !== expected.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
   } catch {
@@ -63,7 +77,7 @@ export function sessionCookieOptions(maxAgeSec = 14 * 86_400) {
     name: SESSION_COOKIE,
     httpOnly: true,
     sameSite: "lax" as const,
-    secure: process.env.NODE_ENV === "production",
+    secure: cookieSecure(),
     path: "/",
     maxAge: maxAgeSec,
   };

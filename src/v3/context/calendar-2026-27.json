@@ -1,0 +1,63 @@
+[
+  {
+    "date": "2026-12-11",
+    "key": "ekadashi",
+    "kind": "fast",
+    "name": { "en": "Ekadashi", "hi": "एकादशी", "pa": "ਏਕਾਦਸ਼ੀ" },
+    "source": "https://www.drikpanchang.com/ekadashi-dates.html"
+  },
+  {
+    "date": "2026-12-26",
+    "key": "ekadashi",
+    "kind": "fast",
+    "name": { "en": "Ekadashi", "hi": "एकादशी", "pa": "ਏਕਾਦਸ਼ੀ" },
+    "source": "https://www.drikpanchang.com/ekadashi-dates.html"
+  },
+  {
+    "date": "2027-01-13",
+    "key": "lohri",
+    "kind": "festival",
+    "name": { "en": "Lohri", "hi": "लोहड़ी", "pa": "ਲੋਹੜੀ" },
+    "source": "https://www.timeanddate.com/holidays/india/lohri"
+  },
+  {
+    "date": "2027-01-14",
+    "key": "makar_sankranti",
+    "kind": "festival",
+    "name": { "en": "Makar Sankranti", "hi": "मकर संक्रांति", "pa": "ਮੱਕਰ ਸੰਕ੍ਰਾਂਤੀ" },
+    "source": "https://www.timeanddate.com/holidays/india/makar-sankranti"
+  },
+  {
+    "date": "2027-01-26",
+    "key": "republic_day",
+    "kind": "festival",
+    "name": { "en": "Republic Day", "hi": "गणतंत्र दिवस", "pa": "ਗਣਤੰਤਰ ਦਿਵਸ" },
+    "source": "https://www.timeanddate.com/holidays/india/republic-day"
+  },
+  {
+    "date": "2027-02-15",
+    "key": "maha_shivaratri",
+    "kind": "fast",
+    "name": { "en": "Maha Shivaratri", "hi": "महा शिवरात्रि", "pa": "ਮਹਾ ਸ਼ਿਵਰਾਤਰੀ" },
+    "source": "https://www.drikpanchang.com/shivaratri/maha-shivaratri-date-time.html"
+  },
+  {
+    "date": "2027-02-18",
+    "key": "ekadashi",
+    "kind": "fast",
+    "name": { "en": "Ekadashi", "hi": "एकादशी", "pa": "ਏਕਾਦਸ਼ੀ" },
+    "source": "https://www.drikpanchang.com/ekadashi-dates.html"
+  },
+  {
+    "date": "2027-03-19",
+    "key": "ramzan_start",
+    "kind": "fast",
+    "name": {
+      "en": "Ramzan start (approximate — verify)",
+      "hi": "रमज़ान शुरू (लगभग — पुष्टि करें)",
+      "pa": "ਰਮਜ਼ਾਨ ਸ਼ੁਰੂ (ਲਗਭਗ — ਪੁਸ਼ਟੀ ਕਰੋ)"
+    },
+    "source": "approx — verify with Hijri calendar",
+    "verify": true
+  }
+]

@@ -1,11 +1,7 @@
 import { WhatsAppInbox } from "@/components/whatsapp-inbox";
-import { PageTitle } from "@/components/page-title";
+
+export const metadata = { title: "WhatsApp" };
 
 export default function FamilyWhatsAppPage() {
-  return (
-    <div>
-      <PageTitle en="WhatsApp updates" hi="WhatsApp अपडेट" />
-      <WhatsAppInbox />
-    </div>
-  );
+  return <WhatsAppInbox />;
 }
