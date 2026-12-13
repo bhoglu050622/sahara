@@ -87,7 +87,11 @@ const KIND_TO_WA: Partial<Record<WaKind, keyof typeof WA_COPY>> = {
   summary: "done",
 };
 
-const EXTRA_COPY: Record<"medicine_missed" | "early_warning" | "weekly_summary", { en: string; hi: string }> = {
+const EXTRA_COPY: Record<"medicine_missed" | "early_warning" | "weekly_summary" | "disconnected", { en: string; hi: string }> = {
+  disconnected: {
+    en: "{name}'s call disconnected early after ~{secs}s (before finishing today's session). Reply 'call again' to ring {name} now, 'reschedule 6pm' to move it, or ask what happened — you can also send a voice note.",
+    hi: "{name} की कॉल ~{secs} सेकंड बाद बीच में कट गई (आज का अभ्यास पूरा नहीं हुआ)। अभी दोबारा कॉल के लिए 'call again' लिखें, समय बदलने के लिए 'reschedule 6pm', या पूछें क्या हुआ — वॉइस नोट भी भेज सकते हैं।",
+  },
   medicine_missed: {
     en: "Medicine check: Papa ji said he has not taken his BP tablet yet today. A gentle reminder may help.",
     hi: "दवा चेक: पापा जी ने बताया आज BP की गोली अभी नहीं ली। एक हल्का याद दिलाना अच्छा रहेगा।",
@@ -111,6 +115,8 @@ export type WaFill = {
   done?: number;
   total?: number;
   minutes?: number;
+  seconds?: number;
+  name?: string;
 };
 
 export function formatIstClock(iso: string): string {
@@ -152,6 +158,7 @@ function applyFill(text: string, fill: WaFill, lang: UiLang): string {
       .replace(/2 of 3/g, `${fill.done} of ${fill.total}`)
       .replace(/3 में से 2/g, `${fill.total} में से ${fill.done}`);
   }
+  out = out.replace(/\{secs\}/g, String(fill.seconds ?? 0)).replace(/\{name\}/g, fill.name ?? "Papa ji");
   if (fill.minutes != null) {
     out = out.replace(/7 minutes/g, `${fill.minutes} minutes`).replace(/7 मिनट/g, `${fill.minutes} मिनट`);
   }

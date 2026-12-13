@@ -42,6 +42,8 @@ export type QueueMessageInput = {
   lang: UiLang;
   fill?: WaFill;
   urgent?: boolean;
+  /** Caller awaits deliverMessage itself (serverless-safe: no setImmediate after the response). */
+  inlineDelivery?: boolean;
 };
 
 function emitWaEvent(callId: string, elderId: string, kind: "whatsapp.queued" | "whatsapp.sent" | "whatsapp.failed", data: Record<string, unknown>) {
@@ -82,6 +84,7 @@ export function queueFamilyMessage(input: QueueMessageInput): string {
 
   emitWaEvent(input.callId, input.elderId, "whatsapp.queued", { messageId: id, waKind: input.waKind });
 
+  if (input.inlineDelivery) return id;
   setImmediate(() => {
     void deliverMessage(id, input.callId).catch(() => {
       emitWaEvent(input.callId, input.elderId, "whatsapp.failed", { messageId: id });

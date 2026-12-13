@@ -18,6 +18,7 @@ import { loadFlowState, saveFlowState, setPendingGather } from "@/v3/telephony/p
 import { writeLegacySession } from "@/v3/telephony/legacy-session";
 import { traceAppendStep, traceGuardrail, traceStop9 } from "@/v3/core/call-trace";
 import { STOP_ACK_DEADLINE_MS } from "@/v3/contracts";
+import { notifyFamilyOnCallEnd } from "@/v3/messaging/call-end-notify";
 
 
 function emitOutputEvents(callId: string, carrier: Carrier, out: FlowOutput): void {
@@ -146,6 +147,19 @@ export async function deliverInput(
       startedAt: call?.startedAt ?? new Date().toISOString(),
     });
     emit(callId, carrier, { kind: "call.ended" });
+    // Family WhatsApp on every call end (incl. early disconnect) — awaited, exactly once per callId.
+    try {
+      await notifyFamilyOnCallEnd({
+        callId,
+        elderId: call?.elderId ?? state.plan.elderId,
+        carrier,
+        phase: out.next.phase,
+        stopReason: out.next.stopReason,
+        startedAt: call?.startedAt,
+      });
+    } catch (err) {
+      console.error("[sahara] notifyFamilyOnCallEnd failed:", err instanceof Error ? err.message : String(err));
+    }
   }
 
   return out;

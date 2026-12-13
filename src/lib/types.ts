@@ -353,6 +353,8 @@ export interface StoreData {
   programs?: Program[];
   callPlans?: CallPlan[];
   calls?: CallRecordV3[];
+  /** Pending WhatsApp offer per elder (e.g. Sahara asked the family "call again?"). */
+  familyPending?: Record<string, { offer: "recall"; at: string }>;
   callEvents?: CallEvent[];
   painScores?: PainScore[];
   medicineAcks?: MedicineAck[];

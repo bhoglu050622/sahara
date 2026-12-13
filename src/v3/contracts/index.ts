@@ -113,6 +113,9 @@ export interface CallRecordV3 {
   id: string; elderId: string; carrier: Carrier; providerCallSid?: string; planId: string; phase: CallPhase;
   startedAt: string; endedAt?: string; stopReason?: StopReason; calmResult?: "fine" | "not_fine" | "no_response";
   painScore?: PainScore["score"]; legacySessionId?: string; reason: "scheduled" | "retry" | "callback" | "manual";
+  /** Set once the family WhatsApp for this call end went out (idempotency). */
+  familyNotifiedAt?: string; disconnectReason?: string; durationSec?: number; endStatus?: "completed" | "disconnected_early" | "stopped";
+  transcriptSnippet?: string;
 }
 
 /* ---------- adapters (C) ---------- */
@@ -124,7 +127,7 @@ export interface TelephonyAdapter {
 /* ---------- family / AI (D) ---------- */
 export type WaKind =
   | "answered" | "summary" | "stop" | "calm_ok" | "calm_not_ok" | "red_flag" | "rest" | "partial" | "missed" | "missed_final"
-  | "pain_slow" | "pain_cancel" | "medicine_missed" | "weekly_summary" | "physio_report" | "early_warning";
+  | "pain_slow" | "pain_cancel" | "medicine_missed" | "weekly_summary" | "physio_report" | "early_warning" | "disconnected";
 export interface VoiceNote { id: string; elderId: string; from: string; durationSec: number; path: string; mime: string; playable: Carrier[]; playedAt?: string; createdAt: string }
 export interface MoodSignal { id: string; elderId: string; callId: string; mood: "bright" | "calm" | "low"; energy: "high" | "ok" | "low"; basis: ("keypad" | "voice_rate" | "voice_energy")[]; at: string }
 export interface MemoryCheck { id: string; elderId: string; callId: string; score: 0 | 1 | 2 | 3 | 4; at: string }
