@@ -74,11 +74,13 @@ export async function notifyFamilyOnCallEnd(input: {
 
   const lang = readStore().elderExt?.[input.elderId]?.callLang === "en" ? "en" : "hi";
   const name = elder.salutation || elder.name || "Papa ji";
+  const overrideTo = (process.env.SAHARA_FAMILY_WHATSAPP_TO || process.env.TWILIO_WHATSAPP_DEFAULT_TO || "").trim();
+  const recipientTo = (elder.isDemo || elder.familyWhatsapp === "+919800011002") && overrideTo ? overrideTo : elder.familyWhatsapp;
   const id = queueFamilyMessage({
     elderId: input.elderId,
     callId,
     sessionId: callId,
-    to: elder.familyWhatsapp,
+    to: recipientTo,
     toName: elder.familyName,
     waKind: status === "completed" ? "summary" : "disconnected",
     lang: status === "completed" ? lang : "en",

@@ -43,7 +43,7 @@ export function buildPhoneLivePrompt(ctx: PhoneLiveContext | null): string {
 }
 
 export function primaryKickoff(): string {
-  return "[call start] The phone call just connected. Greet him warmly in Hindi in one short sentence, say you will do gentle seated movements together, and remind him he can press 9 or say ruko anytime to stop. Then follow the language he speaks.";
+  return "[call start] The phone call just connected. In ONE short, warm Hindi sentence, introduce yourself as Sahara (his daily exercise companion), ask how he is feeling today, and mention he can say ruko or press 9 anytime to stop. Then STOP speaking and WAIT for him to reply before suggesting any exercise. Respond directly to what he says in whatever language he speaks.";
 }
 
 export function fallbackKickoff(reason: string, pendingLine?: string): string {
