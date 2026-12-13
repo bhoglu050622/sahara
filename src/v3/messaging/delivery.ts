@@ -119,6 +119,7 @@ export async function deliverMessage(messageId: string, callId: string): Promise
 
   if (mode === "twilio") {
     if (!shouldSendTwilioWhatsApp(snap.to)) {
+      console.warn("[sahara] twilio WhatsApp skipped (not allowlisted):", snap.to);
       updateStore((data) => {
         const m = data.messages.find((x) => x.id === messageId) as V3WhatsAppMessage | undefined;
         if (!m) return;
@@ -129,6 +130,7 @@ export async function deliverMessage(messageId: string, callId: string): Promise
       return;
     }
     const sent = await sendTwilioWhatsApp(snap.to, snap.body);
+    console.log("[sahara] twilio WhatsApp result:", JSON.stringify({ to: snap.to, ok: sent.ok, sid: sent.providerMessageId, error: sent.error }));
     updateStore((data) => {
       const m = data.messages.find((x) => x.id === messageId) as V3WhatsAppMessage | undefined;
       if (!m) return;

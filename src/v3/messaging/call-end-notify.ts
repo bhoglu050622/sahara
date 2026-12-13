@@ -2,6 +2,7 @@ import type { Carrier } from "@/v3/contracts";
 import { readStore, updateStore } from "@/lib/server/store";
 import { deliverMessage, queueFamilyMessage } from "@/v3/messaging/delivery";
 import { elderById } from "@/v3/messaging/alerts";
+import { isAllowedPhone } from "@/lib/server/allowed-phones";
 
 const notified = new Set<string>();
 
@@ -75,7 +76,11 @@ export async function notifyFamilyOnCallEnd(input: {
   const lang = readStore().elderExt?.[input.elderId]?.callLang === "en" ? "en" : "hi";
   const name = elder.salutation || elder.name || "Papa ji";
   const overrideTo = (process.env.SAHARA_FAMILY_WHATSAPP_TO || process.env.TWILIO_WHATSAPP_DEFAULT_TO || "").trim();
-  const recipientTo = (elder.isDemo || elder.familyWhatsapp === "+919800011002") && overrideTo ? overrideTo : elder.familyWhatsapp;
+  const recipientTo =
+    overrideTo && (elder.isDemo || !elder.familyWhatsapp || !isAllowedPhone(elder.familyWhatsapp))
+      ? overrideTo
+      : elder.familyWhatsapp;
+  console.log("[sahara] call-end-notify queueing WhatsApp", JSON.stringify({ callId, elderId: input.elderId, isDemo: !!elder.isDemo, recipientTo, status }));
   const id = queueFamilyMessage({
     elderId: input.elderId,
     callId,
