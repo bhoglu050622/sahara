@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { CheckCheck, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCheck, ShieldCheck } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/ui/motion-primitives";
 import { familySeed } from "@/lib/family/view-model";
@@ -80,8 +81,15 @@ export function WhatsappPreview() {
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-body font-bold leading-tight text-white">Sahara · Papa ji</div>
-            <div className="text-caption text-white/80">WhatsApp updates</div>
+            <div className="text-caption text-white/80">Daily &amp; AI Weekly WhatsApp updates</div>
           </div>
+          <Link
+            href="/family/whatsapp"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-white/15 px-3 text-[12px] font-semibold text-white transition-colors hover:bg-white/25"
+          >
+            Open hub
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
         </div>
 
         <motion.div
