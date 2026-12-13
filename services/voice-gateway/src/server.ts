@@ -158,7 +158,11 @@ async function handleVobizCall(
   // Late-bound so the runner's TTS-failure hook can reach the controller that wraps it.
   let controller: VoiceProviderController | null = null;
   const runner = gatewayUsesV3Flow()
-    ? new V3CallRunner({ onTtsFailure: (err, line) => controller?.onPrimaryTtsFailure(err, line) })
+    ? new V3CallRunner({
+        onTtsFailure: (err, line) => controller?.onPrimaryTtsFailure(err, line),
+        onFlowStartFailure: (err) =>
+          controller?.fallback("flow_start_failed:" + (err instanceof Error ? err.message : String(err)).slice(0, 60)),
+      })
     : new CallRunner();
   controller = new VoiceProviderController({ carrier, runner, stt, scripted: script.length > 0 });
   let started = false;

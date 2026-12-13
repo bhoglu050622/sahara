@@ -36,11 +36,16 @@ export async function startGatewayCall(input: {
 }): Promise<{ callId: string; output: FlowOutput }> {
   const { elderId, carrier, providerCallSid, callId } = input;
 
-  if (callId && getRepo().call(callId)) {
+  if (callId && getRepo().call(callId) && loadFlowState(callId)) {
     return { callId, output: greetOutput(callId, carrier) };
   }
-  // A media stream for a call we never placed must not trigger a new outbound dial.
-  if (callId) throw new Error("unknown call");
+  if (callId) {
+    // The phone leg already exists: calls placed via /api/calls (Vobiz) get their callId from the legacy
+    // call-attempt path, so no v3 call record exists yet. Register it under the SAME callId (dial:false never
+    // places a second call) instead of answering 422 "unknown call", which made the gateway hang up.
+    await startCall(elderId, "manual", carrier, providerCallSid, { dial: false, callId });
+    return { callId, output: greetOutput(callId, carrier) };
+  }
 
   const started = await startCall(elderId, "manual", carrier, providerCallSid, { dial: false });
   if (!started.output) throw new Error("startCall missing output");
@@ -56,6 +61,11 @@ export async function inputGatewayCall(
   callId: string,
   input: FlowInput,
   carrier: Carrier,
+  elderId?: string,
 ): Promise<FlowOutput> {
+  // Self-heal: if this call was never registered (or its state was lost), bootstrap it from elderId first.
+  if (elderId && !getRepo().call(callId) && !loadFlowState(callId)) {
+    await startGatewayCall({ elderId, carrier, callId });
+  }
   return deliverInput(callId, input, carrier);
 }

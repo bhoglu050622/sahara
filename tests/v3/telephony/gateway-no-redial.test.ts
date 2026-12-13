@@ -13,10 +13,10 @@ vi.mock("@/v3/telephony/adapters", async (orig) => {
 import { startGatewayCall } from "@/v3/telephony/gateway-bridge";
 
 describe("voice gateway start never re-dials the phone", () => {
-  it("rejects a stream for an unknown callId without placing a call", async () => {
-    await expect(
-      startGatewayCall({ elderId: "demo-elder-papa-ji", carrier: "vobiz_stream", callId: "never-placed" }),
-    ).rejects.toThrow("unknown call");
+  it("bootstraps a stream for an unregistered callId under the same id without placing a call", async () => {
+    const r = await startGatewayCall({ elderId: "demo-elder-papa-ji", carrier: "vobiz_stream", callId: "never-placed" });
+    expect(r.callId).toBe("never-placed");
+    expect(r.output.say.length).toBeGreaterThan(0);
     expect(placeCall).not.toHaveBeenCalled();
   });
 

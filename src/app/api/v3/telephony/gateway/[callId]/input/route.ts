@@ -22,6 +22,7 @@ const FlowInputSchema = z.discriminatedUnion("type", [
 const Body = z.object({
   carrier: z.enum(["exotel_ivr", "vobiz_stream", "exotel_stream", "browser", "fake"]).optional(),
   input: FlowInputSchema,
+  elderId: z.string().min(1).optional(),
 });
 
 async function handlePOST(req: Request, ...rest: unknown[]) {
@@ -30,7 +31,7 @@ async function handlePOST(req: Request, ...rest: unknown[]) {
   if (!parsed.success) return Response.json({ error: parsed.error.flatten() }, { status: 400 });
   const carrier = (parsed.data.carrier ?? "vobiz_stream") as Carrier;
   try {
-    const output = await inputGatewayCall(callId, parsed.data.input as FlowInput, carrier);
+    const output = await inputGatewayCall(callId, parsed.data.input as FlowInput, carrier, parsed.data.elderId);
     return Response.json(output);
   } catch (err) {
     const message = err instanceof Error ? err.message : "input failed";

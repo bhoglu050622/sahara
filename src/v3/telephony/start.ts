@@ -17,10 +17,13 @@ export async function startCall(
   reason: CallRecordV3["reason"],
   carrier?: Carrier,
   providerCallSid?: string,
-  opts: { dial?: boolean } = {},
+  opts: { dial?: boolean; callId?: string } = {},
 ): Promise<{ callId: string; carrier: Carrier; placed: boolean; output?: FlowOutput }> {
   const chosen = resolveCarrier(carrier);
-  if (chosen !== "fake" && chosen !== "browser") assertPhoneAllowed(elderId);
+  // Bootstrapping an already-connected phone leg (opts.callId + dial:false) never dials, so the allow-list
+  // was already enforced when the call was placed.
+  const bootstrapping = !!opts.callId && opts.dial === false;
+  if (chosen !== "fake" && chosen !== "browser" && !bootstrapping) assertPhoneAllowed(elderId);
 
   const store = readStore();
   const elder = getElder(store, elderId);
@@ -47,7 +50,7 @@ export async function startCall(
     date: today,
   });
 
-  const callId = randomUUID();
+  const callId = opts.callId ?? randomUUID();
   const out = startFlow(plan, callId);
   saveFlowState(callId, out.next);
   setPendingGather(callId, out.say[0]?.promptId ?? "greeting", plan.lang);
@@ -64,7 +67,9 @@ export async function startCall(
       startedAt: new Date().toISOString(),
       reason,
     };
-    data.calls!.push(record);
+    const existing = data.calls!.findIndex((c) => c.id === callId);
+    if (existing >= 0) data.calls![existing] = record;
+    else data.calls!.push(record);
   });
 
   emit(callId, chosen, { kind: "call.ringing" });

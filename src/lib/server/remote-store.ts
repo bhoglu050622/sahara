@@ -11,7 +11,45 @@ import { getStorePrefix } from "./store-context";
  * instances only ever write the records they changed (no whole-document overwrites).
  */
 export const COLLECTIONS = ["elders", "users", "familyLinks", "invites", "sessions", "messages", "alerts", "events"] as const;
-type Collection = (typeof COLLECTIONS)[number];
+
+/**
+ * Everything else that must survive across serverless instances. Before these were persisted, the v3 phone
+ * flow (calls, callPlans, flow state) lived only in one lambda's memory and was wiped by the next syncStore(),
+ * so the voice gateway's /gateway/start and /input calls got 422 "unknown call" and the phone call dropped.
+ */
+export const EXTRA_ARRAY_COLLECTIONS = [
+  "consents",
+  "clinicians",
+  "programs",
+  "callPlans",
+  "calls",
+  "callEvents",
+  "painScores",
+  "medicineAcks",
+  "voiceNotes",
+  "contextSnapshots",
+  "moodSignals",
+  "memoryChecks",
+  "weeklySummaries",
+  "physioReports",
+  "clinicianNotes",
+  "missedCallRequests",
+  "jobs",
+  "v3Telephony.schedules",
+] as const;
+/** Record<string, V> slices: one hash field per key. */
+export const MAP_COLLECTIONS = [
+  "elderExt",
+  "callTraces",
+  "v3Telephony.flowByCallId",
+  "v3Telephony.callSidToCallId",
+  "v3Telephony.pendingGather",
+  "v3Telephony.missedCallsToday",
+] as const;
+const ARRAYS: readonly string[] = [...COLLECTIONS, ...EXTRA_ARRAY_COLLECTIONS];
+const MAPS: readonly string[] = MAP_COLLECTIONS;
+const ALL: readonly string[] = [...ARRAYS, ...MAPS];
+type Collection = string;
 type Rec = Record<string, unknown>;
 interface Wrapped {
   t: number;
@@ -35,7 +73,31 @@ export function remoteEnabled() {
   return !!redis();
 }
 
-const idOf = (c: Collection, r: Rec) => String(c === "invites" ? r.code : r.id);
+function idOf(c: Collection, r: Rec, i: number): string {
+  if (c === "invites") return String(r.code);
+  if (r && r.id !== undefined && r.id !== null) return String(r.id);
+  if (c === "contextSnapshots") return String(r.elderId) + "|" + String(r.date);
+  return "#" + i;
+}
+
+function getPath(data: StoreData, c: string): unknown {
+  let cur: unknown = data;
+  for (const part of c.split(".")) {
+    if (!cur || typeof cur !== "object") return undefined;
+    cur = (cur as Record<string, unknown>)[part];
+  }
+  return cur;
+}
+
+function setPath(data: StoreData, c: string, value: unknown): void {
+  const parts = c.split(".");
+  let cur = data as unknown as Record<string, unknown>;
+  for (const part of parts.slice(0, -1)) {
+    if (!cur[part] || typeof cur[part] !== "object") cur[part] = {};
+    cur = cur[part] as Record<string, unknown>;
+  }
+  cur[parts[parts.length - 1]] = value;
+}
 
 /** Per-record JSON as last seen in Redis, used to work out what this instance changed. */
 export interface Baseline {
@@ -67,19 +129,34 @@ export async function loadRemote(): Promise<{ data: StoreData; base: Baseline } 
   const r = redis()!;
   const p = r.pipeline();
   p.hgetall(metaKey());
-  for (const c of COLLECTIONS) p.hgetall(key(c));
+  for (const c of ALL) p.hgetall(key(c));
   const [meta, ...cols] = ((await p.exec()) as unknown[]).map(asObject);
   if (!meta || !meta.seededAt) return null;
   const base: Baseline = { json: new Map(), order: new Map(), seededAt: String(meta.seededAt) };
   const data = { version: 2, seededAt: String(meta.seededAt) } as StoreData;
-  COLLECTIONS.forEach((c, i) => {
-    const rows = Object.values(cols[i] ?? {})
-      .map(parse)
-      .filter((w): w is Wrapped => !!w && !!w.r);
-    rows.sort((a, b) => a.t - b.t);
-    (data as unknown as Record<string, Rec[]>)[c] = rows.map((w) => w.r);
-    for (const w of rows) {
-      const k = `${c}\u0000${idOf(c, w.r)}`;
+  data.v3Telephony = { flowByCallId: {}, callSidToCallId: {}, pendingGather: {}, schedules: [], missedCallsToday: {} };
+  ALL.forEach((c, i) => {
+    const raw = cols[i] ?? {};
+    if (MAPS.includes(c)) {
+      const obj: Record<string, unknown> = {};
+      for (const [field, v] of Object.entries(raw)) {
+        const w = parse(v);
+        if (!w || w.r === undefined) continue;
+        obj[field] = w.r;
+        const k = `${c}\u0000${field}`;
+        base.json.set(k, JSON.stringify(w.r));
+        base.order.set(k, w.t);
+      }
+      setPath(data, c, obj);
+      return;
+    }
+    const rows = Object.entries(raw)
+      .map(([field, v]) => ({ field, w: parse(v) }))
+      .filter((x): x is { field: string; w: Wrapped } => !!x.w && !!x.w.r);
+    rows.sort((a, b) => a.w.t - b.w.t);
+    setPath(data, c, rows.map((x) => x.w.r));
+    for (const { field, w } of rows) {
+      const k = `${c}\u0000${field}`;
       base.json.set(k, JSON.stringify(w.r));
       base.order.set(k, w.t);
     }
@@ -93,12 +170,14 @@ export async function pushChanges(data: StoreData, base: Baseline, { seed = fals
   const p = r.pipeline();
   let n = 0;
   const now = Date.now();
-  for (const c of COLLECTIONS) {
-    const rows = ((data as unknown as Record<string, Rec[]>)[c] ?? []) as Rec[];
+  for (const c of ALL) {
+    const value = getPath(data, c);
+    const entries: [string, unknown][] = MAPS.includes(c)
+      ? Object.entries((value && typeof value === "object" ? value : {}) as Record<string, unknown>).filter(([, v]) => v !== undefined)
+      : ((Array.isArray(value) ? value : []) as Rec[]).map((rec, i) => [idOf(c, rec, i), rec]);
     const seen = new Set<string>();
     const sets: Record<string, string> = {};
-    rows.forEach((rec, i) => {
-      const id = idOf(c, rec);
+    entries.forEach(([id, rec], i) => {
       const k = `${c}\u0000${id}`;
       seen.add(k);
       const json = JSON.stringify(rec);

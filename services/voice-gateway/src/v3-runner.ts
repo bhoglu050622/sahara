@@ -52,6 +52,10 @@ export type V3RunnerDeps = {
   synth?: typeof synthesizeDynamicLine;
   /** Sarvam Bulbul (or Azure) synthesis threw: the call can switch to the Gemini Live fallback. */
   onTtsFailure?: (err: unknown, line: string) => void;
+  /** The web flow could not be started even after a retry: try the Gemini Live fallback (awaited). */
+  onFlowStartFailure?: (err: unknown) => Promise<void> | void;
+  /** Delay before retrying a failed flow start (tests use 0). */
+  startRetryMs?: number;
 };
 
 export class V3CallRunner {
@@ -104,18 +108,40 @@ export class V3CallRunner {
     stt.onHypothesis((h) => void this.onSttHypothesis(h));
 
     const start = this.deps.startFlow ?? postGatewayFlowStart;
-    try {
-      const { output } = await start({
-        elderId: meta.elderId,
-        carrier: "vobiz_stream",
-        callId: meta.callId,
-      });
-      console.log("[sahara-gateway] v3 flow start ok: say=" + output.say.map((s) => s.promptId).join(",") + " phase=" + output.next.phase);
-      await this.applyOutput(output);
-    } catch (err) {
-      console.error("[sahara-gateway] v3 flow start failed:", err instanceof Error ? err.message : String(err));
-      carrier.hangup();
+    let lastErr: unknown = null;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const { output } = await start({
+          elderId: meta.elderId,
+          carrier: "vobiz_stream",
+          callId: meta.callId,
+        });
+        console.log("[sahara-gateway] v3 flow start ok: say=" + output.say.map((s) => s.promptId).join(",") + " phase=" + output.next.phase);
+        await this.applyOutput(output);
+        return;
+      } catch (err) {
+        lastErr = err;
+        console.error("[sahara-gateway] v3 flow start failed (attempt " + attempt + "):", err instanceof Error ? err.message : String(err));
+        if (attempt === 1) await new Promise((r) => setTimeout(r, this.deps.startRetryMs ?? 400));
+        if (this.ended) return;
+      }
     }
+    // Never hang up on Papa ji because the web flow is unreachable: hand the call to Gemini Live if we can,
+    // otherwise greet him from local clips and keep listening (inputs self-heal the flow via elderId).
+    try {
+      await this.deps.onFlowStartFailure?.(lastErr);
+    } catch (err) {
+      console.error("[sahara-gateway] flow-start fallback failed:", err instanceof Error ? err.message : String(err));
+    }
+    if (this.suspended || this.ended) return;
+    console.warn("[sahara-gateway] v3 flow unavailable: greeting from local clips, call stays up");
+    const planLang: CallLang = this.locale === "pa" ? "pa" : this.locale === "en-IN" ? "en" : "hi";
+    this.expect = "yes_no";
+    await this.playSay([
+      { promptId: "v3.greet", text: renderPrompt("v3.greet", planLang) },
+      { promptId: "v3.ready", text: renderPrompt("v3.ready", planLang) },
+    ]);
+    this.resetSilenceTimer();
   }
 
   /** Hand the call audio to the Gemini Live fallback. Idempotent; the flow still gets the hangup. */
@@ -157,7 +183,7 @@ export class V3CallRunner {
   async forwardToFlow(input: FlowInput): Promise<void> {
     const send = this.deps.deliverInput ?? postGatewayFlowInput;
     try {
-      await send(this.callId, input, "vobiz_stream");
+      await send(this.callId, input, "vobiz_stream", this.meta?.elderId);
     } catch (err) {
       console.error("[sahara-gateway] v3 flow forward failed:", err instanceof Error ? err.message : String(err));
     }
@@ -284,7 +310,7 @@ export class V3CallRunner {
     const send = this.deps.deliverInput ?? postGatewayFlowInput;
     let out: FlowOutput;
     try {
-      out = await send(this.callId, input, "vobiz_stream");
+      out = await send(this.callId, input, "vobiz_stream", this.meta?.elderId);
     } catch (err) {
       console.error("[sahara-gateway] v3 flow input failed:", err instanceof Error ? err.message : String(err));
       return;
@@ -408,7 +434,7 @@ export class V3CallRunner {
     if (this.ended && input.type !== "hangup") return;
     const send = this.deps.deliverInput ?? postGatewayFlowInput;
     try {
-      const out = await send(this.callId, input, "vobiz_stream");
+      const out = await send(this.callId, input, "vobiz_stream", this.meta?.elderId);
       await this.applyOutput(out);
     } catch (err) {
       console.error("[sahara-gateway] v3 flow input failed:", err instanceof Error ? err.message : String(err));

@@ -98,11 +98,12 @@ export async function postGatewayFlowInput(
   callId: string,
   input: FlowInput,
   carrier: "vobiz_stream" | "fake" | "browser" | "exotel_ivr" | "exotel_stream" = "vobiz_stream",
+  elderId?: string,
 ): Promise<FlowOutput> {
   const res = await fetch(`${webBase()}/api/v3/telephony/gateway/${encodeURIComponent(callId)}/input`, {
     method: "POST",
     headers: adminHeaders(),
-    body: JSON.stringify({ carrier, input }),
+    body: JSON.stringify(elderId ? { carrier, input, elderId } : { carrier, input }),
   });
   if (!res.ok) {
     const text = await res.text();
