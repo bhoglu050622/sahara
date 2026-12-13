@@ -32,7 +32,13 @@ async function handlePOST(request: Request, auth: AuthContext) {
 
   const mode = getSaharaEnv().mode;
   const tel = telephonyProvider();
-  if (mode === "live" && (tel === "vobiz" || tel === "exotel_ivr") && !isAllowedPhone(toE164(elder.phone))) {
+  const pilotPhone = process.env.SAHARA_PILOT_PHONE?.trim();
+  const resolvedPhone =
+    pilotPhone && toE164(elder.phone) === "+919800011001"
+      ? toE164(pilotPhone)
+      : toE164(elder.phone);
+  const targetElder = resolvedPhone !== elder.phone ? { ...elder, phone: resolvedPhone } : elder;
+  if (mode === "live" && (tel === "vobiz" || tel === "exotel_ivr") && !isAllowedPhone(resolvedPhone)) {
     return Response.json(
       {
         error: "Not allow-listed",
@@ -45,7 +51,7 @@ async function handlePOST(request: Request, auth: AuthContext) {
     );
   }
 
-  const result = await placeCall(elder);
+  const result = await placeCall(targetElder);
   const locale = parseUiLocale((await cookies()).get(UI_LOCALE_COOKIE)?.value ?? auth.user.uiLocale);
   return Response.json(locale === "hi" && result.detailHi ? { ...result, detail: result.detailHi } : result);
 }
