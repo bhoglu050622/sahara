@@ -7,7 +7,7 @@
   "bulbul": {
     "model": "bulbul:v4-flash",
     "language_code": "bn-IN",
-    "speaker": "roopa_hi_companion"
+    "speaker": "roopa_bn_conversational"
   },
   "sarvam": {
     "language_code": "bn-IN",

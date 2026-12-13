@@ -37,7 +37,62 @@ async function defaultAzureSynth(locale: Locale, text: string, format: TtsFormat
   return synthesizeAzureClip(locale, text, { format });
 }
 
-export async function synthesizeDynamicLine(
+/** In-memory TTS cache (locale + speaker + format + text): repeated prompts play in ~0ms instead of 1.5–2.2s. */
+const MEM_CACHE_MAX = 400;
+const memCache = new Map<string, Promise<BulbulResult>>();
+
+export function clearDynamicTtsMemCache(): void {
+  memCache.clear();
+}
+
+export function dynamicTtsMemCacheSize(): number {
+  return memCache.size;
+}
+
+export function synthesizeDynamicLine(
+  locale: Locale,
+  text: string,
+  opts: SynthesizeDynamicOpts = {},
+): Promise<BulbulResult> {
+  const norm = text.replace(/\s+/g, " ").trim();
+  if (!norm) return Promise.reject(new Error("empty dynamic line"));
+  if (opts.azureSynth) return synthesizeDynamicLineUncached(locale, norm, opts);
+  let speaker = "";
+  try {
+    const v = loadVoices(locale);
+    speaker = v.bulbul?.speaker ?? v.azure.voice;
+  } catch {
+    speaker = "";
+  }
+  const key = locale + "\0" + speaker + "\0" + (opts.format ?? "both") + "\0" + norm;
+  const hit = memCache.get(key);
+  if (hit) {
+    memCache.delete(key);
+    memCache.set(key, hit);
+    return hit;
+  }
+  const pending = synthesizeDynamicLineUncached(locale, norm, opts);
+  memCache.set(key, pending);
+  pending.catch(() => {
+    if (memCache.get(key) === pending) memCache.delete(key);
+  });
+  while (memCache.size > MEM_CACHE_MAX) {
+    const oldest = memCache.keys().next().value;
+    if (oldest === undefined) break;
+    memCache.delete(oldest);
+  }
+  return pending;
+}
+
+/** Warm the cache for lines we are about to say (fire-and-forget). */
+export function prewarmDynamicLines(locale: Locale, texts: string[], opts: SynthesizeDynamicOpts = {}): void {
+  if (!process.env.SARVAM_API_KEY && !opts.sarvamApiKey) return;
+  for (const t of texts) {
+    if (t && t.trim()) synthesizeDynamicLine(locale, t, opts).catch(() => undefined);
+  }
+}
+
+async function synthesizeDynamicLineUncached(
   locale: Locale,
   text: string,
   opts: SynthesizeDynamicOpts = {},

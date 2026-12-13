@@ -19,7 +19,7 @@ import {
   postGatewayFlowStart,
 } from "./web-client";
 import { readClipBytes } from "./tts/clips";
-import { synthesizeDynamicLine } from "./tts/bulbul";
+import { prewarmDynamicLines, synthesizeDynamicLine } from "./tts/bulbul";
 import { accumulateRmsDb, moodFromUtterance, wordsPerSec } from "./mood-metrics";
 import { detect } from "@/lib/conversation/safety/detect";
 import { detectSafety, type TtsLocale } from "@/v4/live/lang";
@@ -33,7 +33,7 @@ import {
 } from "./brain/gemini-brain";
 
 const STOP_CLEAR_DEADLINE_MS = 300;
-const SILENCE_TIMEOUT_MS = 12_000;
+const SILENCE_TIMEOUT_MS = 8_000;
 
 export type V3RunnerMetrics = {
   lastClearAudioAtMs: number | null;
@@ -106,6 +106,25 @@ export class V3CallRunner {
 
     stt.reset();
     stt.onHypothesis((h) => void this.onSttHypothesis(h));
+
+    // Latency: synthesize the opening + common prompts while the flow start round-trip is in flight.
+    {
+      const lang: CallLang = this.locale === "pa" ? "pa" : this.locale === "en-IN" ? "en" : "hi";
+      const ids = ["v3.greet", "v3.ready", "v3.repeat", "v3.consent", "v3.stop", "v3.in30"] as const;
+      const texts: string[] = [];
+      for (const id of ids) {
+        try {
+          texts.push(renderPrompt(id, lang));
+        } catch {
+          /* prompt not in pack */
+        }
+      }
+      try {
+        if (!this.deps.synth) prewarmDynamicLines(this.locale, texts, { format: "ulaw" });
+      } catch {
+        /* prewarm is best-effort */
+      }
+    }
 
     const start = this.deps.startFlow ?? postGatewayFlowStart;
     let lastErr: unknown = null;
@@ -467,7 +486,17 @@ export class V3CallRunner {
 
   private async playSay(items: SayItem[]): Promise<void> {
     if (!this.carrier || this.suspended) return;
-    for (const item of items) {
+    // Latency: kick off TTS for every line at once so line 2 is ready while line 1 plays.
+    const hasKey = Boolean(process.env.SARVAM_API_KEY);
+    const pendings = items.map((item) => {
+      const c = readClipBytes(this.locale, item.promptId, "ulaw");
+      if (c?.length || !hasKey) return null;
+      const p = synthesizeDynamicLine(this.locale, item.text, { format: "ulaw" });
+      p.catch(() => undefined);
+      return p;
+    });
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
       if (this.suspended) return;
       const clip = readClipBytes(this.locale, item.promptId, "ulaw");
       console.log("[sahara-gateway] say " + item.promptId + " locale=" + this.locale + " clipBytes=" + (clip?.length ?? 0));
@@ -480,7 +509,7 @@ export class V3CallRunner {
           this.carrier.play({ kind: "clip", clipId: "dynamic", text: item.text });
           continue;
         }
-        const synth = await synthesizeDynamicLine(this.locale, item.text, { format: "ulaw" });
+        const synth = await (pendings[i] ?? synthesizeDynamicLine(this.locale, item.text, { format: "ulaw" }));
         console.log("[sahara-gateway] dynamic TTS ok bytes=" + synth.ulaw.length);
         this.carrier.play({ kind: "pcm", encoding: "mulaw8k", payload: synth.ulaw });
       } catch (err) {

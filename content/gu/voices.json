@@ -7,7 +7,7 @@
   "bulbul": {
     "model": "bulbul:v4-flash",
     "language_code": "gu-IN",
-    "speaker": "roopa_hi_companion"
+    "speaker": "pooja_gu_conversational"
   },
   "sarvam": {
     "language_code": "gu-IN",
