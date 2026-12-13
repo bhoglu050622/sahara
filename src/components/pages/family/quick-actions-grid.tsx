@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Calendar, Phone, Settings, MessageCircle } from "lucide-react";
+import { Calendar, FileText, Phone, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/ui/motion-primitives";
 
 const ACTIONS = [
-  { href: "/family/schedule", label: "Schedule", sub: "Next call Mon 7:15 AM", Icon: Calendar },
-  { href: "/family/whatsapp", label: "WhatsApp Log", sub: "Full week thread", Icon: MessageCircle },
-  { href: "/family/settings", label: "Settings", sub: "Language · contacts", Icon: Settings },
+  { href: "/family/reports", label: "Add parent's report", sub: "Gemini care plan & schedule", Icon: FileText },
+  { href: "/family/whatsapp", label: "AI Weekly WhatsApp", sub: "12-language family digest", Icon: MessageCircle },
+  { href: "/family/schedule", label: "Schedule", sub: "Daily IST call times", Icon: Calendar },
   { href: "#", label: "Call Papa ji now", sub: "Indore · mobile", Icon: Phone, external: true },
 ] as const;
 

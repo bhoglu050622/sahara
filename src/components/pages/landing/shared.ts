@@ -1,5 +1,6 @@
 export const LANDING_NAV = [
   { href: "/app/video-call", label: "Live Coach" },
+  { href: "/reports", label: "Add Parent's Report" },
   { href: "/family/whatsapp", label: "Family Updates" },
   { href: "/safety", label: "Safety" },
 ] as const;

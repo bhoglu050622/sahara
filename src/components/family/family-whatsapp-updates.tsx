@@ -20,6 +20,7 @@ import {
 } from "@/components/pages/family-whatsapp/seed-messages";
 import { WhatsAppUpdateCard, WhatsAppReplyBubble, type UpdateMessage } from "./whatsapp-update-card";
 import { ST, WhatsAppCarePanel, deriveLanguages, deriveRhythm, describeNextCall } from "./whatsapp-care-panel";
+import { WhatsAppWeeklyDigest } from "./whatsapp-weekly-digest";
 
 const card = "rounded-[24px] border border-[var(--st-sand,#E6DDD2)] bg-[var(--st-card,#FFFFFF)]";
 const focus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--st-terracotta,#D95D39)] focus-visible:ring-offset-2";
@@ -296,6 +297,8 @@ function FamilyWhatsAppUpdatesBody() {
         </section>
 
         <div ref={liveRegionRef} className="sr-only" role="status" aria-live="polite" aria-atomic="true" />
+
+        <WhatsAppWeeklyDigest onSummaryQueued={() => void refresh()} />
 
         <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
           <Reveal className="flex min-w-0 flex-col gap-5 lg:col-span-7">
