@@ -3,22 +3,24 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  AlertCircle,
   ArrowLeft,
   Check,
+  CheckCircle2,
   ClosedCaption,
   Cpu,
+  Footprints,
   Hand,
-  Sparkles,
+  Lock,
+  MessageCircle,
   Mic,
   MicOff,
   PhoneOff,
   RotateCcw,
-  Signal,
+  Sparkles,
   Video,
   VideoOff,
-  MessageCircle,
-  Footprints,
-  CircleDashed,
+  Volume2,
 } from "lucide-react";
 import {
   API,
@@ -32,7 +34,7 @@ import {
 } from "@/v4/contracts";
 import { clipUrl } from "@/v4/video/demo-script";
 import { emitV4Event } from "@/v4/video/events";
-import { HudCrossfade, VideoHudMotionConfig } from "@/v4/video/hud-motion";
+import { HudCrossfade, HudRepPulse, VideoHudMotionConfig } from "@/v4/video/hud-motion";
 import {
   STOP_CLIP_PROMPT_ID,
   buildStop9Payload,
@@ -41,7 +43,6 @@ import {
   withinStopBudget,
 } from "@/v4/video/stop9";
 import { SaharaBrandMark } from "@/components/hydrogen/brand-mark";
-import { VoiceWaveform } from "@/components/hydrogen/voice-waveform";
 import { PageTransition, PressSpring } from "@/components/ui/motion-primitives";
 import { useArmRaisePose } from "@/hooks/use-arm-raise-pose";
 import type { PostureCue } from "@/v4/video/mediapipe-pose";
@@ -61,8 +62,8 @@ const lang: VideoLang = "hi";
 const TARGET_REPS = 8;
 
 const NEXT_MOVES = [
-  { title: "Seated knee lift", detail: "8 reps · both sides", icon: Footprints },
-  { title: "Ankle circles", detail: "10 each way", icon: CircleDashed },
+  { title: "Seated knee lift", detail: "8 reps · both sides" },
+  { title: "Ankle circles", detail: "10 each way" },
 ] as const;
 
 const OFFLINE_CLIPS: Record<"kickoff" | "rep" | "resume" | "pain" | "end", string | null> = {
@@ -499,7 +500,7 @@ export function VideoCallClient() {
   const target = TARGET_REPS;
   const shownRep = poseOn ? poseReps : rep;
   const ring = Math.min(1, shownRep / target);
-  const radius = 46;
+  const radius = 23;
   const circ = 2 * Math.PI * radius;
 
   const safetyHold = phase === "calm" || phase === "pain";
@@ -516,306 +517,418 @@ export function VideoCallClient() {
   const papaLine = phase === "running" ? coach.heard : "";
 
   const stepHudKey = `${phase}-${coach.status}-${saharaLine.slice(0, 24)}`;
+  const coachConnected = coach.status === "live" || coach.status === "fallback";
   const liveLabel = sessionLive
-    ? coach.status === "live" || coach.status === "fallback"
+    ? coachConnected
       ? coachModeLabel(coach.mode)
       : "Connecting"
     : phase === "connecting"
       ? "Connecting"
       : "Ready";
+  const connected = sessionLive && coachConnected;
+  const statusText = connected
+    ? `Connected · Voice${poseOn ? " + Camera" : ""}`
+    : sessionLive || phase === "connecting"
+      ? "Connecting…"
+      : phase === "done"
+        ? "Session ended"
+        : "Ready";
+  const voiceText = safetyHold
+    ? "Paused · resting"
+    : companionSpeaking
+      ? "Sahara is speaking…"
+      : !micOn
+        ? "Mic is off · tap Mic to talk"
+        : coach.status === "connecting"
+          ? "Sahara is joining…"
+          : "Sahara is listening…";
+  // Camera fills the warm frame when it's on; otherwise Sahara fills it and the self-view sits in the corner.
+  const cameraMain = poseOn;
+  const showVoicePill = phase === "running" || safetyHold;
+
+  const controls = (
+    <ControlButtons
+      micOn={micOn}
+      cameraOn={cameraOn}
+      ccOn={ccOn}
+      onMic={() => setMicOn((v) => !v)}
+      onCamera={toggleCamera}
+      onCc={() => setCcOn((v) => !v)}
+      onRepeat={repeat}
+    />
+  );
 
   return (
     <VideoHudMotionConfig>
       <PageTransition>
         <div className={styles.callRoot}>
           <header className={styles.topBar}>
-            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-              <SaharaBrandMark tone="dark" href="/" />
-              <span className="hidden h-6 w-px bg-stage-line sm:block" aria-hidden />
-              <div className="hidden min-w-0 items-center gap-2 sm:flex">
-                <span className={`${styles.liveDot} ${styles.livePulse}`}>
-                  <span className={styles.liveDotCore} />
+            <div className={styles.topInner}>
+              <div className={styles.topLeft}>
+                <SaharaBrandMark tone="light" href="/" />
+              </div>
+              <div className={styles.topCenter}>
+                <span className={styles.exercisePill} title={`${EXERCISE_PLAN} · ${CAST.physio.name.en}`}>
+                  Week 3 · {EXERCISE_NAME}
                 </span>
-                <span className="font-mono text-sm text-stage-text tabular-nums md:text-[15px]">
-                  {liveLabel} · {clock(elapsed)}
+                <span
+                  className={`${styles.statusPill} ${connected ? styles.statusPillOn : ""}`}
+                  role="status"
+                  data-testid="video-connection"
+                  title={liveLabel}
+                >
+                  <span className={styles.statusDot} aria-hidden />
+                  {connected ? (
+                    <>
+                      Connected<span className={styles.statusLong}> · Voice{poseOn ? " + Camera" : ""}</span>
+                    </>
+                  ) : (
+                    statusText
+                  )}
+                </span>
+                <span className={styles.timer} aria-label={`${liveLabel}, elapsed ${clock(elapsed)}`}>
+                  {sessionLive ? `${liveLabel} · ` : ""}
+                  {clock(elapsed)}
                 </span>
               </div>
-            </div>
-            <label className="hidden min-h-11 items-center gap-2 rounded-[14px] border border-stage-line bg-stage-surface px-3 sm:flex">
-              <span className="sr-only">Speaker volume</span>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={volume}
-                aria-label="Speaker volume"
-                className="w-20 accent-terracotta"
-                onChange={(e) => setVolume(Number(e.target.value))}
-              />
-            </label>
-            <div className="flex shrink-0 items-center gap-2">
-              <MobileTimerPill elapsed={elapsed} liveLabel={liveLabel} className="sm:hidden" />
-              <HearingPill
-                className="hidden sm:block"
-                detected={coach.detectedLanguage}
-                previous={coach.previousLanguage}
-                switches={coach.languageSwitches}
-                choice={coach.languageChoice}
-              />
-              <ConnectionPill className="hidden md:flex" />
-              <Link href="/family" className={styles.backLink} aria-label="Back to family overview">
-                <ArrowLeft className="size-4 shrink-0" aria-hidden />
-                <span className="hidden lg:inline">Family</span>
-              </Link>
+              <div className={styles.topRight}>
+                <label className={styles.volume}>
+                  <Volume2 className="size-4 shrink-0" aria-hidden />
+                  <span className="sr-only">Speaker volume</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={volume}
+                    aria-label="Speaker volume"
+                    onChange={(e) => setVolume(Number(e.target.value))}
+                  />
+                </label>
+                <Link href="/family" className={styles.backLink} aria-label="Back to family overview">
+                  <ArrowLeft className="size-4 shrink-0" aria-hidden />
+                  <span className="hidden lg:inline">Family</span>
+                </Link>
+              </div>
             </div>
           </header>
 
           <h1 className="sr-only">AI Video Companion for Papa ji</h1>
 
-          <div className={styles.langStrip}>
-            <HearingPill
-              className="sm:hidden"
-              detected={coach.detectedLanguage}
-              previous={coach.previousLanguage}
-              switches={coach.languageSwitches}
-              choice={coach.languageChoice}
-            />
-            <LanguageBar value={coach.languageChoice} onChange={coach.setLanguageChoice} className="w-full sm:w-auto sm:flex-1" />
-          </div>
-
-          <div className={styles.callScroll}>
-            <div className={styles.mainGrid}>
-              <section className={styles.stageColumn} aria-label="Video companion stage">
-                <div
-                  className={`${styles.companionTile} ${companionSpeaking && !mediaPaused ? `${styles.companionGlow} ${styles.companionGlowSpeaking}` : ""}`}
-                >
-                  <video
-                    ref={companionIdleRef}
-                    className={`absolute inset-0 h-full w-full object-cover object-[center_22%] ${companionSpeaking ? "opacity-0" : "opacity-100"}`}
-                    poster={V4_MEDIA.companionIdle.poster}
-                    src={V4_MEDIA.companionIdle.src}
-                    muted
-                    loop
-                    playsInline
-                    autoPlay={!mediaPaused && !companionSpeaking}
-                    aria-hidden={companionSpeaking}
-                  />
-                  <video
-                    ref={companionSpeakRef}
-                    className={`absolute inset-0 h-full w-full object-cover object-[center_22%] ${companionSpeaking ? "opacity-100" : "opacity-0"}`}
-                    poster={V4_MEDIA.companionSpeaking.poster}
-                    src={V4_MEDIA.companionSpeaking.src}
-                    muted
-                    loop
-                    playsInline
-                    aria-hidden={!companionSpeaking}
-                    aria-label="Sahara, the exercise companion"
-                  />
-                  <div className={styles.vignetteTop} aria-hidden />
-                  <div className={styles.vignetteSide} aria-hidden />
-
-                  <div className={`absolute left-4 top-4 z-10 md:left-5 md:top-5 ${styles.chip}`}>
-                    <span className={`${styles.liveDot} ${styles.livePulse}`}>
-                      <span className={styles.liveDotCore} />
-                    </span>
-                    <span className="font-medium">Sahara</span>
-                    <span className="font-devanagari text-[13px] text-stage-text-2" lang="hi">
-                      सहारा
-                    </span>
+          <main className={styles.stage}>
+            <section
+              className={`${styles.viewport} ${companionSpeaking && !mediaPaused ? styles.viewportSpeaking : ""}`}
+              aria-label="Video companion stage"
+            >
+              {/* Sahara companion layer */}
+              <div className={`${styles.layer} ${cameraMain ? styles.layerPip : ""}`}>
+                <video
+                  ref={companionIdleRef}
+                  className={`${styles.media} object-[center_22%] ${companionSpeaking ? "opacity-0" : "opacity-100"}`}
+                  poster={V4_MEDIA.companionIdle.poster}
+                  src={V4_MEDIA.companionIdle.src}
+                  muted
+                  loop
+                  playsInline
+                  autoPlay={!mediaPaused && !companionSpeaking}
+                  aria-hidden={companionSpeaking}
+                />
+                <video
+                  ref={companionSpeakRef}
+                  className={`${styles.media} object-[center_22%] ${companionSpeaking ? "opacity-100" : "opacity-0"}`}
+                  poster={V4_MEDIA.companionSpeaking.poster}
+                  src={V4_MEDIA.companionSpeaking.src}
+                  muted
+                  loop
+                  playsInline
+                  aria-hidden={!companionSpeaking}
+                  aria-label="Sahara, the exercise companion"
+                />
+                {cameraMain ? (
+                  <div className={styles.pipTag}>
+                    <span>Sahara</span>
                   </div>
+                ) : null}
+              </div>
 
-                  <div className={styles.wavePill} aria-hidden={!companionSpeaking}>
-                    <VoiceWaveform
-                      active={companionSpeaking && !mediaPaused}
-                      label={companionSpeaking ? "Sahara speaking" : "Listening"}
-                      className="!h-10"
-                    />
+              {/* Papa ji's live camera layer (MediaPipe pose runs on this video) */}
+              <div
+                className={`${styles.layer} ${cameraMain ? "" : `${styles.layerPip} ${styles.layerPipCamera}`}`}
+                aria-label="Papa ji self view with pose tracking"
+              >
+                <div className="absolute inset-0" style={{ transform: "scaleX(-1)" }}>
+                  <video ref={bindPoseVideo} className={`${styles.media} object-[center_20%]`} playsInline muted />
+                  <canvas ref={setCanvasNode} className="pointer-events-none absolute inset-0 h-full w-full" />
+                </div>
+                {armFlash && poseOn ? (
+                  <div className={styles.armFlash}>
+                    <Check className="size-3.5" aria-hidden />
+                    <span>Rep counted</span>
                   </div>
+                ) : null}
+                {poseDenied ? (
+                  <div className={styles.cameraNote}>
+                    <p className={styles.cameraNoteTitle}>Audio-guided mode</p>
+                    <PressSpring
+                      type="button"
+                      className={styles.manualRepBtn}
+                      onClick={() => recordRep(Math.min(TARGET_REPS, rep + 1), "manual_tap")}
+                    >
+                      Ho gaya · <span lang="hi">हो गया</span>
+                    </PressSpring>
+                  </div>
+                ) : null}
+                {!poseOn && !poseDenied && phase === "running" ? (
+                  <div className={styles.cameraNote}>
+                    <VideoOff className="size-5" aria-hidden />
+                    <p>Camera off</p>
+                  </div>
+                ) : null}
+                {!cameraMain ? (
+                  <div className={styles.pipTag}>
+                    <span>Papa ji</span>
+                  </div>
+                ) : null}
+              </div>
 
-                  <div className={styles.pipFrame} aria-label="Papa ji self view with pose tracking">
-                    <div className="absolute inset-0" style={{ transform: "scaleX(-1)" }}>
-                      <video ref={bindPoseVideo} className="h-full w-full object-cover object-[center_20%]" playsInline muted />
-                      <canvas ref={setCanvasNode} className="pointer-events-none absolute inset-0 h-full w-full" />
-                    </div>
-                    {armFlash && poseOn ? (
-                      <div className={`${styles.armFlash} ${styles.armFlashShow}`}>
-                        <Check className="size-3.5" aria-hidden />
-                        <span>Arm raised</span>
-                      </div>
-                    ) : null}
-                    {poseDenied ? (
-                      <div className={styles.pipDenied}>
-                        <p className="font-medium text-stage-text">Audio-guided mode</p>
-                        <p className="text-caption text-stage-text-2" lang="hi">
-                          {CAMERA_PRIVACY_LABEL.hi}
-                        </p>
-                        <PressSpring
-                          type="button"
-                          className={styles.manualRepBtn}
-                          onClick={() => recordRep(Math.min(TARGET_REPS, rep + 1), "manual_tap")}
-                        >
-                          Ho gaya · <span lang="hi">हो गया</span>
-                        </PressSpring>
-                      </div>
-                    ) : null}
-                    {!poseOn && !poseDenied && phase === "running" ? (
-                      <div className={styles.pipDenied}>
-                        <p className="text-stage-text-2">{CAMERA_PRIVACY_LABEL.en}</p>
-                      </div>
-                    ) : null}
-                    <div className={styles.pipLabel}>
-                      <span className="inline-block rounded-full bg-stage-bg/70 px-2 py-0.5 text-[11px] font-medium text-stage-text-2">
-                        Papa ji
+              {phase !== "idle" && phase !== "connecting" && phase !== "done" ? (
+                <div className={styles.hudTop}>
+                  <div className={styles.repCard}>
+                    <svg className={styles.repRing} viewBox="0 0 56 56" aria-hidden>
+                      <circle cx="28" cy="28" r={radius} stroke="var(--st-sand, #E6DDD2)" strokeWidth="5" fill="none" />
+                      <circle
+                        cx="28"
+                        cy="28"
+                        r={radius}
+                        stroke="var(--st-sage, #2E7D5B)"
+                        strokeWidth="5"
+                        fill="none"
+                        strokeDasharray={circ}
+                        strokeDashoffset={circ * (1 - ring)}
+                        strokeLinecap="round"
+                        transform="rotate(-90 28 28)"
+                        style={{ transition: "stroke-dashoffset 280ms cubic-bezier(0.2, 0, 0, 1)" }}
+                      />
+                    </svg>
+                    <div className="min-w-0">
+                      <span className={styles.repLabel}>Today&apos;s goal · arm raises</span>
+                      <HudRepPulse rep={shownRep} className={styles.repNum}>
+                        <span aria-label={`Rep ${shownRep} of ${target}`}>
+                          Rep {shownRep} / {target}
+                        </span>
+                      </HudRepPulse>
+                      <span className={styles.repSource} data-testid="rep-source">
+                        {shownRep >= target ? "Set complete!" : poseOn ? "Counted by camera" : "Counted by voice"}
                       </span>
                     </div>
                   </div>
+                  <PostureChip poseCue={poseCue} poseOn={poseOn} />
+                </div>
+              ) : null}
 
-                  <div
-                    className={styles.captionBar}
-                    style={{ opacity: ccOn ? 1 : 0.35 }}
-                    aria-hidden={!ccOn}
-                  >
-                    <HudCrossfade hudKey={stepHudKey} className={styles.captionCard}>
-                      <div className="flex items-start gap-3">
-                        <CaptionIcon />
-                        <div className="min-w-0 flex-1">
-                          <LiveCaptions sahara={saharaLine} papa={papaLine} hint={coach.detectedLanguage} />
-                        </div>
-                      </div>
-                    </HudCrossfade>
-                  </div>
+              {showVoicePill ? (
+                <div className={styles.voicePill} role="status" aria-live="polite">
+                  <span className={`${styles.micDot} ${!micOn || safetyHold ? styles.micDotMuted : ""}`}>
+                    {micOn ? <Mic className="size-5" aria-hidden /> : <MicOff className="size-5" aria-hidden />}
+                  </span>
+                  <span className={`${styles.wave} ${companionSpeaking ? styles.waveActive : ""}`} aria-hidden>
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <span className={styles.voiceText}>{voiceText}</span>
+                </div>
+              ) : null}
 
-                  {(phase === "idle" || phase === "connecting") && (
-                    <div className={styles.idleOverlay}>
-                      <p className="text-[15px] font-medium text-stage-text-2">
-                        Papa ji · Week 3 Knee &amp; Mobility · Dr. Neha Mehta
+              {(phase === "idle" || phase === "connecting") && (
+                <div className={styles.overlay}>
+                  <div className={styles.overlayCard}>
+                    <span className={styles.eyebrow}>
+                      Papa ji · Week 3 Knee &amp; Mobility · {CAST.physio.name.en}
+                    </span>
+                    <h2 className={styles.overlayTitle}>Namaste, Papa ji</h2>
+                    <p className={styles.overlaySub}>
+                      Today: {EXERCISE_NAME.toLowerCase()}, {TARGET_REPS} gentle reps. Sahara watches, counts and talks with
+                      you in your language.
+                    </p>
+                    {connectError ? (
+                      <p className={styles.overlayError} role="status">
+                        {connectError}
                       </p>
-                      {connectError ? <p className="text-caption text-dhoop" role="status">{connectError}</p> : null}
+                    ) : null}
+                    <PressSpring
+                      type="button"
+                      data-testid="video-start"
+                      className={styles.beginBtn}
+                      disabled={phase === "connecting"}
+                      onClick={() => void startSession()}
+                    >
+                      <Mic className="size-7 shrink-0" aria-hidden />
+                      <span>
+                        <span className={styles.beginMain}>
+                          {phase === "connecting" ? "Connecting…" : "Start today’s session"}
+                        </span>
+                        <span className={styles.beginSub}>Tap and speak — any language</span>
+                      </span>
+                    </PressSpring>
+                    <p className={styles.beginNote}>
+                      Say &ldquo;Ruko&rdquo; or press <span className={styles.key9}>9</span> to stop anytime.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {phase === "done" ? (
+                <div className={styles.overlay} data-testid="video-done">
+                  <div className={styles.overlayCard}>
+                    <span className={styles.doneIcon}>
+                      <Check className="size-8" aria-hidden />
+                    </span>
+                    <h2 className={styles.overlayTitle}>
+                      {shownRep >= target ? "Shabaash, Papa ji!" : "Rest well, Papa ji"}
+                    </h2>
+                    <p className={styles.overlaySub}>
+                      Today&apos;s session is finished. {CAST.son.name.en} gets a short summary on WhatsApp.
+                    </p>
+                    <div className={styles.doneStats}>
+                      <div className={styles.doneStat}>
+                        <span className={styles.doneStatNum}>
+                          {shownRep} / {target}
+                        </span>
+                        <span className={styles.doneStatLabel}>Arm raises</span>
+                      </div>
+                      <div className={styles.doneStat}>
+                        <span className={styles.doneStatNum}>{clock(elapsed)}</span>
+                        <span className={styles.doneStatLabel}>Time together</span>
+                      </div>
+                    </div>
+                    <div className={styles.doneActions}>
                       <PressSpring
                         type="button"
-                        data-testid="video-start"
-                        className={styles.beginBtn}
-                        disabled={phase === "connecting"}
+                        data-testid="video-restart"
+                        className={`${styles.doneBtn} ${styles.doneBtnPrimary}`}
                         onClick={() => void startSession()}
                       >
-                        <span className="flex items-center gap-3">
-                          <Mic className="size-7 shrink-0" aria-hidden />
-                          <span className="text-left">
-                            <span className="block text-[22px] leading-tight md:text-[26px]">
-                              {phase === "connecting" ? "Connecting…" : "Start today\u2019s session"}
-                            </span>
-                            <span className="block text-[15px] font-medium opacity-90">Tap and speak — any language</span>
-                          </span>
-                        </span>
+                        <RotateCcw className="size-5" aria-hidden />
+                        Start again
                       </PressSpring>
-                      <p className="max-w-xs text-center text-[14px] text-stage-text-2">
-                        Say &ldquo;Ruko&rdquo; or press <span className="font-mono font-semibold text-stage-text">9</span> to stop anytime.
-                      </p>
-                    </div>
-                  )}
-
-                  {safetyHold ? (
-                    <SafetyCalmCard reason={painLevel === "bahut" ? "pain" : "stop"} stoppedAt={stoppedAt} onResume={resume}>
-                      {phase === "pain" ? (
-                        <PainButtons painLevel={painLevel} onSelect={onPainSelect} question="How is the knee feeling now?" />
-                      ) : null}
-                    </SafetyCalmCard>
-                  ) : null}
-                </div>
-              </section>
-
-              <aside className={styles.sideColumn} aria-label="Session progress">
-                <div className={styles.panelTile}>
-                  <div className="flex items-center gap-5">
-                    <div className={styles.repRingWrap} aria-hidden>
-                      <svg className="h-full w-full -rotate-90" viewBox="0 0 112 112">
-                        <circle cx="56" cy="56" r={radius} fill="none" stroke="#3A332A" strokeWidth="8" />
-                        <circle
-                          cx="56"
-                          cy="56"
-                          r={radius}
-                          fill="none"
-                          stroke="#2E8A5E"
-                          strokeWidth="8"
-                          strokeDasharray={circ}
-                          strokeDashoffset={circ * (1 - ring)}
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                      <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className={`${styles.repCount} text-stage-text`}>{shownRep}</span>
-                        <span className="font-mono text-[13px] text-stage-text-2">/ {target}</span>
-                      </div>
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[14px] font-medium uppercase tracking-wide text-stage-text-2">Arm raises · reps</p>
-                      <p className="font-display text-[26px] font-semibold leading-none tracking-tight text-stage-text md:text-[28px]">
-                        {shownRep}{" "}
-                        <span className="font-sans text-[18px] font-normal text-stage-text-2">of</span> {target}
-                      </p>
-                      <p className="mt-2 text-[15px] font-semibold text-neem" data-testid="rep-source">
-                        {shownRep >= target ? "Set complete!" : poseOn ? "Counted by camera" : "Counted by voice"}
-                      </p>
+                      <Link href="/family" className={styles.doneBtn}>
+                        <MessageCircle className="size-5" aria-hidden />
+                        Family updates
+                      </Link>
                     </div>
                   </div>
                 </div>
+              ) : null}
+            </section>
 
-                <div className={styles.panelTile}>
-                  <NowTile poseCue={poseCue} poseOn={poseOn} modeNote={coachModeLabel(coach.mode)} />
-                </div>
+            <aside className={styles.panel} aria-label="Language, captions and session progress">
+              <HearingPill
+                detected={coach.detectedLanguage}
+                previous={coach.previousLanguage}
+                switches={coach.languageSwitches}
+                choice={coach.languageChoice}
+              />
 
-                <div className={styles.panelTile}>
-                  <p className="mb-3 text-[13px] font-medium uppercase tracking-wide text-stage-text-2">Next up</p>
-                  <ul className="space-y-2.5">
-                    {NEXT_MOVES.map((item) => (
-                      <li key={item.title} className="flex items-center gap-3">
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-[10px] border border-stage-line bg-stage-bg text-stage-text-2">
-                          <item.icon className="size-[18px]" aria-hidden />
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-[17px] font-medium leading-tight text-stage-text">{item.title}</p>
-                          <p className="text-[13px] text-stage-text-2">{item.detail}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div className={styles.captionWrap} style={{ opacity: ccOn ? 1 : 0.35 }} aria-hidden={!ccOn}>
+                <HudCrossfade hudKey={stepHudKey}>
+                  <LiveCaptions sahara={saharaLine} papa={papaLine} hint={coach.detectedLanguage} />
+                </HudCrossfade>
+              </div>
 
-                <div className={styles.panelTile}>
-                  <p className="mb-1 text-[17px] font-medium text-stage-text md:text-[18px]">How is the knee feeling?</p>
-                  <p className="mb-3 font-devanagari text-[14px] text-stage-text-2" lang="hi">
+              <div className={styles.panelSection}>
+                <p className={styles.panelLabel}>Tap any language mid-call</p>
+                <LanguageBar value={coach.languageChoice} onChange={coach.setLanguageChoice} />
+              </div>
+
+              <div className={styles.ctlMobile}>{controls}</div>
+
+              <div className={styles.panelSection}>
+                <p className={styles.panelQuestion}>
+                  How is the knee feeling?{" "}
+                  <span className={styles.panelHindi} lang="hi">
                     घुटने कैसे लग रहे हैं?
-                  </p>
-                  <PainButtons painLevel={painLevel} onSelect={onPainSelect} />
-                </div>
-              </aside>
-            </div>
-          </div>
+                  </span>
+                </p>
+                <PainButtons painLevel={painLevel} onSelect={onPainSelect} />
+              </div>
 
-          <footer className={styles.dock}>
-            <div className={styles.dockInner}>
-              <ControlDockRow
-                micOn={micOn}
-                cameraOn={cameraOn}
-                ccOn={ccOn}
-                stop9Ms={stop9Ms}
-                stopped={safetyHold}
-                sessionActive={sessionLive || phase === "done"}
-                onMic={() => setMicOn((v) => !v)}
-                onCamera={toggleCamera}
-                onCc={() => setCcOn((v) => !v)}
-                onRepeat={repeat}
-                onStopPointerDown={() => {
+              <ul className={styles.metaList}>
+                <li data-testid="video-coach-mode">
+                  <Sparkles className={styles.metaIcon} aria-hidden />
+                  <span>{sessionLive ? coachModeLabel(coach.mode) : "Sahara"} coaches form · any language</span>
+                </li>
+                <li>
+                  <Cpu className={styles.metaIcon} aria-hidden />
+                  <span>{poseOn ? "Rep counting runs on this device" : "Reps counted when Papa ji says “ho gaya”"}</span>
+                </li>
+                <li>
+                  <Footprints className={styles.metaIcon} aria-hidden />
+                  <span>Next: {NEXT_MOVES.map((m) => `${m.title} (${m.detail})`).join(" · ")}</span>
+                </li>
+              </ul>
+
+              <p className={styles.privacy}>
+                <Lock aria-hidden />
+                <span>
+                  {CAMERA_PRIVACY_LABEL.en}
+                  <br />
+                  Exercise companion, not a doctor · <span lang="hi">डॉक्टर नहीं।</span>
+                </span>
+              </p>
+            </aside>
+
+            {safetyHold ? (
+              <SafetyCalmCard
+                reason={painLevel === "bahut" ? "pain" : "stop"}
+                stoppedAt={stoppedAt}
+                onResume={resume}
+                onEnd={endSession}
+              >
+                {phase === "pain" ? (
+                  <PainButtons painLevel={painLevel} onSelect={onPainSelect} question="How is the knee feeling now?" />
+                ) : null}
+              </SafetyCalmCard>
+            ) : null}
+          </main>
+
+          <footer className={styles.stopBar}>
+            <div className={styles.stopInner}>
+              {controls}
+              <PressSpring
+                type="button"
+                data-testid="video-stop9"
+                className={`${styles.stopBtn} ${safetyHold ? styles.stopBtnFired : ""}`}
+                onPointerDown={() => {
                   stopArmRef.current = performance.now();
                 }}
-                onStop={() => safety.interrupt("ui_stop_9")}
-                onEnd={endSession}
-              />
-              <p className={styles.footnote}>
-                Rep counting runs on this device. {CAMERA_PRIVACY_LABEL.en} Exercise companion, not a doctor · डॉक्टर
-                नहीं।
-              </p>
+                onClick={() => safety.interrupt("ui_stop_9")}
+                aria-label="Stop / Pain (9): stop the exercise now. Press 9 or say Ruko, Dard or Stop"
+              >
+                {safetyHold ? <Check className="size-7 shrink-0" aria-hidden /> : <Hand className="size-7 shrink-0" aria-hidden />}
+                <span className={styles.stopLabel}>{safetyHold ? "Stopped" : "Stop / Pain (9)"}</span>
+                <span className={styles.stopSub}>{safetyHold ? "· Resting · Rohit alerted" : null}</span>
+              </PressSpring>
+              <div className={styles.stopHelp}>
+                <p className={styles.stopHelpText}>Tap, press 9, or say &lsquo;ruko&rsquo; / &lsquo;dard&rsquo; / &lsquo;stop&rsquo; anytime.</p>
+                <p data-stop9-ms={stop9Ms ?? undefined} data-testid="video-stop9-ms" className={styles.stopMs}>
+                  {stop9Ms !== null ? `Stopped in ${stop9Ms} ms` : "Stops in under 300 ms"}
+                </p>
+              </div>
+              {sessionLive || phase === "done" ? (
+                <PressSpring
+                  type="button"
+                  className={styles.endBtn}
+                  onClick={endSession}
+                  aria-label="End session"
+                  disabled={phase === "done"}
+                >
+                  <PhoneOff className="size-5" aria-hidden />
+                  <span className={styles.endLabel}>End</span>
+                </PressSpring>
+              ) : null}
             </div>
             <audio ref={coachAudioRef} preload="auto" className="sr-only" />
           </footer>
@@ -825,94 +938,26 @@ export function VideoCallClient() {
   );
 }
 
-function MobileTimerPill({
-  elapsed,
-  liveLabel,
-  className = "",
-}: {
-  elapsed: number;
-  liveLabel: string;
-  className?: string;
-}) {
-  return (
-    <div className={`flex items-center gap-1.5 rounded-full border border-stage-line bg-stage-surface px-2.5 py-1.5 ${className}`}>
-      <span className={`${styles.liveDot} ${styles.livePulse}`}>
-        <span className={styles.liveDotCore} />
-      </span>
-      <span className="font-mono text-[13px] text-stage-text tabular-nums">
-        {liveLabel === "Live" ? clock(elapsed) : liveLabel}
-      </span>
-    </div>
-  );
-}
+const EXERCISE_NAME = "Seated arm raise";
+const EXERCISE_PLAN = "Week 3 Knee & Mobility";
 
-function ConnectionPill({ className = "" }: { className?: string }) {
-  return (
-    <div
-      className={`items-center gap-1.5 rounded-full border border-stage-line bg-stage-surface px-3 py-2 text-[14px] text-stage-text-2 ${className}`}
-      title="Connection quality"
-    >
-      <Signal className="size-[18px] text-neem" aria-hidden />
-      <span>Excellent</span>
-    </div>
-  );
-}
-
-function CaptionIcon() {
-  return (
-    <span className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border border-terracotta/40 bg-terracotta/20">
-      <MessageCircle className="size-[18px] text-terracotta" aria-hidden />
-    </span>
-  );
-}
-
-const CUE_TEXT: Record<PostureCue | "off", { text: string; tone: string }> = {
-  ok: { text: "Good posture — keep going", tone: "text-neem" },
-  sit_taller: { text: "Sit a little taller, Papa ji", tone: "text-dhoop" },
-  move_slower: { text: "Slower, gently — no rush", tone: "text-dhoop" },
-  unavailable: { text: "Camera can’t see you — Sahara counts by voice", tone: "text-stage-text-2" },
-  off: { text: "Camera off — say “ho gaya” after each rep", tone: "text-stage-text-2" },
+const CUE_TEXT: Record<PostureCue | "off", { text: string; tone: "ok" | "warn" | "neutral" }> = {
+  ok: { text: "Good posture — keep going", tone: "ok" },
+  sit_taller: { text: "Sit a little taller, Papa ji", tone: "warn" },
+  move_slower: { text: "Slower, gently — no rush", tone: "warn" },
+  unavailable: { text: "Camera can’t see you — Sahara counts by voice", tone: "neutral" },
+  off: { text: "Camera off — say “ho gaya” after each rep", tone: "neutral" },
 };
 
-function NowTile({ poseCue, poseOn, modeNote }: { poseCue: PostureCue | "off"; poseOn: boolean; modeNote: string }) {
+function PostureChip({ poseCue, poseOn }: { poseCue: PostureCue | "off"; poseOn: boolean }) {
   const cue = CUE_TEXT[poseOn ? poseCue : "off"];
+  const tone = cue.tone === "ok" ? styles.cueOk : cue.tone === "warn" ? styles.cueWarn : styles.cueNeutral;
+  const Icon = cue.tone === "ok" ? CheckCircle2 : cue.tone === "warn" ? AlertCircle : VideoOff;
   return (
-    <>
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="mb-1 text-[13px] font-medium uppercase tracking-wide text-dhoop">Now</p>
-          <h2 className="font-display text-[22px] font-semibold leading-tight tracking-tight text-stage-text md:text-[24px]">
-            Seated arm raise
-          </h2>
-          <p className="mt-1 text-[16px] text-stage-text-2">Week 3 Knee &amp; Mobility · Dr. Neha Mehta</p>
-        </div>
-        <div
-          className="flex size-14 shrink-0 items-end justify-center gap-1.5 rounded-[14px] border border-stage-line bg-stage-bg pb-2.5"
-          aria-hidden
-        >
-          <span className={`h-7 w-2 rounded-full bg-terracotta ${styles.armL}`} />
-          <span className="mb-0.5 size-3.5 rounded-full bg-stage-text-2/80" />
-          <span className={`h-7 w-2 rounded-full bg-terracotta ${styles.armR}`} />
-        </div>
-      </div>
-      <p
-        className={`rounded-[12px] border border-stage-line bg-stage-bg px-3 py-2.5 text-[17px] font-semibold ${cue.tone}`}
-        data-testid="posture-cue"
-        aria-live="polite"
-      >
-        {cue.text}
-      </p>
-      <ul className="mt-3 space-y-1.5 text-[14px] text-stage-text-2">
-        <li className="flex items-center gap-2">
-          <Cpu className="size-[18px] shrink-0 text-neem" aria-hidden />
-          <span>{poseOn ? "Camera counts each rep on this phone" : "Reps counted when Papa ji says so"}</span>
-        </li>
-        <li className="flex items-center gap-2" data-testid="video-coach-mode">
-          <Sparkles className="size-[18px] shrink-0 text-terracotta" aria-hidden />
-          <span>{modeNote} coaches form · any language</span>
-        </li>
-      </ul>
-    </>
+    <p className={`${styles.cueChip} ${tone}`} data-testid="posture-cue" aria-live="polite">
+      <Icon className="size-[18px] shrink-0" aria-hidden />
+      <span>{cue.text}</span>
+    </p>
   );
 }
 
@@ -927,7 +972,7 @@ function PainButtons({
 }) {
   return (
     <div>
-      {question ? <p className="mb-2 text-[17px] font-semibold text-stage-text">{question}</p> : null}
+      {question ? <p className={styles.panelQuestion} style={{ marginBottom: 8 }}>{question}</p> : null}
       <div className={styles.painGrid} role="group" aria-label="Pain level">
         {(
           [
@@ -945,7 +990,7 @@ function PainButtons({
             onClick={() => onSelect(id)}
           >
             {label}
-            <span className="mt-0.5 block font-devanagari text-[13px] font-normal opacity-90" lang="hi">
+            <span className={styles.painHi} lang="hi">
               {hi}
             </span>
           </PressSpring>
@@ -955,114 +1000,59 @@ function PainButtons({
   );
 }
 
-function ControlDockRow({
+function ControlButtons({
   micOn,
   cameraOn,
   ccOn,
-  stop9Ms,
-  stopped,
-  sessionActive,
   onMic,
   onCamera,
   onCc,
   onRepeat,
-  onStopPointerDown,
-  onStop,
-  onEnd,
 }: {
   micOn: boolean;
   cameraOn: boolean;
   ccOn: boolean;
-  stop9Ms: number | null;
-  stopped: boolean;
-  sessionActive: boolean;
   onMic: () => void;
   onCamera: () => void;
   onCc: () => void;
   onRepeat: () => void;
-  onStopPointerDown: () => void;
-  onStop: () => void;
-  onEnd: () => void;
 }) {
   return (
-    <div className={styles.dockRow}>
-      <div className="order-2 flex flex-wrap items-center justify-center gap-2 sm:order-1 sm:justify-start">
-        <PressSpring
-          type="button"
-          className={`${styles.ctlBtn} ${!micOn ? styles.ctlBtnMuted : ""}`}
-          aria-pressed={micOn}
-          aria-label={micOn ? "Microphone on" : "Microphone off"}
-          onClick={onMic}
-        >
-          {micOn ? <Mic className="size-6" aria-hidden /> : <MicOff className="size-6" aria-hidden />}
-          <span className="text-stage-text-2">Mic</span>
-        </PressSpring>
-        <PressSpring
-          type="button"
-          className={`${styles.ctlBtn} ${!cameraOn ? styles.ctlBtnMuted : ""}`}
-          aria-pressed={cameraOn}
-          aria-label={cameraOn ? "Camera on" : "Camera off"}
-          onClick={onCamera}
-        >
-          {cameraOn ? <Video className="size-6" aria-hidden /> : <VideoOff className="size-6" aria-hidden />}
-          <span className="text-stage-text-2">Camera</span>
-        </PressSpring>
-        <PressSpring
-          type="button"
-          className={`${styles.ctlBtn} ${ccOn ? styles.ctlBtnCcOn : styles.ctlBtnMuted}`}
-          aria-pressed={ccOn}
-          aria-label={ccOn ? "Captions on" : "Captions off"}
-          onClick={onCc}
-        >
-          <ClosedCaption className={`size-6 ${ccOn ? "text-neem" : ""}`} aria-hidden />
-          <span className={ccOn ? "text-neem" : "text-stage-text-2"}>CC</span>
-        </PressSpring>
-        <PressSpring type="button" className={`${styles.ctlBtn} hidden sm:inline-flex`} onClick={onRepeat}>
-          <RotateCcw className="size-5" aria-hidden />
-          <span className="text-stage-text-2">Repeat</span>
-        </PressSpring>
-      </div>
-
-      <div className={`${styles.stopWrap} order-1 sm:order-2`}>
-        <div className="relative">
-          <span className={`${styles.stopRing} absolute inset-0`} aria-hidden />
-          <span className={`${styles.stopRing} ${styles.stopRingDelay} absolute inset-0`} aria-hidden />
-          <PressSpring
-            type="button"
-            data-testid="video-stop9"
-            className={`${styles.stopBtn} ${stopped ? styles.stopBtnFired : ""}`}
-            onPointerDown={onStopPointerDown}
-            onClick={onStop}
-            aria-label="Stop or pain: stop the exercise now. Press 9 or say Ruko or Stop"
-          >
-            <span className="flex items-center gap-2">
-              {stopped ? <Check className="size-7 md:size-8" aria-hidden /> : <Hand className="size-7 md:size-8" aria-hidden />}
-              <span className="font-display text-[24px] font-semibold leading-none tracking-tight md:text-[28px]">
-                {stopped ? "STOPPED" : "STOP / PAIN · 9"}
-              </span>
-            </span>
-            <span className="text-[13px] font-medium text-white/90 md:text-[14px]">
-              {stopped ? "Resting · Rohit alerted" : <>Press 9 or say &ldquo;Ruko&rdquo; / &ldquo;Stop&rdquo;</>}
-            </span>
-          </PressSpring>
-        </div>
-        <p
-          data-stop9-ms={stop9Ms ?? undefined}
-          data-testid="video-stop9-ms"
-          className="mt-1.5 font-mono text-[12px] text-stage-text-2 tabular-nums md:text-[13px]"
-        >
-          {stop9Ms !== null ? `Stopped in ${stop9Ms} ms` : "Stops in under 300 ms"}
-        </p>
-      </div>
-
-      <div className="order-3 hidden min-w-[200px] items-center justify-end sm:flex">
-        {sessionActive ? (
-          <PressSpring type="button" className={`${styles.ctlBtn} !min-h-16 !flex-row !gap-2 !px-4`} onClick={onEnd}>
-            <PhoneOff className="size-5" aria-hidden />
-            <span className="text-[15px] font-medium text-stage-text-2">End</span>
-          </PressSpring>
-        ) : null}
-      </div>
+    <div className={styles.ctlGroup}>
+      <PressSpring
+        type="button"
+        className={`${styles.ctlBtn} ${!micOn ? styles.ctlBtnOff : ""}`}
+        aria-pressed={micOn}
+        aria-label={micOn ? "Microphone on" : "Microphone off"}
+        onClick={onMic}
+      >
+        {micOn ? <Mic className="size-6" aria-hidden /> : <MicOff className="size-6" aria-hidden />}
+        <span>Mic</span>
+      </PressSpring>
+      <PressSpring
+        type="button"
+        className={`${styles.ctlBtn} ${!cameraOn ? styles.ctlBtnOff : ""}`}
+        aria-pressed={cameraOn}
+        aria-label={cameraOn ? "Camera on" : "Camera off"}
+        onClick={onCamera}
+      >
+        {cameraOn ? <Video className="size-6" aria-hidden /> : <VideoOff className="size-6" aria-hidden />}
+        <span>Camera</span>
+      </PressSpring>
+      <PressSpring
+        type="button"
+        className={`${styles.ctlBtn} ${ccOn ? styles.ctlBtnCcOn : styles.ctlBtnOff}`}
+        aria-pressed={ccOn}
+        aria-label={ccOn ? "Captions on" : "Captions off"}
+        onClick={onCc}
+      >
+        <ClosedCaption className="size-6" aria-hidden />
+        <span>CC</span>
+      </PressSpring>
+      <PressSpring type="button" className={`${styles.ctlBtn} ${styles.ctlRepeat}`} onClick={onRepeat}>
+        <RotateCcw className="size-5" aria-hidden />
+        <span>Repeat</span>
+      </PressSpring>
     </div>
   );
 }

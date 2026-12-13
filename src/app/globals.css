@@ -47,6 +47,28 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Stitch warm-editorial tokens → Tailwind utilities (bg-st-alabaster, font-st-serif, …). */
+@theme inline {
+  --color-st-alabaster: var(--st-alabaster);
+  --color-st-stone: var(--st-stone);
+  --color-st-card: var(--st-card);
+  --color-st-sand: var(--st-sand);
+  --color-st-ink: var(--st-ink);
+  --color-st-grey: var(--st-grey);
+  --color-st-terracotta: var(--st-terracotta);
+  --color-st-terracotta-deep: var(--st-terracotta-deep);
+  --color-st-terracotta-soft: var(--st-terracotta-soft);
+  --color-st-sage: var(--st-sage);
+  --color-st-sage-soft: var(--st-sage-soft);
+  --color-st-crimson: var(--st-crimson);
+  --color-st-crimson-soft: var(--st-crimson-soft);
+  --font-st-serif: var(--st-font-serif);
+  --font-st-sans: var(--st-font-sans);
+  --font-st-mono: var(--st-font-mono);
+  --font-st-indic: var(--st-font-indic);
+  --shadow-st-float: var(--st-shadow-float);
+}
+
 @theme static {
   --font-display: var(--font-eczar), var(--font-mukta), serif;
   --font-sans: var(--font-atkinson), var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
@@ -197,6 +219,33 @@
 }
 
 :root {
+  /* ── Stitch "Warm Editorial" design system (shared by all surfaces) ── */
+  --st-alabaster: #faf7f2;
+  --st-stone: #f2ece3;
+  --st-card: #ffffff;
+  --st-sand: #e6ddd2;
+  --st-ink: #1a1917;
+  --st-grey: #5e5850;
+  --st-terracotta: #d95d39;
+  --st-terracotta-deep: #b34120;
+  --st-terracotta-soft: #ffede8;
+  --st-sage: #2e7d5b;
+  --st-sage-soft: #e7f4ee;
+  /* Crimson is reserved strictly for Stop / Pain (9) and pain alerts. */
+  --st-crimson: #c62828;
+  --st-crimson-soft: #fdecec;
+  --st-shadow-float: 0 12px 32px -8px rgb(26 25 23 / 0.08);
+  /* Font vars come from next/font (src/lib/i18n/fonts.ts) on <html>. */
+  --st-font-indic-tail: var(--font-noto-devanagari), "Noto Sans Devanagari", var(--font-noto-tamil), "Noto Sans Tamil",
+    var(--font-noto-telugu), "Noto Sans Telugu", var(--font-noto-kannada), "Noto Sans Kannada",
+    var(--font-noto-malayalam), "Noto Sans Malayalam", var(--font-noto-bengali), "Noto Sans Bengali",
+    var(--font-noto-gujarati), "Noto Sans Gujarati", var(--font-noto-gurmukhi), "Noto Sans Gurmukhi",
+    var(--font-noto-oriya), "Noto Sans Oriya";
+  --st-font-serif: var(--font-playfair), "Playfair Display", Georgia, var(--st-font-indic-tail), serif;
+  --st-font-sans: var(--font-poppins), "Poppins", var(--st-font-indic-tail), ui-sans-serif, system-ui, sans-serif;
+  --st-font-mono: var(--font-spline-mono), "Spline Sans Mono", ui-monospace, var(--st-font-indic-tail), monospace;
+  --st-font-indic: var(--font-poppins), "Poppins", var(--st-font-indic-tail), sans-serif;
+
   --dur-instant: 0ms;
   --dur-fast: 120ms;
   --dur-base: 200ms;
@@ -259,7 +308,9 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-paper text-ink text-body;
+    @apply text-body;
+    background-color: var(--st-alabaster);
+    color: var(--st-ink);
   }
   .font-display {
     font-family: var(--font-display);
@@ -609,4 +660,59 @@
 }
 [data-inview="true"] .illustration-fade {
   opacity: 1;
+}
+/* ── Stitch warm-editorial helpers (landing + safety) ── */
+@keyframes st-wave {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+.st-wave-bar {
+  animation: st-wave 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-wave-bar { animation: none; }
+}
+.st-focus:focus-visible {
+  outline: 3px solid var(--st-terracotta-deep);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/*
+ * .st-theme — remaps the legacy hydrogen tokens (paper/sheet/ink/rule/laal/neem/terracotta)
+ * onto the Stitch warm-editorial palette inside a subtree, so older sections adopt the new
+ * look without rewriting every class. Terracotta maps to the deep shade so white text stays AA.
+ */
+.st-theme {
+  --color-paper: var(--st-alabaster);
+  --color-paper-2: var(--st-stone);
+  --color-sheet: var(--st-card);
+  --color-ink: var(--st-ink);
+  --color-ink-2: var(--st-grey);
+  --color-ink-3: var(--st-grey);
+  --color-rule: var(--st-sand);
+  --color-terracotta: var(--st-terracotta-deep);
+  --color-terracotta-dark: #8f3215;
+  --color-terracotta-50: var(--st-terracotta-soft);
+  --color-neem: var(--st-sage);
+  --color-neem-50: var(--st-sage-soft);
+  --color-neem-700: #24664a;
+  --color-neem-800: #1d523c;
+  --color-laal: var(--st-crimson);
+  --color-laal-dark: #a32020;
+  --color-laal-50: var(--st-crimson-soft);
+  --color-laal-ink: #8e1c1c;
+  --color-dhoop-100: var(--st-terracotta-soft);
+  --shadow-warm: var(--st-shadow-float);
+  --font-display: var(--st-font-serif);
+  --font-sans: var(--st-font-sans);
+  --font-mono: var(--st-font-mono);
+  --font-devanagari: var(--st-font-indic);
+  font-family: var(--st-font-sans);
+  background-color: var(--st-alabaster);
+  color: var(--st-ink);
+}
+.st-theme .font-display {
+  letter-spacing: -0.01em;
 }

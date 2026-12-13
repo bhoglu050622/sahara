@@ -1,65 +1,52 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Hand } from "lucide-react";
-import { Reveal } from "@/components/ui/motion-primitives";
-import { V4_MEDIA } from "@/v4/contracts";
+import { ArrowLeft, Hand, ShieldCheck } from "lucide-react";
+import { ST } from "@/components/pages/landing/shared";
 import { safetyFocusRing } from "@/components/pages/safety/safety-shared";
 
+/** Stitch safety hero — centred editorial headline over the three architecture cards. */
 export function SafetyHero() {
   return (
-    <section className="px-4 pb-12 pt-10 sm:px-6 md:pb-16 md:pt-14">
-      <div className="mx-auto grid max-w-[1240px] min-w-0 grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <Reveal className="min-w-0 lg:col-span-6">
-          <p className="font-mono text-caption font-semibold uppercase tracking-[0.2em] text-neem-700">Clinical safety</p>
-          <h1 className="mt-3 font-display text-[clamp(2.25rem,6vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-balance text-ink">
-            Safe movement, never medical advice
-          </h1>
-          <p className="font-devanagari mt-4 text-lead leading-relaxed text-ink-2" lang="hi">
-            सुरक्षित हरकत, कभी डॉक्टरी सलाह नहीं
-          </p>
-          <p className="mt-4 max-w-xl text-body text-ink-2">
-            Sahara guides Papa ji through chair-safe knee and mobility moves from Dr. Neha Mehta&apos;s Week 3 program.
-            When something sounds urgent, the session stops and Rohit hears right away.
-          </p>
-          <p className="mt-6 inline-flex min-h-11 items-center rounded-pill border border-rule bg-dhoop-100/70 px-4 text-small font-semibold text-ink">
-            Exercise companion, not a doctor
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Link
-              href="/app/video-call"
-              className={`${safetyFocusRing()} inline-flex min-h-12 items-center gap-2 rounded-btn bg-laal px-6 text-body font-bold text-sheet hover:bg-laal-dark`}
-            >
-              <Hand className="size-5 shrink-0" aria-hidden />
-              Try STOP / PAIN · 9 in a session
-            </Link>
-            <Link
-              href="/"
-              className={`${safetyFocusRing()} inline-flex min-h-11 items-center gap-1.5 text-body font-semibold text-ink-2 hover:text-ink`}
-            >
-              <ArrowLeft className="size-4 shrink-0" aria-hidden />
-              Back to home
-            </Link>
-          </div>
-        </Reveal>
-        <Reveal className="min-w-0 lg:col-span-6">
-          <figure className="overflow-hidden rounded-card border border-rule bg-sheet shadow-warm">
-            <div className="relative aspect-[4/3] w-full min-h-[220px]">
-              <Image
-                src={V4_MEDIA.mobility.src}
-                alt={V4_MEDIA.mobility.alt}
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 560px"
-                priority
-              />
-            </div>
-            <figcaption className="border-t border-rule px-5 py-4 text-caption text-ink-3">
-              Papa ji — seated, gentle mobility at home in Indore
-            </figcaption>
-          </figure>
-        </Reveal>
+    <section aria-labelledby="safety-hero-title" className="px-4 pb-10 pt-10 sm:px-8 md:pt-14">
+      <div className="mx-auto flex max-w-[880px] min-w-0 flex-col items-center gap-5 text-center">
+        <span
+          role="status"
+          className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--st-sage,#2E7D5B)] bg-[var(--st-card,#FFFFFF)] px-4 py-1.5 text-[13px] font-medium leading-[18px] tracking-[0.2px] text-[var(--st-sage,#2E7D5B)]"
+        >
+          <ShieldCheck className="size-4 shrink-0" aria-hidden />
+          <span>Clinical safety architecture · Guided by Dr. Neha Mehta, MPT Ortho</span>
+        </span>
+        <h1
+          id="safety-hero-title"
+          className={`${ST.serif} text-[32px] font-semibold leading-[40px] tracking-[-0.25px] text-balance ${ST.ink} md:text-[52px] md:leading-[60px] md:tracking-[-0.5px]`}
+        >
+          Safety that never waits on AI.
+        </h1>
+        <p className={`max-w-2xl text-[18px] leading-[28px] text-pretty ${ST.grey}`}>
+          Built for Papa ji in Indore and elders across India: deterministic pain stops, any-keypad-phone compatibility,
+          and zero stored video.
+        </p>
+        <p className={`font-devanagari text-[17px] leading-7 ${ST.grey}`} lang="hi">
+          सुरक्षित हरकत, कभी डॉक्टरी सलाह नहीं
+        </p>
+        <p className="inline-flex min-h-11 items-center rounded-full border border-[var(--st-sand,#E6DDD2)] bg-[var(--st-stone,#F2ECE3)] px-4 text-[15px] font-semibold text-[var(--st-ink,#1A1917)]">
+          Exercise companion, not a doctor
+        </p>
+        <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:items-center">
+          <Link
+            href="/app/video-call"
+            className={`${safetyFocusRing()} inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--st-crimson,#C62828)] px-7 text-[15px] font-semibold text-white hover:bg-[#a32020]`}
+          >
+            <Hand className="size-5 shrink-0" aria-hidden />
+            Try STOP / PAIN · 9 in a session
+          </Link>
+          <Link
+            href="/"
+            className={`${safetyFocusRing()} inline-flex min-h-14 items-center justify-center gap-1.5 rounded-full px-5 text-[15px] font-semibold ${ST.grey} hover:text-[var(--st-ink,#1A1917)]`}
+          >
+            <ArrowLeft className="size-4 shrink-0" aria-hidden />
+            Back to home
+          </Link>
+        </div>
       </div>
     </section>
   );

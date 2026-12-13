@@ -1,14 +1,15 @@
 "use client";
 
 import { detectLocale } from "@/v4/live/lang";
-import { ttsToSarvam, type SarvamLangCode } from "@/v4/live/languages";
+import { languageMeta, ttsToSarvam, type SarvamLangCode } from "@/v4/live/languages";
+import ui from "@/v4/video/ui/video-ui.module.css";
 
 /** BCP-47 tag for a caption line, from its script (so each line renders in the right font). */
 export function captionLang(text: string, hint?: SarvamLangCode | null): SarvamLangCode {
   return ttsToSarvam(detectLocale(text, hint));
 }
 
-/** Two-line live captions: what Papa ji said, and what Sahara said, each tagged with its own language. */
+/** Two large live caption cards: what Papa ji said, and what Sahara said, each tagged with its own language. */
 export function LiveCaptions({
   sahara,
   papa,
@@ -18,22 +19,28 @@ export function LiveCaptions({
   papa?: string;
   hint?: SarvamLangCode | null;
 }) {
+  const papaLang = papa ? captionLang(papa, hint) : null;
+  const papaLangName = papaLang ? languageMeta(papaLang)?.english : null;
   return (
-    <div className="min-w-0 space-y-1.5">
+    <div className={ui.captions}>
       {papa ? (
-        <p className="text-[15px] leading-snug text-stage-text-2" data-testid="caption-papa">
-          <span className="mr-1.5 font-semibold text-dhoop">Papa ji:</span>
-          <span lang={captionLang(papa, hint)}>{papa}</span>
-        </p>
+        <div className={`${ui.captionCard} ${ui.captionPapa}`}>
+          <span className={ui.captionWho}>Papa ji{papaLangName ? ` · ${papaLangName}` : ""}</span>
+          <p className={ui.captionText} data-testid="caption-papa">
+            <span className="sr-only">Papa ji: </span>
+            <span lang={papaLang ?? undefined}>{papa}</span>
+          </p>
+        </div>
       ) : null}
-      <p
-        data-testid="video-subtitle"
-        className="text-[clamp(18px,4.2vw,21px)] font-semibold leading-snug text-stage-text"
-        aria-live="polite"
-      >
-        <span className="mr-1.5 text-terracotta">Sahara:</span>
-        <span lang={captionLang(sahara, hint)}>{sahara}</span>
-      </p>
+      <div className={`${ui.captionCard} ${ui.captionSahara}`}>
+        <span className={ui.captionWho} aria-hidden>
+          Sahara coach
+        </span>
+        <p data-testid="video-subtitle" className={ui.captionText} aria-live="polite">
+          <span className="sr-only">Sahara: </span>
+          <span lang={captionLang(sahara, hint)}>{sahara}</span>
+        </p>
+      </div>
     </div>
   );
 }

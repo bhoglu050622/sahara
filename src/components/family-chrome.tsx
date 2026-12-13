@@ -19,12 +19,12 @@ export function FamilyChrome({ children }: { children: ReactNode }) {
   const { t, locale } = useI18n();
   const en = isLatinMarketingUi(locale);
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F6F0E6] pb-24 text-ink">
-      <header className="overflow-x-clip border-b border-[#2A2118]/10 bg-[#FFFDF8]/90 px-4 py-3 backdrop-blur-sm">
+    <div className="min-h-screen overflow-x-clip bg-[var(--st-alabaster,#FAF7F2)] pb-24 text-[var(--st-ink,#1A1917)]">
+      <header className="overflow-x-clip border-b border-[var(--st-sand,#E6DDD2)] bg-[var(--st-alabaster,#FAF7F2)]/95 px-4 py-3 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl min-w-0 items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Wordmark href="/family" variant="inline" size={26} latin={en ? "Sahara" : ""} />
-            <span className="text-small font-medium text-ink-2 md:hidden lg:inline">· {t("nav.familyTag")}</span>
+            <span className="text-small font-medium text-[var(--st-grey,#5E5850)] md:hidden lg:inline">· {t("nav.familyTag")}</span>
           </div>
           <DesktopNav tabs={paths} rootHref="/family" label="Family navigation" />
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">

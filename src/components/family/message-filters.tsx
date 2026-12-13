@@ -36,11 +36,11 @@ export function MessageFilters({
             aria-controls="wa-filter-panel"
             onClick={() => onChange(tab.id)}
             className={cn(
-              "min-h-11 shrink-0 rounded-pill px-4 text-caption font-semibold transition-colors duration-240",
-              "focus-visible:outline-none focus-visible:shadow-focus",
+              "min-h-12 shrink-0 rounded-full border px-4 text-[13px] font-semibold leading-[18px] transition-colors duration-150",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--st-terracotta,#D95D39)] focus-visible:ring-offset-2",
               selected
-                ? "bg-wa-header text-white"
-                : "border border-rule bg-sheet text-ink-2 hover:border-terracotta/30 hover:text-ink",
+                ? "border-[var(--st-terracotta,#D95D39)] bg-[var(--st-terracotta-soft,#FFEDE8)] text-[var(--st-terracotta-deep,#B34120)]"
+                : "border-[var(--st-sand,#E6DDD2)] bg-[var(--st-card,#FFFFFF)] text-[var(--st-grey,#5E5850)] hover:border-[var(--st-terracotta,#D95D39)] hover:text-[var(--st-ink,#1A1917)]",
             )}
           >
             {tab.label} ({tab.count})

@@ -1,23 +1,35 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { CheckCheck, HeartPulse, Play } from "lucide-react";
+import { BedDouble, CheckCheck, HeartPulse, Play } from "lucide-react";
 import { CAST } from "@/v4/contracts";
+import ui from "@/v4/video/ui/video-ui.module.css";
 
-/** Full-stage calm state after STOP / PAIN: breathe, Rohit already alerted, one big Resume. */
+/** Calm takeover after STOP / PAIN: breathe, Rohit already alerted, one big Resume (and an optional rest & end). */
 export function SafetyCalmCard({
   reason,
   stoppedAt,
   onResume,
+  onEnd,
   children,
 }: {
   reason: "stop" | "pain";
   stoppedAt: string;
   onResume: () => void;
+  /** Optional "Rest & end session" option. */
+  onEnd?: () => void;
   /** Optional follow-up (e.g. the pain check) shown above Resume. */
   children?: ReactNode;
 }) {
+  const layerRef = useRef<HTMLDivElement>(null);
+  // On stacked (phone) layouts Papa ji may have scrolled down to the panel: bring the calm card into view.
+  useEffect(() => {
+    const el = layerRef.current;
+    if (!el || el.getBoundingClientRect().top >= 0) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+  }, []);
   const son = CAST.son.name.en;
   const message =
     reason === "pain"
@@ -26,54 +38,82 @@ export function SafetyCalmCard({
 
   return (
     <motion.div
+      ref={layerRef}
       role="alertdialog"
       aria-labelledby="calm-title"
+      aria-describedby="calm-sub"
       data-testid="safety-calm"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.2 }}
-      className="absolute inset-0 z-40 flex items-center justify-center overflow-y-auto bg-stage-bg/90 p-4 backdrop-blur-sm"
+      className={ui.calmLayer}
     >
-      <div className="w-full max-w-md space-y-4 text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-neem/20 text-neem">
-          <HeartPulse className="size-8" aria-hidden />
-        </span>
-        <div>
-          <h2 id="calm-title" className="font-display text-[26px] font-semibold leading-tight text-stage-text">
-            Stopped. Rest now, Papa ji.
-          </h2>
-          <p className="mt-1 text-[17px] text-stage-text-2">Breathe slowly. Nothing more until you are ready.</p>
-          <p className="mt-1 font-devanagari text-[16px] text-stage-text-2" lang="hi">
-            आराम से साँस लीजिए।
-          </p>
+      <div className={ui.calmCard}>
+        <div className={ui.calmTop}>
+          <span className={ui.calmBadge}>
+            <span className={ui.calmBadgeDot} aria-hidden />
+            {reason === "pain" ? "Pain reported · Paused" : "Paused immediately"}
+          </span>
+          {stoppedAt ? <span className={ui.calmTime}>{stoppedAt}</span> : null}
         </div>
 
-        <div className="rounded-2xl border border-stage-line bg-[#0b141a] p-3 text-left" data-testid="rohit-alert-preview">
-          <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wide text-neem">
-            <span className="inline-flex size-6 items-center justify-center rounded-full bg-[#25d366] text-[10px] font-bold text-[#0b141a]" aria-hidden>
+        <div className={ui.calmHeadRow}>
+          <span className={ui.calmIcon}>
+            <HeartPulse className="size-7" aria-hidden />
+          </span>
+          <div className="min-w-0">
+            <h2 id="calm-title" className={ui.calmTitle}>
+              Stopped. Rest now, Papa ji.
+            </h2>
+            <p id="calm-sub" className={ui.calmSub}>
+              Breathe slowly. Nothing more until you are ready.
+            </p>
+            <p className={ui.calmHindi} lang="hi">
+              आराम से साँस लीजिए।
+            </p>
+          </div>
+        </div>
+
+        <div className={ui.waCard} data-testid="rohit-alert-preview">
+          <p className={ui.waHead}>
+            <span className={ui.waLogo} aria-hidden>
               WA
             </span>
             {son} alerted on WhatsApp
           </p>
-          <div className="mt-2 rounded-xl rounded-tl-sm bg-[#005c4b] px-3 py-2 text-[15px] leading-snug text-white">
+          <div className={ui.waBubble}>
             {message}
-            <span className="mt-1 flex items-center justify-end gap-1 text-[11px] text-white/70">
-              {stoppedAt} <CheckCheck className="size-3.5 text-[#53bdeb]" aria-hidden />
+            <span className={ui.waMeta}>
+              {stoppedAt} <CheckCheck className={ui.waTicks} aria-hidden />
             </span>
           </div>
+          <p className={ui.waNote}>
+            {son} Prasad ({CAST.son.city}) and {CAST.physio.name.en} see this right away.
+          </p>
         </div>
 
         {children}
 
-        <button
-          type="button"
-          onClick={onResume}
-          data-testid="safety-resume"
-          className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border border-stage-line bg-stage-surface px-6 text-[18px] font-semibold text-stage-text hover:border-stage-text-2/50"
-        >
+        <button type="button" onClick={onResume} data-testid="safety-resume" className={ui.resumeBtn}>
           <Play className="size-5" aria-hidden />
           I&apos;m okay — continue
         </button>
+        {onEnd ? (
+          <button
+            type="button"
+            onClick={onEnd}
+            data-testid="safety-end"
+            className={ui.resumeBtn}
+            style={{
+              background: "var(--st-card, #ffffff)",
+              color: "var(--st-ink, #1a1917)",
+              border: "1px solid var(--st-sand, #e6ddd2)",
+            }}
+          >
+            <BedDouble className="size-5" aria-hidden />
+            Rest &amp; end session
+          </button>
+        ) : null}
       </div>
     </motion.div>
   );

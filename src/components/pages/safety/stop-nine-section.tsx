@@ -131,7 +131,7 @@ function StopStatCard({
 }) {
   return (
     <div className="flex h-full flex-col rounded-card border border-rule bg-laal p-6 text-sheet shadow-warm md:p-8">
-      <p className="font-mono text-caption uppercase tracking-[0.18em] text-white/80">Measured interrupt</p>
+      <p className="font-mono text-caption uppercase tracking-[0.18em] text-white/80">Measured server round trip</p>
       <p className="mt-4 font-display text-[3.5rem] font-semibold leading-none tabular-nums">
         <span data-testid="safety-stop-ms">{shownMs}</span>
         <span className="text-title font-normal text-white/90"> ms</span>

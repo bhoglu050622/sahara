@@ -6,6 +6,7 @@ import {
   JetBrains_Mono,
   Mukta,
   Noto_Sans_Bengali,
+  Noto_Sans_Devanagari,
   Noto_Sans_Gujarati,
   Noto_Sans_Kannada,
   Noto_Sans_Malayalam,
@@ -14,6 +15,9 @@ import {
   Noto_Sans_Telugu,
   Noto_Sans_Gurmukhi,
   Noto_Nastaliq_Urdu,
+  Playfair_Display,
+  Poppins,
+  Spline_Sans_Mono,
 } from "next/font/google";
 import { uiScriptFamily, type UiLocale } from "./types";
 
@@ -76,9 +80,10 @@ const notoBengali = Noto_Sans_Bengali({
   preload: false,
 });
 
+// Tamil glyphs read heavy at 700 — cap at 600 so mixed-script lines stay balanced.
 const notoTamil = Noto_Sans_Tamil({
   subsets: ["tamil"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-noto-tamil",
   display: "swap",
   preload: false,
@@ -132,6 +137,37 @@ const notoUrdu = Noto_Nastaliq_Urdu({
   preload: false,
 });
 
+/* ── Stitch warm-editorial faces (exposed as --st-font-* in globals.css) ── */
+
+const playfair = Playfair_Display({
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "600", "700"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const poppins = Poppins({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const splineMono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-spline-mono",
+  display: "swap",
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-devanagari",
+  display: "swap",
+  preload: false,
+});
+
 const SCRIPT_FONT_CLASS: Record<ReturnType<typeof uiScriptFamily>, string> = {
   latin: inter.variable,
   devanagari: mukta.variable,
@@ -158,6 +194,10 @@ export function fontVariablesForUiLocale(locale: UiLocale): string {
     inter.variable,
     jetbrains.variable,
     mukta.variable,
+    playfair.variable,
+    poppins.variable,
+    splineMono.variable,
+    notoDevanagari.variable,
   ]);
   for (const v of Object.values(SCRIPT_FONT_CLASS)) all.add(v);
   return [...all].join(" ");

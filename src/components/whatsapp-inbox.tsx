@@ -1,1 +1,1 @@
-export { FamilyWhatsAppInbox as WhatsAppInbox } from "@/components/pages/family-whatsapp/family-whatsapp-inbox";
+export { FamilyWhatsAppUpdates as WhatsAppInbox } from "@/components/family/family-whatsapp-updates";

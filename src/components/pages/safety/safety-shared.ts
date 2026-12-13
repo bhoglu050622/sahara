@@ -1,11 +1,9 @@
 type NavItem = { href: string; label: string; current?: boolean };
 
 export const SAFETY_NAV: NavItem[] = [
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/#video-companion", label: "Video Companion" },
+  { href: "/app/video-call", label: "Live Coach" },
+  { href: "/family/whatsapp", label: "Family Updates" },
   { href: "/safety", label: "Safety", current: true },
-  { href: "/#families", label: "For families" },
-  { href: "/#physio", label: "Physio programs" },
 ];
 
 export function safetyFocusRing(className = "") {

@@ -9,8 +9,8 @@ const FOOTER_COLS = [
     title: "Product",
     links: [
       { href: "/#how-it-works", label: "How it works" },
-      { href: "/#video-companion", label: "Video Companion" },
-      { href: "/#features", label: "Languages" },
+      { href: "/app/video-call", label: "Live Coach" },
+      { href: "/#languages", label: "Languages" },
     ],
   },
   {

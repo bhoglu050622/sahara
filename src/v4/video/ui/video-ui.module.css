@@ -1,0 +1,389 @@
+/* Stitch warm-editorial skin for the video-call UI pieces (language grid, hearing pill, captions, calm takeover). */
+
+/* ---------- 12-language pill grid ---------- */
+.langGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.langPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 56px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--st-sand, #e6ddd2);
+  background: var(--st-card, #ffffff);
+  color: var(--st-ink, #1a1917);
+  font-family: var(--st-font-indic, var(--st-font-sans, "Poppins")), "Noto Sans Devanagari", "Noto Sans Tamil",
+    "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Gujarati",
+    "Noto Sans Gurmukhi", "Noto Sans Oriya", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.langPill:hover {
+  background: var(--st-stone, #f2ece3);
+}
+
+.langPill:focus-visible {
+  outline: 3px solid var(--st-terracotta-deep, #b34120);
+  outline-offset: 2px;
+}
+
+.langPillActive,
+.langPillActive:hover {
+  border-color: var(--st-terracotta, #d95d39);
+  background: var(--st-terracotta-soft, #ffede8);
+  color: var(--st-terracotta-deep, #b34120);
+  box-shadow: inset 0 0 0 1px var(--st-terracotta, #d95d39);
+}
+
+/* ---------- live language pill ---------- */
+.hearing {
+  min-width: 0;
+}
+
+.hearingPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--st-sage, #2e7d5b);
+  background: var(--st-sage-soft, #e7f4ee);
+  color: var(--st-ink, #1a1917);
+  font-family: var(--st-font-sans, "Poppins"), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.hearingPillSwitched {
+  border-color: var(--st-terracotta, #d95d39);
+  background: var(--st-terracotta-soft, #ffede8);
+  color: var(--st-terracotta-deep, #b34120);
+}
+
+.hearingIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--st-sage, #2e7d5b);
+}
+
+.hearingPillSwitched .hearingIcon {
+  color: var(--st-terracotta-deep, #b34120);
+}
+
+.hearingText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.native {
+  font-family: var(--st-font-indic, sans-serif);
+}
+
+.hearingMeta {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* ---------- captions ---------- */
+.captions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.captionCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--st-sand, #e6ddd2);
+  min-width: 0;
+}
+
+.captionPapa {
+  background: var(--st-alabaster, #faf7f2);
+}
+
+.captionSahara {
+  background: var(--st-stone, #f2ece3);
+}
+
+.captionWho {
+  font-family: var(--st-font-sans, "Poppins"), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--st-grey, #5e5850);
+}
+
+.captionSahara .captionWho {
+  color: var(--st-terracotta-deep, #b34120);
+}
+
+.captionText {
+  margin: 0;
+  font-family: var(--st-font-indic, var(--st-font-sans, "Poppins")), "Noto Sans Devanagari", "Noto Sans Tamil",
+    "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Gujarati",
+    "Noto Sans Gurmukhi", "Noto Sans Oriya", system-ui, sans-serif;
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--st-ink, #1a1917);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.captionPapa .captionText {
+  font-size: 17px;
+  font-weight: 400;
+}
+
+/* ---------- calm safety takeover ---------- */
+.calmLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 20px;
+  background: color-mix(in srgb, var(--st-alabaster, #faf7f2) 94%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+@media (max-width: 900px) {
+  /* Ancestors are transformed (page transition), so cover the stacked stage instead of position: fixed. */
+  .calmLayer {
+    align-items: flex-start;
+    overflow: visible;
+    padding: 12px 16px 16px;
+    scroll-margin-top: 72px;
+  }
+  .calmLayer .calmCard {
+    margin: 0;
+  }
+}
+
+.calmCard {
+  width: 100%;
+  max-width: 560px;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid var(--st-sand, #e6ddd2);
+  background: var(--st-card, #ffffff);
+  box-shadow: 0 12px 32px -8px rgba(26, 25, 23, 0.08);
+  color: var(--st-ink, #1a1917);
+  font-family: var(--st-font-sans, "Poppins"), system-ui, sans-serif;
+}
+
+@media (max-width: 480px) {
+  .calmCard {
+    padding: 20px;
+  }
+}
+
+.calmTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.calmBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: var(--st-crimson-soft, #fdecec);
+  color: var(--st-crimson, #c62828);
+  font-family: var(--st-font-mono, "Spline Sans Mono"), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.calmBadgeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--st-crimson, #c62828);
+}
+
+.calmTime {
+  font-family: var(--st-font-mono, "Spline Sans Mono"), ui-monospace, monospace;
+  font-size: 14px;
+  color: var(--st-grey, #5e5850);
+}
+
+.calmHeadRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.calmIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--st-sage-soft, #e7f4ee);
+  color: var(--st-sage, #2e7d5b);
+}
+
+.calmTitle {
+  margin: 0;
+  font-family: var(--st-font-serif, "Playfair Display"), Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+  color: var(--st-ink, #1a1917);
+}
+
+.calmSub {
+  margin: 4px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--st-grey, #5e5850);
+}
+
+.calmHindi {
+  margin: 2px 0 0;
+  font-family: var(--st-font-indic, "Noto Sans Devanagari"), "Noto Sans Devanagari", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--st-grey, #5e5850);
+}
+
+.waCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--st-sand, #e6ddd2);
+  background: var(--st-alabaster, #faf7f2);
+}
+
+.waHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--st-sage, #2e7d5b);
+}
+
+.waLogo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--st-sage, #2e7d5b);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.waBubble {
+  position: relative;
+  padding: 10px 12px 6px;
+  border-radius: 4px 14px 14px 14px;
+  background: var(--st-sage-soft, #e7f4ee);
+  border: 1px solid color-mix(in srgb, var(--st-sage, #2e7d5b) 25%, transparent);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--st-ink, #1a1917);
+}
+
+.waMeta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 2px;
+  font-family: var(--st-font-mono, "Spline Sans Mono"), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--st-grey, #5e5850);
+}
+
+.waTicks {
+  width: 14px;
+  height: 14px;
+  color: var(--st-sage, #2e7d5b);
+}
+
+.waNote {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--st-grey, #5e5850);
+}
+
+.resumeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--st-sage, #2e7d5b);
+  color: #ffffff;
+  font-family: var(--st-font-sans, "Poppins"), system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+
+.resumeBtn:hover {
+  opacity: 0.94;
+}
+
+.resumeBtn:active {
+  transform: scale(0.99);
+}
+
+.resumeBtn:focus-visible {
+  outline: 3px solid var(--st-ink, #1a1917);
+  outline-offset: 3px;
+}

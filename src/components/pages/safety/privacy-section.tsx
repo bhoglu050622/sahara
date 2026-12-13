@@ -7,7 +7,7 @@ import { CAMERA_PRIVACY_LABEL } from "@/v4/contracts";
 const ITEMS = [
   {
     Icon: Camera,
-    title: "Camera stays on device",
+    title: "Short frames, never saved",
     body: CAMERA_PRIVACY_LABEL.en,
     hindi: CAMERA_PRIVACY_LABEL.hi,
   },

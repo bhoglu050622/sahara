@@ -2,17 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Ear, Globe, Repeat2 } from "lucide-react";
+import { Ear, Globe, Languages } from "lucide-react";
 import {
   LANGUAGE_CHOICES,
   languageMeta,
   type LanguageChoice,
   type SarvamLangCode,
 } from "@/v4/live/languages";
+import ui from "@/v4/video/ui/video-ui.module.css";
 
 const SWITCH_FLASH_MS = 4000;
 
-/** 12 tappable language pills (Auto + 11) in native script. Works before and during the call. */
+/** 12 tappable language pills (Auto + 11) in native script, as a compact grid. Works before and during the call. */
 export function LanguageBar({
   value,
   onChange,
@@ -23,12 +24,7 @@ export function LanguageBar({
   className?: string;
 }) {
   return (
-    <div
-      role="radiogroup"
-      aria-label="Language"
-      data-testid="language-bar"
-      className={`flex min-w-0 gap-2 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
-    >
+    <div role="radiogroup" aria-label="Language" data-testid="language-bar" className={`${ui.langGrid} ${className}`}>
       {LANGUAGE_CHOICES.map(({ choice, native, english }) => {
         const active = choice === value;
         return (
@@ -42,13 +38,9 @@ export function LanguageBar({
             lang={choice === "auto" ? "en" : choice}
             data-testid={`lang-${choice}`}
             onClick={() => onChange(choice)}
-            className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-[16px] font-semibold transition-colors ${
-              active
-                ? "border-terracotta bg-terracotta text-white shadow-[0_6px_18px_-8px_rgba(185,71,27,0.8)]"
-                : "border-stage-line bg-stage-surface text-stage-text hover:border-stage-text-2/50"
-            }`}
+            className={`${ui.langPill} ${active ? ui.langPillActive : ""}`}
           >
-            {choice === "auto" ? <Globe className="size-4" aria-hidden /> : null}
+            {choice === "auto" ? <Globe className="size-4 shrink-0" aria-hidden /> : null}
             {native}
           </button>
         );
@@ -57,7 +49,11 @@ export function LanguageBar({
   );
 }
 
-/** "Hearing: தமிழ்" — flips to "Switched हिन्दी → தமிழ்" for a few seconds when Papa ji changes language. */
+/**
+ * Live language pill, driven by the coach's real detection state:
+ * "Switched to தமிழ் · Auto-detected" for a few seconds after Papa ji changes language,
+ * then "Hearing தமிழ் · Auto-detected" (or "· Selected" when a language is pinned).
+ */
 export function HearingPill({
   detected,
   previous,
@@ -85,48 +81,51 @@ export function HearingPill({
   const before = languageMeta(previous);
   const pinned = choice === "auto" ? null : languageMeta(choice);
   const switched = flashing && now && before && before.code !== now.code;
+  const how = choice === "auto" ? "Auto-detected" : "Selected";
 
   const key = switched ? `switch-${switches}` : now ? `hear-${now.code}` : pinned ? `pin-${pinned.code}` : "listen";
 
   return (
-    <div className={`min-w-0 ${className}`} aria-live="polite" data-testid="hearing-pill">
+    <div className={`${ui.hearing} ${className}`} aria-live="polite" data-testid="hearing-pill">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={key}
-          initial={{ opacity: 0, scale: 0.9, y: 6 }}
+          initial={{ opacity: 0, scale: 0.94, y: 4 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: -6 }}
-          transition={{ type: "spring", stiffness: 420, damping: 28 }}
-          className={`inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border px-4 text-[15px] font-semibold ${
-            switched ? "border-dhoop bg-dhoop/20 text-stage-text" : "border-neem/60 bg-neem/15 text-stage-text"
-          }`}
+          exit={{ opacity: 0, scale: 0.97, y: -4 }}
+          transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+          className={`${ui.hearingPill} ${switched ? ui.hearingPillSwitched : ""}`}
         >
           {switched ? (
             <>
-              <Repeat2 className="size-4 shrink-0 text-dhoop" aria-hidden />
-              <span className="truncate">
-                Switched <span lang={before.code}>{before.native}</span> →{" "}
-                <span lang={now.code}>{now.native}</span>
+              <Languages className={ui.hearingIcon} aria-hidden />
+              <span className={ui.hearingText} title={`Switched from ${before.english} to ${now.english}`}>
+                Switched to <span lang={now.code} className={ui.native}>{now.native}</span>{" "}
+                <span className={ui.hearingMeta}>· {how}</span>
               </span>
             </>
           ) : now ? (
             <>
-              <Ear className="size-4 shrink-0 text-neem" aria-hidden />
-              <span className="truncate">
-                Hearing: <span lang={now.code}>{now.native}</span>
+              <Ear className={ui.hearingIcon} aria-hidden />
+              <span className={ui.hearingText}>
+                Hearing <span lang={now.code} className={ui.native}>{now.native}</span>{" "}
+                <span className={ui.hearingMeta}>· {how}</span>
               </span>
             </>
           ) : pinned ? (
             <>
-              <Globe className="size-4 shrink-0 text-neem" aria-hidden />
-              <span className="truncate">
-                Speaking <span lang={pinned.code}>{pinned.native}</span>
+              <Globe className={ui.hearingIcon} aria-hidden />
+              <span className={ui.hearingText}>
+                Speaking <span lang={pinned.code} className={ui.native}>{pinned.native}</span>{" "}
+                <span className={ui.hearingMeta}>· Selected</span>
               </span>
             </>
           ) : (
             <>
-              <Ear className="size-4 shrink-0 text-neem" aria-hidden />
-              <span className="truncate">Listening · any language</span>
+              <Ear className={ui.hearingIcon} aria-hidden />
+              <span className={ui.hearingText}>
+                Listening · any language <span className={ui.hearingMeta}>· Auto-detected</span>
+              </span>
             </>
           )}
         </motion.span>
