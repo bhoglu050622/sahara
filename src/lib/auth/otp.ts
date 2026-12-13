@@ -177,10 +177,10 @@ function classifyWhatsAppOtpFailure(errorText: string): OtpDeliveryError {
       `${TWILIO_SANDBOX_JOIN_HINT} (Twilio error ${code}).`,
     );
   }
-  if (code === 63007 || /63007|Could not find a Channel/i.test(errorText)) {
+  if (code === 63007 || code === 21654 || /63007|21654|Could not find a Channel/i.test(errorText)) {
     return new OtpDeliveryError(
       "whatsapp_sender_mismatch",
-      "The WhatsApp sender number in /admin is not this Twilio account's Sandbox number. Update the From number (Twilio error 63007).",
+      "The WhatsApp sender number in /admin is not this Twilio account's Sandbox number. Update TWILIO_WHATSAPP_FROM / the From number (Twilio error 63007 or 21654).",
     );
   }
   if (/not on SAHARA_ALLOWED_PHONES|phone_not_allowed|allowlist/i.test(errorText)) {
