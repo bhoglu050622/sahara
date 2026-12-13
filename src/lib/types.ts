@@ -108,6 +108,10 @@ export interface Elder {
   familySecondaryWhatsapp?: string;
   /** Optional clinician WhatsApp for escalation T+10. */
   clinicianWhatsapp?: string;
+  /** Active analyzed care plan from uploaded medical/physiotherapy report. */
+  carePlan?: import("@/v4/reports/types").CarePlanRecord;
+  /** Persisted WhatsApp daily + weekly summary cadence. */
+  whatsappSchedule?: import("@/v4/reports/types").CarePlanWhatsAppSchedule;
   updatedAt: string;
 }
 

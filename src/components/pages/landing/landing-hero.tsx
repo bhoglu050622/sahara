@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AudioLines, Check, Languages, MessageCircle, Mic, ShieldCheck } from "lucide-react";
+import { AudioLines, Check, FileText, Languages, MessageCircle, Mic, ShieldCheck } from "lucide-react";
 import { ST, focusRing } from "@/components/pages/landing/shared";
 
 const WAVE = [
@@ -30,6 +30,10 @@ export function LandingHero() {
             <Link href="/app/video-call" data-testid="landing-start" className={`${focusRing()} ${ST.primaryBtn}`}>
               <AudioLines className="size-[22px] shrink-0" aria-hidden />
               Start Live Voice Session
+            </Link>
+            <Link href="/reports" data-testid="landing-add-report" className={`${focusRing()} ${ST.secondaryBtn}`}>
+              <FileText className="size-5 shrink-0 text-[var(--st-terracotta-deep,#B34120)]" aria-hidden />
+              Add your parent&apos;s report
             </Link>
             <Link href="/family/whatsapp" className={`${focusRing()} ${ST.secondaryBtn}`}>
               <MessageCircle className="size-5 shrink-0 text-[var(--st-sage,#2E7D5B)]" aria-hidden />

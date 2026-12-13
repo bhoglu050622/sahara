@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
-import { CalendarDays, Menu, MessageCircle, Plug, Settings, Sun, Video, X } from "lucide-react";
+import { CalendarDays, FileText, Menu, MessageCircle, Plug, Settings, Sun, Video, X } from "lucide-react";
 import { SaharaBrandMark } from "@/components/hydrogen/brand-mark";
 import { PaperGrain } from "@/components/hydrogen/paper-grain";
 import { ShellControls } from "@/components/hydrogen/shell-controls";
@@ -13,6 +13,7 @@ import { PageTransition } from "@/components/ui/motion-primitives";
 
 const destinations = [
   { href: "/family", label: "Overview", icon: Sun },
+  { href: "/family/reports", label: "Parent's Report", icon: FileText },
   { href: "/family/schedule", label: "Schedule", icon: CalendarDays },
   { href: "/family/whatsapp", label: "WhatsApp", icon: MessageCircle },
   { href: "/family/settings", label: "Settings", icon: Settings },

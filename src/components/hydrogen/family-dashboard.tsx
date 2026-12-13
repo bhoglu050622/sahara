@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Loader2, Phone } from "lucide-react";
 import { AskAboutPanel } from "@/components/pages/family/ask-about-panel";
+import { CarePlanBanner } from "@/components/pages/family/care-plan-banner";
 import { FamilyHero } from "@/components/pages/family/family-hero";
 import { QuickActionsGrid } from "@/components/pages/family/quick-actions-grid";
 import { SafetyStrip } from "@/components/pages/family/safety-strip";
@@ -152,6 +153,8 @@ function FamilyBody({
           completedLabel={completedLabel}
           transcript={latest?.transcript ?? []}
         />
+
+        <CarePlanBanner elder={data.elder} />
 
         <OverviewMetrics
           adherence={adherence}

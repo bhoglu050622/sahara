@@ -22,6 +22,7 @@ const PUBLIC_API_PREFIXES = [
   "/api/v4/video/session",
   "/api/v4/sandbox",
   "/api/v4/livekit",
+  "/api/v4/reports",
   "/api/v4/whatsapp",
   "/api/v4/reps",
   "/api/v4/safety",
