@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   Suspense,
   useCallback,
@@ -12,6 +13,7 @@ import {
 } from "react";
 import {
   AlertCircle,
+  ArrowLeft,
   Mic,
   Phone,
   RefreshCw,
@@ -262,6 +264,22 @@ function FamilyWhatsAppInboxBody() {
           Every morning call ends with a short update on WhatsApp. Safety pauses arrive separately,
           with room for your reply.
         </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link
+            href="/app/video-call"
+            className="inline-flex min-h-11 items-center gap-2 rounded-btn bg-terracotta px-5 text-body font-bold text-sheet hover:bg-terracotta-dark"
+          >
+            <Mic className="size-5 shrink-0" aria-hidden />
+            Start Papa ji&apos;s session
+          </Link>
+          <Link
+            href="/family"
+            className="inline-flex min-h-11 items-center gap-1.5 text-body font-semibold text-ink-2 hover:text-ink"
+          >
+            <ArrowLeft className="size-4 shrink-0" aria-hidden />
+            Family overview
+          </Link>
+        </div>
       </div>
 
       <div

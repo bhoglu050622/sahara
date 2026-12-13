@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mic, Phone, ShieldCheck } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { PageTransition, Reveal, StaggerItem, StaggerList } from "@/components/ui/motion-primitives";
 import { V4_MEDIA } from "@/v4/contracts";
@@ -22,48 +22,51 @@ export function LandingHero() {
           <div className="grid min-w-0 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <StaggerList className="min-w-0 lg:col-span-6">
               <StaggerItem>
-                <p className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-pill border border-rule/60 bg-paper-2 px-3 py-1.5 text-caption font-medium uppercase tracking-wide text-ink-2">
+                <p className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-pill border border-rule/60 bg-paper-2 px-3 py-1.5 text-caption font-medium text-ink-2">
                   <span className="size-2 shrink-0 rounded-full bg-terracotta" aria-hidden />
-                  Every morning · 7:15 AM · in 14 Indian languages
+                  Papa ji · 72 · Indore · lives alone after knee surgery
                 </p>
               </StaggerItem>
               <StaggerItem>
                 <h1 className="mt-6 font-display text-display font-semibold tracking-[-0.02em] text-ink text-balance">
-                  Papa ji&apos;s morning movement, guided by a voice he trusts.
+                  Papa ji exercises safely at home. Rohit stops worrying.
                 </h1>
               </StaggerItem>
               <StaggerItem>
                 <p className="mt-6 max-w-xl text-lead text-ink-2">
-                  Sahara calls on any phone — even a keypad phone — walks him through Dr. Neha Mehta&apos;s physio
-                  routine, stops the instant he says &ldquo;Ruko&rdquo;, and tells Rohit in Bengaluru how it went.
+                  Sahara coaches Dr. Neha Mehta&apos;s knee routine by voice and camera, stops the instant he says
+                  &ldquo;Ruko&rdquo;, and sends his son in Bengaluru a WhatsApp summary. On any phone — even a keypad
+                  phone — or a browser, in any Indian language.
                 </p>
               </StaggerItem>
               <StaggerItem>
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Link
-                    href="/signup"
-                    className={`${focusRing()} group inline-flex min-h-11 items-center gap-2 rounded-btn bg-terracotta px-6 py-3 text-body font-bold text-sheet hover:bg-terracotta-dark`}
+                    href="/app/video-call"
+                    data-testid="landing-start"
+                    className={`${focusRing()} group inline-flex min-h-14 max-w-full items-center gap-3 rounded-btn bg-terracotta px-7 py-3 text-[1.125rem] font-bold text-sheet shadow-warm hover:bg-terracotta-dark`}
                   >
-                    Get started
-                    <ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                    <Mic className="size-6 shrink-0" aria-hidden />
+                    Start Papa ji&apos;s session
+                    <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden />
                   </Link>
                   <Link
                     href="/login"
-                    className={`${focusRing()} inline-flex min-h-11 items-center rounded-btn border border-ink/20 bg-sheet px-6 py-3 text-body font-bold text-ink hover:bg-ink/5`}
+                    className={`${focusRing()} inline-flex min-h-11 items-center px-1 text-body font-semibold text-ink-2 underline-offset-4 hover:text-ink hover:underline`}
                   >
-                    Sign in
+                    Family sign in
                   </Link>
                 </div>
               </StaggerItem>
               <StaggerItem>
                 <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-caption font-medium text-ink-3">
                   <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="size-4 shrink-0 text-neem" aria-hidden />
-                    Physio-designed programs
+                    <Phone className="size-4 shrink-0 text-neem" aria-hidden />
+                    Any phone or browser
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <Phone className="size-4 shrink-0 text-neem" aria-hidden />
-                    Works on keypad phones
+                    <CheckCircle2 className="size-4 shrink-0 text-neem" aria-hidden />
+                    11 Indian languages + English
                   </li>
                   <li className="flex items-center gap-1.5">
                     <ShieldCheck className="size-4 shrink-0 text-neem" aria-hidden />

@@ -93,7 +93,7 @@ function LanguageBento() {
 
   return (
     <BentoShell className="relative col-span-12 row-span-2 overflow-hidden rounded-card border border-rule bg-sheet p-6 shadow-warm sm:p-8 lg:col-span-7">
-      <p className="font-mono text-caption uppercase tracking-[0.18em] text-ink-3">14 Indian languages</p>
+      <p className="font-mono text-caption uppercase tracking-[0.18em] text-ink-3">11 Indian languages + English</p>
       <div className="relative mt-6 h-[7rem] overflow-hidden" aria-live="polite">
         <div
           className="transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]"

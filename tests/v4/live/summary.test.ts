@@ -106,3 +106,34 @@ describe("send guards — zero live sends unless explicitly enabled", () => {
     expect(allowDelivery({ sessionId: "d1", kind: "alert" }, 62_000)).toBe(true);
   });
 });
+
+describe("family summary across languages", async () => {
+  const { languagesUsed } = await import("@/v4/live/summary");
+  const mixed: LiveSessionReport = {
+    ...base,
+    transcript: [
+      { who: "papa", text: "हाँ जी, मैं तैयार हूँ" },
+      { who: "sahara", text: "शाबाश पापा जी" },
+      { who: "papa", text: "ஆமாம், நான் தயார்" },
+      { who: "papa", text: "ok" },
+    ],
+  };
+  it("lists every language Papa ji used, in order", () => {
+    expect(languagesUsed(mixed)).toEqual(["hi-IN", "ta-IN"]);
+    expect(languagesUsed({ ...base, languages: ["od-IN"], transcript: [] })).toEqual(["od-IN"]);
+    expect(languagesUsed({ ...base, transcript: [] })).toEqual(["hi-IN"]);
+  });
+  it("template mentions the languages in Hinglish or English for Rohit", () => {
+    expect(templateSummary(mixed)).toContain("Papa ji ne Hindi aur Tamil mein baat ki.");
+    expect(templateSummary({ ...mixed, lang: "en-IN" })).toContain("He spoke in Hindi and Tamil.");
+    expect(templateSummary(base)).not.toContain("mein baat ki");
+  });
+  it("Gemini prompt carries the languages used", async () => {
+    const fetchImpl = vi.fn(async (_u: unknown, init?: RequestInit) => {
+      expect(JSON.parse(String(init?.body)).contents[0].parts[0].text).toContain("Languages Papa ji used (in order): Hindi, Tamil.");
+      return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: "Rohit, Papa ji ne Hindi aur Tamil mein baat ki." }] } }] }), { status: 200 });
+    });
+    const r = await composeFamilyMessage(mixed, { apiKey: "k", fetch: fetchImpl as unknown as typeof fetch });
+    expect(r.source).toBe("gemini");
+  });
+});

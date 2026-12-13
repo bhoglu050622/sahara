@@ -16,7 +16,9 @@ import { GeminiLiveClient } from "./gemini-live-client";
 import { createCaptureContext, startPcmCapture, type PcmCapture } from "./pcm-capture";
 import { PcmPlayer } from "./pcm-player";
 import { nextSpeakingState, type SpeakingState } from "./speaking";
-import { SAHARA_KICKOFF_TEXT } from "./system-prompt";
+import { INITIAL_LANGUAGE_TRACK, detectTurnLanguage, languageChoiceEvent, nextLanguageTrack, type LanguageTrack } from "./language-track";
+import { languageMeta, toSarvamCode, type LanguageChoice, type LiveLanguageControls, type SarvamLangCode } from "./languages";
+import { kickoffText } from "./system-prompt";
 import type { LiveToolCall, PainLevel } from "./tools";
 
 export type CoachStatus = "idle" | "connecting" | "live" | "fallback" | "ended";
@@ -40,6 +42,11 @@ export type LiveCoachOptions = {
 const RESUME_TEXT = "[RESUME] Papa ji is ready again. Gently ask how he feels in his language, then continue slowly.";
 const RECONNECT_TEXT = "[reconnected after a short network drop] Continue the session naturally without re-introducing yourself.";
 
+/** Opening line in the language Papa ji picked before Begin (Auto → warm Hindi default). */
+function kickoffFor(choice: LanguageChoice): string {
+  return kickoffText(choice === "auto" ? null : languageMeta(choice));
+}
+
 function eventKind(text: string): "kickoff" | "rep" | "resume" | "pain" | "end" {
   if (text.startsWith("[session start]")) return "kickoff";
   if (text.startsWith("[RESUME]")) return "resume";
@@ -60,6 +67,8 @@ export function useLiveCoach(opts: LiveCoachOptions) {
   const [heard, setHeard] = useState("");
   const [micDenied, setMicDenied] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [langTrack, setLangTrack] = useState<LanguageTrack>(INITIAL_LANGUAGE_TRACK);
+  const [languageChoice, setLanguageChoiceState] = useState<LanguageChoice>("auto");
 
   const optsRef = useRef(opts);
   useEffect(() => {
@@ -93,6 +102,18 @@ export function useLiveCoach(opts: LiveCoachOptions) {
   const connectGenRef = useRef(0);
   const transcriptRef = useRef<{ who: "papa" | "sahara"; text: string }[]>([]);
   const captionAccRef = useRef("");
+  const langTrackRef = useRef<LanguageTrack>(INITIAL_LANGUAGE_TRACK);
+  const languageChoiceRef = useRef<LanguageChoice>("auto");
+
+  /** Fold one Papa ji turn's language into the detected / previous / switches state. */
+  const observeLanguage = useCallback((code: SarvamLangCode | null) => {
+    const next = nextLanguageTrack(langTrackRef.current, code);
+    if (next === langTrackRef.current) return;
+    langTrackRef.current = next;
+    setLangTrack(next);
+  }, []);
+
+  const kickoff = () => kickoffFor(languageChoiceRef.current);
 
   const clearFirstAudio = () => {
     if (firstAudioTimerRef.current) clearTimeout(firstAudioTimerRef.current);
@@ -160,9 +181,20 @@ export function useLiveCoach(opts: LiveCoachOptions) {
         const turn = await fetch("/api/v4/coach/turn", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ event, utterance, langHint: fallbackLocaleRef.current, history: historyRef.current.slice(-6) }),
+          body: JSON.stringify({
+            event,
+            utterance,
+            langHint: fallbackLocaleRef.current,
+            langChoice: languageChoiceRef.current,
+            history: historyRef.current.slice(-6),
+          }),
           cache: "no-store",
-        }).then((r) => (r.ok ? (r.json() as Promise<{ reply: string; locale: string }>) : Promise.reject(new Error("turn"))));
+        }).then((r) =>
+          r.ok
+            ? (r.json() as Promise<{ reply: string; locale: string; detectedLanguage?: string | null }>)
+            : Promise.reject(new Error("turn")),
+        );
+        observeLanguage(toSarvamCode(turn.detectedLanguage));
         fallbackLocaleRef.current = turn.locale;
         historyRef.current.push("Sahara: " + turn.reply);
         transcriptRef.current.push({ who: "sahara", text: turn.reply });
@@ -187,7 +219,7 @@ export function useLiveCoach(opts: LiveCoachOptions) {
         fallbackBusyRef.current = false;
       }
     },
-    [playUrl],
+    [observeLanguage, playUrl],
   );
 
   const enterFallback = useCallback(
@@ -202,7 +234,7 @@ export function useLiveCoach(opts: LiveCoachOptions) {
       setStatus("fallback");
       setMode(typeof navigator !== "undefined" && navigator.onLine === false ? "offline-clips" : "sarvam-fallback");
       setNotice(why);
-      void fallbackTurn(SAHARA_KICKOFF_TEXT);
+      void fallbackTurn(kickoff());
     },
     [fallbackTurn],
   );
@@ -244,7 +276,7 @@ export function useLiveCoach(opts: LiveCoachOptions) {
           enterFallback(tok.message);
           return;
         }
-        return connectModel(idx + 1, null, openingText ?? SAHARA_KICKOFF_TEXT);
+        return connectModel(idx + 1, null, openingText ?? kickoff());
       }
 
       let gotAudio = false;
@@ -277,7 +309,11 @@ export function useLiveCoach(opts: LiveCoachOptions) {
           playerRef.current?.flush();
         },
         onTurnComplete: () => {
-          if (heardRef.current.trim()) transcriptRef.current.push({ who: "papa", text: heardRef.current.trim() });
+          const said = heardRef.current.trim();
+          if (said) {
+            transcriptRef.current.push({ who: "papa", text: said });
+            observeLanguage(detectTurnLanguage(said, langTrackRef.current.current));
+          }
           if (captionAccRef.current.trim()) transcriptRef.current.push({ who: "sahara", text: captionAccRef.current.trim() });
           if (transcriptRef.current.length > 80) transcriptRef.current = transcriptRef.current.slice(-80);
           captionAccRef.current = "";
@@ -307,7 +343,7 @@ export function useLiveCoach(opts: LiveCoachOptions) {
         await client.connect(tok.token, handle, tok.wsUrl);
       } catch {
         if (gen !== connectGenRef.current) return;
-        return connectModel(idx + 1, null, openingText ?? (handle ? RECONNECT_TEXT : SAHARA_KICKOFF_TEXT));
+        return connectModel(idx + 1, null, openingText ?? (handle ? RECONNECT_TEXT : kickoff()));
       }
       if (gen !== connectGenRef.current || endedRef.current || fallbackRef.current) {
         client.close();
@@ -338,7 +374,7 @@ export function useLiveCoach(opts: LiveCoachOptions) {
         }
       }
     },
-    [captureFrame, enterFallback, handleToolCalls, startFrames],
+    [captureFrame, enterFallback, handleToolCalls, observeLanguage, startFrames],
   );
 
   /** Call directly from the Begin tap: audio contexts are created/resumed synchronously first. */
@@ -353,6 +389,8 @@ export function useLiveCoach(opts: LiveCoachOptions) {
     captionAccRef.current = "";
     newTurnRef.current = true;
     heardRef.current = "";
+    langTrackRef.current = INITIAL_LANGUAGE_TRACK;
+    setLangTrack(INITIAL_LANGUAGE_TRACK);
     setCaption("");
     setHeard("");
     setNotice(null);
@@ -387,7 +425,7 @@ export function useLiveCoach(opts: LiveCoachOptions) {
         enterFallback("Microphone is off — tap the buttons and Sahara will guide you.");
         return;
       }
-      await connectModel(0, null, SAHARA_KICKOFF_TEXT);
+      await connectModel(0, null, kickoff());
     })();
   }, [connectModel, enterFallback, meterLoop]);
 
@@ -420,6 +458,21 @@ export function useLiveCoach(opts: LiveCoachOptions) {
       if (endedRef.current || stoppedRef.current) return;
       if (fallbackRef.current) void fallbackTurn(text);
       else clientRef.current?.sendText(text);
+    },
+    [fallbackTurn],
+  );
+
+  /** Language pill: "auto" follows Papa ji turn by turn; a code steers the coach to that language right now. */
+  const setLanguageChoice = useCallback(
+    (choice: LanguageChoice) => {
+      if (choice === languageChoiceRef.current) return;
+      languageChoiceRef.current = choice;
+      setLanguageChoiceState(choice);
+      if (endedRef.current) return;
+      const event = languageChoiceEvent(choice, stoppedRef.current);
+      if (fallbackRef.current) {
+        if (!stoppedRef.current) void fallbackTurn(event);
+      } else clientRef.current?.sendText(event);
     },
     [fallbackTurn],
   );
@@ -472,5 +525,30 @@ export function useLiveCoach(opts: LiveCoachOptions) {
     return out.slice(-40);
   }, []);
 
-  return { status, mode, speaking, caption, heard, micDenied, notice, start, hardStop, resume, sendEvent, end, setVolume, setMicMuted, getTranscript };
+  const language: LiveLanguageControls = {
+    detectedLanguage: langTrack.current,
+    previousLanguage: langTrack.previous,
+    languageSwitches: langTrack.switches,
+    languageChoice,
+    setLanguageChoice,
+  };
+
+  return {
+    status,
+    mode,
+    speaking,
+    caption,
+    heard,
+    micDenied,
+    notice,
+    start,
+    hardStop,
+    resume,
+    sendEvent,
+    end,
+    setVolume,
+    setMicMuted,
+    getTranscript,
+    ...language,
+  };
 }

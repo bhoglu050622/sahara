@@ -257,3 +257,78 @@ describe("isDeterministicTurn", () => {
     expect(isDeterministicTurn(flowOut())).toBe(false);
   });
 });
+
+describe("multilingual phone turns (per-turn language passthrough)", () => {
+  it("picks the reply voice per turn: romanized regional cues, and short turns keep the previous language", () => {
+    expect(pickReplyLocale("vanakkam romba nalla irukku", "en-IN")).toBe("ta");
+    expect(pickReplyLocale("ok", "en-IN", "hi", "ta")).toBe("ta");
+    expect(pickReplyLocale("", null, "hi", "bn")).toBe("bn");
+    expect(pickReplyLocale("ହଁ, ମୁଁ ପ୍ରସ୍ତୁତ", "od-IN")).toBe("or");
+    expect(ttsLocaleToPackLocale("or")).toBe("or");
+  });
+
+  it("tells Gemini the exact detected language of this turn", async () => {
+    const fetchImpl = vi.fn(async (_u: unknown, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body));
+      expect(body.contents[0].parts[0].text).toContain("Detected language of this turn: Telugu (te-IN)");
+      expect(body.systemInstruction.parts[0].text).toContain("Odia (od-IN)");
+      return sse([textChunk("సరే నాన్నగారు, నెమ్మదిగా చేద్దాం.")]);
+    });
+    const got: string[] = [];
+    const r = await new GeminiBrain({ apiKey: "k", fetch: fetchImpl as unknown as typeof fetch }).respond(
+      { utterance: "అవును", sttLanguage: "te-IN", callLocale: "hi", previousLocale: "hi", script: [], history: [] },
+      (_s, loc) => got.push(loc),
+    );
+    expect(r).toMatchObject({ ok: true, locale: "te" });
+    expect(got).toEqual(["te"]);
+  });
+
+  it("Sarvam STT uses od-IN for Odia", async () => {
+    const { sarvamSttConfig } = await import("../src/stt/locale-config");
+    expect(sarvamSttConfig("or").language_code).toBe("od-IN");
+  });
+
+  it("runner follows Papa ji Hindi → Tamil → English: STT language in, Bulbul voice switches next turn", async () => {
+    const respond = vi.fn(async (input: { utterance: string; sttLanguage?: string; previousLocale?: string | null }, onSentence: (s: string, l: never) => void) => {
+      const locale = pickReplyLocale(input.utterance, input.sttLanguage, "hi", input.previousLocale as never);
+      onSentence("reply.", locale as never);
+      return { ok: true, sentences: ["reply."], toolCalls: [], locale, firstSentenceMs: 300 } as never;
+    });
+    const h = harness({ respond: respond as never, configured: true });
+    await h.begin();
+    await h.say("हाँ जी, मैं तैयार हूँ", "hi-IN");
+    await h.say("ஆமாம், நான் தயார்", "ta-IN");
+    await h.say("Yes I am ready now", "en-IN");
+    expect(respond.mock.calls.map((c) => [c[0].sttLanguage, c[0].previousLocale])).toEqual([
+      ["hi-IN", null],
+      ["ta-IN", "hi"],
+      ["en-IN", "ta"],
+    ]);
+    expect(h.synth.mock.calls.map((c) => c[0])).toEqual(["hi", "ta", "en-IN"]);
+  });
+
+  it.each(["நிறுத்துங்க", "ఆపండి", "thamba", "ରୁହନ୍ତୁ"])("spoken stop %s takes the key-9 path without the brain", async (text) => {
+    const respond = vi.fn();
+    const h = harness({ respond: respond as never, configured: true });
+    await h.begin();
+    await h.say(text);
+    expect(respond).not.toHaveBeenCalled();
+    expect(h.cleared).toBeGreaterThan(0);
+  });
+
+  it("severe pain in any language stops like key 9; mild pain goes to the flow/brain", async () => {
+    const respond = vi.fn(async () => ({ ok: true, sentences: [], toolCalls: [], locale: "hi", firstSentenceMs: null }) as never);
+    const h = harness({ respond, configured: true });
+    await h.begin();
+    await h.say("romba valikkudhu", "ta-IN");
+    expect(respond).not.toHaveBeenCalled();
+    expect(h.cleared).toBeGreaterThan(0);
+    expect(h.events).toContain("pain.reported");
+    expect(h.inputs.some((i) => i.type === "dtmf" && i.digit === "9")).toBe(true);
+
+    const mild = harness({ respond, configured: true });
+    await mild.begin();
+    await mild.say("ghutne mein thoda dard hai", "hi-IN");
+    expect(mild.cleared).toBe(0);
+  });
+});

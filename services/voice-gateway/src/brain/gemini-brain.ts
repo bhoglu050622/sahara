@@ -1,6 +1,8 @@
 import type { Locale } from "@/lib/content/locales";
 import type { SayItem } from "@/v3/contracts";
 import { detectLocale, normalizeLocale, type TtsLocale } from "@/v4/live/lang";
+import { detectTurnLanguage } from "@/v4/live/language-track";
+import { languageMeta, toSarvamCode, ttsToSarvam } from "@/v4/live/languages";
 import { SAHARA_LIVE_TOOLS, parseToolCalls, type LiveToolCall } from "@/v4/live/tools";
 
 /** Lowest-latency text brain (measured 13 Dec 2026: ~0.5 s; gemini-3.8-flash was 26-33 s). */
@@ -20,22 +22,42 @@ export function phoneBrainMode(env: Record<string, string | undefined> = process
 export const PHONE_SYSTEM_PROMPT = [
   "You are Sahara, a warm voice exercise companion on a PHONE CALL (often a keypad phone) with Papa ji: Shyam Sundar Prasad, 72, Indore.",
   "He follows Dr. Neha Mehta's (MPT, Ortho) Week 3 Knee & Mobility plan: gentle seated exercises.",
-  "LANGUAGE: reply in exactly the language and script Papa ji just used — English, Hindi, Hinglish, Punjabi, Tamil, Telugu, Kannada, Marathi, Bengali, Gujarati, Malayalam, Odia or any Indian language. Switch when he switches.",
+  "LANGUAGE: every turn you are told the language Papa ji just used (Sarvam code). Reply in exactly that language and code-mix — English (en-IN), Hindi (hi-IN), Tamil (ta-IN), Telugu (te-IN), Kannada (kn-IN), Malayalam (ml-IN), Marathi (mr-IN), Bengali (bn-IN), Gujarati (gu-IN), Punjabi (pa-IN), Odia (od-IN), or Hinglish/Tanglish/Tenglish and similar mixes.",
+  "If he switches language mid-call, switch in your very next sentence, even if earlier turns or SCRIPT lines are in another language (translate SCRIPT into his language). Native script for regional languages; it is read aloud by a voice for that language.",
   "STYLE: 1-2 very short spoken sentences (max ~20 words total), warm, respectful (aap/ji), no lists, no emojis, no markdown. It is audio over a phone line.",
   "You will be given SCRIPT lines: the next step the call plan wants. Answer what Papa ji said in one warm phrase, then deliver the SCRIPT step naturally in his language. Never skip a safety instruction. Never invent exercises, counts or numbers that are not in SCRIPT.",
   "SAFETY: you are not a doctor; never diagnose or give medical advice. Pain, dizziness, chest pain or breathlessness: call report_pain and tell him to stop and rest. He can press 9 or say ruko anytime.",
   "TOOLS: report_pain for any discomfort; log_rep when he says he finished a rep; end_session if he wants to stop for today. After a tool call, still speak.",
 ].join("\n");
 
-/** Script-first reply locale. Romanised Hindi (Sarvam auto often returns en-IN Latin) → Hindi voice. */
-export function pickReplyLocale(text: string, sttLanguage?: string | null, callLocale: Locale = "hi"): TtsLocale {
+/**
+ * Script-first reply locale for THIS turn (never call-locked). Romanised Hindi (Sarvam auto often returns en-IN Latin)
+ * → Hindi voice; romanized Tamil/Telugu/… cue words → that voice; short ambiguous turns ("ok") keep `previous`.
+ */
+export function pickReplyLocale(
+  text: string,
+  sttLanguage?: string | null,
+  callLocale: Locale = "hi",
+  previous?: TtsLocale | null,
+): TtsLocale {
   if (/[^\x00-\x7F]/.test(text)) return detectLocale(text, sttLanguage ?? undefined);
   const latin = detectLocale(text, null);
   if (latin !== "en-IN") return latin; // Hinglish words → Hindi
+  const prev = previous ? ttsToSarvam(previous) : null;
+  const turn = text.trim() ? detectTurnLanguage(text, prev) : null;
+  if (turn && turn !== "en-IN") return languageMeta(turn)?.tts ?? "hi";
   const hinted = normalizeLocale(sttLanguage);
   if (hinted && hinted !== "en-IN") return hinted;
-  if (!text.trim()) return normalizeLocale(callLocale) ?? "hi";
-  return "en-IN";
+  if (!text.trim()) return previous ?? normalizeLocale(callLocale) ?? "hi";
+  return turn ? "en-IN" : (previous ?? "en-IN");
+}
+
+/** "Tamil (ta-IN)" for the brain prompt; Urdu/Assamese keep their own name. */
+export function replyLanguageLabel(loc: TtsLocale): string {
+  if (loc === "ur") return "Urdu (ur-IN)";
+  if (loc === "as") return "Assamese (as-IN)";
+  const meta = languageMeta(toSarvamCode(loc));
+  return meta ? meta.english + " (" + meta.code + ")" : loc;
 }
 
 /** Content-pack locale whose Bulbul voice speaks this TtsLocale (as/ur have no Bulbul voice). */
@@ -83,6 +105,8 @@ export type BrainTurnInput = {
   utterance: string;
   sttLanguage?: string;
   callLocale: Locale;
+  /** Reply locale of the previous turn: keeps short ambiguous turns ("ok", "hmm") in the current language. */
+  previousLocale?: TtsLocale | null;
   script: SayItem[];
   history: string[];
 };
@@ -148,7 +172,7 @@ export class GeminiBrain {
     onSentence: (sentence: string, locale: TtsLocale) => void,
     signal?: AbortSignal,
   ): Promise<BrainTurnResult> {
-    const locale = pickReplyLocale(input.utterance, input.sttLanguage, input.callLocale);
+    const locale = pickReplyLocale(input.utterance, input.sttLanguage, input.callLocale, input.previousLocale);
     const result: BrainTurnResult = { ok: false, sentences: [], toolCalls: [], locale, firstSentenceMs: null };
     if (!this.apiKey) return { ...result, reason: "no_key" };
 
@@ -173,7 +197,7 @@ export class GeminiBrain {
     const prompt = [
       input.history.length ? "Recent turns:\n" + input.history.slice(-6).join("\n") : "",
       "Papa ji just said: \"" + input.utterance.slice(0, 400) + "\"",
-      "Detected language: " + locale + ". Reply in that language.",
+      "Detected language of this turn: " + replyLanguageLabel(locale) + ". Reply only in that language.",
       input.script.length ? "SCRIPT (deliver this next step naturally):\n" + input.script.map((s) => "- " + s.text).join("\n") : "SCRIPT: (none — just respond warmly)",
     ].filter(Boolean).join("\n");
 

@@ -50,10 +50,10 @@ export function LandingNav() {
             Sign in
           </Link>
           <Link
-            href="/signup"
-            className={`${focusRing()} inline-flex min-h-11 items-center rounded-btn bg-terracotta px-4 text-body font-bold text-sheet hover:bg-terracotta-dark`}
+            href="/app/video-call"
+            className={`${focusRing()} inline-flex min-h-11 items-center whitespace-nowrap rounded-btn bg-terracotta px-4 text-body font-bold text-sheet hover:bg-terracotta-dark`}
           >
-            Get started
+            Start session
           </Link>
           <PressSpring
             type="button"

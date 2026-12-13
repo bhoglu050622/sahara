@@ -535,7 +535,17 @@ function SignInInner() {
                     </Link>
                   </p>
 
-                  <p className="mt-4 text-center font-devanagari text-caption text-ink-3">
+                  <p className="mt-3 text-center text-[14px] text-ink-2">
+                    Just want to see it?{" "}
+                    <Link
+                      href="/app/video-call"
+                      className={`font-bold text-terracotta underline-offset-4 hover:underline ${focusRing} rounded-sm`}
+                    >
+                      Start Papa ji&apos;s session →
+                    </Link>
+                  </p>
+
+                  <p className="mt-4 text-center font-devanagari text-caption text-ink-3" lang="hi">
                     Exercise companion, not a doctor · डॉक्टर नहीं
                   </p>
                 </div>

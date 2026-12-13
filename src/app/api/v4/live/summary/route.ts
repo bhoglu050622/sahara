@@ -9,6 +9,7 @@ const Body = z.object({
   sessionId: z.string().min(1).max(80),
   kind: z.enum(["summary", "alert"]),
   lang: z.string().max(20).optional(),
+  languages: z.array(z.string().max(20)).max(12).optional(),
   transcript: z.array(z.object({ who: z.enum(["papa", "sahara"]), text: z.string().max(600) })).max(60).default([]),
   reps: z.number().int().min(0).max(500).default(0),
   target: z.number().int().min(1).max(500).default(8),

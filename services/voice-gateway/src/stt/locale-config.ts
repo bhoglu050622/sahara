@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/content/locales";
 
-/** Sarvam Saaras v4 language + mode per call_locale (PLAN §4.2). */
+/** Sarvam Saaras v4 language + mode per call_locale (PLAN §4.2). Odia is od-IN in Sarvam. SARVAM_STT_LANGUAGE=auto overrides per call. */
 export type SarvamSttConfig = {
   language_code: string;
   mode: "transcribe" | "translate" | "verbatim" | "translit" | "codemix";
@@ -19,7 +19,7 @@ const TABLE: Record<Locale, SarvamSttConfig> = {
   gu: { language_code: "gu-IN", mode: "transcribe", stream_type: "fast" },
   kn: { language_code: "kn-IN", mode: "transcribe", stream_type: "fast" },
   ml: { language_code: "ml-IN", mode: "transcribe", stream_type: "fast" },
-  or: { language_code: "or-IN", mode: "transcribe", stream_type: "fast" },
+  or: { language_code: "od-IN", mode: "transcribe", stream_type: "fast" },
   as: { language_code: "as-IN", mode: "transcribe", stream_type: "fast" },
   ur: { language_code: "ur-IN", mode: "transcribe", stream_type: "fast" },
 };

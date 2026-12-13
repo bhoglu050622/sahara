@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, Hand } from "lucide-react";
 import { Reveal } from "@/components/ui/motion-primitives";
 import { V4_MEDIA } from "@/v4/contracts";
+import { safetyFocusRing } from "@/components/pages/safety/safety-shared";
 
 export function SafetyHero() {
   return (
@@ -23,6 +26,22 @@ export function SafetyHero() {
           <p className="mt-6 inline-flex min-h-11 items-center rounded-pill border border-rule bg-dhoop-100/70 px-4 text-small font-semibold text-ink">
             Exercise companion, not a doctor
           </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link
+              href="/app/video-call"
+              className={`${safetyFocusRing()} inline-flex min-h-12 items-center gap-2 rounded-btn bg-laal px-6 text-body font-bold text-sheet hover:bg-laal-dark`}
+            >
+              <Hand className="size-5 shrink-0" aria-hidden />
+              Try STOP / PAIN · 9 in a session
+            </Link>
+            <Link
+              href="/"
+              className={`${safetyFocusRing()} inline-flex min-h-11 items-center gap-1.5 text-body font-semibold text-ink-2 hover:text-ink`}
+            >
+              <ArrowLeft className="size-4 shrink-0" aria-hidden />
+              Back to home
+            </Link>
+          </div>
         </Reveal>
         <Reveal className="min-w-0 lg:col-span-6">
           <figure className="overflow-hidden rounded-card border border-rule bg-sheet shadow-warm">

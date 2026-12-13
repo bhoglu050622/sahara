@@ -22,7 +22,7 @@ import { readClipBytes } from "./tts/clips";
 import { synthesizeDynamicLine } from "./tts/bulbul";
 import { accumulateRmsDb, moodFromUtterance, wordsPerSec } from "./mood-metrics";
 import { detect } from "@/lib/conversation/safety/detect";
-import { MULTILINGUAL_STOP } from "@/v4/live/lang";
+import { detectSafety, type TtsLocale } from "@/v4/live/lang";
 import type { LiveToolCall } from "@/v4/live/tools";
 import {
   GeminiBrain,
@@ -69,6 +69,8 @@ export class V3CallRunner {
   private simMs = 0;
   private brainGen = 0;
   private history: string[] = [];
+  /** Language Papa ji used last turn: the brain + Bulbul voice follow him turn by turn (mid-call switches). */
+  private replyLocale: TtsLocale | null = null;
   private readonly brainMode: PhoneBrainMode;
   private readonly brain: Pick<GeminiBrain, "respond" | "configured"> | null;
   readonly metrics: V3RunnerMetrics = {
@@ -171,11 +173,26 @@ export class V3CallRunner {
 
     if (this.bargeInStopped) return;
 
-    // Deterministic: spoken stop words in any language on the final transcript (interims are handled above).
-    if (shouldStopOnInterim(h.text) || MULTILINGUAL_STOP.test(h.text)) {
+    // Deterministic (no model): stop words in all 11 languages on the final transcript (interims are handled above).
+    const safety = detectSafety(h.text);
+    if (shouldStopOnInterim(h.text) || safety.kind === "stop") {
       this.bargeInStopped = true;
       void this.fastStop();
       await this.deliver({ type: "speech", text: h.text, confidence: h.confidence, final: true });
+      return;
+    }
+    // Severe pain in any language ("bahut dard", "romba vali", "chest pain") → same path as key 9.
+    // Mild, non-negated pain stays with the flow's pain scale / the brain's report_pain.
+    if (safety.kind === "pain" && safety.severe) {
+      this.bargeInStopped = true;
+      void this.fastStop();
+      void (this.deps.postEvent ?? postGatewayCallEvent)({
+        callId: this.callId,
+        carrier: "vobiz_stream",
+        kind: "pain.reported",
+        data: { level: "bahut", where: null, source: "phone_safety", lang: safety.lang },
+      });
+      await this.deliver({ type: "dtmf", digit: KEYS.STOP });
       return;
     }
 
@@ -228,7 +245,14 @@ export class V3CallRunner {
     let played = 0;
     const live = () => gen === this.brainGen && !this.localStopPlayed && !this.ended;
     const res = await brain.respond(
-      { utterance: text, sttLanguage: language, callLocale: this.locale, script: out.say, history: this.history },
+      {
+        utterance: text,
+        sttLanguage: language,
+        callLocale: this.locale,
+        previousLocale: this.replyLocale,
+        script: out.say,
+        history: this.history,
+      },
       (sentence, loc) => {
         if (!live()) return;
         const pending = synth(ttsLocaleToPackLocale(loc), sentence, { format: "ulaw" });
@@ -248,6 +272,7 @@ export class V3CallRunner {
       },
     );
     await chain;
+    this.replyLocale = res.locale;
     this.history.push("Papa ji: " + text.slice(0, 200));
     if (res.sentences.length) this.history.push("Sahara: " + res.sentences.join(" ").slice(0, 240));
     this.history = this.history.slice(-8);

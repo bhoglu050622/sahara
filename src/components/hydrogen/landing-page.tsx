@@ -3,7 +3,7 @@
 import { PaperGrain } from "@/components/hydrogen/paper-grain";
 import { LandingNav } from "@/components/pages/landing/landing-nav";
 import { LandingHero } from "@/components/pages/landing/landing-hero";
-import { LanguageRibbon } from "@/components/pages/landing/language-ribbon";
+import { LoopProof } from "@/components/pages/landing/loop-proof";
 import { MorningStory } from "@/components/landing/morning-story";
 import { LandingBento } from "@/components/pages/landing/landing-bento";
 import {
@@ -21,7 +21,7 @@ export function HydrogenLanding() {
         <main>
           <LandingNav />
           <LandingHero />
-          <LanguageRibbon />
+          <LoopProof />
           <MorningStory />
           <LandingBento />
           <VideoCompanionBand />

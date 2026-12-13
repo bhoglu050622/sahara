@@ -5,6 +5,8 @@ import { WHATSAPP_FOOTER } from "@/lib/server/whatsapp/templates";
 import { isPhoneOnLiveAllowlist } from "@/v4/server/allowlist";
 import { COACH_TEXT_MODEL, COACH_TEXT_THINKING } from "./config";
 import { normalizeLocale, type TtsLocale } from "./lang";
+import { detectTurnLanguage } from "./language-track";
+import { languageMeta, toSarvamCode, type SarvamLangCode } from "./languages";
 import type { PainLevel } from "./tools";
 
 export type TranscriptLine = { who: "papa" | "sahara"; text: string };
@@ -14,6 +16,8 @@ export type LiveSessionReport = {
   sessionId: string;
   kind: "summary" | "alert";
   lang?: string;
+  /** Languages Papa ji used this session, in order (from the live coach's per-turn detection). */
+  languages?: string[];
   transcript: TranscriptLine[];
   reps: number;
   target: number;
@@ -39,20 +43,47 @@ function painPhrase(p: LiveSessionReport["pains"]): string {
   return worst + " pain" + (where ? " (" + where + ")" : "");
 }
 
+/** Languages Papa ji spoke this session, first-used first: explicit report list + per-turn detection of his lines. */
+export function languagesUsed(r: Pick<LiveSessionReport, "languages" | "transcript" | "lang">): SarvamLangCode[] {
+  const out: SarvamLangCode[] = [];
+  const add = (c: SarvamLangCode | null) => {
+    if (c && !out.includes(c)) out.push(c);
+  };
+  for (const l of r.languages ?? []) add(toSarvamCode(l));
+  let prev: SarvamLangCode | null = null;
+  for (const line of r.transcript) {
+    if (line.who !== "papa") continue;
+    prev = detectTurnLanguage(line.text, prev);
+    add(prev);
+  }
+  if (!out.length) add(toSarvamCode(r.lang));
+  return out;
+}
+
+/** "Hindi", "Tamil aur Hindi", "Tamil, Telugu and English" — Rohit reads Hindi/English, so names stay in Latin. */
+function languageList(codes: SarvamLangCode[], and: string): string {
+  const names = codes.map((c) => languageMeta(c)?.english ?? c);
+  return names.length <= 1 ? (names[0] ?? "") : names.slice(0, -1).join(", ") + " " + and + " " + names[names.length - 1];
+}
+
 /** Deterministic family update — used when Gemini is offline or slow. */
 export function templateSummary(r: LiveSessionReport): string {
   const loc = normalizeLocale(r.lang) ?? "hi";
   const mins = r.minutes ? r.minutes + " min" : "today";
+  const used = languagesUsed(r);
+  const multi = used.length > 1 || (used.length === 1 && used[0] !== "hi-IN" && used[0] !== "en-IN");
   const lines =
     loc === "en-IN"
       ? [
           FAMILY + ", " + ELDER + " finished his Sahara session (" + mins + ").",
           "Arm raises: " + r.reps + "/" + r.target + " · " + painPhrase(r.pains) + (r.stops ? " · paused " + r.stops + "x" : "") + ".",
+          ...(multi ? ["He spoke in " + languageList(used, "and") + "."] : []),
         ]
       : [
           FAMILY + ", " + ELDER + " ne aaj Sahara ke saath kasrat ki (" + mins + ").",
           "Arm raises: " + r.reps + "/" + r.target + " · " + painPhrase(r.pains) + (r.stops ? " · " + r.stops + " baar ruke" : "") + ".",
           "पापा जी ने आज " + r.reps + " बार हाथ उठाए।",
+          ...(multi ? ["Papa ji ne " + languageList(used, "aur") + " mein baat ki."] : []),
         ];
   return [...lines, WHATSAPP_FOOTER].join("\n");
 }
@@ -82,6 +113,7 @@ export async function composeFamilyMessage(
   deps: ComposeDeps = {},
 ): Promise<{ text: string; source: "gemini" | "template"; locale: TtsLocale }> {
   const locale = normalizeLocale(r.lang) ?? "hi";
+  const used = languagesUsed(r);
   if (r.kind === "alert") return { text: templateAlert(r), source: "template", locale };
   const apiKey = deps.apiKey === undefined ? (await getProviderConfig("gemini"))?.apiKey : deps.apiKey;
   if (!apiKey) return { text: templateSummary(r), source: "template", locale };
@@ -92,7 +124,9 @@ export async function composeFamilyMessage(
   const prompt = [
     "Write a WhatsApp update for Rohit Prasad (Bengaluru) about his father Papa ji's (72, Indore) exercise video call with Sahara.",
     "Facts: arm raises " + r.reps + "/" + r.target + "; pain: " + painPhrase(r.pains) + "; stops: " + r.stops + (r.minutes ? "; duration " + r.minutes + " min" : "") + ".",
-    "Papa ji spoke mostly in: " + locale + ". Write in warm Hinglish (Roman Hindi + simple English) unless Papa ji spoke English (then English); if he spoke a regional language, add one short line in that language too.",
+    "Languages Papa ji used (in order): " + (used.map((c) => languageMeta(c)?.english ?? c).join(", ") || locale) + ".",
+    "Rohit reads Hindi and English: write in warm Hinglish (Roman Hindi + simple English), or plain English if Papa ji spoke only English.",
+    "If Papa ji used any language other than Hindi/English, or switched languages, say which languages he spoke (e.g. 'Papa ji ne Tamil aur Hindi mein baat ki'). Translate any quote from him into Hinglish.",
     "Max 3 short lines, no emojis, no medical advice, no diagnosis. Mention one specific nice moment from the transcript if any.",
     "Transcript:\n" + (transcript || "(no transcript)"),
   ].join("\n");

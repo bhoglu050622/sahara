@@ -6,14 +6,14 @@ import {
   ArrowLeft,
   Check,
   ClosedCaption,
-  Globe,
+  Cpu,
   Hand,
+  Sparkles,
   Mic,
   MicOff,
   PhoneOff,
   RotateCcw,
   Signal,
-  UserCircle,
   Video,
   VideoOff,
   MessageCircle,
@@ -47,7 +47,11 @@ import { useArmRaisePose } from "@/hooks/use-arm-raise-pose";
 import type { PostureCue } from "@/v4/video/mediapipe-pose";
 import { useSafetyInterrupt, type SafetyTrigger } from "@/hooks/use-safety-interrupt";
 import { useLiveCoach, type CoachMode } from "@/v4/live/use-live-coach";
-import { MULTILINGUAL_STOP, detectLocale } from "@/v4/live/lang";
+import { detectLocale, detectSafety } from "@/v4/live/lang";
+import { toSarvamCode } from "@/v4/live/languages";
+import { HearingPill, LanguageBar } from "@/v4/video/ui/language-bar";
+import { LiveCaptions } from "@/v4/video/ui/live-captions";
+import { SafetyCalmCard } from "@/v4/video/ui/safety-calm-card";
 import type { PainLevel } from "@/v4/live/tools";
 import styles from "@/app/app/video-call/video-call.module.css";
 
@@ -103,7 +107,7 @@ export function VideoCallClient() {
   const [ccOn, setCcOn] = useState(true);
   const [cameraOn, setCameraOn] = useState(false);
   const [armFlash, setArmFlash] = useState(false);
-  const [rohitNote, setRohitNote] = useState(false);
+  const [stoppedAt, setStoppedAt] = useState("");
   const [connectError, setConnectError] = useState<string | null>(null);
 
   const companionIdleRef = useRef<HTMLVideoElement>(null);
@@ -143,9 +147,12 @@ export function VideoCallClient() {
     onRep: (n) => onVoiceRepRef.current(n),
     onEnd: (reason) => onEndRef.current(reason),
     onUserSpeech: (text) => {
-      if (phaseRef.current === "running" && MULTILINGUAL_STOP.test(text)) {
+      if (phaseRef.current !== "running") return;
+      // Deterministic, regex-only (<1 ms): stop words or severe pain in any of the 11 languages.
+      const hit = detectSafety(text);
+      if (hit.kind === "stop" || (hit.kind === "pain" && hit.severe)) {
         stopArmRef.current = performance.now();
-        safetyRef.current?.interrupt("keyword_ruko", text.slice(0, 280));
+        safetyRef.current?.interrupt(hit.kind === "stop" ? "keyword_ruko" : "pain_bahut", text.slice(0, 280));
       }
     },
     offlineClip: (event) => {
@@ -172,6 +179,7 @@ export function VideoCallClient() {
         kind,
         alertReason,
         lang: papaText ? detectLocale(papaText) : "hi",
+        languages: [...new Set(transcript.filter((l) => l.who === "papa").map((l) => toSarvamCode(detectLocale(l.text))).filter(Boolean))].slice(0, 12),
         transcript,
         reps: repRef.current,
         target: TARGET_REPS,
@@ -227,6 +235,7 @@ export function VideoCallClient() {
       const latencyMs = measureStop9Latency(armed, performance.now());
       stopArmRef.current = null;
       setStop9Ms(latencyMs);
+      setStoppedAt(new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }));
       const payload = buildStop9Payload(latencyMs, channel === "voice" ? "keyboard" : channel, sessionIdRef.current);
       void emitV4Event({ type: "video.stop9", payload: { ...payload }, demo: modeLabel === "demo" });
       void emitV4Event({
@@ -380,7 +389,6 @@ export function VideoCallClient() {
     stopsRef.current = 0;
     startedAtRef.current = Date.now();
     setElapsed(0);
-    setRohitNote(false);
     setMediaPaused(false);
     setPhase("running");
     stopArmRef.current = null;
@@ -494,25 +502,20 @@ export function VideoCallClient() {
   const radius = 46;
   const circ = 2 * Math.PI * radius;
 
-  const captions =
-    phase === "calm" || painLevel === "bahut"
-      ? {
-          roman: "Theek hai Papa ji, hum ruk gaye hain. Aaram se saans lijiye.",
-          dev: "ठीक है पापा जी, हम रुक गए हैं। आराम से साँस लीजिए।",
-        }
+  const safetyHold = phase === "calm" || phase === "pain";
+  const saharaLine =
+    safetyHold || painLevel === "bahut"
+      ? "Theek hai Papa ji, hum ruk gaye hain. Aaram se saans lijiye."
       : phase === "done"
-        ? {
-            roman: "Shabaash Papa ji! Aaj ka routine poora hua.",
-            dev: "शाबाश पापा जी! आज का रूटीन पूरा हुआ।",
-          }
-        : phase === "idle" || coach.status === "connecting" || !coach.caption
-          ? { roman: "Sahara jud rahi hain…", dev: "सहारा जुड़ रही हैं…" }
-          : {
-              roman: coach.caption,
-              dev: coach.heard ? `Papa ji: ${coach.heard}` : coachModeLabel(coach.mode),
-            };
+        ? "Shabaash Papa ji! Aaj ka routine poora hua."
+        : phase === "idle"
+          ? "Namaste Papa ji! Tap start and talk to me in your language."
+          : coach.status === "connecting"
+            ? "Sahara is joining…"
+            : coach.caption || "Listening — speak in any language.";
+  const papaLine = phase === "running" ? coach.heard : "";
 
-  const stepHudKey = `${phase}-${coach.status}-${captions.roman.slice(0, 24)}`;
+  const stepHudKey = `${phase}-${coach.status}-${saharaLine.slice(0, 24)}`;
   const liveLabel = sessionLive
     ? coach.status === "live" || coach.status === "fallback"
       ? coachModeLabel(coach.mode)
@@ -553,14 +556,13 @@ export function VideoCallClient() {
             </label>
             <div className="flex shrink-0 items-center gap-2">
               <MobileTimerPill elapsed={elapsed} liveLabel={liveLabel} className="sm:hidden" />
-              <button
-                type="button"
-                className={`${styles.ctlBtn} !min-h-11 !flex-row !gap-1.5 !px-3.5 !py-2`}
-                aria-label="Language: Hindi"
-              >
-                <Globe className="size-5 text-stage-text-2" aria-hidden />
-                <span className="font-devanagari text-[15px] font-semibold">हिंदी</span>
-              </button>
+              <HearingPill
+                className="hidden sm:block"
+                detected={coach.detectedLanguage}
+                previous={coach.previousLanguage}
+                switches={coach.languageSwitches}
+                choice={coach.languageChoice}
+              />
               <ConnectionPill className="hidden md:flex" />
               <Link href="/family" className={styles.backLink} aria-label="Back to family overview">
                 <ArrowLeft className="size-4 shrink-0" aria-hidden />
@@ -570,6 +572,17 @@ export function VideoCallClient() {
           </header>
 
           <h1 className="sr-only">AI Video Companion for Papa ji</h1>
+
+          <div className={styles.langStrip}>
+            <HearingPill
+              className="sm:hidden"
+              detected={coach.detectedLanguage}
+              previous={coach.previousLanguage}
+              switches={coach.languageSwitches}
+              choice={coach.languageChoice}
+            />
+            <LanguageBar value={coach.languageChoice} onChange={coach.setLanguageChoice} className="w-full sm:w-auto sm:flex-1" />
+          </div>
 
           <div className={styles.callScroll}>
             <div className={styles.mainGrid}>
@@ -607,7 +620,9 @@ export function VideoCallClient() {
                       <span className={styles.liveDotCore} />
                     </span>
                     <span className="font-medium">Sahara</span>
-                    <span className="font-devanagari text-[13px] text-stage-text-2">सहारा</span>
+                    <span className="font-devanagari text-[13px] text-stage-text-2" lang="hi">
+                      सहारा
+                    </span>
                   </div>
 
                   <div className={styles.wavePill} aria-hidden={!companionSpeaking}>
@@ -632,19 +647,21 @@ export function VideoCallClient() {
                     {poseDenied ? (
                       <div className={styles.pipDenied}>
                         <p className="font-medium text-stage-text">Audio-guided mode</p>
-                        <p className="text-caption text-stage-text-2">{CAMERA_PRIVACY_LABEL.hi}</p>
+                        <p className="text-caption text-stage-text-2" lang="hi">
+                          {CAMERA_PRIVACY_LABEL.hi}
+                        </p>
                         <PressSpring
                           type="button"
                           className={styles.manualRepBtn}
                           onClick={() => recordRep(Math.min(TARGET_REPS, rep + 1), "manual_tap")}
                         >
-                          Ho gaya · हो गया
+                          Ho gaya · <span lang="hi">हो गया</span>
                         </PressSpring>
                       </div>
                     ) : null}
                     {!poseOn && !poseDenied && phase === "running" ? (
                       <div className={styles.pipDenied}>
-                        <p className="text-stage-text-2">{CAMERA_PRIVACY_LABEL.hi}</p>
+                        <p className="text-stage-text-2">{CAMERA_PRIVACY_LABEL.en}</p>
                       </div>
                     ) : null}
                     <div className={styles.pipLabel}>
@@ -663,12 +680,7 @@ export function VideoCallClient() {
                       <div className="flex items-start gap-3">
                         <CaptionIcon />
                         <div className="min-w-0 flex-1">
-                          <p data-testid="video-subtitle" className={styles.captionRoman} aria-live="polite">
-                            {captions.roman}
-                          </p>
-                          <p className={`${styles.captionDev} font-devanagari`} lang="hi">
-                            {captions.dev}
-                          </p>
+                          <LiveCaptions sahara={saharaLine} papa={papaLine} hint={coach.detectedLanguage} />
                         </div>
                       </div>
                     </HudCrossfade>
@@ -676,8 +688,9 @@ export function VideoCallClient() {
 
                   {(phase === "idle" || phase === "connecting") && (
                     <div className={styles.idleOverlay}>
-                      <p className="text-lead font-display font-semibold text-stage-text">Seated arm raise with Sahara</p>
-                      <p className="font-devanagari text-body text-stage-text-2">बैठकर बाँह उठाना · Week 3 Knee &amp; Mobility</p>
+                      <p className="text-[15px] font-medium text-stage-text-2">
+                        Papa ji · Week 3 Knee &amp; Mobility · Dr. Neha Mehta
+                      </p>
                       {connectError ? <p className="text-caption text-dhoop" role="status">{connectError}</p> : null}
                       <PressSpring
                         type="button"
@@ -686,10 +699,29 @@ export function VideoCallClient() {
                         disabled={phase === "connecting"}
                         onClick={() => void startSession()}
                       >
-                        {phase === "connecting" ? "Connecting…" : "Begin session"}
+                        <span className="flex items-center gap-3">
+                          <Mic className="size-7 shrink-0" aria-hidden />
+                          <span className="text-left">
+                            <span className="block text-[22px] leading-tight md:text-[26px]">
+                              {phase === "connecting" ? "Connecting…" : "Start today\u2019s session"}
+                            </span>
+                            <span className="block text-[15px] font-medium opacity-90">Tap and speak — any language</span>
+                          </span>
+                        </span>
                       </PressSpring>
+                      <p className="max-w-xs text-center text-[14px] text-stage-text-2">
+                        Say &ldquo;Ruko&rdquo; or press <span className="font-mono font-semibold text-stage-text">9</span> to stop anytime.
+                      </p>
                     </div>
                   )}
+
+                  {safetyHold ? (
+                    <SafetyCalmCard reason={painLevel === "bahut" ? "pain" : "stop"} stoppedAt={stoppedAt} onResume={resume}>
+                      {phase === "pain" ? (
+                        <PainButtons painLevel={painLevel} onSelect={onPainSelect} question="How is the knee feeling now?" />
+                      ) : null}
+                    </SafetyCalmCard>
+                  ) : null}
                 </div>
               </section>
 
@@ -717,20 +749,20 @@ export function VideoCallClient() {
                       </div>
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[14px] font-medium uppercase tracking-wide text-stage-text-2">Arm raises</p>
+                      <p className="text-[14px] font-medium uppercase tracking-wide text-stage-text-2">Arm raises · reps</p>
                       <p className="font-display text-[26px] font-semibold leading-none tracking-tight text-stage-text md:text-[28px]">
                         {shownRep}{" "}
                         <span className="font-sans text-[18px] font-normal text-stage-text-2">of</span> {target}
                       </p>
-                      <p className="mt-2 font-devanagari text-[18px] font-semibold text-neem">
-                        {shownRep === 7 ? "सात" : shownRep > 0 ? `${shownRep}` : "—"}
+                      <p className="mt-2 text-[15px] font-semibold text-neem" data-testid="rep-source">
+                        {shownRep >= target ? "Set complete!" : poseOn ? "Counted by camera" : "Counted by voice"}
                       </p>
                     </div>
                   </div>
                 </div>
 
                 <div className={styles.panelTile}>
-                  <NowTile poseCue={poseCue} modeNote={coachModeLabel(coach.mode)} />
+                  <NowTile poseCue={poseCue} poseOn={poseOn} modeNote={coachModeLabel(coach.mode)} />
                 </div>
 
                 <div className={styles.panelTile}>
@@ -752,45 +784,10 @@ export function VideoCallClient() {
 
                 <div className={styles.panelTile}>
                   <p className="mb-1 text-[17px] font-medium text-stage-text md:text-[18px]">How is the knee feeling?</p>
-                  <p className="mb-3 font-devanagari text-[14px] text-stage-text-2">घुटने कैसे लग रहे हैं?</p>
-                  <div className={styles.painGrid} role="group" aria-label="Pain level">
-                    {(
-                      [
-                        ["kam", "Kam", "कम"],
-                        ["thoda", "Thoda", "थोड़ा"],
-                        ["bahut", "Bahut", "बहुत"],
-                      ] as const
-                    ).map(([id, label, hi]) => (
-                      <PressSpring
-                        key={id}
-                        type="button"
-                        data-testid={`pain-${id}`}
-                        className={painClass(id, painLevel === id)}
-                        aria-pressed={painLevel === id}
-                        onClick={() => onPainSelect(id)}
-                      >
-                        {label}
-                        <span className="mt-0.5 block font-devanagari text-[13px] font-normal opacity-90" lang="hi">
-                          {hi}
-                        </span>
-                      </PressSpring>
-                    ))}
-                  </div>
-                  {phase === "calm" ? (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <PressSpring type="button" className={styles.ctlBtn} onClick={resume}>
-                        Resume / फिर शुरू करें
-                      </PressSpring>
-                      <PressSpring type="button" className={styles.ctlBtn} onClick={() => setRohitNote(true)}>
-                        Notify Rohit / रोहित को बताएँ
-                      </PressSpring>
-                    </div>
-                  ) : null}
-                  {rohitNote ? (
-                    <p className="mt-3 text-body text-stage-text" role="status">
-                      Rohit in Bengaluru is being notified.
-                    </p>
-                  ) : null}
+                  <p className="mb-3 font-devanagari text-[14px] text-stage-text-2" lang="hi">
+                    घुटने कैसे लग रहे हैं?
+                  </p>
+                  <PainButtons painLevel={painLevel} onSelect={onPainSelect} />
                 </div>
               </aside>
             </div>
@@ -803,6 +800,7 @@ export function VideoCallClient() {
                 cameraOn={cameraOn}
                 ccOn={ccOn}
                 stop9Ms={stop9Ms}
+                stopped={safetyHold}
                 sessionActive={sessionLive || phase === "done"}
                 onMic={() => setMicOn((v) => !v)}
                 onCamera={toggleCamera}
@@ -868,19 +866,25 @@ function CaptionIcon() {
   );
 }
 
-function NowTile({ poseCue, modeNote }: { poseCue: PostureCue | "off"; modeNote: string }) {
+const CUE_TEXT: Record<PostureCue | "off", { text: string; tone: string }> = {
+  ok: { text: "Good posture — keep going", tone: "text-neem" },
+  sit_taller: { text: "Sit a little taller, Papa ji", tone: "text-dhoop" },
+  move_slower: { text: "Slower, gently — no rush", tone: "text-dhoop" },
+  unavailable: { text: "Camera can’t see you — Sahara counts by voice", tone: "text-stage-text-2" },
+  off: { text: "Camera off — say “ho gaya” after each rep", tone: "text-stage-text-2" },
+};
+
+function NowTile({ poseCue, poseOn, modeNote }: { poseCue: PostureCue | "off"; poseOn: boolean; modeNote: string }) {
+  const cue = CUE_TEXT[poseOn ? poseCue : "off"];
   return (
     <>
       <div className="mb-3 flex items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <p className="mb-1 text-[13px] font-medium uppercase tracking-wide text-dhoop">Now</p>
           <h2 className="font-display text-[22px] font-semibold leading-tight tracking-tight text-stage-text md:text-[24px]">
             Seated arm raise
           </h2>
-          <p className="mt-1 text-[16px] text-stage-text-2">Set 2 of 2 · Week 3 Knee &amp; Mobility</p>
-          {poseCue === "sit_taller" ? (
-            <p className="mt-2 text-caption text-dhoop">Sit a little taller, Papa ji.</p>
-          ) : null}
+          <p className="mt-1 text-[16px] text-stage-text-2">Week 3 Knee &amp; Mobility · Dr. Neha Mehta</p>
         </div>
         <div
           className="flex size-14 shrink-0 items-end justify-center gap-1.5 rounded-[14px] border border-stage-line bg-stage-bg pb-2.5"
@@ -891,14 +895,63 @@ function NowTile({ poseCue, modeNote }: { poseCue: PostureCue | "off"; modeNote:
           <span className={`h-7 w-2 rounded-full bg-terracotta ${styles.armR}`} />
         </div>
       </div>
-      <div className="flex items-center gap-2 text-[14px] text-stage-text-2">
-        <UserCircle className="size-[18px] text-neem" aria-hidden />
-        <span>Guided by Dr. Neha Mehta&apos;s program</span>
-      </div>
-      <p className="mt-2 text-caption text-stage-text-2" data-testid="video-coach-mode">
-        {modeNote} · speaks your language
+      <p
+        className={`rounded-[12px] border border-stage-line bg-stage-bg px-3 py-2.5 text-[17px] font-semibold ${cue.tone}`}
+        data-testid="posture-cue"
+        aria-live="polite"
+      >
+        {cue.text}
       </p>
+      <ul className="mt-3 space-y-1.5 text-[14px] text-stage-text-2">
+        <li className="flex items-center gap-2">
+          <Cpu className="size-[18px] shrink-0 text-neem" aria-hidden />
+          <span>{poseOn ? "Camera counts each rep on this phone" : "Reps counted when Papa ji says so"}</span>
+        </li>
+        <li className="flex items-center gap-2" data-testid="video-coach-mode">
+          <Sparkles className="size-[18px] shrink-0 text-terracotta" aria-hidden />
+          <span>{modeNote} coaches form · any language</span>
+        </li>
+      </ul>
     </>
+  );
+}
+
+function PainButtons({
+  painLevel,
+  onSelect,
+  question,
+}: {
+  painLevel: PainLevel | null;
+  onSelect: (level: PainLevel) => void;
+  question?: string;
+}) {
+  return (
+    <div>
+      {question ? <p className="mb-2 text-[17px] font-semibold text-stage-text">{question}</p> : null}
+      <div className={styles.painGrid} role="group" aria-label="Pain level">
+        {(
+          [
+            ["kam", "A little", "कम"],
+            ["thoda", "Some", "थोड़ा"],
+            ["bahut", "A lot", "बहुत"],
+          ] as const
+        ).map(([id, label, hi]) => (
+          <PressSpring
+            key={id}
+            type="button"
+            data-testid={`pain-${id}`}
+            className={painClass(id, painLevel === id)}
+            aria-pressed={painLevel === id}
+            onClick={() => onSelect(id)}
+          >
+            {label}
+            <span className="mt-0.5 block font-devanagari text-[13px] font-normal opacity-90" lang="hi">
+              {hi}
+            </span>
+          </PressSpring>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -907,6 +960,7 @@ function ControlDockRow({
   cameraOn,
   ccOn,
   stop9Ms,
+  stopped,
   sessionActive,
   onMic,
   onCamera,
@@ -920,6 +974,7 @@ function ControlDockRow({
   cameraOn: boolean;
   ccOn: boolean;
   stop9Ms: number | null;
+  stopped: boolean;
   sessionActive: boolean;
   onMic: () => void;
   onCamera: () => void;
@@ -975,18 +1030,20 @@ function ControlDockRow({
           <PressSpring
             type="button"
             data-testid="video-stop9"
-            className={styles.stopBtn}
+            className={`${styles.stopBtn} ${stopped ? styles.stopBtnFired : ""}`}
             onPointerDown={onStopPointerDown}
             onClick={onStop}
-            aria-label="Stop exercise. Press 9 or say Ruko"
+            aria-label="Stop or pain: stop the exercise now. Press 9 or say Ruko or Stop"
           >
             <span className="flex items-center gap-2">
-              <Hand className="size-7 md:size-8" aria-hidden />
+              {stopped ? <Check className="size-7 md:size-8" aria-hidden /> : <Hand className="size-7 md:size-8" aria-hidden />}
               <span className="font-display text-[24px] font-semibold leading-none tracking-tight md:text-[28px]">
-                STOP · 9
+                {stopped ? "STOPPED" : "STOP / PAIN · 9"}
               </span>
             </span>
-            <span className="text-[13px] font-medium text-white/90 md:text-[14px]">Press 9 or say &ldquo;Ruko&rdquo;</span>
+            <span className="text-[13px] font-medium text-white/90 md:text-[14px]">
+              {stopped ? "Resting · Rohit alerted" : <>Press 9 or say &ldquo;Ruko&rdquo; / &ldquo;Stop&rdquo;</>}
+            </span>
           </PressSpring>
         </div>
         <p
@@ -994,9 +1051,7 @@ function ControlDockRow({
           data-testid="video-stop9-ms"
           className="mt-1.5 font-mono text-[12px] text-stage-text-2 tabular-nums md:text-[13px]"
         >
-          {stop9Ms !== null
-            ? `Paused · ${stop9Ms} ms${withinStopBudget(stop9Ms) ? "" : ""}`
-            : "Pauses in under 300 ms"}
+          {stop9Ms !== null ? `Stopped in ${stop9Ms} ms` : "Stops in under 300 ms"}
         </p>
       </div>
 

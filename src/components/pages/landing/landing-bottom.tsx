@@ -216,17 +216,17 @@ export function ClosingCta() {
           <p className="font-devanagari mt-4 text-lead text-ink-2">सहारा, so no one recovers alone.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
-              href="/signup"
+              href="/app/video-call"
               className={`${focusRing()} group inline-flex min-h-11 items-center gap-2 rounded-btn bg-terracotta px-8 py-3 text-body font-bold text-sheet hover:bg-terracotta-dark`}
             >
-              Get started
+              Start Papa ji&apos;s session
               <ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <Link
-              href="/login"
+              href="/signup"
               className={`${focusRing()} inline-flex min-h-11 items-center rounded-btn border border-ink/20 bg-sheet px-8 py-3 text-body font-bold text-ink hover:bg-ink/5`}
             >
-              Sign in
+              Set up for your family
             </Link>
           </div>
         </div>

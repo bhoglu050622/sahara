@@ -4,12 +4,16 @@ import { apiError } from "@/v4/server/errors";
 import { getProviderConfig, reserveSpend } from "@/v4/runtime/providers";
 import { detectLocale, normalizeLocale } from "@/v4/live/lang";
 import { resolveBulbulVoice } from "@/v4/live/bulbul-voice";
+import { ttsToSarvam } from "@/v4/live/languages";
 
 export const dynamic = "force-dynamic";
 
 const Body = z.object({ text: z.string().min(1).max(500), lang: z.string().max(20).optional() });
 
-/** Sarvam Bulbul dynamic TTS for the browser fallback path. Language auto-matched from the text. */
+/**
+ * Sarvam Bulbul dynamic TTS for the browser fallback path, all 11 languages (content/<locale>/voices.json).
+ * The text's script decides (Tamil script → Tamil voice); Latin text uses the requested `lang` (any Sarvam code, od-IN ok).
+ */
 export async function POST(req: Request) {
   if (!sameOriginOk(req)) return apiError("origin", "Same-origin required", 403);
   const parsed = Body.safeParse(await req.json().catch(() => ({})));
@@ -43,7 +47,7 @@ export async function POST(req: Request) {
     const b64 = json.audios?.[0];
     if (!b64) return apiError("provider", "Bulbul empty", 502);
     return new Response(Buffer.from(b64, "base64"), {
-      headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-Sahara-Locale": locale, "X-Sahara-Voice": voice.speaker },
+      headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-Sahara-Locale": locale, "X-Sahara-Language": ttsToSarvam(locale), "X-Sahara-Voice": voice.speaker },
     });
   } catch {
     return apiError("provider", "Bulbul timeout", 504);
